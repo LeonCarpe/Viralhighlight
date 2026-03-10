@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { computeBaseline, scorePost, isViralSpike } from '@/lib/viral-radar/scoring'
 import type { Post, AccountBaseline } from '@/lib/viral-radar/types'
+import { sendViralAlertEmail } from '@/lib/email'
 
 /**
  * GET /api/cron/viral-scan
@@ -91,18 +92,39 @@ export async function GET(req: NextRequest) {
 
                     postsUpdated++
 
-                    // 5. If newly viral, create an alert
+                    // 5. If newly viral, create an alert and send email
                     if (scoring.isViral && !rawPost.is_detected_viral) {
                         viralDetected++
+                        const description = `Post scored ${scoring.score}/100 with ${post.views.toLocaleString()} views (${scoring.viewsMultiplier.toFixed(1)}x above baseline).`
+
                         await supabase.from('viral_alerts').insert({
                             user_id: account.user_id,
                             type: scoring.isHighViral ? 'high_viral' : 'viral_post',
                             title: `${scoring.isHighViral ? 'High Viral' : 'Viral'} Detected`,
-                            description: `Post scored ${scoring.score}/100 with ${post.views.toLocaleString()} views (${scoring.viewsMultiplier.toFixed(1)}x above baseline).`,
+                            description,
                             related_post_id: post.id,
                             is_read: false,
                             created_at: new Date().toISOString(),
                         })
+
+                        // Look up user email and locale for the alert email
+                        const { data: profile } = await supabase
+                            .from('profiles')
+                            .select('email, name, locale')
+                            .eq('id', account.user_id)
+                            .single()
+
+                        if (profile?.email) {
+                            sendViralAlertEmail({
+                                to: profile.email,
+                                name: profile.name ?? '',
+                                locale: profile.locale ?? 'en',
+                                accountName: account.username ?? account.id,
+                                platform: account.platform,
+                                score: scoring.score,
+                                description,
+                            }).catch(err => console.error('[cron] Failed to send viral alert email:', err))
+                        }
                     }
                 }
 

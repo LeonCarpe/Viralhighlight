@@ -27,6 +27,7 @@ export function SignupForm() {
                 email: fd.get('email'),
                 password: fd.get('password'),
                 name: fd.get('name'),
+                locale,
             }),
         })
 

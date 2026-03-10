@@ -8,6 +8,7 @@ const schema = z.object({
     email: z.string().email(),
     password: z.string().min(8),
     name: z.string().min(1).max(100),
+    locale: z.enum(['en', 'es']).default('en'),
 })
 
 export async function POST(request: NextRequest) {
@@ -19,7 +20,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: parsed.error.flatten() }, { status: 422 })
     }
 
-    const { email, password, name } = parsed.data
+    const { email, password, name, locale } = parsed.data
 
     const existing = await sql`SELECT id FROM users WHERE email = ${email} LIMIT 1`
     if (existing.length > 0) {
@@ -33,7 +34,7 @@ export async function POST(request: NextRequest) {
         VALUES (${email}, ${name}, ${passwordHash}, 'free')
     `
 
-    sendWelcomeEmail({ to: email, name }).catch(err =>
+    sendWelcomeEmail({ to: email, name, locale }).catch(err =>
         console.error('[signup] Failed to send welcome email:', err)
     )
 
