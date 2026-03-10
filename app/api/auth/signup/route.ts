@@ -30,8 +30,8 @@ export async function POST(request: NextRequest) {
     const passwordHash = await bcrypt.hash(password, 12)
 
     await sql`
-        INSERT INTO users (email, name, password_hash, plan)
-        VALUES (${email}, ${name}, ${passwordHash}, 'free')
+        INSERT INTO users (email, name, password_hash, plan, locale)
+        VALUES (${email}, ${name}, ${passwordHash}, 'free', ${locale})
     `
 
     sendWelcomeEmail({ to: email, name, locale }).catch(err =>

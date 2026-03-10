@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { computeBaseline, scorePost, isViralSpike } from '@/lib/viral-radar/scoring'
 import type { Post, AccountBaseline } from '@/lib/viral-radar/types'
 import { sendViralAlertEmail } from '@/lib/email'
+import { sql } from '@/lib/db'
 
 /**
  * GET /api/cron/viral-scan
@@ -107,7 +108,7 @@ export async function GET(req: NextRequest) {
                             created_at: new Date().toISOString(),
                         })
 
-                        // Look up user email for the alert email
+                        // Look up user email+name from Supabase profiles, then locale from Neon
                         const { data: profile } = await supabase
                             .from('profiles')
                             .select('email, name')
@@ -115,10 +116,15 @@ export async function GET(req: NextRequest) {
                             .single()
 
                         if (profile?.email) {
+                            const neonUser = await sql`
+                                SELECT locale FROM users WHERE email = ${profile.email} LIMIT 1
+                            `
+                            const locale = neonUser[0]?.locale ?? 'en'
+
                             sendViralAlertEmail({
                                 to: profile.email,
                                 name: profile.name ?? '',
-                                locale: 'en',
+                                locale,
                                 accountName: account.handle ?? account.id,
                                 platform: account.platform,
                                 score: scoring.score,
