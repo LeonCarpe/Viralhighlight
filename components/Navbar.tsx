@@ -56,6 +56,9 @@ export default function Navbar() {
                     aria-label="ViralHighlight home"
                     className="flex items-end gap-2.5 transition-opacity hover:opacity-85"
                 >
+                    <span className="text-[30px] font-bold leading-none tracking-tight text-zinc-950">
+                        Viral<span className="text-brand-600">Highlight</span>
+                    </span>
                     <Image
                         src="/img/Logo.png"
                         alt=""
@@ -65,9 +68,6 @@ export default function Navbar() {
                         priority
                         aria-hidden="true"
                     />
-                    <span className="text-[30px] font-bold leading-none tracking-tight text-zinc-950">
-                        Viral<span className="text-brand-600">Highlight</span>
-                    </span>
                 </Link>
 
                 {/* Desktop nav */}

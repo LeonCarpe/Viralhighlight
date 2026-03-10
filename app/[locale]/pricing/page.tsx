@@ -46,33 +46,23 @@ export default function PricingPage() {
                         </p>
 
                         {/* Billing Toggle */}
-                        <div className="mt-12 flex justify-center">
-                            <div className="relative flex w-64 rounded-full bg-slate-100 p-1 ring-1 ring-slate-200">
+                        <div className="mt-12 flex flex-col items-center gap-2">
+                            <div className="flex rounded-full bg-slate-100 p-1 ring-1 ring-slate-200">
                                 <button
                                     onClick={() => setBillingCycle('monthly')}
-                                    className={`relative z-10 w-1/2 rounded-full py-2 text-sm font-bold transition-all ${billingCycle === 'monthly' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'
-                                        }`}
+                                    className={`rounded-full px-6 py-2 text-sm font-bold transition-all ${billingCycle === 'monthly' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
                                 >
                                     {t('monthly')}
                                 </button>
                                 <button
                                     onClick={() => setBillingCycle('yearly')}
-                                    className={`relative z-10 w-1/2 rounded-full py-2 text-sm font-bold transition-all ${billingCycle === 'yearly' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'
-                                        }`}
+                                    className={`flex items-center gap-2 rounded-full px-6 py-2 text-sm font-bold transition-all ${billingCycle === 'yearly' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
                                 >
                                     {t('yearly')}
-                                    {billingCycle === 'monthly' && (
-                                        <span className="absolute -top-3 left-1/2 -ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-700 ring-2 ring-white">
-                                            {t('save')}
-                                        </span>
-                                    )}
-                                </button>
-                                {billingCycle === 'yearly' && (
-                                    <span className="absolute -right-2 -top-5 flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-tight text-emerald-700 ring-2 ring-white shadow-sm">
-                                        <span className="h-1 w-1 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase transition-colors ${billingCycle === 'yearly' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-500'}`}>
                                         {t('save')}
                                     </span>
-                                )}
+                                </button>
                             </div>
                         </div>
                     </div>
