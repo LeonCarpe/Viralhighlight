@@ -107,10 +107,10 @@ export async function GET(req: NextRequest) {
                             created_at: new Date().toISOString(),
                         })
 
-                        // Look up user email and locale for the alert email
+                        // Look up user email for the alert email
                         const { data: profile } = await supabase
                             .from('profiles')
-                            .select('email, name, locale')
+                            .select('email, name')
                             .eq('id', account.user_id)
                             .single()
 
@@ -118,8 +118,8 @@ export async function GET(req: NextRequest) {
                             sendViralAlertEmail({
                                 to: profile.email,
                                 name: profile.name ?? '',
-                                locale: profile.locale ?? 'en',
-                                accountName: account.username ?? account.id,
+                                locale: 'en',
+                                accountName: account.handle ?? account.id,
                                 platform: account.platform,
                                 score: scoring.score,
                                 description,
