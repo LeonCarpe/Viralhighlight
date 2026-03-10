@@ -10,7 +10,7 @@ function getAllToolSlugs(): string[] {
     const toolsDir = path.join(process.cwd(), 'app/[locale]/tools')
     try {
         return readdirSync(toolsDir, { withFileTypes: true })
-            .filter(entry => entry.isDirectory())
+            .filter(entry => entry.isDirectory() && !entry.name.startsWith('[') && !entry.name.startsWith('('))
             .map(entry => entry.name)
     } catch {
         return Object.keys(coreToolRegistry)
