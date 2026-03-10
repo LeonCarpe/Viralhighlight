@@ -1,0 +1,502 @@
+[
+  {
+    "id": "h001",
+    "framework": "curiosity-gap",
+    "niche": "fitness",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "The one {topic} mistake that's keeping you from {result}...",
+    "example": "The one workout mistake that's keeping you from building muscle...",
+    "engagementScore": 94,
+    "tags": ["curiosity", "problem-aware"]
+  },
+  {
+    "id": "h002",
+    "framework": "curiosity-gap",
+    "niche": "finance",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "Nobody talks about how {secret} affects your {outcome}...",
+    "example": "Nobody talks about how inflation actually destroys your savings...",
+    "engagementScore": 91,
+    "tags": ["curiosity", "authority"]
+  },
+  {
+    "id": "h003",
+    "framework": "curiosity-gap",
+    "niche": "tech",
+    "platform": ["tiktok", "youtube"],
+    "template": "I found a {tool/trick} that does {result} — and nobody knows about it",
+    "example": "I found an AI tool that writes my emails — and nobody knows about it",
+    "engagementScore": 89,
+    "tags": ["curiosity", "exclusive"]
+  },
+  {
+    "id": "h004",
+    "framework": "contradiction",
+    "niche": "fitness",
+    "platform": ["tiktok", "instagram"],
+    "template": "Stop {common-advice}. Do this instead.",
+    "example": "Stop doing cardio to lose fat. Do this instead.",
+    "engagementScore": 92,
+    "tags": ["contradiction", "pattern-interrupt"]
+  },
+  {
+    "id": "h005",
+    "framework": "contradiction",
+    "niche": "nutrition",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "{Popular belief} is actually {opposite outcome} — here's the truth",
+    "example": "Eating breakfast every day is actually making you fatter — here's the truth",
+    "engagementScore": 88,
+    "tags": ["contradiction", "authority", "controversial"]
+  },
+  {
+    "id": "h006",
+    "framework": "bold-claim",
+    "niche": "entrepreneurship",
+    "platform": ["tiktok", "youtube", "linkedin"],
+    "template": "I {result} in {timeframe} with zero {resource}",
+    "example": "I made $10K in 30 days with zero followers",
+    "engagementScore": 90,
+    "tags": ["bold-claim", "transformation"]
+  },
+  {
+    "id": "h007",
+    "framework": "bold-claim",
+    "niche": "productivity",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "This {duration} habit changed my entire {life-area}",
+    "example": "This 5-minute morning habit changed my entire productivity",
+    "engagementScore": 87,
+    "tags": ["bold-claim", "relatable"]
+  },
+  {
+    "id": "h008",
+    "framework": "negative-hook",
+    "niche": "marketing",
+    "platform": ["tiktok", "youtube", "linkedin"],
+    "template": "Why your {effort} is not working (and what to do instead)",
+    "example": "Why your content strategy is not working (and what to do instead)",
+    "engagementScore": 93,
+    "tags": ["negative", "problem-aware"]
+  },
+  {
+    "id": "h009",
+    "framework": "negative-hook",
+    "niche": "finance",
+    "platform": ["tiktok", "youtube"],
+    "template": "You're losing {amount} every month because of {mistake}",
+    "example": "You're losing $200 every month because of this bank habit",
+    "engagementScore": 95,
+    "tags": ["negative", "loss-aversion"]
+  },
+  {
+    "id": "h010",
+    "framework": "pov",
+    "niche": "lifestyle",
+    "platform": ["tiktok", "instagram"],
+    "template": "POV: You finally {transformation} after {timeframe}",
+    "example": "POV: You finally wake up energized after years of bad sleep",
+    "engagementScore": 86,
+    "tags": ["pov", "emotional", "relatable"]
+  },
+  {
+    "id": "h011",
+    "framework": "story-open",
+    "niche": "entrepreneurship",
+    "platform": ["tiktok", "youtube", "instagram"],
+    "template": "I was {pain-state} until I discovered {solution}",
+    "example": "I was $50K in debt until I discovered this investing method",
+    "engagementScore": 91,
+    "tags": ["story", "transformation", "emotional"]
+  },
+  {
+    "id": "h012",
+    "framework": "number-hook",
+    "niche": "general",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "{number} {topic} {mistakes/tips/hacks} that {outcome}",
+    "example": "7 morning habits that destroy your focus without you knowing",
+    "engagementScore": 88,
+    "tags": ["list", "curiosity"]
+  },
+  {
+    "id": "h013",
+    "framework": "question-hook",
+    "niche": "psychology",
+    "platform": ["tiktok", "youtube", "instagram"],
+    "template": "Why do {surprising observation} every time you {action}?",
+    "example": "Why do you feel anxious every time you try to relax?",
+    "engagementScore": 85,
+    "tags": ["question", "curiosity", "relatable"]
+  },
+  {
+    "id": "h014",
+    "framework": "warning",
+    "niche": "finance",
+    "platform": ["tiktok", "youtube"],
+    "template": "Do NOT {common-action} until you {watch/read/understand} this",
+    "example": "Do NOT invest in index funds until you watch this video",
+    "engagementScore": 94,
+    "tags": ["warning", "urgency"]
+  },
+  {
+    "id": "h015",
+    "framework": "confession",
+    "niche": "entrepreneurship",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "I have to be honest about {topic} — it's not what they tell you",
+    "example": "I have to be honest about dropshipping — it's not what they tell you",
+    "engagementScore": 89,
+    "tags": ["confession", "authentic", "trust-building"]
+  },
+  {
+    "id": "h016",
+    "framework": "curiosity-gap",
+    "niche": "travel",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "This {destination/hack} saves travelers {amount} every trip",
+    "example": "This booking hack saves travelers $300 every trip",
+    "engagementScore": 86,
+    "tags": ["curiosity", "value"]
+  },
+  {
+    "id": "h017",
+    "framework": "transformation",
+    "niche": "fitness",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "From {start state} to {end state} in {timeframe} — here's exactly what I did",
+    "example": "From 240 lbs to 175 lbs in 8 months — here's exactly what I did",
+    "engagementScore": 95,
+    "tags": ["transformation", "story", "proof"]
+  },
+  {
+    "id": "h018",
+    "framework": "secret-reveal",
+    "niche": "tech",
+    "platform": ["tiktok", "youtube"],
+    "template": "{Industry} professionals don't want you to know about {secret}",
+    "example": "Tech recruiters don't want you to know about this job board",
+    "engagementScore": 90,
+    "tags": ["secret", "curiosity", "us-vs-them"]
+  },
+  {
+    "id": "h019",
+    "framework": "relatable",
+    "niche": "productivity",
+    "platform": ["tiktok", "instagram"],
+    "template": "If you {relatable-behavior}, this video is for you",
+    "example": "If you check your phone 100 times a day, this video is for you",
+    "engagementScore": 83,
+    "tags": ["relatable", "audience-targeting"]
+  },
+  {
+    "id": "h020",
+    "framework": "shock",
+    "niche": "health",
+    "platform": ["tiktok", "youtube"],
+    "template": "Doctors just discovered that {common thing} causes {shocking result}",
+    "example": "Doctors just discovered that sitting for 2 hours causes brain fog",
+    "engagementScore": 88,
+    "tags": ["shock", "authority", "news-style"]
+  },
+  {
+    "id": "h021",
+    "framework": "challenge",
+    "niche": "fitness",
+    "platform": ["tiktok", "instagram"],
+    "template": "Try this {duration} challenge and watch what happens to your {body/life}",
+    "example": "Try this 7-day no-sugar challenge and watch what happens to your body",
+    "engagementScore": 87,
+    "tags": ["challenge", "engagement", "participatory"]
+  },
+  {
+    "id": "h022",
+    "framework": "bold-claim",
+    "niche": "education",
+    "platform": ["tiktok", "youtube"],
+    "template": "This one {concept} will change how you think about {topic} forever",
+    "example": "This one concept will change how you think about money forever",
+    "engagementScore": 89,
+    "tags": ["bold-claim", "transformation", "educational"]
+  },
+  {
+    "id": "h023",
+    "framework": "contradiction",
+    "niche": "marketing",
+    "platform": ["tiktok", "linkedin", "youtube"],
+    "template": "The {big-trend} advice is wrong. Here's what actually works.",
+    "example": "The 'post consistently' advice is wrong. Here's what actually works.",
+    "engagementScore": 91,
+    "tags": ["contradiction", "controversial", "authority"]
+  },
+  {
+    "id": "h024",
+    "framework": "scarcity",
+    "niche": "general",
+    "platform": ["tiktok", "instagram"],
+    "template": "Most people {miss this} — don't be one of them",
+    "example": "Most people miss this productivity trick — don't be one of them",
+    "engagementScore": 84,
+    "tags": ["scarcity", "fomo"]
+  },
+  {
+    "id": "h025",
+    "framework": "behind-scenes",
+    "niche": "entrepreneurship",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "Behind the scenes of how I actually {process/result}",
+    "example": "Behind the scenes of how I actually get 100K views every week",
+    "engagementScore": 86,
+    "tags": ["authenticity", "behind-scenes", "trust-building"]
+  },
+  {
+    "id": "h026",
+    "framework": "comparison",
+    "niche": "tech",
+    "platform": ["tiktok", "youtube"],
+    "template": "{Option A} vs {Option B}: which one is actually better for {goal}?",
+    "example": "ChatGPT vs Claude: which one is actually better for writing?",
+    "engagementScore": 88,
+    "tags": ["comparison", "curiosity", "informative"]
+  },
+  {
+    "id": "h027",
+    "framework": "empathy",
+    "niche": "mental-health",
+    "platform": ["tiktok", "instagram"],
+    "template": "If you've ever felt {pain-point}, this might explain why",
+    "example": "If you've ever felt like you're not enough, this might explain why",
+    "engagementScore": 90,
+    "tags": ["empathy", "emotional", "relatable"]
+  },
+  {
+    "id": "h028",
+    "framework": "number-hook",
+    "niche": "marketing",
+    "platform": ["tiktok", "youtube", "linkedin"],
+    "template": "{number} things I wish I knew before starting {topic}",
+    "example": "5 things I wish I knew before starting a business",
+    "engagementScore": 87,
+    "tags": ["listicle", "regret", "valuable"]
+  },
+  {
+    "id": "h029",
+    "framework": "story-open",
+    "niche": "travel",
+    "platform": ["tiktok", "youtube", "instagram"],
+    "template": "I moved to {place} with {resources} — here's what happened",
+    "example": "I moved to Bali with $2000 — here's what happened after 6 months",
+    "engagementScore": 88,
+    "tags": ["story", "transformation", "authentic"]
+  },
+  {
+    "id": "h030",
+    "framework": "myth-busting",
+    "niche": "nutrition",
+    "platform": ["tiktok", "youtube", "instagram"],
+    "template": "The biggest {topic} myth — completely debunked",
+    "example": "The biggest protein myth — completely debunked",
+    "engagementScore": 86,
+    "tags": ["myth-busting", "authority", "educational"]
+  },
+  {
+    "id": "h031",
+    "framework": "prediction",
+    "niche": "tech",
+    "platform": ["youtube", "linkedin", "tiktok"],
+    "template": "{topic} will look completely different in {timeframe} — here's why",
+    "example": "AI will look completely different in 2 years — here's why",
+    "engagementScore": 85,
+    "tags": ["prediction", "forward-looking", "authority"]
+  },
+  {
+    "id": "h032",
+    "framework": "curiosity-gap",
+    "niche": "relationships",
+    "platform": ["tiktok", "instagram"],
+    "template": "The psychology behind why {common behavior} happens in relationships",
+    "example": "The psychology behind why people pull away when things get good",
+    "engagementScore": 92,
+    "tags": ["curiosity", "psychology", "relatable"]
+  },
+  {
+    "id": "h033",
+    "framework": "negative-hook",
+    "niche": "productivity",
+    "platform": ["tiktok", "youtube"],
+    "template": "Your {routine/habit} is sabotaging your {goal} — here's proof",
+    "example": "Your morning routine is sabotaging your energy — here's proof",
+    "engagementScore": 89,
+    "tags": ["negative", "pattern-interrupt", "urgent"]
+  },
+  {
+    "id": "h034",
+    "framework": "exclusive",
+    "niche": "finance",
+    "platform": ["tiktok", "youtube"],
+    "template": "The {investment/strategy} that {wealthy people/experts} actually use",
+    "example": "The investing strategy that millionaires actually use (not index funds)",
+    "engagementScore": 91,
+    "tags": ["exclusive", "aspirational", "authority"]
+  },
+  {
+    "id": "h035",
+    "framework": "bold-claim",
+    "niche": "content-creation",
+    "platform": ["tiktok", "youtube", "instagram"],
+    "template": "I gained {followers} in {timeframe} doing {unexpected thing}",
+    "example": "I gained 100K followers in 60 days posting only 3 times a week",
+    "engagementScore": 93,
+    "tags": ["bold-claim", "counter-intuitive", "proof"]
+  },
+  {
+    "id": "h036",
+    "framework": "before-after",
+    "niche": "fitness",
+    "platform": ["tiktok", "instagram"],
+    "template": "Before vs After: what {timeframe} of {habit/exercise} actually looks like",
+    "example": "Before vs After: what 90 days of walking actually looks like",
+    "engagementScore": 90,
+    "tags": ["before-after", "transformation", "visual"]
+  },
+  {
+    "id": "h037",
+    "framework": "experiment",
+    "niche": "tech",
+    "platform": ["youtube", "tiktok"],
+    "template": "I tried {thing} for {timeframe} — here's my honest review",
+    "example": "I tried every AI writing tool for 30 days — here's my honest review",
+    "engagementScore": 87,
+    "tags": ["experiment", "authentic", "review"]
+  },
+  {
+    "id": "h038",
+    "framework": "shortcut",
+    "niche": "education",
+    "platform": ["tiktok", "youtube"],
+    "template": "Learn {skill} in {short-timeframe} (skip the {years} of trial and error)",
+    "example": "Learn copywriting in 7 days (skip the 3 years of trial and error)",
+    "engagementScore": 88,
+    "tags": ["shortcut", "value", "aspirational"]
+  },
+  {
+    "id": "h039",
+    "framework": "audience-call-out",
+    "niche": "general",
+    "platform": ["tiktok", "instagram"],
+    "template": "This is for anyone who {relatable situation}...",
+    "example": "This is for anyone who feels stuck in their 9-to-5...",
+    "engagementScore": 84,
+    "tags": ["audience-targeting", "empathy", "relatable"]
+  },
+  {
+    "id": "h040",
+    "framework": "step-by-step",
+    "niche": "marketing",
+    "platform": ["tiktok", "youtube", "linkedin"],
+    "template": "Exactly how I {result} step by step (steal my system)",
+    "example": "Exactly how I get 1M views per month step by step (steal my system)",
+    "engagementScore": 91,
+    "tags": ["actionable", "system", "value"]
+  },
+  {
+    "id": "h041",
+    "framework": "curiosity-gap",
+    "niche": "food",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "The {cooking method/ingredient} secret that {chefs/professionals} never share",
+    "example": "The marinating secret that restaurant chefs never share",
+    "engagementScore": 85,
+    "tags": ["curiosity", "exclusive", "authority"]
+  },
+  {
+    "id": "h042",
+    "framework": "contradiction",
+    "niche": "education",
+    "platform": ["tiktok", "youtube", "linkedin"],
+    "template": "Traditional {field} has it backwards — here's what the science says",
+    "example": "Traditional studying has it completely backwards — here's what the science says",
+    "engagementScore": 88,
+    "tags": ["contradiction", "science", "authority"]
+  },
+  {
+    "id": "h043",
+    "framework": "viral-stat",
+    "niche": "psychology",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "{Percentage}% of people {do this thing} without realizing it",
+    "example": "87% of people breathe incorrectly — and it's destroying their health",
+    "engagementScore": 89,
+    "tags": ["statistic", "shock", "curiosity"]
+  },
+  {
+    "id": "h044",
+    "framework": "real-talk",
+    "niche": "entrepreneurship",
+    "platform": ["tiktok", "youtube", "linkedin"],
+    "template": "Let's talk about the {topic} nobody on {platform} discusses",
+    "example": "Let's talk about the money side of being a content creator nobody discusses",
+    "engagementScore": 87,
+    "tags": ["authentic", "taboo", "trust-building"]
+  },
+  {
+    "id": "h045",
+    "framework": "urgency",
+    "niche": "finance",
+    "platform": ["tiktok", "youtube"],
+    "template": "If you don't {action} by {timeframe}, you'll {consequence}",
+    "example": "If you don't start investing by 30, you'll miss the most powerful decade",
+    "engagementScore": 90,
+    "tags": ["urgency", "fomo", "warning"]
+  },
+  {
+    "id": "h046",
+    "framework": "story-open",
+    "niche": "mental-health",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "Nobody prepared me for {life event} — this is what actually helped",
+    "example": "Nobody prepared me for burnout — this is what actually helped",
+    "engagementScore": 92,
+    "tags": ["story", "empathy", "authentic", "helpful"]
+  },
+  {
+    "id": "h047",
+    "framework": "prediction",
+    "niche": "finance",
+    "platform": ["youtube", "tiktok"],
+    "template": "The {asset/market} crash everyone is ignoring is coming. Here's how to prepare.",
+    "example": "The housing market crash everyone is ignoring is coming. Here's how to prepare.",
+    "engagementScore": 88,
+    "tags": ["prediction", "urgency", "warning"]
+  },
+  {
+    "id": "h048",
+    "framework": "how-to",
+    "niche": "productivity",
+    "platform": ["tiktok", "youtube", "instagram"],
+    "template": "How to {achieve result} in {timeframe} (even if {common objection})",
+    "example": "How to build a morning routine in 7 days (even if you hate mornings)",
+    "engagementScore": 86,
+    "tags": ["how-to", "objection-handling", "inclusive"]
+  },
+  {
+    "id": "h049",
+    "framework": "pattern-interrupt",
+    "niche": "general",
+    "platform": ["tiktok", "instagram"],
+    "template": "Wait — before you scroll past, {urgent message}",
+    "example": "Wait — before you scroll past, this might be the most important thing you see today",
+    "engagementScore": 82,
+    "tags": ["pattern-interrupt", "urgency", "fomo"]
+  },
+  {
+    "id": "h050",
+    "framework": "aspirational",
+    "niche": "lifestyle",
+    "platform": ["tiktok", "instagram", "youtube"],
+    "template": "What your life could look like if you just {small change}",
+    "example": "What your life could look like if you just improved your sleep by 1 hour",
+    "engagementScore": 84,
+    "tags": ["aspirational", "transformation", "emotional"]
+  }
+]

@@ -1,0 +1,257 @@
+[
+  {
+    "id": "vt001",
+    "trigger": "Curiosity Gap",
+    "category": "cognitive",
+    "description": "Create an information void that the brain desperately wants to fill. Reveal just enough to make stopping painful.",
+    "psychologyBehind": "Zeigarnik Effect — incomplete information creates cognitive tension. Brain seeks closure.",
+    "useWhen": ["Tutorial reveals", "Shocking facts", "Outcome-first reveals", "Multi-part content"],
+    "copyFormulas": [
+      "The one {thing} that {outcome}...",
+      "Nobody talks about how {secret}...",
+      "What happens when you {action}...",
+      "This changed everything about {topic}..."
+    ],
+    "engagementType": ["watch-time", "comments", "shares"],
+    "niches": ["education", "tech", "finance", "health", "psychology"],
+    "powerLevel": 95
+  },
+  {
+    "id": "vt002",
+    "trigger": "Loss Aversion",
+    "category": "emotional",
+    "description": "People fear losing something 2x more than they desire gaining something. Frame content around what viewers could lose by not watching.",
+    "psychologyBehind": "Kahneman & Tversky's Prospect Theory — losses loom larger than equivalent gains.",
+    "useWhen": ["Financial content", "Health warnings", "Opportunity costs", "Time-sensitive info"],
+    "copyFormulas": [
+      "You're losing {X} every day without knowing it",
+      "Don't make this {mistake} before you {action}",
+      "Stop {behavior} — it's costing you {outcome}",
+      "Every day you wait costs you {consequence}"
+    ],
+    "engagementType": ["saves", "shares", "comments"],
+    "niches": ["finance", "health", "productivity", "entrepreneurship"],
+    "powerLevel": 93
+  },
+  {
+    "id": "vt003",
+    "trigger": "Social Proof",
+    "category": "social",
+    "description": "Demonstrate that others have already adopted this belief or behavior. Safety in numbers.",
+    "psychologyBehind": "Informational social influence — when uncertain, humans look to others' behavior as correct.",
+    "useWhen": ["Product reviews", "Results sharing", "Trend reports", "Authority building"],
+    "copyFormulas": [
+      "{Number} people already use this {method}",
+      "Why everyone in {industry} is switching to {approach}",
+      "I was skeptical like you until I saw {number} of results",
+      "Top {category} in the world all do this one thing"
+    ],
+    "engagementType": ["shares", "saves", "comments"],
+    "niches": ["marketing", "entrepreneurship", "fitness", "tech", "beauty"],
+    "powerLevel": 85
+  },
+  {
+    "id": "vt004",
+    "trigger": "Pattern Interrupt",
+    "category": "attention",
+    "description": "Break the viewer's auto-pilot scrolling behavior with something unexpected in the first 1-2 seconds.",
+    "psychologyBehind": "Attentional capture — novelty activates orienting response, interrupting habitual behavior.",
+    "useWhen": ["Hook opening", "Scene changes", "Format switches", "Visual/audio surprises"],
+    "copyFormulas": [
+      "Wait — most people get this wrong.",
+      "I need to be honest about something.",
+      "Stop everything. This is important.",
+      "If you only watch one video this week, make it this one."
+    ],
+    "engagementType": ["watch-time", "retention"],
+    "niches": ["general", "education", "health", "finance"],
+    "powerLevel": 90
+  },
+  {
+    "id": "vt005",
+    "trigger": "FOMO (Fear of Missing Out)",
+    "category": "emotional",
+    "description": "Create urgency around limited information, time, or opportunity. Make inaction feel costly.",
+    "psychologyBehind": "Scarcity heuristic — rare = valuable. Triggers reactance against missing opportunities.",
+    "useWhen": ["Trend content", "Time-sensitive strategies", "Early adopter advantages", "Opportunity windows"],
+    "copyFormulas": [
+      "This won't be available/relevant for long",
+      "Most people are sleeping on this opportunity",
+      "The window to {action} is closing",
+      "Early {adopters/investors/users} are already seeing {result}"
+    ],
+    "engagementType": ["saves", "shares", "comments"],
+    "niches": ["finance", "tech", "entrepreneurship", "marketing"],
+    "powerLevel": 88
+  },
+  {
+    "id": "vt006",
+    "trigger": "Authority",
+    "category": "social",
+    "description": "Position yourself or your source as a credible expert. Viewers defer to perceived experts.",
+    "psychologyBehind": "Cialdini's Authority principle — people follow the lead of credible, knowledgeable experts.",
+    "useWhen": ["Advice content", "Debunking", "Research sharing", "Opinion pieces"],
+    "copyFormulas": [
+      "After {X} years in {field}, here's what I know",
+      "A {profession} just revealed that...",
+      "The data/science on {topic} is clear:",
+      "I've analyzed {number} {cases/examples} and here's what I found"
+    ],
+    "engagementType": ["saves", "shares", "follows"],
+    "niches": ["health", "finance", "education", "tech", "marketing"],
+    "powerLevel": 82
+  },
+  {
+    "id": "vt007",
+    "trigger": "Relatability",
+    "category": "emotional",
+    "description": "Make the viewer feel deeply understood — 'this person gets me.' Creates instant connection and trust.",
+    "psychologyBehind": "Self-referential processing — content about 'us' activates stronger memory encoding and emotional connection.",
+    "useWhen": ["Pain point content", "Audience call-outs", "Personal stories", "Niche in-jokes"],
+    "copyFormulas": [
+      "If you've ever felt {pain point}...",
+      "This is for {specific audience type}",
+      "We've all been there — {relatable situation}",
+      "Tell me why {relatable behavior} hits different"
+    ],
+    "engagementType": ["comments", "shares", "saves", "follows"],
+    "niches": ["lifestyle", "mental-health", "relationships", "productivity", "fitness"],
+    "powerLevel": 87
+  },
+  {
+    "id": "vt008",
+    "trigger": "Transformation Promise",
+    "category": "aspirational",
+    "description": "Show a clear before-and-after that the viewer can envision for themselves.",
+    "psychologyBehind": "Mental simulation — imagining oneself in the improved state creates motivation and desire for the content.",
+    "useWhen": ["Results reveals", "Success stories", "Product demos", "Skill progression content"],
+    "copyFormulas": [
+      "From {before} to {after} in {timeframe}",
+      "What {timeframe} of {action} actually does to your {result}",
+      "How I completely changed my {aspect} in {timeframe}",
+      "This is what happens when you {commit to action} for {duration}"
+    ],
+    "engagementType": ["saves", "shares", "follows"],
+    "niches": ["fitness", "entrepreneurship", "finance", "beauty", "skills"],
+    "powerLevel": 89
+  },
+  {
+    "id": "vt009",
+    "trigger": "Reciprocity",
+    "category": "social",
+    "description": "Give massive value first, creating a psychological debt the viewer feels compelled to repay with likes/follows/shares.",
+    "psychologyBehind": "Cialdini's Reciprocity principle — humans are hardwired to return favors.",
+    "useWhen": ["Educational content", "Free resources", "Detailed tutorials", "Insider information"],
+    "copyFormulas": [
+      "I'm giving you this for free — no strings",
+      "Here's exactly how I do {valuable thing} (full breakdown)",
+      "Consultants charge $X for this — you're getting it free",
+      "Steal my entire {system/framework/strategy}"
+    ],
+    "engagementType": ["saves", "follows", "shares"],
+    "niches": ["education", "marketing", "productivity", "finance", "entrepreneurship"],
+    "powerLevel": 83
+  },
+  {
+    "id": "vt010",
+    "trigger": "Controversy / Contrarianism",
+    "category": "social",
+    "description": "Challenge accepted wisdom to spark debate, disagreement, and massive comment engagement.",
+    "psychologyBehind": "Reactance theory — people push back against perceived attacks on their beliefs, generating high engagement.",
+    "useWhen": ["Opinion pieces", "Debate content", "Trend challenges", "Industry critiques"],
+    "copyFormulas": [
+      "{Popular belief} is actually wrong, and here's proof",
+      "Unpopular opinion: {contrarian take}",
+      "I'll probably get hate for this, but...",
+      "The {industry} is lying to you about {topic}"
+    ],
+    "engagementType": ["comments", "shares", "debate"],
+    "niches": ["marketing", "fitness", "nutrition", "finance", "entrepreneurship"],
+    "powerLevel": 91
+  },
+  {
+    "id": "vt011",
+    "trigger": "Specificity",
+    "category": "cognitive",
+    "description": "Hyper-specific numbers, names, and details create believability and interest. Vague = boring. Specific = compelling.",
+    "psychologyBehind": "Concreteness effect — specific information is easier to process, remember, and trust.",
+    "useWhen": ["Results sharing", "Tutorial steps", "Case studies", "Research references"],
+    "copyFormulas": [
+      "I made exactly $14,327 in 47 days doing this",
+      "3 specific habits that account for 80% of my results",
+      "The exact {number}-step process I use every {time period}",
+      "At precisely {time/stage}, do this exact thing"
+    ],
+    "engagementType": ["saves", "trust", "shares"],
+    "niches": ["entrepreneurship", "finance", "fitness", "marketing", "education"],
+    "powerLevel": 84
+  },
+  {
+    "id": "vt012",
+    "trigger": "Shock / Surprise",
+    "category": "attention",
+    "description": "Reveal something genuinely surprising that disrupts expectations and demands attention.",
+    "psychologyBehind": "Novelty detection — unexpected information triggers dopamine release and heightened attention.",
+    "useWhen": ["Fact reveals", "Counterintuitive findings", "Plot twists in stories", "Myth-busting moments"],
+    "copyFormulas": [
+      "I can't believe this actually works...",
+      "Nobody expected this result:",
+      "This study shocked researchers:",
+      "The result was the opposite of what I expected"
+    ],
+    "engagementType": ["comments", "shares", "watch-time"],
+    "niches": ["science", "psychology", "tech", "health", "finance"],
+    "powerLevel": 86
+  },
+  {
+    "id": "vt013",
+    "trigger": "Liking / Trust",
+    "category": "social",
+    "description": "Build genuine human connection through personality, vulnerability, and shared values.",
+    "psychologyBehind": "Cialdini's Liking principle — we say yes to people we know, like, and trust.",
+    "useWhen": ["Personal stories", "Behind-the-scenes", "Opinion sharing", "Audience interaction"],
+    "copyFormulas": [
+      "Something personal I've never shared before:",
+      "I failed at this — and here's what I learned",
+      "Honest question for my community:",
+      "The messy truth about {topic}"
+    ],
+    "engagementType": ["follows", "comments", "shares", "DMs"],
+    "niches": ["lifestyle", "entrepreneurship", "content-creation", "relationships"],
+    "powerLevel": 80
+  },
+  {
+    "id": "vt014",
+    "trigger": "Exclusivity",
+    "category": "aspirational",
+    "description": "Frame information as insider knowledge or rare access that most people don't have.",
+    "psychologyBehind": "Scarcity + Status — exclusive information signals high value and elevates viewer status.",
+    "useWhen": ["Insider tips", "Industry secrets", "VIP-style content", "Research reveals"],
+    "copyFormulas": [
+      "What {insiders/experts/pros} know that you don't",
+      "This is not public knowledge yet:",
+      "Most people will never see this",
+      "I'm only sharing this with {community}"
+    ],
+    "engagementType": ["saves", "shares", "follows"],
+    "niches": ["finance", "tech", "entrepreneurship", "marketing", "travel"],
+    "powerLevel": 83
+  },
+  {
+    "id": "vt015",
+    "trigger": "Empathy + Validation",
+    "category": "emotional",
+    "description": "Acknowledge pain and frustration before offering solutions. Feeling seen drives deep loyalty.",
+    "psychologyBehind": "Validation reduces emotional reactance. People open to advice once they feel understood.",
+    "useWhen": ["Pain point content", "Advice videos", "Support-oriented content", "Community building"],
+    "copyFormulas": [
+      "If you feel like {pain state}, you're not alone",
+      "Nobody tells you how hard {topic} really is",
+      "It's okay if you're struggling with {topic}",
+      "You're not failing — the system made this difficult"
+    ],
+    "engagementType": ["comments", "follows", "shares", "saves"],
+    "niches": ["mental-health", "fitness", "entrepreneurship", "relationships", "education"],
+    "powerLevel": 85
+  }
+]

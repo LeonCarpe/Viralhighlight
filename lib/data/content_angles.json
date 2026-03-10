@@ -1,0 +1,272 @@
+[
+  {
+    "id": "ca001",
+    "angle": "The Beginner's Perspective",
+    "description": "Create from the viewpoint of someone just starting out. Lower barrier to entry for audience.",
+    "hook": "I just started {topic} and discovered something nobody told me...",
+    "bestFor": ["educational content", "tutorials", "honest reviews"],
+    "tone": "humble, curious, discoverer",
+    "audienceType": "beginners",
+    "platformFit": ["tiktok", "instagram", "youtube"],
+    "niches": ["fitness", "finance", "tech", "entrepreneurship", "skills"],
+    "contentFormats": ["tutorial", "storytime", "discovery-log"],
+    "engagementDrivers": ["relatability", "authenticity"],
+    "exampleTopics": [
+      "I just started investing with $100 — here's what happened",
+      "Day 1 of learning to code — everything they don't tell you",
+      "What nobody tells you about starting a business (beginner's honest take)"
+    ]
+  },
+  {
+    "id": "ca002",
+    "angle": "The Expert Insider",
+    "description": "Share knowledge that only experts in your field know. Position as authority with insider access.",
+    "hook": "After {X} years in {field}, here's what most people still get wrong...",
+    "bestFor": ["credibility building", "educational deep dives", "advice"],
+    "tone": "authoritative, no-nonsense, direct",
+    "audienceType": "intermediate-to-advanced",
+    "platformFit": ["youtube", "linkedin", "tiktok"],
+    "niches": ["finance", "health", "marketing", "tech", "law"],
+    "contentFormats": ["explanation", "debunk", "case-study"],
+    "engagementDrivers": ["authority", "exclusivity", "trust"],
+    "exampleTopics": [
+      "A financial advisor breaks down what wealthy clients actually do",
+      "10 years as a nutritionist — here's the advice I give that nobody wants to hear",
+      "Real SEO strategy in 2025 (from someone who's actually ranking)"
+    ]
+  },
+  {
+    "id": "ca003",
+    "angle": "The Contrarian",
+    "description": "Challenge mainstream consensus with data and logic. Be the one who disagrees — politely.",
+    "hook": "Everyone says {popular advice} — I'm here to tell you they're wrong.",
+    "bestFor": ["debate content", "thought leadership", "myth-busting"],
+    "tone": "bold, confident, evidence-backed",
+    "audienceType": "all",
+    "platformFit": ["tiktok", "youtube", "linkedin", "twitter"],
+    "niches": ["entrepreneurship", "fitness", "nutrition", "marketing", "productivity"],
+    "contentFormats": ["hot-take", "debunk", "comparison"],
+    "engagementDrivers": ["controversy", "debate", "shareability"],
+    "exampleTopics": [
+      "Why 'post consistently' is terrible advice for 90% of creators",
+      "The problem with the 'eat less, move more' fitness advice",
+      "Why hustle culture is destroying your productivity (not boosting it)"
+    ]
+  },
+  {
+    "id": "ca004",
+    "angle": "The Documenter",
+    "description": "Document your journey in real-time — the process, not the polished result.",
+    "hook": "I'm {X} days into {challenge/goal} — here's exactly what's happening...",
+    "bestFor": ["long-term content series", "accountability content", "authentic storytelling"],
+    "tone": "raw, authentic, vulnerable, curious",
+    "audienceType": "all",
+    "platformFit": ["tiktok", "instagram", "youtube"],
+    "niches": ["fitness", "entrepreneurship", "skills", "travel", "lifestyle"],
+    "contentFormats": ["DITL", "storytime", "experiment-log"],
+    "engagementDrivers": ["authenticity", "relatability", "series-retention"],
+    "exampleTopics": [
+      "30-day zero-spending challenge: Day 12 update",
+      "I'm building a business in public — here's week 3",
+      "90-day fitness transformation log (no filters, no lies)"
+    ]
+  },
+  {
+    "id": "ca005",
+    "angle": "The Aggregator",
+    "description": "Curate and summarize the best information from many sources into one comprehensive piece.",
+    "hook": "I spent {time} researching {topic} so you don't have to. Here's everything:",
+    "bestFor": ["research-heavy content", "news summaries", "tool roundups"],
+    "tone": "helpful, organized, thorough",
+    "audienceType": "busy professionals, beginners",
+    "platformFit": ["youtube", "linkedin", "newsletter"],
+    "niches": ["tech", "finance", "marketing", "health", "education"],
+    "contentFormats": ["listicle", "comparison", "deep-dive"],
+    "engagementDrivers": ["value", "saves", "bookmarks"],
+    "exampleTopics": [
+      "Every AI tool worth using in 2025 (I tested 40 of them)",
+      "Everything we know about building a 7-figure business (100+ studies reviewed)",
+      "The complete guide to passive income — every method ranked"
+    ]
+  },
+  {
+    "id": "ca006",
+    "angle": "The Personal Case Study",
+    "description": "Use your own experience as the data. Specific numbers, specific timeline, specific results.",
+    "hook": "Here's exactly what happened when I {action} for {timeframe}...",
+    "bestFor": ["trust building", "social proof", "inspiring action"],
+    "tone": "transparent, specific, honest",
+    "audienceType": "aspiring achievers",
+    "platformFit": ["youtube", "tiktok", "instagram", "linkedin"],
+    "niches": ["entrepreneurship", "fitness", "finance", "content-creation", "skills"],
+    "contentFormats": ["case-study", "storytime", "behind-the-numbers"],
+    "engagementDrivers": ["specificity", "trust", "inspiration"],
+    "exampleTopics": [
+      "My exact content strategy that got me from 0 to 100K followers (full breakdown)",
+      "How I paid off $40K debt in 18 months on a $60K salary",
+      "The exact workout routine that helped me lose 30 lbs (+ what didn't work)"
+    ]
+  },
+  {
+    "id": "ca007",
+    "angle": "The Futurist",
+    "description": "Project what's coming next in your niche. Position as someone who sees trends early.",
+    "hook": "{Topic} will look completely different by {year/timeframe}. Here's what I see coming...",
+    "bestFor": ["trend content", "thought leadership", "industry analysis"],
+    "tone": "visionary, analytical, confident",
+    "audienceType": "advanced, forward-thinking",
+    "platformFit": ["youtube", "linkedin", "tiktok"],
+    "niches": ["tech", "finance", "marketing", "entrepreneurship", "AI"],
+    "contentFormats": ["prediction", "analysis", "commentary"],
+    "engagementDrivers": ["FOMO", "curiosity", "discussion"],
+    "exampleTopics": [
+      "The 5 jobs AI will eliminate by 2026 (and 3 it will create)",
+      "Why the creator economy will look unrecognizable in 2027",
+      "The financial skills that will make you rich in the next decade"
+    ]
+  },
+  {
+    "id": "ca008",
+    "angle": "The Myth Debunker",
+    "description": "Target commonly believed false ideas in your niche and systematically destroy them with evidence.",
+    "hook": "Everything you've been told about {topic} is wrong. Here's the actual truth:",
+    "bestFor": ["education", "authority building", "controversy"],
+    "tone": "direct, evidence-based, a little edgy",
+    "audienceType": "all",
+    "platformFit": ["youtube", "tiktok", "instagram"],
+    "niches": ["nutrition", "fitness", "finance", "psychology", "productivity"],
+    "contentFormats": ["debunk", "listicle", "comparison"],
+    "engagementDrivers": ["pattern-interrupt", "controversy", "trust-when-proven-right"],
+    "exampleTopics": [
+      "5 fitness myths that are ruining your progress (according to science)",
+      "The '8 glasses of water a day' myth — where it came from and why it's wrong",
+      "Debunking the top 7 money myths that keep people broke"
+    ]
+  },
+  {
+    "id": "ca009",
+    "angle": "The Simplifier",
+    "description": "Take complex topics and make them radically accessible. Be the translator between expert and beginner.",
+    "hook": "{Complex topic} explained in {short timeframe} — even your {non-expert person} will get it",
+    "bestFor": ["educational content", "accessibility", "broad appeal"],
+    "tone": "friendly, clear, enthusiastic",
+    "audienceType": "beginners, curious learners",
+    "platformFit": ["tiktok", "youtube", "instagram"],
+    "niches": ["finance", "tech", "science", "law", "health"],
+    "contentFormats": ["explainer", "analogy-based", "quick-tip"],
+    "engagementDrivers": ["value", "shareability", "saves"],
+    "exampleTopics": [
+      "How the stock market actually works (in 60 seconds)",
+      "What blockchain is — explained with pizza",
+      "Understanding compound interest in 3 simple examples"
+    ]
+  },
+  {
+    "id": "ca010",
+    "angle": "The Observer",
+    "description": "Notice and point out things happening in culture, industry, or daily life that others miss.",
+    "hook": "Has anyone else noticed that {observation}? Because I need to talk about this.",
+    "bestFor": ["trending content", "cultural commentary", "relatable content"],
+    "tone": "curious, relatable, conversational",
+    "audienceType": "general audience",
+    "platformFit": ["tiktok", "twitter", "instagram"],
+    "niches": ["marketing", "tech", "culture", "lifestyle", "psychology"],
+    "contentFormats": ["commentary", "reaction", "trend-analysis"],
+    "engagementDrivers": ["relatability", "tagging friends", "discussion"],
+    "exampleTopics": [
+      "Why every brand sounds exactly the same now (and who started it)",
+      "The weird way TikTok is changing how we speak",
+      "Why everyone is suddenly quitting their job — this trend explained"
+    ]
+  },
+  {
+    "id": "ca011",
+    "angle": "The Challenger",
+    "description": "Challenge your audience directly. Dare them to do something or think differently.",
+    "hook": "I dare you to {action} for {timeframe} and see what happens...",
+    "bestFor": ["engagement bait (positive)", "challenge series", "motivational content"],
+    "tone": "energetic, direct, motivational",
+    "audienceType": "action-oriented",
+    "platformFit": ["tiktok", "instagram"],
+    "niches": ["fitness", "productivity", "entrepreneurship", "mindset"],
+    "contentFormats": ["challenge", "experiment", "accountability"],
+    "engagementDrivers": ["participation", "comments", "duets/stitches"],
+    "exampleTopics": [
+      "Try going phone-free for 24 hours and comment what changed",
+      "30-day $5-a-day savings challenge — who's in?",
+      "I dare you to apply to 10 jobs today — you'll be shocked"
+    ]
+  },
+  {
+    "id": "ca012",
+    "angle": "The Empathetic Friend",
+    "description": "Speak directly to a struggling audience member as a trusted friend who understands them.",
+    "hook": "If you're going through {situation}, this is for you.",
+    "bestFor": ["emotional content", "support content", "community building"],
+    "tone": "warm, honest, supportive, gentle",
+    "audienceType": "people in pain or struggle",
+    "platformFit": ["tiktok", "instagram"],
+    "niches": ["mental-health", "relationships", "fitness", "finance", "general"],
+    "contentFormats": ["talk-to-camera", "storytime", "comfort-video"],
+    "engagementDrivers": ["emotional connection", "comments", "follows"],
+    "exampleTopics": [
+      "To anyone feeling stuck — this is for you",
+      "If you're scared to start your business, let me be honest with you",
+      "For anyone who feels like they're falling behind in life"
+    ]
+  },
+  {
+    "id": "ca013",
+    "angle": "The Optimizer",
+    "description": "Find a better way to do something common and present it as a system or framework.",
+    "hook": "There's a smarter way to {common task/goal} — here's the exact system",
+    "bestFor": ["productivity content", "systems building", "efficiency tips"],
+    "tone": "systematic, efficient, practical",
+    "audienceType": "productivity-seekers, high-achievers",
+    "platformFit": ["youtube", "tiktok", "linkedin"],
+    "niches": ["productivity", "entrepreneurship", "tech", "finance", "marketing"],
+    "contentFormats": ["system-breakdown", "tutorial", "comparison"],
+    "engagementDrivers": ["saves", "value", "shares"],
+    "exampleTopics": [
+      "My productivity system that eliminated 60% of my wasted time",
+      "Stop managing tasks — build this system instead",
+      "The content creation workflow that lets me post daily in 2 hours"
+    ]
+  },
+  {
+    "id": "ca014",
+    "angle": "The Reality Check",
+    "description": "Be brutally honest about the real side of an aspiration or trend. Balanced but direct.",
+    "hook": "The honest truth about {topic} that nobody wants to say...",
+    "bestFor": ["authentic content", "de-influencing", "balanced perspective"],
+    "tone": "blunt, honest, caring",
+    "audienceType": "realistic thinkers",
+    "platformFit": ["tiktok", "youtube", "instagram"],
+    "niches": ["entrepreneurship", "fitness", "travel", "lifestyle", "content-creation"],
+    "contentFormats": ["rant", "confession", "balanced-review"],
+    "engagementDrivers": ["authenticity", "discussion", "trust-building"],
+    "exampleTopics": [
+      "The honest truth about being a full-time creator (it's not what they show you)",
+      "Living in Bali as a digital nomad — the reality vs. the highlight reel",
+      "What building a 6-figure business actually looks like (months 1-18)"
+    ]
+  },
+  {
+    "id": "ca015",
+    "angle": "The Connector",
+    "description": "Show unexpected connections between two seemingly unrelated things to create fresh insight.",
+    "hook": "What {concept A} can teach you about {completely different topic B}",
+    "bestFor": ["thought leadership", "creative education", "cross-niche appeal"],
+    "tone": "creative, curious, intellectual",
+    "audienceType": "curious, analytical",
+    "platformFit": ["youtube", "tiktok", "linkedin"],
+    "niches": ["education", "entrepreneurship", "psychology", "marketing", "tech"],
+    "contentFormats": ["explainer", "analogy", "analysis"],
+    "engagementDrivers": ["curiosity", "shareability", "intellectual stimulation"],
+    "exampleTopics": [
+      "What poker can teach you about business strategy",
+      "How video game design principles apply to building habits",
+      "What architecture has in common with great content creation"
+    ]
+  }
+]

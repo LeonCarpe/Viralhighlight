@@ -90,3 +90,80 @@ CREATE OR REPLACE TRIGGER users_updated_at
 CREATE OR REPLACE TRIGGER subscriptions_updated_at
     BEFORE UPDATE ON subscriptions
     FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
+-- ── Posts virales (Viral Library) ────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS viral_posts (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    platform            TEXT NOT NULL CHECK (platform IN ('tiktok', 'instagram', 'youtube', 'linkedin', 'twitter')),
+    external_id         TEXT,                          -- ID del post en la plataforma
+    url                 TEXT,
+    creator_handle      TEXT,
+    creator_name        TEXT,
+    caption             TEXT,
+    hashtags            TEXT[],
+    niche               TEXT,
+    views               BIGINT DEFAULT 0,
+    likes               BIGINT DEFAULT 0,
+    comments            BIGINT DEFAULT 0,
+    shares              BIGINT DEFAULT 0,
+    saves               BIGINT DEFAULT 0,
+    engagement_rate     NUMERIC(6,4) DEFAULT 0,
+    hook_type           TEXT,                          -- curiosity, story, bold-claim, etc.
+    content_format      TEXT,                          -- tutorial, listicle, storytime, etc.
+    hook_text           TEXT,                          -- First sentence / opening line
+    why_it_worked       TEXT,
+    pattern_tags        TEXT[],
+    thumbnail_url       TEXT,
+    posted_at           TIMESTAMPTZ,
+    detected_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (platform, external_id)
+);
+
+CREATE INDEX IF NOT EXISTS viral_posts_platform_idx ON viral_posts(platform);
+CREATE INDEX IF NOT EXISTS viral_posts_niche_idx ON viral_posts(niche);
+CREATE INDEX IF NOT EXISTS viral_posts_detected_at_idx ON viral_posts(detected_at DESC);
+
+-- ── Patrones virales detectados ───────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS viral_patterns (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name                TEXT NOT NULL,
+    niche               TEXT NOT NULL,
+    platform            TEXT,
+    hook_framework      TEXT NOT NULL,
+    content_format      TEXT NOT NULL,
+    avg_engagement_rate NUMERIC(6,4) DEFAULT 0,
+    sample_count        INT DEFAULT 0,
+    example_hooks       TEXT[],
+    why_it_works        TEXT,
+    trend_direction     TEXT CHECK (trend_direction IN ('rising', 'stable', 'declining')),
+    first_seen_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_seen_at        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS viral_patterns_niche_idx ON viral_patterns(niche);
+CREATE INDEX IF NOT EXISTS viral_patterns_platform_idx ON viral_patterns(platform);
+
+CREATE OR REPLACE TRIGGER viral_patterns_updated_at
+    BEFORE UPDATE ON viral_patterns
+    FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
+-- ── Tendencias (Trend Discovery) ──────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS trends (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    title               TEXT NOT NULL,
+    description         TEXT,
+    niche               TEXT NOT NULL,
+    platforms           TEXT[],
+    signal_score        INT DEFAULT 50 CHECK (signal_score BETWEEN 0 AND 100),
+    momentum            TEXT CHECK (momentum IN ('rising', 'peak', 'declining')),
+    example_content     JSONB DEFAULT '[]',
+    related_hashtags    TEXT[],
+    related_hooks       TEXT[],
+    first_detected_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS trends_niche_idx ON trends(niche);
+CREATE INDEX IF NOT EXISTS trends_signal_score_idx ON trends(signal_score DESC);
+CREATE INDEX IF NOT EXISTS trends_last_updated_at_idx ON trends(last_updated_at DESC);
