@@ -1,0 +1,9 @@
+{
+    "slug": "tiktok-meme-ideas",
+    "nameKey": "tools.tiktok_meme_ideas.name",
+    "descriptionKey": "tools.tiktok_meme_ideas.description",
+    "category": "tiktok",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

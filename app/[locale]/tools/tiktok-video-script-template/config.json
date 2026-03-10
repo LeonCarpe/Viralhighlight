@@ -1,0 +1,9 @@
+{
+    "slug": "tiktok-video-script-template",
+    "nameKey": "tools.tiktok-video-script-template_name",
+    "descriptionKey": "tools.tiktok-video-script-template_desc",
+    "category": "tiktok",
+    "isPremium": false,
+    "icon": "Video",
+    "color": "from-indigo-500 to-cyan-500"
+}

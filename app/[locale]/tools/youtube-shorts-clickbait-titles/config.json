@@ -1,0 +1,9 @@
+{
+    "slug": "youtube-shorts-clickbait-titles",
+    "nameKey": "tools.youtube_shorts_clickbait_titles.name",
+    "descriptionKey": "tools.youtube_shorts_clickbait_titles.description",
+    "category": "youtube",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

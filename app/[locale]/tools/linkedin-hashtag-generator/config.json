@@ -1,0 +1,9 @@
+{
+    "slug": "linkedin-hashtag-generator",
+    "nameKey": "tools.linkedin-hashtag-generator_name",
+    "descriptionKey": "tools.linkedin-hashtag-generator_desc",
+    "category": "linkedin",
+    "isPremium": false,
+    "icon": "Hash",
+    "color": "from-blue-700 to-blue-900"
+}

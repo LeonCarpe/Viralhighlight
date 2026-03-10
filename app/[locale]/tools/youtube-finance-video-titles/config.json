@@ -1,0 +1,9 @@
+{
+    "slug": "youtube-finance-video-titles",
+    "nameKey": "tools.youtube_finance_video_titles.name",
+    "descriptionKey": "tools.youtube_finance_video_titles.description",
+    "category": "youtube",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "linkedin-bio-ideas",
+    "nameKey": "tools.linkedin-bio-ideas_name",
+    "descriptionKey": "tools.linkedin-bio-ideas_desc",
+    "category": "linkedin",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-blue-700 to-blue-900"
+}

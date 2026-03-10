@@ -1,0 +1,9 @@
+{
+    "slug": "tiktok-viral-hooks",
+    "nameKey": "tools.tiktok_viral_hooks.name",
+    "descriptionKey": "tools.tiktok_viral_hooks.description",
+    "category": "tiktok",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

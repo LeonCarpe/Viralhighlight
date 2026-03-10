@@ -1,0 +1,9 @@
+{
+    "slug": "facebook-video-ideas",
+    "nameKey": "tools.facebook-video-ideas_name",
+    "descriptionKey": "tools.facebook-video-ideas_desc",
+    "category": "facebook",
+    "isPremium": false,
+    "icon": "Video",
+    "color": "from-blue-600 to-indigo-700"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-fitness-hashtags",
+    "nameKey": "tools.instagram_fitness_hashtags.name",
+    "descriptionKey": "tools.instagram_fitness_hashtags.description",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

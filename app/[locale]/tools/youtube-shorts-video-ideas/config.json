@@ -1,0 +1,9 @@
+{
+    "slug": "youtube-shorts-video-ideas",
+    "nameKey": "tools.youtube-shorts-video-ideas_name",
+    "descriptionKey": "tools.youtube-shorts-video-ideas_desc",
+    "category": "youtube",
+    "isPremium": false,
+    "icon": "Video",
+    "color": "from-red-500 to-rose-600"
+}

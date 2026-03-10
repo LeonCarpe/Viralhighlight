@@ -1,0 +1,9 @@
+{
+    "slug": "linkedin-caption-generator",
+    "nameKey": "tools.linkedin-caption-generator_name",
+    "descriptionKey": "tools.linkedin-caption-generator_desc",
+    "category": "linkedin",
+    "isPremium": false,
+    "icon": "MessageSquareText",
+    "color": "from-blue-700 to-blue-900"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "facebook-content-calendar",
+    "nameKey": "tools.facebook-content-calendar_name",
+    "descriptionKey": "tools.facebook-content-calendar_desc",
+    "category": "facebook",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-blue-600 to-indigo-700"
+}

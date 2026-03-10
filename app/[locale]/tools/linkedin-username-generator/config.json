@@ -1,0 +1,9 @@
+{
+    "slug": "linkedin-username-generator",
+    "nameKey": "tools.linkedin-username-generator_name",
+    "descriptionKey": "tools.linkedin-username-generator_desc",
+    "category": "linkedin",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-blue-700 to-blue-900"
+}

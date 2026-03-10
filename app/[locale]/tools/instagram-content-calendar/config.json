@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-content-calendar",
+    "nameKey": "tools.instagram-content-calendar_name",
+    "descriptionKey": "tools.instagram-content-calendar_desc",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

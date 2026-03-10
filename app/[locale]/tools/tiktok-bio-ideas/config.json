@@ -1,0 +1,9 @@
+{
+    "slug": "tiktok-bio-ideas",
+    "nameKey": "tools.tiktok-bio-ideas_name",
+    "descriptionKey": "tools.tiktok-bio-ideas_desc",
+    "category": "tiktok",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

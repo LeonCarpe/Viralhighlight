@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-bio-for-business",
+    "nameKey": "tools.instagram_bio_for_business.name",
+    "descriptionKey": "tools.instagram_bio_for_business.description",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

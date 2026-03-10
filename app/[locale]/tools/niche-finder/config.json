@@ -1,0 +1,9 @@
+{
+    "slug": "niche-finder",
+    "nameKey": "tools.niche_finder.name",
+    "descriptionKey": "tools.niche_finder.description",
+    "category": "ideation",
+    "isPremium": true,
+    "icon": "Filter",
+    "color": "from-orange-400 to-red-500"
+}

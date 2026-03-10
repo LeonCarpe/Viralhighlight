@@ -1,0 +1,704 @@
+{
+  "tools": [
+    {
+      "tool_name": "TikTok Hook Generator",
+      "target_keyword": "tiktok hook generator",
+      "platform": "TikTok",
+      "tool_purpose": "Automatically generate hooks for TikTok to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "TikTok Caption Generator",
+      "target_keyword": "tiktok caption generator",
+      "platform": "TikTok",
+      "tool_purpose": "Automatically generate captions for TikTok to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "TikTok Title Generator",
+      "target_keyword": "tiktok title generator",
+      "platform": "TikTok",
+      "tool_purpose": "Automatically generate titles for TikTok to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "TikTok Hashtag Generator",
+      "target_keyword": "tiktok hashtag generator",
+      "platform": "TikTok",
+      "tool_purpose": "Automatically generate hashtags for TikTok to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "TikTok Bio Generator",
+      "target_keyword": "tiktok bio ideas",
+      "platform": "TikTok",
+      "tool_purpose": "Automatically generate bios for TikTok to increase reach.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "TikTok Username Generator",
+      "target_keyword": "tiktok username generator",
+      "platform": "TikTok",
+      "tool_purpose": "Automatically generate usernames for TikTok to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "TikTok Content Idea Generator",
+      "target_keyword": "tiktok video ideas",
+      "platform": "TikTok",
+      "tool_purpose": "Automatically generate content ideas for TikTok to increase reach.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "TikTok Script Generator",
+      "target_keyword": "tiktok video script template",
+      "platform": "TikTok",
+      "tool_purpose": "Automatically generate video scripts for TikTok to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "TikTok Content Plan Generator",
+      "target_keyword": "tiktok content calendar",
+      "platform": "TikTok",
+      "tool_purpose": "Automatically generate content plans for TikTok to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "TikTok Engagement Generator",
+      "target_keyword": "tiktok questions for engagement",
+      "platform": "TikTok",
+      "tool_purpose": "Automatically generate engagement questions for TikTok to increase reach.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Instagram Hook Generator",
+      "target_keyword": "instagram hook generator",
+      "platform": "Instagram",
+      "tool_purpose": "Automatically generate hooks for Instagram to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Instagram Caption Generator",
+      "target_keyword": "instagram caption generator",
+      "platform": "Instagram",
+      "tool_purpose": "Automatically generate captions for Instagram to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Instagram Title Generator",
+      "target_keyword": "instagram title generator",
+      "platform": "Instagram",
+      "tool_purpose": "Automatically generate titles for Instagram to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Instagram Hashtag Generator",
+      "target_keyword": "instagram hashtag generator",
+      "platform": "Instagram",
+      "tool_purpose": "Automatically generate hashtags for Instagram to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Instagram Bio Generator",
+      "target_keyword": "instagram bio ideas",
+      "platform": "Instagram",
+      "tool_purpose": "Automatically generate bios for Instagram to increase reach.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Instagram Username Generator",
+      "target_keyword": "instagram username generator",
+      "platform": "Instagram",
+      "tool_purpose": "Automatically generate usernames for Instagram to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Instagram Content Idea Generator",
+      "target_keyword": "instagram video ideas",
+      "platform": "Instagram",
+      "tool_purpose": "Automatically generate content ideas for Instagram to increase reach.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Instagram Script Generator",
+      "target_keyword": "instagram video script template",
+      "platform": "Instagram",
+      "tool_purpose": "Automatically generate video scripts for Instagram to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Instagram Content Plan Generator",
+      "target_keyword": "instagram content calendar",
+      "platform": "Instagram",
+      "tool_purpose": "Automatically generate content plans for Instagram to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Instagram Engagement Generator",
+      "target_keyword": "instagram questions for engagement",
+      "platform": "Instagram",
+      "tool_purpose": "Automatically generate engagement questions for Instagram to increase reach.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "YouTube Shorts Hook Generator",
+      "target_keyword": "youtube shorts hook generator",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Automatically generate hooks for YouTube Shorts to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "YouTube Shorts Caption Generator",
+      "target_keyword": "youtube shorts caption generator",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Automatically generate captions for YouTube Shorts to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "YouTube Shorts Title Generator",
+      "target_keyword": "youtube shorts title generator",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Automatically generate titles for YouTube Shorts to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "YouTube Shorts Hashtag Generator",
+      "target_keyword": "youtube shorts hashtag generator",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Automatically generate hashtags for YouTube Shorts to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "YouTube Channel Description Generator",
+      "target_keyword": "youtube shorts bio ideas",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Automatically generate bios for YouTube Shorts to increase reach.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "YouTube Shorts Username Generator",
+      "target_keyword": "youtube shorts username generator",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Automatically generate usernames for YouTube Shorts to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "YouTube Shorts Content Idea Generator",
+      "target_keyword": "youtube shorts video ideas",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Automatically generate content ideas for YouTube Shorts to increase reach.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "YouTube Shorts Script Generator",
+      "target_keyword": "youtube shorts video script template",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Automatically generate video scripts for YouTube Shorts to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "YouTube Shorts Content Plan Generator",
+      "target_keyword": "youtube shorts content calendar",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Automatically generate content plans for YouTube Shorts to increase reach.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "YouTube Shorts Engagement Generator",
+      "target_keyword": "youtube shorts questions for engagement",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Automatically generate engagement questions for YouTube Shorts to increase reach.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Viral Hook Generator",
+      "target_keyword": "tiktok viral hooks",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific viral hook generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Aesthetic Caption Generator",
+      "target_keyword": "aesthetic instagram captions",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific aesthetic caption generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Clickbait Title Maker",
+      "target_keyword": "youtube shorts clickbait titles",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific clickbait title maker assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Trending Hashtag Finder",
+      "target_keyword": "trending tiktok hashtags today",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific trending hashtag finder assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Business Bio Generator",
+      "target_keyword": "instagram bio for business",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific business bio generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Gaming Idea Generator",
+      "target_keyword": "youtube shorts gaming ideas",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific gaming idea generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Faceless Video Ideas",
+      "target_keyword": "faceless tiktok account ideas",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific faceless video ideas assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Reels Script Writer",
+      "target_keyword": "instagram reels script template",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific reels script writer assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "30-Day Content Challenge",
+      "target_keyword": "tiktok 30 day challenge ideas",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific 30-day content challenge assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Story Poll Generator",
+      "target_keyword": "instagram story poll ideas",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific story poll generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Motivational Shorts Generator",
+      "target_keyword": "youtube shorts motivation ideas",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific motivational shorts generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Couple Caption Generator",
+      "target_keyword": "tiktok captions for couples",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific couple caption generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Fitness Hashtag Generator",
+      "target_keyword": "instagram fitness hashtags",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific fitness hashtag generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Finance Title Generator",
+      "target_keyword": "youtube finance video titles",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific finance title generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "POV Script Generator",
+      "target_keyword": "tiktok pov ideas",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific pov script generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Travel Caption Maker",
+      "target_keyword": "travel instagram captions",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific travel caption maker assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Meme Sound Idea Generator",
+      "target_keyword": "tiktok meme ideas",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific meme sound idea generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Tech Review Script Generator",
+      "target_keyword": "tech review script template",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific tech review script generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "B2B Content Plan Generator",
+      "target_keyword": "b2b instagram content strategy",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific b2b content plan generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Real Estate Hook Generator",
+      "target_keyword": "real estate tiktok hooks",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific real estate hook generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Food Blogger Hashtag Generator",
+      "target_keyword": "food blogger hashtags instagram",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific food blogger hashtag generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Vlog Title Generator",
+      "target_keyword": "youtube vlog titles",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific vlog title generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Anime Edit Caption Maker",
+      "target_keyword": "anime edit tiktok captions",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific anime edit caption maker assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Wedding Bio Generator",
+      "target_keyword": "wedding instagram bio",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific wedding bio generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Algorithm Trigger Title Maker",
+      "target_keyword": "youtube shorts algorithm titles",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific algorithm trigger title maker assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "E-commerce Video Ideas",
+      "target_keyword": "tiktok ideas for small business",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific e-commerce video ideas assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Model Username Generator",
+      "target_keyword": "aesthetic modeling usernames",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific model username generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Dance Trend Predictor",
+      "target_keyword": "tiktok dance trends",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific dance trend predictor assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "True Crime Script Outline",
+      "target_keyword": "true crime script template",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific true crime script outline assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Q&A Sticker Idea Library",
+      "target_keyword": "instagram q&a ideas",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific q&a sticker idea library assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Day In The Life Script",
+      "target_keyword": "day in the life tiktok ideas",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific day in the life script assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Outfit Check Caption Generator",
+      "target_keyword": "outfit check captions",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific outfit check caption generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Unboxing Video Hooks",
+      "target_keyword": "unboxing video hooks",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific unboxing video hooks assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Beauty Routine Video Ideas",
+      "target_keyword": "beauty routine tiktok ideas",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific beauty routine video ideas assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Motivational Quotes Generator",
+      "target_keyword": "instagram motivational quotes",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific motivational quotes generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Productivity Content Calendar",
+      "target_keyword": "productivity youtube content plan",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific productivity content calendar assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Skincare Hashtag Generator",
+      "target_keyword": "skincare tiktok hashtags",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific skincare hashtag generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Photography Username Maker",
+      "target_keyword": "photography instagram names",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific photography username maker assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Podcast Clip Hook Generator",
+      "target_keyword": "podcast clip hooks tiktok",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific podcast clip hook generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Top 10 List Script Writer",
+      "target_keyword": "top 10 video script generator",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific top 10 list script writer assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Giveaway Caption Generator",
+      "target_keyword": "instagram giveaway caption template",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific giveaway caption generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Reaction Video Idea Maker",
+      "target_keyword": "reaction video ideas tiktok",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific reaction video idea maker assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Storytime Video Hooks",
+      "target_keyword": "storytime hooks youtube",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific storytime video hooks assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Event Planner Content Plan",
+      "target_keyword": "event planner instagram content",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific event planner content plan assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Street Interview Question Generator",
+      "target_keyword": "public interview questions tiktok",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific street interview question generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Compilation Video Title Maker",
+      "target_keyword": "compilation video titles",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific compilation video title maker assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Luxury Lifestyle Caption Maker",
+      "target_keyword": "luxury lifestyle captions",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific luxury lifestyle caption maker assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "ASMR Video Idea Generator",
+      "target_keyword": "asmr video ideas tiktok",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific asmr video idea generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "DIY Craft Script Idea",
+      "target_keyword": "diy youtube shorts ideas",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific diy craft script idea assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Graphic Design Hashtag Generator",
+      "target_keyword": "graphic design hashtags instagram",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific graphic design hashtag generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Song Promo Campaign Planner",
+      "target_keyword": "how to promote a song on tiktok",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific song promo campaign planner assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Movie Review Template",
+      "target_keyword": "movie review format youtube",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific movie review template assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Pet Influencer Bio Generator",
+      "target_keyword": "dog instagram bio ideas",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific pet influencer bio generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Local Business Hook Generator",
+      "target_keyword": "local business tiktok hooks",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific local business hook generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Language Learning Ideas",
+      "target_keyword": "language learning youtube shorts",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific language learning ideas assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Restaurant Reel Storyboards",
+      "target_keyword": "restaurant reel ideas",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific restaurant reel storyboards assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Car Guy Caption Generator",
+      "target_keyword": "car captions for tiktok",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific car guy caption generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Fishing Video Title Maker",
+      "target_keyword": "fishing video titles",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific fishing video title maker assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Tattoo Artist Content Plan",
+      "target_keyword": "tattoo artist instagram ideas",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific tattoo artist content plan assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Thrift Haul Idea Generator",
+      "target_keyword": "thrift haul keywords tiktok",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific thrift haul idea generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Sneakerhead Script Template",
+      "target_keyword": "sneaker review youtube scripts",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific sneakerhead script template assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Gym Bro Hashtag Finder",
+      "target_keyword": "gym bro hashtags instagram",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific gym bro hashtag finder assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Teacher Advice Hooks",
+      "target_keyword": "teacher tiktok ideas",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific teacher advice hooks assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Sports Highlight Title Generator",
+      "target_keyword": "sports highlight titles",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific sports highlight title generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Nail Tech Username Maker",
+      "target_keyword": "nail tech instagram names",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific nail tech username maker assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Lawyer Video Content Generator",
+      "target_keyword": "lawyer tiktok ideas",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific lawyer video content generator assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "History Fact Script Maker",
+      "target_keyword": "youtube shorts history facts",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific history fact script maker assets for your niche.",
+      "seo_intent": "Transactional"
+    },
+    {
+      "tool_name": "Digital Nomad Bio Ideas",
+      "target_keyword": "digital nomad instagram bio",
+      "platform": "Instagram",
+      "tool_purpose": "Generates highly specific digital nomad bio ideas assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Mechanic Tips Video Ideas",
+      "target_keyword": "mechanic tiktok ideas",
+      "platform": "TikTok",
+      "tool_purpose": "Generates highly specific mechanic tips video ideas assets for your niche.",
+      "seo_intent": "Informational"
+    },
+    {
+      "tool_name": "Crypto Trading Content Plan",
+      "target_keyword": "crypto youtube channel ideas",
+      "platform": "YouTube Shorts",
+      "tool_purpose": "Generates highly specific crypto trading content plan assets for your niche.",
+      "seo_intent": "Informational"
+    }
+  ]
+}

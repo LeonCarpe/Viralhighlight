@@ -1,0 +1,9 @@
+{
+    "slug": "travel-instagram-captions",
+    "nameKey": "tools.travel_instagram_captions.name",
+    "descriptionKey": "tools.travel_instagram_captions.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "youtube-vlog-titles",
+    "nameKey": "tools.youtube_vlog_titles.name",
+    "descriptionKey": "tools.youtube_vlog_titles.description",
+    "category": "youtube",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "twitter-username-generator",
+    "nameKey": "tools.twitter-username-generator_name",
+    "descriptionKey": "tools.twitter-username-generator_desc",
+    "category": "twitter",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-sky-500 to-blue-600"
+}

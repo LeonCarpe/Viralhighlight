@@ -1,0 +1,9 @@
+{
+    "slug": "twitter-caption-generator",
+    "nameKey": "tools.twitter-caption-generator_name",
+    "descriptionKey": "tools.twitter-caption-generator_desc",
+    "category": "twitter",
+    "isPremium": false,
+    "icon": "MessageSquareText",
+    "color": "from-sky-500 to-blue-600"
+}

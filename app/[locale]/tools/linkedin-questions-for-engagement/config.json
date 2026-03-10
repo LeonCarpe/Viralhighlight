@@ -1,0 +1,9 @@
+{
+    "slug": "linkedin-questions-for-engagement",
+    "nameKey": "tools.linkedin-questions-for-engagement_name",
+    "descriptionKey": "tools.linkedin-questions-for-engagement_desc",
+    "category": "linkedin",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-blue-700 to-blue-900"
+}

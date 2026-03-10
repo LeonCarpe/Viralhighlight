@@ -1,0 +1,9 @@
+{
+    "slug": "twitter-video-script-template",
+    "nameKey": "tools.twitter-video-script-template_name",
+    "descriptionKey": "tools.twitter-video-script-template_desc",
+    "category": "twitter",
+    "isPremium": false,
+    "icon": "Video",
+    "color": "from-sky-500 to-blue-600"
+}

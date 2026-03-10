@@ -1,0 +1,9 @@
+{
+    "slug": "linkedin-article-ideas",
+    "nameKey": "tools.linkedin-article-ideas_name",
+    "descriptionKey": "tools.linkedin-article-ideas_desc",
+    "category": "linkedin",
+    "isPremium": false,
+    "icon": "FileText",
+    "color": "from-blue-700 to-blue-900"
+}

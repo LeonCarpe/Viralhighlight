@@ -1,0 +1,9 @@
+{
+    "slug": "wedding-instagram-bio",
+    "nameKey": "tools.wedding_instagram_bio.name",
+    "descriptionKey": "tools.wedding_instagram_bio.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

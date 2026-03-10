@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-story-poll-ideas",
+    "nameKey": "tools.instagram_story_poll_ideas.name",
+    "descriptionKey": "tools.instagram_story_poll_ideas.description",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

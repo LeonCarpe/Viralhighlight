@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-bio-ideas",
+    "nameKey": "tools.instagram-bio-ideas_name",
+    "descriptionKey": "tools.instagram-bio-ideas_desc",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

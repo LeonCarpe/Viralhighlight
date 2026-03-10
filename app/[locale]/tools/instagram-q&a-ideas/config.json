@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-q&a-ideas",
+    "nameKey": "tools.instagram_q&a_ideas.name",
+    "descriptionKey": "tools.instagram_q&a_ideas.description",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

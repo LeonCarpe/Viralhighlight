@@ -1,0 +1,9 @@
+{
+    "slug": "bio-generator",
+    "nameKey": "tools.bio_generator.name",
+    "descriptionKey": "tools.bio_generator.description",
+    "category": "writing",
+    "isPremium": false,
+    "icon": "User",
+    "color": "from-sky-400 to-blue-500"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "video-ideas",
+    "nameKey": "tools.video_ideas.name",
+    "descriptionKey": "tools.video_ideas.description",
+    "category": "ideation",
+    "isPremium": false,
+    "icon": "Lightbulb",
+    "color": "from-amber-400 to-orange-500"
+}

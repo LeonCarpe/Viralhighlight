@@ -1,0 +1,9 @@
+{
+    "slug": "linkedin-content-calendar",
+    "nameKey": "tools.linkedin-content-calendar_name",
+    "descriptionKey": "tools.linkedin-content-calendar_desc",
+    "category": "linkedin",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-blue-700 to-blue-900"
+}

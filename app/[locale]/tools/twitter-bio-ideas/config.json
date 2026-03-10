@@ -1,0 +1,9 @@
+{
+    "slug": "twitter-bio-ideas",
+    "nameKey": "tools.twitter-bio-ideas_name",
+    "descriptionKey": "tools.twitter-bio-ideas_desc",
+    "category": "twitter",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-sky-500 to-blue-600"
+}

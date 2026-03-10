@@ -1,0 +1,30 @@
+import { getToolMetadata } from '@/lib/seo'
+import { Metadata } from 'next'
+import { useLocale } from 'next-intl'
+import ToolPageLayout from '@/components/tools/ToolPageLayout'
+import HashtagForm from '@/components/tools/forms/HashtagForm'
+import { toolRegistry } from '@/lib/tools/registry'
+
+
+export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+    return getToolMetadata('fitness-hashtag-generator', locale)
+}
+
+export default function GeneratedToolPage() {
+    const locale = useLocale()
+    const tool = toolRegistry['fitness-hashtag-generator']
+
+    const examples = ['"Secret to viral videos..."', '"3 mistakes you are making..."']
+    const faq = [{ q: "How does it work?", a: "AI generates custom assets based on your input." }]
+    const seoText = "Generates highly specific fitness hashtag generator assets for your niche. Use our free tool to skyrocket your reach."
+
+    return (
+        <ToolPageLayout
+            tool={tool}
+            FormComponent={HashtagForm}
+            examples={examples}
+            faq={faq}
+            seoText={seoText}
+        />
+    )
+}

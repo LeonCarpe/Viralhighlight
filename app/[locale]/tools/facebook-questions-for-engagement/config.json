@@ -1,0 +1,9 @@
+{
+    "slug": "facebook-questions-for-engagement",
+    "nameKey": "tools.facebook-questions-for-engagement_name",
+    "descriptionKey": "tools.facebook-questions-for-engagement_desc",
+    "category": "facebook",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-blue-600 to-indigo-700"
+}

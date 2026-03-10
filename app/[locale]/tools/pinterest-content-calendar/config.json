@@ -1,0 +1,9 @@
+{
+    "slug": "pinterest-content-calendar",
+    "nameKey": "tools.pinterest-content-calendar_name",
+    "descriptionKey": "tools.pinterest-content-calendar_desc",
+    "category": "pinterest",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-red-600 to-red-800"
+}

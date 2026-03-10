@@ -1,0 +1,9 @@
+{
+    "slug": "youtube-shorts-hashtag-generator",
+    "nameKey": "tools.youtube-shorts-hashtag-generator_name",
+    "descriptionKey": "tools.youtube-shorts-hashtag-generator_desc",
+    "category": "youtube",
+    "isPremium": false,
+    "icon": "Hash",
+    "color": "from-red-500 to-rose-600"
+}

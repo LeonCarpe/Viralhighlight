@@ -1,0 +1,9 @@
+{
+    "slug": "tiktok-questions-for-engagement",
+    "nameKey": "tools.tiktok-questions-for-engagement_name",
+    "descriptionKey": "tools.tiktok-questions-for-engagement_desc",
+    "category": "tiktok",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

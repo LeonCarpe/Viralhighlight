@@ -1,0 +1,9 @@
+{
+    "slug": "unboxing-video-hooks",
+    "nameKey": "tools.unboxing_video_hooks.name",
+    "descriptionKey": "tools.unboxing_video_hooks.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

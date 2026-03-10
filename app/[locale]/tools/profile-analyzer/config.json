@@ -1,0 +1,9 @@
+{
+    "slug": "profile-analyzer",
+    "nameKey": "tools.profile_analyzer.name",
+    "descriptionKey": "tools.profile_analyzer.description",
+    "category": "analytics",
+    "isPremium": true,
+    "icon": "Search",
+    "color": "from-purple-500 to-violet-600"
+}

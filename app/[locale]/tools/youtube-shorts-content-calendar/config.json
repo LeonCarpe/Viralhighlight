@@ -1,0 +1,9 @@
+{
+    "slug": "youtube-shorts-content-calendar",
+    "nameKey": "tools.youtube-shorts-content-calendar_name",
+    "descriptionKey": "tools.youtube-shorts-content-calendar_desc",
+    "category": "youtube",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-red-500 to-rose-600"
+}

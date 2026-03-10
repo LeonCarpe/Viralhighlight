@@ -1,0 +1,9 @@
+{
+    "slug": "pinterest-caption-generator",
+    "nameKey": "tools.pinterest-caption-generator_name",
+    "descriptionKey": "tools.pinterest-caption-generator_desc",
+    "category": "pinterest",
+    "isPremium": false,
+    "icon": "MessageSquareText",
+    "color": "from-red-600 to-red-800"
+}

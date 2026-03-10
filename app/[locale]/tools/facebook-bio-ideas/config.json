@@ -1,0 +1,9 @@
+{
+    "slug": "facebook-bio-ideas",
+    "nameKey": "tools.facebook-bio-ideas_name",
+    "descriptionKey": "tools.facebook-bio-ideas_desc",
+    "category": "facebook",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-blue-600 to-indigo-700"
+}

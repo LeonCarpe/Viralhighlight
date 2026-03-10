@@ -1,0 +1,9 @@
+{
+    "slug": "best-posting-time",
+    "nameKey": "tools.best_posting_time.name",
+    "descriptionKey": "tools.best_posting_time.description",
+    "category": "analytics",
+    "isPremium": false,
+    "icon": "Clock",
+    "color": "from-blue-400 to-indigo-600"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "linkedin-hook-generator",
+    "nameKey": "tools.linkedin-hook-generator_name",
+    "descriptionKey": "tools.linkedin-hook-generator_desc",
+    "category": "linkedin",
+    "isPremium": false,
+    "icon": "Magnet",
+    "color": "from-blue-700 to-blue-900"
+}

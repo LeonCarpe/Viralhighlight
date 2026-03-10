@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-video-ideas",
+    "nameKey": "tools.instagram-video-ideas_name",
+    "descriptionKey": "tools.instagram-video-ideas_desc",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Video",
+    "color": "from-indigo-500 to-cyan-500"
+}

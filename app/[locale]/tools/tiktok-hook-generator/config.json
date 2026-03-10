@@ -1,0 +1,9 @@
+{
+    "slug": "tiktok-hook-generator",
+    "nameKey": "tools.tiktok-hook-generator_name",
+    "descriptionKey": "tools.tiktok-hook-generator_desc",
+    "category": "tiktok",
+    "isPremium": false,
+    "icon": "Magnet",
+    "color": "from-indigo-500 to-cyan-500"
+}

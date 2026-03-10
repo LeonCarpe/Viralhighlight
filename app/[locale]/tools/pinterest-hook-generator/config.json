@@ -1,0 +1,9 @@
+{
+    "slug": "pinterest-hook-generator",
+    "nameKey": "tools.pinterest-hook-generator_name",
+    "descriptionKey": "tools.pinterest-hook-generator_desc",
+    "category": "pinterest",
+    "isPremium": false,
+    "icon": "Magnet",
+    "color": "from-red-600 to-red-800"
+}

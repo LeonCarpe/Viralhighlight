@@ -1,0 +1,316 @@
+'use client'
+
+import { useState } from 'react'
+import { useTranslations, useLocale } from 'next-intl'
+import Link from 'next/link'
+import { RefreshCw } from 'lucide-react'
+import { getToolUrl } from '@/lib/utils'
+import { toolList, type ToolConfig } from '@/lib/tools/registry'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+import { ToolResultsView } from './ToolResultsView'
+import { ToolIcon } from './ToolIcon'
+import { ArrowRight } from 'lucide-react'
+import { FAQPageJsonLd, WebApplicationJsonLd } from '@/components/JsonLd'
+
+const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+
+const RELATED_MAPPING: Record<string, string[]> = {
+    'hook-generator': ['script-generator', 'caption-generator', 'hashtag-generator'],
+    'script-generator': ['video-ideas', 'hook-generator', 'caption-generator'],
+    'caption-generator': ['hashtag-generator', 'emoji-generator', 'cta-generator'],
+    'video-ideas': ['script-generator', 'hook-generator', 'viral-video-analyzer'],
+    'hashtag-generator': ['caption-generator', 'viral-trend-detector', 'profile-analyzer'],
+}
+
+interface ToolPageLayoutProps {
+    tool: ToolConfig
+    FormComponent: React.ComponentType<{
+        onSubmit: (input: Record<string, string>) => void
+        loading: boolean
+    }>
+    examples: string[]
+    faq: { q: string; a: string }[]
+    seoText: string
+}
+
+export default function ToolPageLayout({
+    tool,
+    FormComponent,
+    examples,
+    faq,
+    seoText,
+}: ToolPageLayoutProps) {
+    const t = useTranslations('tool_page')
+    const tUi = useTranslations('tool_ui')
+    const tTools = useTranslations('tools')
+    const locale = useLocale()
+
+    const [results, setResults] = useState<string[]>([])
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState<string | null>(null)
+    const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
+
+    const toolNameKey = tool.nameKey.split('.')[1]
+    const toolDescKey = tool.descriptionKey.split('.')[1]
+    const toolName = tTools(`${toolNameKey}.name` as any)
+    const toolDescription = tTools(`${toolDescKey}.description` as any)
+
+    const handleGenerate = async (input: Record<string, string>) => {
+        setLoading(true)
+        setError(null)
+        setResults([])
+
+        try {
+            const res = await fetch('/api/tools/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ toolSlug: tool.slug, input, locale }),
+            })
+
+            const data = await res.json()
+
+            if (res.status === 429) {
+                setError(t('limit_anonymous'))
+                return
+            }
+
+            if (!res.ok || data.error) {
+                setError(t('error_generic'))
+                return
+            }
+
+            setResults(data.items || [])
+        } catch {
+            setError(t('error_generic'))
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    const handleCopy = async (text: string, index: number) => {
+        await navigator.clipboard.writeText(text)
+        setCopiedIndex(index)
+        setTimeout(() => setCopiedIndex(null), 2000)
+    }
+
+    const relatedSlugs = RELATED_MAPPING[tool.slug] || []
+    const relatedTools = relatedSlugs.length > 0
+        ? toolList.filter(t => relatedSlugs.includes(t.slug))
+        : toolList.filter(t => t.slug !== tool.slug).slice(0, 3)
+
+    return (
+        <div className="min-h-screen bg-slate-50">
+            <FAQPageJsonLd faqs={faq || []} />
+            <WebApplicationJsonLd
+                name={toolName}
+                description={toolDescription}
+                url={`${BASE_URL}/${locale}/tools/${tool.slug}`}
+            />
+            <Navbar />
+
+            {/* ── Header ── */}
+            <section className="border-b border-slate-200 bg-white px-4 py-8 sm:px-6">
+                <div className="mx-auto max-w-7xl flex items-center gap-4">
+                    <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${tool.color} shadow-sm border border-slate-100`}>
+                        <ToolIcon iconRef={tool.icon} className="text-white" size={24} />
+                    </div>
+                    <div>
+                        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                            {toolName}
+                        </h1>
+                        <p className="mt-1 text-sm text-slate-500">
+                            {toolDescription}
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Main content ── */}
+            <section className="px-4 py-8 sm:px-6" id="main-content">
+                <div className="mx-auto max-w-7xl grid gap-8 lg:grid-cols-12">
+
+                    {/* Left: Form (sticky) */}
+                    <div className="lg:col-span-4 max-lg:order-2">
+                        <div className="sticky top-24 space-y-6">
+                            <div className="card shadow-sm border-slate-200">
+                                <FormComponent onSubmit={handleGenerate} loading={loading} />
+                            </div>
+
+                            {/* Related tools sidebar */}
+                            <div className="hidden lg:block card shadow-sm border-slate-200">
+                                <h3 className="text-sm font-semibold text-slate-900 mb-4 px-1">
+                                    {t('related_tools')}
+                                </h3>
+                                <div className="space-y-3">
+                                    {relatedTools.map(related => {
+                                        const relatedNameKey = related.nameKey.split('.')[1]
+                                        return (
+                                            <Link
+                                                key={related.slug}
+                                                href={getToolUrl(locale, related.slug)}
+                                                className="group flex items-center gap-3 rounded-xl border border-slate-100 p-3 hover:border-brand-200 hover:bg-brand-50/50 transition-all"
+                                            >
+                                                <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${related.color} text-white shadow-sm`}>
+                                                    <ToolIcon iconRef={related.icon} size={16} />
+                                                </div>
+                                                <div className="flex-1 min-w-0">
+                                                    <p className="text-sm font-bold text-slate-900 truncate group-hover:text-brand-700">
+                                                        {tTools(`${relatedNameKey}.name` as any)}
+                                                    </p>
+                                                    <p className="text-[10px] text-slate-500 truncate uppercase tracking-wider font-medium">
+                                                        {related.slug.split('-').join(' ')}
+                                                    </p>
+                                                </div>
+                                                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-brand-500 group-hover:translate-x-1 transition-all" aria-hidden="true" />
+                                            </Link>
+                                        )
+                                    })}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Right: Results */}
+                    <div className="lg:col-span-8 max-lg:order-1 space-y-8">
+                        {/* Error */}
+                        {error && (
+                            <div
+                                role="alert"
+                                className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 animate-fade-in shadow-sm flex items-start gap-3"
+                            >
+                                <div className="mt-0.5 whitespace-nowrap rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-600 border border-red-200">!</div>
+                                {error}
+                            </div>
+                        )}
+
+                        {/* Loading skeleton */}
+                        {loading && (
+                            <div className="space-y-4 animate-pulse" aria-label="Loading results" aria-busy="true">
+                                {[1, 2, 3, 4, 5].map(i => (
+                                    <div key={i} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                                        <div className="flex justify-between items-start mb-3">
+                                            <div className="h-4 w-1/4 rounded-md bg-slate-100" />
+                                            <div className="h-8 w-20 rounded-md bg-slate-50" />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <div className="h-4 w-full rounded-md bg-slate-100" />
+                                            <div className="h-4 w-3/4 rounded-md bg-slate-100" />
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+
+                        {/* Empty state */}
+                        {!loading && results.length === 0 && !error && (
+                            <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-white p-12 text-center shadow-sm">
+                                <div className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${tool.color} opacity-50 grayscale text-2xl`}>
+                                    <ToolIcon iconRef={tool.icon} size={24} />
+                                </div>
+                                <h3 className="text-lg font-bold text-slate-900">
+                                    {tUi('ready_title')}
+                                </h3>
+                                <p className="mt-2 text-sm text-slate-500 max-w-sm mx-auto">
+                                    {tUi('ready_desc')}
+                                </p>
+                            </div>
+                        )}
+
+                        {/* Results */}
+                        {results.length > 0 && !loading && (
+                            <div className="animate-slide-up space-y-6">
+                                <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                                    <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                                        {t('results_title')}
+                                        <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-700">
+                                            {results.length}
+                                        </span>
+                                    </h2>
+                                    <button
+                                        onClick={() => setResults([])}
+                                        className="flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors"
+                                    >
+                                        <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                                        {t('regenerate')}
+                                    </button>
+                                </div>
+
+                                <ToolResultsView
+                                    slug={tool.slug}
+                                    results={results}
+                                    locale={locale}
+                                    copiedIndex={copiedIndex}
+                                    onCopy={handleCopy}
+                                    copyLabel={t('copy')}
+                                    copiedLabel={t('copied')}
+                                />
+                            </div>
+                        )}
+
+                        {/* Examples + FAQ */}
+                        {(examples?.length > 0 || faq?.length > 0) && (
+                            <div className="grid gap-8 lg:grid-cols-2 mt-12 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                {examples?.length > 0 && (
+                                    <div>
+                                        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">
+                                            <span className="text-brand-500" aria-hidden="true">✨</span>
+                                            {t('examples_title')}
+                                        </h3>
+                                        <div className="space-y-3">
+                                            {examples.map((ex, i) => (
+                                                <div key={i} className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-sm text-slate-700">
+                                                    {ex}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+
+                                {faq?.length > 0 && (
+                                    <div>
+                                        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">
+                                            <span className="text-brand-500" aria-hidden="true">❓</span>
+                                            {t('faq_title')}
+                                        </h3>
+                                        <div className="space-y-4">
+                                            {faq.map((item, i) => (
+                                                <details key={i} className="group">
+                                                    <summary className="flex cursor-pointer items-center justify-between font-semibold text-slate-900 hover:text-brand-600">
+                                                        {item.q}
+                                                        <svg
+                                                            aria-hidden="true"
+                                                            className="transition group-open:rotate-180 flex-shrink-0"
+                                                            fill="none" height="20" viewBox="0 0 24 24" width="20"
+                                                            stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"
+                                                        >
+                                                            <path d="M6 9l6 6 6-6" />
+                                                        </svg>
+                                                    </summary>
+                                                    <p className="mt-2 text-sm text-slate-600 leading-relaxed group-open:animate-fade-in">
+                                                        {item.a}
+                                                    </p>
+                                                </details>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        {/* SEO text */}
+                        {seoText && (
+                            <div className="mt-8 rounded-2xl bg-brand-50/50 p-8 border border-brand-100">
+                                <div className="prose prose-slate max-w-none text-sm text-slate-600 leading-relaxed">
+                                    {seoText}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </section>
+
+            <Footer />
+        </div>
+    )
+}

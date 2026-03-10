@@ -1,0 +1,9 @@
+{
+    "slug": "youtube-shorts-gaming-ideas",
+    "nameKey": "tools.youtube_shorts_gaming_ideas.name",
+    "descriptionKey": "tools.youtube_shorts_gaming_ideas.description",
+    "category": "youtube",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

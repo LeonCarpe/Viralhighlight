@@ -1,0 +1,9 @@
+{
+    "slug": "pinterest-questions-for-engagement",
+    "nameKey": "tools.pinterest-questions-for-engagement_name",
+    "descriptionKey": "tools.pinterest-questions-for-engagement_desc",
+    "category": "pinterest",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-red-600 to-red-800"
+}

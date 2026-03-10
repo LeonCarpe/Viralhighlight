@@ -1,0 +1,9 @@
+{
+    "slug": "content-gap-analyzer",
+    "nameKey": "tools.content_gap_analyzer.name",
+    "descriptionKey": "tools.content_gap_analyzer.description",
+    "category": "analytics",
+    "isPremium": true,
+    "icon": "Layers",
+    "color": "from-cyan-500 to-blue-600"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "facebook-username-generator",
+    "nameKey": "tools.facebook-username-generator_name",
+    "descriptionKey": "tools.facebook-username-generator_desc",
+    "category": "facebook",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-blue-600 to-indigo-700"
+}

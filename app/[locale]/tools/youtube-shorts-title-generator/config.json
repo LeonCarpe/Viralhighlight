@@ -1,0 +1,9 @@
+{
+    "slug": "youtube-shorts-title-generator",
+    "nameKey": "tools.youtube-shorts-title-generator_name",
+    "descriptionKey": "tools.youtube-shorts-title-generator_desc",
+    "category": "youtube",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-red-500 to-rose-600"
+}

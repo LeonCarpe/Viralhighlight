@@ -1,0 +1,9 @@
+{
+    "slug": "outfit-check-captions",
+    "nameKey": "tools.outfit_check_captions.name",
+    "descriptionKey": "tools.outfit_check_captions.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

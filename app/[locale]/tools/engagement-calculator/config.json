@@ -1,0 +1,9 @@
+{
+    "slug": "engagement-calculator",
+    "nameKey": "tools.engagement_calculator.name",
+    "descriptionKey": "tools.engagement_calculator.description",
+    "category": "analytics",
+    "isPremium": false,
+    "icon": "BarChart3",
+    "color": "from-blue-500 to-indigo-600"
+}

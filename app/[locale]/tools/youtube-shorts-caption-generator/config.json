@@ -1,0 +1,9 @@
+{
+    "slug": "youtube-shorts-caption-generator",
+    "nameKey": "tools.youtube-shorts-caption-generator_name",
+    "descriptionKey": "tools.youtube-shorts-caption-generator_desc",
+    "category": "youtube",
+    "isPremium": false,
+    "icon": "MessageSquareText",
+    "color": "from-red-500 to-rose-600"
+}

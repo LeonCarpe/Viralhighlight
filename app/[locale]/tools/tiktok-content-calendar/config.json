@@ -1,0 +1,9 @@
+{
+    "slug": "tiktok-content-calendar",
+    "nameKey": "tools.tiktok-content-calendar_name",
+    "descriptionKey": "tools.tiktok-content-calendar_desc",
+    "category": "tiktok",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

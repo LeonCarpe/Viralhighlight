@@ -1,0 +1,9 @@
+{
+    "slug": "aesthetic-modeling-usernames",
+    "nameKey": "tools.aesthetic_modeling_usernames.name",
+    "descriptionKey": "tools.aesthetic_modeling_usernames.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

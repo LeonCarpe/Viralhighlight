@@ -1,0 +1,9 @@
+{
+    "slug": "youtube-shorts-hook-generator",
+    "nameKey": "tools.youtube-shorts-hook-generator_name",
+    "descriptionKey": "tools.youtube-shorts-hook-generator_desc",
+    "category": "youtube",
+    "isPremium": false,
+    "icon": "Magnet",
+    "color": "from-red-500 to-rose-600"
+}

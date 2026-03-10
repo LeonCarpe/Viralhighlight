@@ -1,0 +1,9 @@
+{
+    "slug": "viral-trend-detector",
+    "nameKey": "tools.viral_trend_detector.name",
+    "descriptionKey": "tools.viral_trend_detector.description",
+    "category": "analytics",
+    "isPremium": true,
+    "icon": "Zap",
+    "color": "from-yellow-400 to-orange-500"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "character-counter",
+    "nameKey": "tools.character_counter.name",
+    "descriptionKey": "tools.character_counter.description",
+    "category": "writing",
+    "isPremium": false,
+    "icon": "Hash",
+    "color": "from-slate-400 to-slate-600"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-title-generator",
+    "nameKey": "tools.instagram-title-generator_name",
+    "descriptionKey": "tools.instagram-title-generator_desc",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

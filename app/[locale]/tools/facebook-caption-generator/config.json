@@ -1,0 +1,9 @@
+{
+    "slug": "facebook-caption-generator",
+    "nameKey": "tools.facebook-caption-generator_name",
+    "descriptionKey": "tools.facebook-caption-generator_desc",
+    "category": "facebook",
+    "isPremium": false,
+    "icon": "MessageSquareText",
+    "color": "from-blue-600 to-indigo-700"
+}

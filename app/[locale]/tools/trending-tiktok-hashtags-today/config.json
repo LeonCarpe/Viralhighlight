@@ -1,0 +1,9 @@
+{
+    "slug": "trending-tiktok-hashtags-today",
+    "nameKey": "tools.trending_tiktok_hashtags_today.name",
+    "descriptionKey": "tools.trending_tiktok_hashtags_today.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

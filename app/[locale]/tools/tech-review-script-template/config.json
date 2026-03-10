@@ -1,0 +1,9 @@
+{
+    "slug": "tech-review-script-template",
+    "nameKey": "tools.tech_review_script_template.name",
+    "descriptionKey": "tools.tech_review_script_template.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "emoji-generator",
+    "nameKey": "tools.emoji_generator.name",
+    "descriptionKey": "tools.emoji_generator.description",
+    "category": "writing",
+    "isPremium": false,
+    "icon": "Smile",
+    "color": "from-yellow-400 to-orange-500"
+}

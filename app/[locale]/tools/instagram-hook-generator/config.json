@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-hook-generator",
+    "nameKey": "tools.instagram-hook-generator_name",
+    "descriptionKey": "tools.instagram-hook-generator_desc",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Magnet",
+    "color": "from-indigo-500 to-cyan-500"
+}

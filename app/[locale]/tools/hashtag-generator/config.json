@@ -1,0 +1,9 @@
+{
+    "slug": "hashtag-generator",
+    "nameKey": "tools.hashtag_generator.name",
+    "descriptionKey": "tools.hashtag_generator.description",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Hash",
+    "color": "from-teal-400 to-emerald-500"
+}

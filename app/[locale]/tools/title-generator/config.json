@@ -1,0 +1,9 @@
+{
+    "slug": "title-generator",
+    "nameKey": "tools.title_generator.name",
+    "descriptionKey": "tools.title_generator.description",
+    "category": "writing",
+    "isPremium": false,
+    "icon": "Flame",
+    "color": "from-red-500 to-rose-600"
+}

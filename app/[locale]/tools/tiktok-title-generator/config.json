@@ -1,0 +1,9 @@
+{
+    "slug": "tiktok-title-generator",
+    "nameKey": "tools.tiktok-title-generator_name",
+    "descriptionKey": "tools.tiktok-title-generator_desc",
+    "category": "tiktok",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

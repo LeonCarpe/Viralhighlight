@@ -1,0 +1,9 @@
+{
+    "slug": "username-generator",
+    "nameKey": "tools.username_generator.name",
+    "descriptionKey": "tools.username_generator.description",
+    "category": "writing",
+    "isPremium": false,
+    "icon": "AtSign",
+    "color": "from-indigo-400 to-violet-500"
+}

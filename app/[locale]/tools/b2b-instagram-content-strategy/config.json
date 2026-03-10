@@ -1,0 +1,9 @@
+{
+    "slug": "b2b-instagram-content-strategy",
+    "nameKey": "tools.b2b_instagram_content_strategy.name",
+    "descriptionKey": "tools.b2b_instagram_content_strategy.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

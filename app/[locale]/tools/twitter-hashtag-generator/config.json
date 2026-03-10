@@ -1,0 +1,9 @@
+{
+    "slug": "twitter-hashtag-generator",
+    "nameKey": "tools.twitter-hashtag-generator_name",
+    "descriptionKey": "tools.twitter-hashtag-generator_desc",
+    "category": "twitter",
+    "isPremium": false,
+    "icon": "Hash",
+    "color": "from-sky-500 to-blue-600"
+}

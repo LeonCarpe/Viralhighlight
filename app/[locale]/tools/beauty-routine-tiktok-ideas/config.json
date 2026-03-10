@@ -1,0 +1,9 @@
+{
+    "slug": "beauty-routine-tiktok-ideas",
+    "nameKey": "tools.beauty_routine_tiktok_ideas.name",
+    "descriptionKey": "tools.beauty_routine_tiktok_ideas.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

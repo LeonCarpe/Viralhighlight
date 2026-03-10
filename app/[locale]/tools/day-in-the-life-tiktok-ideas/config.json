@@ -1,0 +1,9 @@
+{
+    "slug": "day-in-the-life-tiktok-ideas",
+    "nameKey": "tools.day_in_the_life_tiktok_ideas.name",
+    "descriptionKey": "tools.day_in_the_life_tiktok_ideas.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

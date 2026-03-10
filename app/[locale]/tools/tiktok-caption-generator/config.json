@@ -1,0 +1,9 @@
+{
+    "slug": "tiktok-caption-generator",
+    "nameKey": "tools.tiktok-caption-generator_name",
+    "descriptionKey": "tools.tiktok-caption-generator_desc",
+    "category": "tiktok",
+    "isPremium": false,
+    "icon": "MessageSquareText",
+    "color": "from-indigo-500 to-cyan-500"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "anime-edit-tiktok-captions",
+    "nameKey": "tools.anime_edit_tiktok_captions.name",
+    "descriptionKey": "tools.anime_edit_tiktok_captions.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

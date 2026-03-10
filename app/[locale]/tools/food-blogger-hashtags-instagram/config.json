@@ -1,0 +1,9 @@
+{
+    "slug": "food-blogger-hashtags-instagram",
+    "nameKey": "tools.food_blogger_hashtags_instagram.name",
+    "descriptionKey": "tools.food_blogger_hashtags_instagram.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

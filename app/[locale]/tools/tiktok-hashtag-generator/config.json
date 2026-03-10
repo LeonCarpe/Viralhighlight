@@ -1,0 +1,9 @@
+{
+    "slug": "tiktok-hashtag-generator",
+    "nameKey": "tools.tiktok-hashtag-generator_name",
+    "descriptionKey": "tools.tiktok-hashtag-generator_desc",
+    "category": "tiktok",
+    "isPremium": false,
+    "icon": "Hash",
+    "color": "from-indigo-500 to-cyan-500"
+}

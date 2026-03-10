@@ -1,0 +1,9 @@
+{
+    "slug": "youtube-shorts-username-generator",
+    "nameKey": "tools.youtube-shorts-username-generator_name",
+    "descriptionKey": "tools.youtube-shorts-username-generator_desc",
+    "category": "youtube",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-red-500 to-rose-600"
+}

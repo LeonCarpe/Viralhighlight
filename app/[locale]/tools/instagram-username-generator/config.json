@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-username-generator",
+    "nameKey": "tools.instagram-username-generator_name",
+    "descriptionKey": "tools.instagram-username-generator_desc",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

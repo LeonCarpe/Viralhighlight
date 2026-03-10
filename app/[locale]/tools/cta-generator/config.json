@@ -1,0 +1,9 @@
+{
+    "slug": "cta-generator",
+    "nameKey": "tools.cta_generator.name",
+    "descriptionKey": "tools.cta_generator.description",
+    "category": "writing",
+    "isPremium": false,
+    "icon": "Megaphone",
+    "color": "from-rose-400 to-red-500"
+}

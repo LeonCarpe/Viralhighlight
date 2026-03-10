@@ -1,0 +1,9 @@
+{
+    "slug": "facebook-hashtag-generator",
+    "nameKey": "tools.facebook-hashtag-generator_name",
+    "descriptionKey": "tools.facebook-hashtag-generator_desc",
+    "category": "facebook",
+    "isPremium": false,
+    "icon": "Hash",
+    "color": "from-blue-600 to-indigo-700"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "facebook-hook-generator",
+    "nameKey": "tools.facebook-hook-generator_name",
+    "descriptionKey": "tools.facebook-hook-generator_desc",
+    "category": "facebook",
+    "isPremium": false,
+    "icon": "Magnet",
+    "color": "from-blue-600 to-indigo-700"
+}

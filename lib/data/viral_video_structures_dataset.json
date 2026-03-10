@@ -1,0 +1,3852 @@
+[
+  {
+    "id": "v0",
+    "name": "Structure 0",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v1",
+    "name": "Structure 1",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v2",
+    "name": "Structure 2",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v3",
+    "name": "Structure 3",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v4",
+    "name": "Structure 4",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v5",
+    "name": "Structure 5",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v6",
+    "name": "Structure 6",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v7",
+    "name": "Structure 7",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v8",
+    "name": "Structure 8",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v9",
+    "name": "Structure 9",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v10",
+    "name": "Structure 10",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v11",
+    "name": "Structure 11",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v12",
+    "name": "Structure 12",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v13",
+    "name": "Structure 13",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v14",
+    "name": "Structure 14",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v15",
+    "name": "Structure 15",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v16",
+    "name": "Structure 16",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v17",
+    "name": "Structure 17",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v18",
+    "name": "Structure 18",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v19",
+    "name": "Structure 19",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v20",
+    "name": "Structure 20",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v21",
+    "name": "Structure 21",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v22",
+    "name": "Structure 22",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v23",
+    "name": "Structure 23",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v24",
+    "name": "Structure 24",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v25",
+    "name": "Structure 25",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v26",
+    "name": "Structure 26",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v27",
+    "name": "Structure 27",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v28",
+    "name": "Structure 28",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v29",
+    "name": "Structure 29",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v30",
+    "name": "Structure 30",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v31",
+    "name": "Structure 31",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v32",
+    "name": "Structure 32",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v33",
+    "name": "Structure 33",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v34",
+    "name": "Structure 34",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v35",
+    "name": "Structure 35",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v36",
+    "name": "Structure 36",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v37",
+    "name": "Structure 37",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v38",
+    "name": "Structure 38",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v39",
+    "name": "Structure 39",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v40",
+    "name": "Structure 40",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v41",
+    "name": "Structure 41",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v42",
+    "name": "Structure 42",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v43",
+    "name": "Structure 43",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v44",
+    "name": "Structure 44",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v45",
+    "name": "Structure 45",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v46",
+    "name": "Structure 46",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v47",
+    "name": "Structure 47",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v48",
+    "name": "Structure 48",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v49",
+    "name": "Structure 49",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v50",
+    "name": "Structure 50",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v51",
+    "name": "Structure 51",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v52",
+    "name": "Structure 52",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v53",
+    "name": "Structure 53",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v54",
+    "name": "Structure 54",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v55",
+    "name": "Structure 55",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v56",
+    "name": "Structure 56",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v57",
+    "name": "Structure 57",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v58",
+    "name": "Structure 58",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v59",
+    "name": "Structure 59",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v60",
+    "name": "Structure 60",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v61",
+    "name": "Structure 61",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v62",
+    "name": "Structure 62",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v63",
+    "name": "Structure 63",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v64",
+    "name": "Structure 64",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v65",
+    "name": "Structure 65",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v66",
+    "name": "Structure 66",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v67",
+    "name": "Structure 67",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v68",
+    "name": "Structure 68",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v69",
+    "name": "Structure 69",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v70",
+    "name": "Structure 70",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v71",
+    "name": "Structure 71",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v72",
+    "name": "Structure 72",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v73",
+    "name": "Structure 73",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v74",
+    "name": "Structure 74",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v75",
+    "name": "Structure 75",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v76",
+    "name": "Structure 76",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v77",
+    "name": "Structure 77",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v78",
+    "name": "Structure 78",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v79",
+    "name": "Structure 79",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v80",
+    "name": "Structure 80",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v81",
+    "name": "Structure 81",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v82",
+    "name": "Structure 82",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v83",
+    "name": "Structure 83",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v84",
+    "name": "Structure 84",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v85",
+    "name": "Structure 85",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v86",
+    "name": "Structure 86",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v87",
+    "name": "Structure 87",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v88",
+    "name": "Structure 88",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v89",
+    "name": "Structure 89",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v90",
+    "name": "Structure 90",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v91",
+    "name": "Structure 91",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v92",
+    "name": "Structure 92",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v93",
+    "name": "Structure 93",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v94",
+    "name": "Structure 94",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v95",
+    "name": "Structure 95",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v96",
+    "name": "Structure 96",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v97",
+    "name": "Structure 97",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v98",
+    "name": "Structure 98",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v99",
+    "name": "Structure 99",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v100",
+    "name": "Structure 100",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v101",
+    "name": "Structure 101",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v102",
+    "name": "Structure 102",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v103",
+    "name": "Structure 103",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v104",
+    "name": "Structure 104",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v105",
+    "name": "Structure 105",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v106",
+    "name": "Structure 106",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v107",
+    "name": "Structure 107",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v108",
+    "name": "Structure 108",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v109",
+    "name": "Structure 109",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v110",
+    "name": "Structure 110",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v111",
+    "name": "Structure 111",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v112",
+    "name": "Structure 112",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v113",
+    "name": "Structure 113",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v114",
+    "name": "Structure 114",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v115",
+    "name": "Structure 115",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v116",
+    "name": "Structure 116",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v117",
+    "name": "Structure 117",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v118",
+    "name": "Structure 118",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v119",
+    "name": "Structure 119",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v120",
+    "name": "Structure 120",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v121",
+    "name": "Structure 121",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v122",
+    "name": "Structure 122",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v123",
+    "name": "Structure 123",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v124",
+    "name": "Structure 124",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v125",
+    "name": "Structure 125",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v126",
+    "name": "Structure 126",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v127",
+    "name": "Structure 127",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v128",
+    "name": "Structure 128",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v129",
+    "name": "Structure 129",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v130",
+    "name": "Structure 130",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v131",
+    "name": "Structure 131",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v132",
+    "name": "Structure 132",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v133",
+    "name": "Structure 133",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v134",
+    "name": "Structure 134",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v135",
+    "name": "Structure 135",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v136",
+    "name": "Structure 136",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v137",
+    "name": "Structure 137",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v138",
+    "name": "Structure 138",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v139",
+    "name": "Structure 139",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v140",
+    "name": "Structure 140",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v141",
+    "name": "Structure 141",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v142",
+    "name": "Structure 142",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v143",
+    "name": "Structure 143",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v144",
+    "name": "Structure 144",
+    "niche": "Productivity",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v145",
+    "name": "Structure 145",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v146",
+    "name": "Structure 146",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v147",
+    "name": "Structure 147",
+    "niche": "Productivity",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v148",
+    "name": "Structure 148",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v149",
+    "name": "Structure 149",
+    "niche": "Productivity",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v150",
+    "name": "Structure 150",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v151",
+    "name": "Structure 151",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v152",
+    "name": "Structure 152",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v153",
+    "name": "Structure 153",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v154",
+    "name": "Structure 154",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v155",
+    "name": "Structure 155",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v156",
+    "name": "Structure 156",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v157",
+    "name": "Structure 157",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v158",
+    "name": "Structure 158",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v159",
+    "name": "Structure 159",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v160",
+    "name": "Structure 160",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v161",
+    "name": "Structure 161",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v162",
+    "name": "Structure 162",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v163",
+    "name": "Structure 163",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v164",
+    "name": "Structure 164",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v165",
+    "name": "Structure 165",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v166",
+    "name": "Structure 166",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v167",
+    "name": "Structure 167",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v168",
+    "name": "Structure 168",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v169",
+    "name": "Structure 169",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v170",
+    "name": "Structure 170",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v171",
+    "name": "Structure 171",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v172",
+    "name": "Structure 172",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v173",
+    "name": "Structure 173",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v174",
+    "name": "Structure 174",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v175",
+    "name": "Structure 175",
+    "niche": "Productivity",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v176",
+    "name": "Structure 176",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v177",
+    "name": "Structure 177",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v178",
+    "name": "Structure 178",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v179",
+    "name": "Structure 179",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v180",
+    "name": "Structure 180",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v181",
+    "name": "Structure 181",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v182",
+    "name": "Structure 182",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v183",
+    "name": "Structure 183",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v184",
+    "name": "Structure 184",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v185",
+    "name": "Structure 185",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v186",
+    "name": "Structure 186",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v187",
+    "name": "Structure 187",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v188",
+    "name": "Structure 188",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v189",
+    "name": "Structure 189",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v190",
+    "name": "Structure 190",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v191",
+    "name": "Structure 191",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v192",
+    "name": "Structure 192",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v193",
+    "name": "Structure 193",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v194",
+    "name": "Structure 194",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v195",
+    "name": "Structure 195",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v196",
+    "name": "Structure 196",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v197",
+    "name": "Structure 197",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v198",
+    "name": "Structure 198",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v199",
+    "name": "Structure 199",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v200",
+    "name": "Structure 200",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v201",
+    "name": "Structure 201",
+    "niche": "Productivity",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v202",
+    "name": "Structure 202",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v203",
+    "name": "Structure 203",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v204",
+    "name": "Structure 204",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v205",
+    "name": "Structure 205",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v206",
+    "name": "Structure 206",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v207",
+    "name": "Structure 207",
+    "niche": "Productivity",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v208",
+    "name": "Structure 208",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v209",
+    "name": "Structure 209",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v210",
+    "name": "Structure 210",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v211",
+    "name": "Structure 211",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v212",
+    "name": "Structure 212",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v213",
+    "name": "Structure 213",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v214",
+    "name": "Structure 214",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v215",
+    "name": "Structure 215",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v216",
+    "name": "Structure 216",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v217",
+    "name": "Structure 217",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v218",
+    "name": "Structure 218",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v219",
+    "name": "Structure 219",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v220",
+    "name": "Structure 220",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v221",
+    "name": "Structure 221",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v222",
+    "name": "Structure 222",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v223",
+    "name": "Structure 223",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v224",
+    "name": "Structure 224",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v225",
+    "name": "Structure 225",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v226",
+    "name": "Structure 226",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v227",
+    "name": "Structure 227",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v228",
+    "name": "Structure 228",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v229",
+    "name": "Structure 229",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v230",
+    "name": "Structure 230",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v231",
+    "name": "Structure 231",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v232",
+    "name": "Structure 232",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v233",
+    "name": "Structure 233",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v234",
+    "name": "Structure 234",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v235",
+    "name": "Structure 235",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v236",
+    "name": "Structure 236",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v237",
+    "name": "Structure 237",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v238",
+    "name": "Structure 238",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v239",
+    "name": "Structure 239",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v240",
+    "name": "Structure 240",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v241",
+    "name": "Structure 241",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v242",
+    "name": "Structure 242",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v243",
+    "name": "Structure 243",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v244",
+    "name": "Structure 244",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v245",
+    "name": "Structure 245",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v246",
+    "name": "Structure 246",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v247",
+    "name": "Structure 247",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v248",
+    "name": "Structure 248",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v249",
+    "name": "Structure 249",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v250",
+    "name": "Structure 250",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v251",
+    "name": "Structure 251",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v252",
+    "name": "Structure 252",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v253",
+    "name": "Structure 253",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v254",
+    "name": "Structure 254",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v255",
+    "name": "Structure 255",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v256",
+    "name": "Structure 256",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v257",
+    "name": "Structure 257",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v258",
+    "name": "Structure 258",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v259",
+    "name": "Structure 259",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v260",
+    "name": "Structure 260",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v261",
+    "name": "Structure 261",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v262",
+    "name": "Structure 262",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v263",
+    "name": "Structure 263",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v264",
+    "name": "Structure 264",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v265",
+    "name": "Structure 265",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v266",
+    "name": "Structure 266",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v267",
+    "name": "Structure 267",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v268",
+    "name": "Structure 268",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v269",
+    "name": "Structure 269",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v270",
+    "name": "Structure 270",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v271",
+    "name": "Structure 271",
+    "niche": "Productivity",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v272",
+    "name": "Structure 272",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v273",
+    "name": "Structure 273",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v274",
+    "name": "Structure 274",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v275",
+    "name": "Structure 275",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v276",
+    "name": "Structure 276",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v277",
+    "name": "Structure 277",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v278",
+    "name": "Structure 278",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v279",
+    "name": "Structure 279",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v280",
+    "name": "Structure 280",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v281",
+    "name": "Structure 281",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v282",
+    "name": "Structure 282",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v283",
+    "name": "Structure 283",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v284",
+    "name": "Structure 284",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v285",
+    "name": "Structure 285",
+    "niche": "Productivity",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v286",
+    "name": "Structure 286",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v287",
+    "name": "Structure 287",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v288",
+    "name": "Structure 288",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v289",
+    "name": "Structure 289",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v290",
+    "name": "Structure 290",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v291",
+    "name": "Structure 291",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v292",
+    "name": "Structure 292",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v293",
+    "name": "Structure 293",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v294",
+    "name": "Structure 294",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v295",
+    "name": "Structure 295",
+    "niche": "Productivity",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v296",
+    "name": "Structure 296",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v297",
+    "name": "Structure 297",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v298",
+    "name": "Structure 298",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v299",
+    "name": "Structure 299",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v300",
+    "name": "Structure 300",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v301",
+    "name": "Structure 301",
+    "niche": "Productivity",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v302",
+    "name": "Structure 302",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v303",
+    "name": "Structure 303",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v304",
+    "name": "Structure 304",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v305",
+    "name": "Structure 305",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v306",
+    "name": "Structure 306",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v307",
+    "name": "Structure 307",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v308",
+    "name": "Structure 308",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v309",
+    "name": "Structure 309",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v310",
+    "name": "Structure 310",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v311",
+    "name": "Structure 311",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v312",
+    "name": "Structure 312",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v313",
+    "name": "Structure 313",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v314",
+    "name": "Structure 314",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v315",
+    "name": "Structure 315",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v316",
+    "name": "Structure 316",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v317",
+    "name": "Structure 317",
+    "niche": "Travel",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v318",
+    "name": "Structure 318",
+    "niche": "Photography",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v319",
+    "name": "Structure 319",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v320",
+    "name": "Structure 320",
+    "niche": "Career",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v321",
+    "name": "Structure 321",
+    "niche": "Beauty",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v322",
+    "name": "Structure 322",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v323",
+    "name": "Structure 323",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v324",
+    "name": "Structure 324",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v325",
+    "name": "Structure 325",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v326",
+    "name": "Structure 326",
+    "niche": "Fitness",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v327",
+    "name": "Structure 327",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v328",
+    "name": "Structure 328",
+    "niche": "E-commerce",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v329",
+    "name": "Structure 329",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v330",
+    "name": "Structure 330",
+    "niche": "Food",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v331",
+    "name": "Structure 331",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v332",
+    "name": "Structure 332",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v333",
+    "name": "Structure 333",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v334",
+    "name": "Structure 334",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v335",
+    "name": "Structure 335",
+    "niche": "Finance",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v336",
+    "name": "Structure 336",
+    "niche": "Real Estate",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v337",
+    "name": "Structure 337",
+    "niche": "Business",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v338",
+    "name": "Structure 338",
+    "niche": "Education",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v339",
+    "name": "Structure 339",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v340",
+    "name": "Structure 340",
+    "niche": "Parenting",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v341",
+    "name": "Structure 341",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v342",
+    "name": "Structure 342",
+    "niche": "Mental Health",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v343",
+    "name": "Structure 343",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v344",
+    "name": "Structure 344",
+    "niche": "Marketing",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v345",
+    "name": "Structure 345",
+    "niche": "Sports",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v346",
+    "name": "Structure 346",
+    "niche": "Tech",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v347",
+    "name": "Structure 347",
+    "niche": "Gaming",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v348",
+    "name": "Structure 348",
+    "niche": "DIY",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  },
+  {
+    "id": "v349",
+    "name": "Structure 349",
+    "niche": "Crypto",
+    "steps": [
+      "Hook",
+      "Problem",
+      "Solution",
+      "CTA"
+    ]
+  }
+]

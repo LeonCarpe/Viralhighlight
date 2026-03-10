@@ -1,0 +1,9 @@
+{
+    "slug": "pinterest-hashtag-generator",
+    "nameKey": "tools.pinterest-hashtag-generator_name",
+    "descriptionKey": "tools.pinterest-hashtag-generator_desc",
+    "category": "pinterest",
+    "isPremium": false,
+    "icon": "Hash",
+    "color": "from-red-600 to-red-800"
+}

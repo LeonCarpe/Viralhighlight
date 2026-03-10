@@ -1,0 +1,9 @@
+{
+    "slug": "competitor-analyzer",
+    "nameKey": "tools.competitor_analyzer.name",
+    "descriptionKey": "tools.competitor_analyzer.description",
+    "category": "analytics",
+    "isPremium": true,
+    "icon": "Users",
+    "color": "from-orange-500 to-amber-600"
+}

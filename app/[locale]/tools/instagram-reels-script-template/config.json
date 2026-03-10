@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-reels-script-template",
+    "nameKey": "tools.instagram_reels_script_template.name",
+    "descriptionKey": "tools.instagram_reels_script_template.description",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

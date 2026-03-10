@@ -1,0 +1,9 @@
+{
+    "slug": "script-generator",
+    "nameKey": "tools.script_generator.name",
+    "descriptionKey": "tools.script_generator.description",
+    "category": "writing",
+    "isPremium": false,
+    "icon": "FileText",
+    "color": "from-slate-700 to-slate-900"
+}

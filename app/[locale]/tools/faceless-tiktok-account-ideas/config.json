@@ -1,0 +1,9 @@
+{
+    "slug": "faceless-tiktok-account-ideas",
+    "nameKey": "tools.faceless_tiktok_account_ideas.name",
+    "descriptionKey": "tools.faceless_tiktok_account_ideas.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

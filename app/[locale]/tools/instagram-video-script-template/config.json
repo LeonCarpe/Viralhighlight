@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-video-script-template",
+    "nameKey": "tools.instagram-video-script-template_name",
+    "descriptionKey": "tools.instagram-video-script-template_desc",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "Video",
+    "color": "from-indigo-500 to-cyan-500"
+}

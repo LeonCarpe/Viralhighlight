@@ -1,0 +1,9 @@
+{
+    "slug": "twitter-questions-for-engagement",
+    "nameKey": "tools.twitter-questions-for-engagement_name",
+    "descriptionKey": "tools.twitter-questions-for-engagement_desc",
+    "category": "twitter",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-sky-500 to-blue-600"
+}

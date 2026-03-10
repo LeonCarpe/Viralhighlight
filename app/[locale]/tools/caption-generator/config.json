@@ -1,0 +1,9 @@
+{
+    "slug": "caption-generator",
+    "nameKey": "tools.caption_generator.name",
+    "descriptionKey": "tools.caption_generator.description",
+    "category": "writing",
+    "isPremium": false,
+    "icon": "MessageSquareText",
+    "color": "from-blue-400 to-indigo-500"
+}

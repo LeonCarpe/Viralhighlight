@@ -1,0 +1,9 @@
+{
+    "slug": "youtube-shorts-bio-ideas",
+    "nameKey": "tools.youtube-shorts-bio-ideas_name",
+    "descriptionKey": "tools.youtube-shorts-bio-ideas_desc",
+    "category": "youtube",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-red-500 to-rose-600"
+}

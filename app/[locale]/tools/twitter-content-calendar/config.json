@@ -1,0 +1,9 @@
+{
+    "slug": "twitter-content-calendar",
+    "nameKey": "tools.twitter-content-calendar_name",
+    "descriptionKey": "tools.twitter-content-calendar_desc",
+    "category": "twitter",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-sky-500 to-blue-600"
+}

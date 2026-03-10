@@ -1,0 +1,9 @@
+{
+    "slug": "aesthetic-instagram-captions",
+    "nameKey": "tools.aesthetic_instagram_captions.name",
+    "descriptionKey": "tools.aesthetic_instagram_captions.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

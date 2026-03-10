@@ -1,0 +1,9 @@
+{
+    "slug": "pinterest-video-script-template",
+    "nameKey": "tools.pinterest-video-script-template_name",
+    "descriptionKey": "tools.pinterest-video-script-template_desc",
+    "category": "pinterest",
+    "isPremium": false,
+    "icon": "Video",
+    "color": "from-red-600 to-red-800"
+}

@@ -1,0 +1,9 @@
+{
+    "slug": "real-estate-tiktok-hooks",
+    "nameKey": "tools.real_estate_tiktok_hooks.name",
+    "descriptionKey": "tools.real_estate_tiktok_hooks.description",
+    "category": "general",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

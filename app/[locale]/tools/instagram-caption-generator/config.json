@@ -1,0 +1,9 @@
+{
+    "slug": "instagram-caption-generator",
+    "nameKey": "tools.instagram-caption-generator_name",
+    "descriptionKey": "tools.instagram-caption-generator_desc",
+    "category": "instagram",
+    "isPremium": false,
+    "icon": "MessageSquareText",
+    "color": "from-indigo-500 to-cyan-500"
+}

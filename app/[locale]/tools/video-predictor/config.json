@@ -1,0 +1,9 @@
+{
+    "slug": "video-predictor",
+    "nameKey": "tools.video_predictor.name",
+    "descriptionKey": "tools.video_predictor.description",
+    "category": "analytics",
+    "isPremium": true,
+    "icon": "TrendingUp",
+    "color": "from-indigo-500 to-purple-600"
+}

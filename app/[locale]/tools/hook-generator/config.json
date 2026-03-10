@@ -1,0 +1,9 @@
+{
+    "slug": "hook-generator",
+    "nameKey": "tools.hook_generator.name",
+    "descriptionKey": "tools.hook_generator.description",
+    "category": "writing",
+    "isPremium": false,
+    "icon": "Magnet",
+    "color": "from-indigo-500 to-blue-600"
+}

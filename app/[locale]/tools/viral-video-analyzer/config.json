@@ -1,0 +1,9 @@
+{
+    "slug": "viral-video-analyzer",
+    "nameKey": "tools.viral_video_analyzer.name",
+    "descriptionKey": "tools.viral_video_analyzer.description",
+    "category": "analytics",
+    "isPremium": true,
+    "icon": "Video",
+    "color": "from-rose-500 to-red-600"
+}

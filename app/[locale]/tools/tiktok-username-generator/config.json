@@ -1,0 +1,9 @@
+{
+    "slug": "tiktok-username-generator",
+    "nameKey": "tools.tiktok-username-generator_name",
+    "descriptionKey": "tools.tiktok-username-generator_desc",
+    "category": "tiktok",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-indigo-500 to-cyan-500"
+}

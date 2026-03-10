@@ -1,0 +1,9 @@
+{
+    "slug": "pinterest-bio-ideas",
+    "nameKey": "tools.pinterest-bio-ideas_name",
+    "descriptionKey": "tools.pinterest-bio-ideas_desc",
+    "category": "pinterest",
+    "isPremium": false,
+    "icon": "Sparkles",
+    "color": "from-red-600 to-red-800"
+}
