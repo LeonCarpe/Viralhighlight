@@ -6,11 +6,15 @@ export default function Footer() {
     const t = useTranslations('footer')
     const locale = useLocale()
 
-    const allLinks = [
+    const platformLinks = [
         { href: `/${locale}/tools`, label: t('tools') },
         { href: `/${locale}/dashboard/viral-radar`, label: 'Viral Radar' },
         { href: `/${locale}/dashboard/trend-discovery`, label: 'Trend Discovery' },
         { href: `/${locale}/viral-library`, label: 'Viral Library' },
+        { href: `/${locale}/dashboard`, label: 'Dashboard' },
+    ]
+
+    const companyLinks = [
         { href: `/${locale}/pricing`, label: t('pricing') },
         { href: `/${locale}/blog`, label: t('resources') },
         { href: `/${locale}/privacy`, label: t('privacy') },
@@ -20,53 +24,74 @@ export default function Footer() {
 
     return (
         <footer className="border-t border-zinc-200 bg-zinc-50" role="contentinfo">
-            <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+            <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
 
-                <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between sm:gap-6">
+                {/* Main row */}
+                <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
 
                     {/* Brand */}
                     <Link
                         href={`/${locale}`}
                         aria-label="ViralHighlight home"
-                        className="flex shrink-0 items-end gap-1.5 transition-opacity hover:opacity-80"
+                        className="flex shrink-0 items-end gap-2 transition-opacity hover:opacity-80"
                     >
-                        <span className="text-base font-bold leading-none tracking-tight text-zinc-950">
+                        <span className="text-xl font-bold leading-none tracking-tight text-zinc-950">
                             Viral<span className="text-brand-600">Highlight</span>
                         </span>
                         <Image
                             src="/img/Logo.png"
                             alt=""
-                            width={24}
-                            height={24}
-                            className="h-6 w-6 object-contain"
+                            width={32}
+                            height={32}
+                            className="h-8 w-8 object-contain"
                             aria-hidden="true"
                         />
                     </Link>
 
-                    {/* Links */}
-                    <nav className="flex flex-wrap justify-center gap-x-5 gap-y-1.5" aria-label="Footer navigation">
-                        {allLinks.map(link => (
-                            'external' in link && link.external ? (
-                                <a key={link.href} href={link.href} className="text-xs text-zinc-400 transition-colors hover:text-zinc-700">
-                                    {link.label}
-                                </a>
-                            ) : (
-                                <Link key={link.href} href={link.href} className="text-xs text-zinc-400 transition-colors hover:text-zinc-700">
-                                    {link.label}
-                                </Link>
-                            )
-                        ))}
-                    </nav>
+                    {/* Links — two groups side by side */}
+                    <div className="flex gap-10">
+                        <div>
+                            <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-400">{t('platform')}</p>
+                            <ul className="flex flex-col gap-1.5">
+                                {platformLinks.map(link => (
+                                    <li key={link.href}>
+                                        <Link href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900">
+                                            {link.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div>
+                            <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-400">{t('company')}</p>
+                            <ul className="flex flex-col gap-1.5">
+                                {companyLinks.map(link => (
+                                    <li key={link.href}>
+                                        {'external' in link && link.external ? (
+                                            <a href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900">
+                                                {link.label}
+                                            </a>
+                                        ) : (
+                                            <Link href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900">
+                                                {link.label}
+                                            </Link>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
 
-                    {/* Copyright + lang */}
-                    <div className="flex shrink-0 items-center gap-3 text-xs text-zinc-400">
+                </div>
+
+                {/* Bottom bar */}
+                <div className="mt-6 flex items-center justify-between border-t border-zinc-200 pt-4">
+                    <p className="text-xs text-zinc-400">&copy; {new Date().getFullYear()} ViralHighlight. {t('rights')}</p>
+                    <div className="flex items-center gap-3 text-xs text-zinc-400">
                         <Link href="/en" className="hover:text-zinc-700 transition-colors">EN</Link>
                         <span>·</span>
                         <Link href="/es" className="hover:text-zinc-700 transition-colors">ES</Link>
-                        <span>·</span>
-                        <span>&copy; {new Date().getFullYear()} ViralHighlight</span>
                     </div>
-
                 </div>
 
             </div>
