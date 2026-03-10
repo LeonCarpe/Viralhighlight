@@ -133,7 +133,7 @@ export default function ToolPageLayout({
                     {/* Left: Form (sticky) */}
                     <div className="lg:col-span-4 max-lg:order-2">
                         <div className="sticky top-24 space-y-6">
-                            <div className="card shadow-sm border-slate-200">
+                            <div className="card p-5 shadow-sm border-slate-200">
                                 <FormComponent onSubmit={handleGenerate} loading={loading} />
                             </div>
 
