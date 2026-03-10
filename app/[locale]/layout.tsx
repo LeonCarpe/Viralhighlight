@@ -5,6 +5,7 @@ import { getMessages } from 'next-intl/server'
 import { OrganizationJsonLd } from '@/components/JsonLd'
 import { AnalyticsProvider } from '@/components/analytics-provider'
 import { Toaster } from 'react-hot-toast'
+import { Analytics } from '@vercel/analytics/next'
 import '../globals.css'
 
 const inter = Inter({
@@ -58,6 +59,7 @@ export default async function LocaleLayout({
                         />
                     </AnalyticsProvider>
                 </NextIntlClientProvider>
+                <Analytics />
             </body>
         </html>
     )
