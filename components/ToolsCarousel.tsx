@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useRef, useState, useCallback } from 'react'
+import { useRef, useCallback, useEffect } from 'react'
 import { ToolIcon } from '@/components/tools/ToolIcon'
 
 export interface CarouselTool {
@@ -19,21 +19,62 @@ interface ToolsCarouselProps {
     dark?: boolean
 }
 
-export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProps) {
-    const [paused, setPaused] = useState(false)
-    const trackRef = useRef<HTMLDivElement>(null)
+const SPEED = 0.6 // px per frame at 60 fps
 
-    // Drag state
+export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProps) {
+    const containerRef = useRef<HTMLDivElement>(null)
+    const pausedRef = useRef(false)
     const isDragging = useRef(false)
     const dragStartX = useRef(0)
     const scrollStartLeft = useRef(0)
-    const containerRef = useRef<HTMLDivElement>(null)
     const didDrag = useRef(false)
 
-    // Duplicate for seamless infinite loop
-    const doubled = [...tools, ...tools]
+    // Triple content: gives a full set-width of room to drag right before hitting scrollLeft=0
+    const tripled = [...tools, ...tools, ...tools]
 
     const fadeMaskFrom = dark ? 'from-zinc-950' : 'from-white'
+
+    useEffect(() => {
+        const container = containerRef.current
+        if (!container) return
+
+        let rafId: number
+        let lastTime: number | null = null
+
+        const tick = (time: number) => {
+            if (!isDragging.current && !pausedRef.current) {
+                if (lastTime !== null) {
+                    const dt = Math.min(time - lastTime, 50) // cap to avoid jumps on tab re-focus
+                    container.scrollLeft += SPEED * (dt / 16.67)
+                }
+
+                const third = container.scrollWidth / 3
+
+                // Seamless forward wrap: jumped past 2/3 → snap back to 1/3
+                if (container.scrollLeft >= third * 2) {
+                    container.scrollLeft -= third
+                    lastTime = null // reset dt after snap
+                }
+                // Seamless backward wrap: user dragged deep into first third → snap forward
+                if (container.scrollLeft < third * 0.05) {
+                    container.scrollLeft += third
+                    lastTime = null
+                }
+            }
+
+            lastTime = time
+            rafId = requestAnimationFrame(tick)
+        }
+
+        // Wait one frame for layout so scrollWidth is correct, then init to middle third
+        rafId = requestAnimationFrame(() => {
+            container.scrollLeft = container.scrollWidth / 3
+            lastTime = null
+            rafId = requestAnimationFrame(tick)
+        })
+
+        return () => cancelAnimationFrame(rafId)
+    }, [])
 
     const onPointerDown = useCallback((e: React.PointerEvent) => {
         isDragging.current = true
@@ -41,7 +82,7 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
         dragStartX.current = e.clientX
         scrollStartLeft.current = containerRef.current?.scrollLeft ?? 0
         containerRef.current?.setPointerCapture(e.pointerId)
-        setPaused(true)
+        if (containerRef.current) containerRef.current.style.cursor = 'grabbing'
     }, [])
 
     const onPointerMove = useCallback((e: React.PointerEvent) => {
@@ -54,85 +95,79 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
     const onPointerUp = useCallback((e: React.PointerEvent) => {
         isDragging.current = false
         containerRef.current?.releasePointerCapture(e.pointerId)
-        // Keep paused only while hovering, otherwise resume
-        if (!containerRef.current?.matches(':hover')) setPaused(false)
+        if (containerRef.current) containerRef.current.style.cursor = 'grab'
+        if (!containerRef.current?.matches(':hover')) pausedRef.current = false
     }, [])
 
     return (
-        <div
-            ref={containerRef}
-            className="relative overflow-x-auto overflow-y-hidden scrollbar-none"
-            style={{ cursor: isDragging.current ? 'grabbing' : 'grab' }}
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => { if (!isDragging.current) setPaused(false) }}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
-        >
-            {/* Left fade mask */}
+        <div className="relative">
+            {/* Masks outside the scrollable container — stay fixed at edges */}
             <div className={`pointer-events-none absolute left-0 top-0 z-10 h-full w-24 bg-gradient-to-r ${fadeMaskFrom} to-transparent`} />
-            {/* Right fade mask */}
             <div className={`pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l ${fadeMaskFrom} to-transparent`} />
 
             <div
-                ref={trackRef}
-                className="flex gap-4 px-2 py-2"
-                style={{
-                    width: 'max-content',
-                    animation: paused
-                        ? 'carousel-scroll 140s linear infinite paused'
-                        : 'carousel-scroll 140s linear infinite',
-                    userSelect: 'none',
-                }}
+                ref={containerRef}
+                className="overflow-x-auto scrollbar-none"
+                style={{ cursor: 'grab' }}
+                onMouseEnter={() => { pausedRef.current = true }}
+                onMouseLeave={() => { if (!isDragging.current) pausedRef.current = false }}
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={onPointerUp}
+                onPointerCancel={onPointerUp}
             >
-                {doubled.map((tool, i) => (
-                    <Link
-                        key={`${tool.slug}-${i}`}
-                        href={tool.href}
-                        tabIndex={i >= tools.length ? -1 : 0}
-                        aria-hidden={i >= tools.length}
-                        draggable={false}
-                        onClick={e => { if (didDrag.current) e.preventDefault() }}
-                        className={`group flex w-52 shrink-0 flex-col gap-3 rounded-xl border p-4 transition-all duration-200 hover:-translate-y-0.5 ${
-                            dark
-                                ? 'border-white/10 bg-white/5 hover:border-brand-500/50 hover:bg-white/[0.08]'
-                                : 'border-zinc-200 bg-white shadow-card hover:border-brand-300 hover:shadow-card-hover'
-                        }`}
-                    >
-                        <div className="flex items-center gap-3">
-                            <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${tool.color} shadow-sm`}>
-                                <ToolIcon iconRef={tool.icon} size={16} className="text-white" />
-                            </div>
-                            <div className="flex flex-col gap-0.5">
-                                <span className={`text-sm font-semibold leading-tight transition-colors ${dark ? 'text-white/90 group-hover:text-brand-400' : 'text-zinc-900 group-hover:text-brand-600'}`}>
-                                    {tool.name}
-                                </span>
-                                {tool.isPremium && (
-                                    <span className="badge-premium text-[10px] px-1.5 py-0">PRO</span>
-                                )}
-                            </div>
-                        </div>
-                        <p className={`text-xs leading-relaxed line-clamp-2 ${dark ? 'text-white/40' : 'text-zinc-400'}`}>
-                            {tool.description}
-                        </p>
-                    </Link>
-                ))}
-            </div>
+                <div
+                    className="flex gap-4 px-2 py-4"
+                    style={{ width: 'max-content', userSelect: 'none' }}
+                >
+                    {tripled.map((tool, i) => {
+                        // Only the middle third is accessible to keyboard/screen readers
+                        const isMiddle = i >= tools.length && i < tools.length * 2
+                        return (
+                            <Link
+                                key={`${tool.slug}-${i}`}
+                                href={tool.href}
+                                tabIndex={isMiddle ? 0 : -1}
+                                aria-hidden={!isMiddle}
+                                draggable={false}
+                                onClick={e => { if (didDrag.current) e.preventDefault() }}
+                                className={`group flex w-52 shrink-0 flex-col gap-3 rounded-xl border p-4 transition-all duration-200 hover:-translate-y-0.5 ${
+                                    dark
+                                        ? 'border-white/10 bg-white/5 hover:border-brand-500/50 hover:bg-white/[0.08]'
+                                        : 'border-zinc-200 bg-white shadow-card hover:border-brand-300 hover:shadow-card-hover'
+                                }`}
+                            >
+                                <div className="flex items-center gap-3">
+                                    <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${tool.color} shadow-sm`}>
+                                        <ToolIcon iconRef={tool.icon} size={16} className="text-white" />
+                                    </div>
+                                    <div className="flex flex-col gap-0.5">
+                                        <span className={`text-sm font-semibold leading-tight transition-colors ${dark ? 'text-white/90 group-hover:text-brand-400' : 'text-zinc-900 group-hover:text-brand-600'}`}>
+                                            {tool.name}
+                                        </span>
+                                        {tool.isPremium && (
+                                            <span className="badge-premium text-[10px] px-1.5 py-0">PRO</span>
+                                        )}
+                                    </div>
+                                </div>
+                                <p className={`text-xs leading-relaxed line-clamp-2 ${dark ? 'text-white/40' : 'text-zinc-400'}`}>
+                                    {tool.description}
+                                </p>
+                            </Link>
+                        )
+                    })}
+                </div>
 
-            <style>{`
-                @keyframes carousel-scroll {
-                    from { transform: translateX(0); }
-                    to   { transform: translateX(-50%); }
-                }
-                .scrollbar-none {
-                    scrollbar-width: none;
-                    -ms-overflow-style: none;
-                }
-                .scrollbar-none::-webkit-scrollbar {
-                    display: none;
-                }
-            `}</style>
+                <style>{`
+                    .scrollbar-none {
+                        scrollbar-width: none;
+                        -ms-overflow-style: none;
+                    }
+                    .scrollbar-none::-webkit-scrollbar {
+                        display: none;
+                    }
+                `}</style>
+            </div>
         </div>
     )
 }

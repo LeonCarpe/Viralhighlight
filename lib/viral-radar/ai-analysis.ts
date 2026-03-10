@@ -1,8 +1,6 @@
 import OpenAI from 'openai'
 import type { AIInsight, Post } from './types'
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-
 const ANALYSIS_PROMPT = `You are an expert viral content analyst specializing in social media trends.
 
 Analyze the following viral post and provide a structured breakdown in JSON format:
@@ -34,6 +32,7 @@ export async function analyzeViralPost(
     if (!process.env.OPENAI_API_KEY) return null
     if (!post.caption || post.caption.length < 5) return null
 
+    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
     const erPercent = (engagementRate * 100).toFixed(2)
     const prompt = ANALYSIS_PROMPT
         .replace('{{platform}}', post.platform)
@@ -93,6 +92,7 @@ export async function generateTrendInsight(
     if (!process.env.OPENAI_API_KEY) return null
     if (posts.length < 2) return null
 
+    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
     const postsText = posts.slice(0, 5).map((p, i) =>
         `Post ${i + 1} (${p.platform}): "${p.caption.slice(0, 150)}" | Hashtags: ${p.hashtags.slice(0, 5).join(', ')}`
     ).join('\n')

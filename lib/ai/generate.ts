@@ -1,21 +1,21 @@
-import OpenAI from 'openai'
+import { InferenceClient } from '@huggingface/inference'
 import { getAllTools, getToolProcessor } from '@/lib/tools/registry'
 import { readFile } from 'fs/promises'
 import path from 'path'
 
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-})
+const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
 
 export interface GenerateOptions {
     toolSlug: string
     input: Record<string, string>
     locale: string
+    userPlan?: 'free' | 'pro'
 }
 
 export interface GenerateResult {
     items: string[]
     error?: string
+    modelUsed?: string
 }
 
 // Map tool characteristics to dataset files
@@ -87,8 +87,16 @@ async function loadDatasetContext(slug: string, niche?: string): Promise<string>
     }
 }
 
+// Free tier: Mistral 7B — Pro: Llama 3.1 8B (better reasoning)
+export function getModelForPlan(plan?: string): string {
+    return plan === 'pro'
+        ? 'meta-llama/Llama-3.1-8B-Instruct'
+        : 'mistralai/Mistral-7B-Instruct-v0.3'
+}
+
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
-    const { toolSlug, input, locale } = options
+    const { toolSlug, input, locale, userPlan } = options
+    const model = getModelForPlan(userPlan)
 
     const allTools = await getAllTools()
     const tool = allTools[toolSlug]
@@ -116,8 +124,8 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         const context = await loadDatasetContext(toolSlug, input.niche || input.topic)
         const prompt = processor.buildPrompt(input, locale, context)
 
-        const completion = await openai.chat.completions.create({
-            model: 'gpt-4o-mini',
+        const completion = await hf.chatCompletion({
+            model,
             messages: [
                 {
                     role: 'system',
@@ -135,7 +143,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         const rawOutput = completion.choices[0]?.message?.content || ''
         const items = processor.parseOutput ? processor.parseOutput(rawOutput) : [rawOutput]
 
-        return { items }
+        return { items, modelUsed: model }
     } catch (error) {
         console.error('Generation error:', error)
         return { items: [], error: 'Generation failed. Please try again.' }

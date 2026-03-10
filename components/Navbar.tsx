@@ -3,17 +3,21 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
+import { usePathname } from 'next/navigation'
 import { useState, useEffect, useCallback } from 'react'
 import { Menu, X } from 'lucide-react'
 
 export default function Navbar() {
     const t = useTranslations('nav')
     const locale = useLocale()
+    const pathname = usePathname()
     const [mobileOpen, setMobileOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
 
     const otherLocale = locale === 'en' ? 'es' : 'en'
     const otherLocaleLabel = locale === 'en' ? 'ES' : 'EN'
+    // Preserve current path when switching locale (replace /en/ with /es/ or vice versa)
+    const otherLocalePath = pathname.replace(/^\/(en|es)/, `/${otherLocale}`) || `/${otherLocale}`
 
     const closeMobile = useCallback(() => setMobileOpen(false), [])
 
@@ -101,7 +105,7 @@ export default function Navbar() {
                 {/* Right side */}
                 <div className="hidden items-center gap-2 md:flex">
                     <Link
-                        href={`/${otherLocale}`}
+                        href={otherLocalePath}
                         className="rounded-md px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400 transition-colors hover:text-zinc-700"
                     >
                         {otherLocaleLabel}
@@ -179,7 +183,7 @@ export default function Navbar() {
                             {t('login')}
                         </Link>
                         <Link
-                            href={`/${otherLocale}`}
+                            href={otherLocalePath}
                             className="text-center text-xs font-medium text-zinc-400 transition-colors hover:text-zinc-600"
                             onClick={closeMobile}
                         >

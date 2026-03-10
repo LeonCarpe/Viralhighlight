@@ -742,15 +742,21 @@
         "cta_free": "Start for free",
         "cta_pro": "Upgrade to Pro",
         "features_free": [
-            "5 generations per day",
-            "Standard AI models",
-            "Basic tool access"
+            "50 AI credits per month",
+            "5 core tools: hooks, captions, hashtags",
+            "Video ideas & title generator",
+            "Character counter & bio generator",
+            "English & Spanish support"
         ],
         "features_pro": [
-            "Unlimited generations",
-            "Advanced AI models (GPT-4o)",
-            "Priority support",
-            "Export to PDF/Docs"
+            "1,500 AI credits per month",
+            "20,000 credits on annual plan",
+            "All 20 AI tools unlocked",
+            "Viral Radar — track 25 accounts",
+            "Trend Discovery Engine & real-time alerts",
+            "Saved Inspiration Library",
+            "Competitor & video analyzer",
+            "Priority support"
         ]
     },
     "viral_radar": {
@@ -848,10 +854,27 @@
         "forever": "forever",
         "most_popular": "Most popular",
         "per_month": "per month",
-        "cta_pro_trial": "Start Pro free trial",
+        "cta_pro_trial": "Upgrade to Pro",
         "annual_benefit": "Annual plans available with 2 months free.",
         "view_all_plans": "View all plans →",
-        "view_pricing": "View pricing"
+        "view_pricing": "View pricing",
+        "features_free": [
+            "5 core AI tools unlimited",
+            "Hook, caption, hashtag generators",
+            "Video ideas & title generator",
+            "Character counter & bio generator",
+            "English & Spanish support"
+        ],
+        "features_pro": [
+            "All 20 AI tools · 1,500 credits/month",
+            "Viral Radar — track 25 accounts",
+            "Trend Discovery Engine",
+            "Viral Radar — real-time alerts",
+            "Saved Inspiration Library",
+            "Competitor & video analyzer",
+            "Video success predictor",
+            "Priority support"
+        ]
     },
     "comparison": {
         "badge": "Deep Analytics",

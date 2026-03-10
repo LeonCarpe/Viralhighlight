@@ -70,26 +70,6 @@ const featurePillars = [
     },
 ]
 
-const pricingFeatures = {
-    free: [
-        '5 core AI tools unlimited',
-        'Hook, caption, hashtag generators',
-        'Video ideas & title generator',
-        'Character counter & bio generator',
-        'English & Spanish support',
-    ],
-    pro: [
-        'All 20 AI tools unlimited',
-        'Viral Radar — track 25 accounts',
-        'Trend Discovery Engine',
-        'Viral Radar — real-time alerts',
-        'Saved Inspiration Library',
-        'Competitor & video analyzer',
-        'Video success predictor',
-        'Priority support',
-    ],
-}
-
 export default function HomePage() {
     const t = useTranslations()
     const locale = useLocale()
@@ -652,11 +632,11 @@ export default function HomePage() {
                             <div className="card-p flex flex-col">
                                 <div className="mb-6">
                                     <p className="text-sm font-semibold uppercase tracking-widest text-zinc-400">{t('pricing.free_name')}</p>
-                                    <p className="mt-2 text-4xl font-extrabold tracking-tight text-zinc-950">$0</p>
+                                    <p className="mt-2 text-4xl font-extrabold tracking-tight text-zinc-950">{t('pricing.free_price')}</p>
                                     <p className="mt-1 text-sm text-zinc-400">{t('pricing_home.forever')}</p>
                                 </div>
                                 <ul className="flex flex-col gap-2.5 flex-1">
-                                    {pricingFeatures.free.map(f => (
+                                    {(t.raw('pricing_home.features_free') as string[]).map(f => (
                                         <li key={f} className="flex items-start gap-2.5 text-sm text-zinc-600">
                                             <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
                                             {f}
@@ -676,11 +656,11 @@ export default function HomePage() {
                                         <p className="text-sm font-semibold uppercase tracking-widest text-brand-200">Pro</p>
                                         <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold text-white">{t('pricing_home.most_popular')}</span>
                                     </div>
-                                    <p className="mt-2 text-4xl font-extrabold tracking-tight">$12.99</p>
+                                    <p className="mt-2 text-4xl font-extrabold tracking-tight">{t('pricing.pro_price_monthly')}</p>
                                     <p className="mt-1 text-sm text-brand-200">{t('pricing_home.per_month')}</p>
                                 </div>
                                 <ul className="relative flex flex-col gap-2.5 flex-1">
-                                    {pricingFeatures.pro.map(f => (
+                                    {(t.raw('pricing_home.features_pro') as string[]).map(f => (
                                         <li key={f} className="flex items-start gap-2.5 text-sm text-brand-100">
                                             <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />
                                             {f}

@@ -742,15 +742,21 @@
         "cta_free": "Empezar gratis",
         "cta_pro": "Pasar a Pro",
         "features_free": [
-            "5 generaciones por día",
-            "Modelos de IA estándar",
-            "Acceso básico a herramientas"
+            "50 créditos de IA al mes",
+            "5 herramientas principales: hooks, captions, hashtags",
+            "Generador de ideas de vídeo y títulos",
+            "Contador de caracteres y generador de bio",
+            "Soporte en inglés y español"
         ],
         "features_pro": [
-            "Generaciones ilimitadas",
-            "Modelos de IA premium (GPT-4o)",
-            "Soporte prioritario",
-            "Exportar a PDF/Documentos"
+            "1.500 créditos de IA al mes",
+            "20.000 créditos en el plan anual",
+            "Las 20 herramientas de IA desbloqueadas",
+            "Viral Radar — sigue 25 cuentas",
+            "Motor de tendencias y alertas en tiempo real",
+            "Biblioteca de inspiración guardada",
+            "Análisis de competidores y vídeos",
+            "Soporte prioritario"
         ]
     },
     "viral_radar": {
@@ -848,10 +854,27 @@
         "forever": "para siempre",
         "most_popular": "Más popular",
         "per_month": "por mes",
-        "cta_pro_trial": "Empezar prueba gratuita de Pro",
+        "cta_pro_trial": "Pasarse a Pro",
         "annual_benefit": "Planes anuales disponibles con 2 meses gratis.",
         "view_all_plans": "Ver todos los planes →",
-        "view_pricing": "Ver precios"
+        "view_pricing": "Ver precios",
+        "features_free": [
+            "5 herramientas principales de IA ilimitadas",
+            "Generadores de hooks, captions y hashtags",
+            "Generador de ideas de vídeo y títulos",
+            "Contador de caracteres y generador de bio",
+            "Soporte en inglés y español"
+        ],
+        "features_pro": [
+            "Las 20 herramientas de IA · 1.500 créditos/mes",
+            "Viral Radar — sigue 25 cuentas",
+            "Motor de descubrimiento de tendencias",
+            "Viral Radar — alertas en tiempo real",
+            "Biblioteca de inspiración guardada",
+            "Análisis de competidores y vídeos",
+            "Predictor de éxito de vídeos",
+            "Soporte prioritario"
+        ]
     },
     "comparison": {
         "badge": "Análisis Profundo",

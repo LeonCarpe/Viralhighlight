@@ -12,6 +12,7 @@ import { ToolResultsView } from './ToolResultsView'
 import { ToolIcon } from './ToolIcon'
 import { ArrowRight } from 'lucide-react'
 import { FAQPageJsonLd, WebApplicationJsonLd } from '@/components/JsonLd'
+import CreditsBadge from '@/components/credits/CreditsBadge'
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
@@ -70,8 +71,17 @@ export default function ToolPageLayout({
 
             const data = await res.json()
 
-            if (res.status === 429) {
-                setError(t('limit_anonymous'))
+            if (res.status === 401) {
+                setError(locale === 'es'
+                    ? 'Debes iniciar sesión para usar esta herramienta.'
+                    : 'Please sign in to use this tool.')
+                return
+            }
+
+            if (res.status === 429 || data.error === 'insufficient_credits') {
+                setError(locale === 'es'
+                    ? 'Sin créditos disponibles. Mejora tu plan para continuar generando.'
+                    : 'No credits left. Upgrade your plan to keep generating.')
                 return
             }
 
@@ -136,6 +146,9 @@ export default function ToolPageLayout({
                             <div className="card p-5 shadow-sm border-slate-200">
                                 <FormComponent onSubmit={handleGenerate} loading={loading} />
                             </div>
+
+                            {/* Credits badge */}
+                            <CreditsBadge />
 
                             {/* Related tools sidebar */}
                             <div className="hidden lg:block card shadow-sm border-slate-200">

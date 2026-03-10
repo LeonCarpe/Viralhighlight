@@ -3,16 +3,19 @@
 
 -- ── Usuarios ─────────────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS users (
-    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    email           TEXT UNIQUE NOT NULL,
-    name            TEXT,
-    avatar_url      TEXT,
-    password_hash   TEXT,                          -- NULL para usuarios de Google OAuth
-    plan            TEXT NOT NULL DEFAULT 'free'
-                        CHECK (plan IN ('free', 'pro')),
-    stripe_customer_id TEXT UNIQUE,
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    email               TEXT UNIQUE NOT NULL,
+    name                TEXT,
+    avatar_url          TEXT,
+    password_hash       TEXT,                          -- NULL para usuarios de Google OAuth
+    plan                TEXT NOT NULL DEFAULT 'free'
+                            CHECK (plan IN ('free', 'pro')),
+    stripe_customer_id  TEXT UNIQUE,
+    credits_remaining   INT NOT NULL DEFAULT 50,
+    credits_used        INT NOT NULL DEFAULT 0,
+    credits_reset_at    TIMESTAMPTZ NOT NULL DEFAULT (date_trunc('month', NOW()) + interval '1 month'),
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE INDEX IF NOT EXISTS users_email_idx ON users(email);
@@ -63,14 +66,23 @@ CREATE TABLE IF NOT EXISTS saved_inspirations (
 
 CREATE INDEX IF NOT EXISTS saved_inspirations_user_id_idx ON saved_inspirations(user_id);
 
--- ── Log de uso (rate limiting) ───────────────────────────────────────────────
+-- ── Log de uso ───────────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS usage_log (
-    id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id     UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    action      TEXT NOT NULL,
-    tool        TEXT,
-    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id             UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    action              TEXT NOT NULL,
+    tool                TEXT,
+    credits_cost        INT NOT NULL DEFAULT 0,
+    model_used          TEXT,
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Migration: add credit columns if upgrading existing DB
+ALTER TABLE users ADD COLUMN IF NOT EXISTS credits_remaining INT NOT NULL DEFAULT 50;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS credits_used INT NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS credits_reset_at TIMESTAMPTZ NOT NULL DEFAULT (date_trunc('month', NOW()) + interval '1 month');
+ALTER TABLE usage_log ADD COLUMN IF NOT EXISTS credits_cost INT NOT NULL DEFAULT 0;
+ALTER TABLE usage_log ADD COLUMN IF NOT EXISTS model_used TEXT;
 
 CREATE INDEX IF NOT EXISTS usage_log_user_date_idx ON usage_log(user_id, created_at);
 

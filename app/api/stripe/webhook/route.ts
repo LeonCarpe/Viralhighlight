@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     switch (event.type) {
         case 'checkout.session.completed': {
             const session = event.data.object as Stripe.Checkout.Session
-            const userId = (session.subscription_data as { metadata?: { userId?: string } })?.metadata?.userId
+            const userId = ((session as unknown as { subscription_data?: { metadata?: { userId?: string } } }).subscription_data)?.metadata?.userId
             const subscriptionId = session.subscription as string
 
             if (userId && subscriptionId) {

@@ -2,8 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { viralLibraryDB } from '@/lib/data/viral-library-db'
 import OpenAI from 'openai'
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-
 export async function POST(req: NextRequest) {
     const body = await req.json()
     const { postId, userNiche } = body as { postId: string; userNiche: string }
@@ -22,6 +20,7 @@ export async function POST(req: NextRequest) {
     }
 
     try {
+        const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
         const prompt = `You are a viral content strategist. Based on this viral post, generate content ideas adapted for a creator in the "${userNiche}" niche.
 
 VIRAL POST DETAILS:

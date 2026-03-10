@@ -49,17 +49,24 @@ export const authOptions: NextAuthOptions = {
         async signIn({ user, account }) {
             if (account?.provider === 'google') {
                 const existing = await sql`
-                    SELECT id FROM users WHERE email = ${user.email} LIMIT 1
+                    SELECT id, plan, stripe_customer_id, credits_remaining
+                    FROM users WHERE email = ${user.email} LIMIT 1
                 `
                 if (existing.length === 0) {
+                    // New user — create with defaults
                     const created = await sql`
                         INSERT INTO users (email, name, avatar_url, plan)
                         VALUES (${user.email}, ${user.name}, ${user.image}, 'free')
-                        RETURNING id
+                        RETURNING id, plan, stripe_customer_id
                     `
                     user.id = created[0].id as string
+                    ;(user as any).plan = created[0].plan ?? 'free'
+                    ;(user as any).stripeCustomerId = created[0].stripe_customer_id ?? null
                 } else {
+                    // Existing user — load current plan and stripe from DB
                     user.id = existing[0].id as string
+                    ;(user as any).plan = existing[0].plan ?? 'free'
+                    ;(user as any).stripeCustomerId = existing[0].stripe_customer_id ?? null
                     await sql`
                         UPDATE users
                         SET name = ${user.name}, avatar_url = ${user.image}, updated_at = now()
@@ -70,11 +77,21 @@ export const authOptions: NextAuthOptions = {
             return true
         },
 
-        async jwt({ token, user }) {
+        async jwt({ token, user, trigger }) {
             if (user) {
                 token.id = user.id
-                token.plan = (user as { plan?: 'free' | 'pro' }).plan ?? 'free'
-                token.stripeCustomerId = (user as { stripeCustomerId?: string | null }).stripeCustomerId ?? null
+                token.plan = (user as any).plan ?? 'free'
+                token.stripeCustomerId = (user as any).stripeCustomerId ?? null
+            }
+            // Refresh plan from DB on explicit session update (e.g. after Stripe webhook)
+            if (trigger === 'update' && token.id) {
+                const rows = await sql`
+                    SELECT plan, stripe_customer_id FROM users WHERE id = ${token.id as string} LIMIT 1
+                `
+                if (rows[0]) {
+                    token.plan = rows[0].plan
+                    token.stripeCustomerId = rows[0].stripe_customer_id
+                }
             }
             return token
         },
@@ -90,8 +107,8 @@ export const authOptions: NextAuthOptions = {
     },
 
     pages: {
-        signIn: '/en/login',
-        error: '/en/login',
+        signIn: '/login',
+        error: '/login',
     },
 
     secret: process.env.NEXTAUTH_SECRET,

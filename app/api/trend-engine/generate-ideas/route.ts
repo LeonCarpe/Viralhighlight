@@ -2,8 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import OpenAI from 'openai'
 import { getTrendReport } from '@/lib/trend-engine/demo-data'
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-
 export async function POST(req: NextRequest) {
     const body = await req.json()
     const { trendId, trendType, userNiche } = body as {
@@ -59,6 +57,7 @@ export async function POST(req: NextRequest) {
     }
 
     try {
+        const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
         const prompt = `You are a viral content strategist. Based on this detected social media trend, generate content ideas for a creator in the "${userNiche}" niche.
 
 TREND: "${trendName}"
