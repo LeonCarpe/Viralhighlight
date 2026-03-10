@@ -1,0 +1,16 @@
+name: Viral Scan Cron
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger viral scan
+        run: |
+          curl -s -f -X GET "${{ secrets.APP_URL }}/api/cron/viral-scan" \
+            -H "x-cron-secret: ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json"
