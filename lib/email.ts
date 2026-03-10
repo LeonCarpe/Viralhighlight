@@ -1,10 +1,10 @@
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
-
 const FROM = 'ViralHighlight <info@viralhighlight.com>'
 
 export async function sendWelcomeEmail({ to, name }: { to: string; name: string }) {
+    if (!process.env.RESEND_API_KEY) return
+    const resend = new Resend(process.env.RESEND_API_KEY)
     return resend.emails.send({
         from: FROM,
         to,
