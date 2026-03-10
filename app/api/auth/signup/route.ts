@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import bcrypt from 'bcryptjs'
 import { sql } from '@/lib/db'
 import { z } from 'zod'
+import { sendWelcomeEmail } from '@/lib/email'
 
 const schema = z.object({
     email: z.string().email(),
@@ -31,6 +32,10 @@ export async function POST(request: NextRequest) {
         INSERT INTO users (email, name, password_hash, plan)
         VALUES (${email}, ${name}, ${passwordHash}, 'free')
     `
+
+    sendWelcomeEmail({ to: email, name }).catch(err =>
+        console.error('[signup] Failed to send welcome email:', err)
+    )
 
     return NextResponse.json({ success: true }, { status: 201 })
 }
