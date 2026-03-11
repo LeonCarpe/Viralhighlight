@@ -4,7 +4,10 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { OrganizationJsonLd } from '@/components/JsonLd'
 import { AnalyticsProvider } from '@/components/analytics-provider'
+import SessionProvider from '@/components/SessionProvider'
 import { Toaster } from 'react-hot-toast'
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore — @vercel/analytics v2 types not resolved via subpath exports
 import { Analytics } from '@vercel/analytics/next'
 import '../globals.css'
 
@@ -43,6 +46,7 @@ export default async function LocaleLayout({
         <html lang={locale} className={inter.variable}>
             <body className={inter.className}>
                 <OrganizationJsonLd />
+                <SessionProvider>
                 <NextIntlClientProvider messages={messages}>
                     <AnalyticsProvider>
                         {children}
@@ -59,6 +63,7 @@ export default async function LocaleLayout({
                         />
                     </AnalyticsProvider>
                 </NextIntlClientProvider>
+                </SessionProvider>
                 <Analytics />
             </body>
         </html>
