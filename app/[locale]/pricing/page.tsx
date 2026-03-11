@@ -25,7 +25,7 @@ export default function PricingPage() {
             name: t('pro_name'),
             price: billingCycle === 'monthly' ? t('pro_price_monthly') : t('pro_price_yearly'),
             description: t('pro_desc'),
-            features: t.raw('features_pro'),
+            features: billingCycle === 'monthly' ? t.raw('features_pro_monthly') : t.raw('features_pro_yearly'),
             cta: t('cta_pro'),
             href: '/signup',
             highlight: true,

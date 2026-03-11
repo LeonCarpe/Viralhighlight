@@ -3,9 +3,11 @@
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ViralRadarAlertCard, { type ViralNotifItem } from '@/components/dashboard/ViralRadarAlertCard'
-import { Plus, Search, Shield, Target, TrendingUp, Users, Bell, Flame, Zap, X, Trash2 } from 'lucide-react'
+import { Plus, Search, Shield, Target, TrendingUp, Users, Bell, Flame, Zap, X, Trash2, Lock } from 'lucide-react'
 import { useState, useEffect } from 'react'
-import { useTranslations } from 'next-intl'
+import { useTranslations, useLocale } from 'next-intl'
+import { useSession } from 'next-auth/react'
+import Link from 'next/link'
 import type { TrackedAccount } from '@/lib/viral-radar/types'
 
 type Platform = 'tiktok' | 'instagram' | 'youtube' | 'twitter'
@@ -19,6 +21,9 @@ const PLATFORMS: { value: Platform; label: string }[] = [
 
 export default function ViralRadarPage() {
     const t = useTranslations('viral_radar')
+    const locale = useLocale()
+    const { data: session } = useSession()
+    const isPro = (session?.user as { plan?: string } | null)?.plan === 'pro'
     const [accounts, setAccounts] = useState<TrackedAccount[]>([])
     const [notifications, setNotifications] = useState<ViralNotifItem[]>([])
     const [loading, setLoading] = useState(true)
@@ -96,6 +101,37 @@ export default function ViralRadarPage() {
 
     function markAllRead() {
         setNotifications(prev => prev.map(n => ({ ...n, isRead: true })))
+    }
+
+    if (session && !isPro) {
+        return (
+            <div className="flex min-h-screen flex-col bg-slate-50">
+                <Navbar />
+                <div className="flex flex-col items-center justify-center flex-grow px-4 text-center">
+                    <div className="bg-white rounded-3xl shadow-xl border border-slate-100 p-10 max-w-md w-full">
+                        <div className="w-16 h-16 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                            <Lock className="w-8 h-8 text-brand-600" />
+                        </div>
+                        <h1 className="text-2xl font-extrabold text-slate-900 mb-2">
+                            {locale === 'es' ? 'Viral Radar — Solo Pro' : 'Viral Radar — Pro Only'}
+                        </h1>
+                        <p className="text-slate-500 text-sm mb-6 leading-relaxed">
+                            {locale === 'es'
+                                ? 'Monitorea cuentas de la competencia y detecta contenido viral en tiempo real. Disponible solo para usuarios Pro.'
+                                : 'Monitor competitor accounts and detect viral content in real time. Available only for Pro subscribers.'}
+                        </p>
+                        <Link
+                            href={`/${locale}/pricing`}
+                            className="inline-flex items-center gap-2 px-6 py-3 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition-colors shadow-md w-full justify-center"
+                        >
+                            <Zap className="w-4 h-4" />
+                            {locale === 'es' ? 'Ver planes Pro' : 'See Pro plans'}
+                        </Link>
+                    </div>
+                </div>
+                <Footer />
+            </div>
+        )
     }
 
     return (

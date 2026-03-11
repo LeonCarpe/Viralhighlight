@@ -8,17 +8,20 @@ const intlMiddleware = createIntlMiddleware({
     localePrefix: 'always',
 })
 
-const PROTECTED_PATHS = ['/dashboard']
+// These prefixes require login. Premium enforcement (viral-library) is done in-page.
+const LOGIN_REQUIRED_PREFIXES = ['/dashboard', '/viral-library']
 
-function isProtectedPath(pathname: string): boolean {
-    const withoutLocale = pathname.replace(/^\/(en|es)/, '')
-    return PROTECTED_PATHS.some((p) => withoutLocale.startsWith(p))
+function requiresLogin(pathname: string): boolean {
+    const p = pathname.replace(/^\/(en|es)/, '')
+    // /tools/[slug] requires login; /tools listing page is public
+    if (p.startsWith('/tools/')) return true
+    return LOGIN_REQUIRED_PREFIXES.some((prefix) => p.startsWith(prefix))
 }
 
 export async function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl
 
-    if (!isProtectedPath(pathname)) {
+    if (!requiresLogin(pathname)) {
         return intlMiddleware(request)
     }
 

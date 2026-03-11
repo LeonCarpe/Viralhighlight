@@ -482,7 +482,7 @@
         "name_placeholder": "ej. Sara, FitConMaria...",
         "style_label": "Estilo",
         "error_generic": "Algo salió mal. Por favor, inténtalo de nuevo.",
-        "limit_anonymous": "Has alcanzado tu límite diario. Crea una cuenta gratis para conseguir más.",
+        "limit_anonymous": "Inicia sesión para usar esta herramienta y acceder a tus 50 créditos mensuales gratuitos.",
         "limit_free": "Has usado todas tus generaciones del día. Actualiza a Pro para conseguir más.",
         "form": {
             "topic_label": "Tema o idea del vídeo",
@@ -539,7 +539,7 @@
                 },
                 {
                     "q": "¿Esta herramienta es gratuita?",
-                    "a": "Sí, puedes usarla gratis hasta 5 veces al día sin necesidad de cuenta."
+                    "a": "Sí, es gratis con una cuenta gratuita. Obtienes 50 créditos al mes sin tarjeta de crédito."
                 },
                 {
                     "q": "¿Funciona para Instagram Reels?",
@@ -750,7 +750,24 @@
         ],
         "features_pro": [
             "1.500 créditos de IA al mes",
-            "20.000 créditos en el plan anual",
+            "Las 20 herramientas de IA desbloqueadas",
+            "Viral Radar — sigue 25 cuentas",
+            "Motor de tendencias y alertas en tiempo real",
+            "Biblioteca de inspiración guardada",
+            "Análisis de competidores y vídeos",
+            "Soporte prioritario"
+        ],
+        "features_pro_monthly": [
+            "1.500 créditos de IA al mes",
+            "Las 20 herramientas de IA desbloqueadas",
+            "Viral Radar — sigue 25 cuentas",
+            "Motor de tendencias y alertas en tiempo real",
+            "Biblioteca de inspiración guardada",
+            "Análisis de competidores y vídeos",
+            "Soporte prioritario"
+        ],
+        "features_pro_yearly": [
+            "20.000 créditos de IA al año",
             "Las 20 herramientas de IA desbloqueadas",
             "Viral Radar — sigue 25 cuentas",
             "Motor de tendencias y alertas en tiempo real",

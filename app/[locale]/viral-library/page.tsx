@@ -4,7 +4,9 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ViralLibraryClient from '@/components/viral-library/ViralLibraryClient'
-import { ArrowRight, Library, Magnet, Video, Hash, FileText, Calendar } from 'lucide-react'
+import { ArrowRight, Library, Magnet, Video, Hash, FileText, Calendar, Lock, Zap } from 'lucide-react'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth'
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('nav')
@@ -18,6 +20,39 @@ export default async function ViralLibraryPage() {
     const t = await getTranslations()
     const th = await getTranslations('library_hub')
     const locale = await getLocale()
+    const session = await getServerSession(authOptions)
+    const isPro = (session?.user as { plan?: string } | null)?.plan === 'pro'
+
+    if (!isPro) {
+        return (
+            <div className="min-h-screen bg-slate-50">
+                <Navbar />
+                <div className="flex flex-col items-center justify-center min-h-[80vh] px-4 text-center">
+                    <div className="bg-white rounded-3xl shadow-xl border border-slate-100 p-10 max-w-md w-full">
+                        <div className="w-16 h-16 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                            <Lock className="w-8 h-8 text-brand-600" />
+                        </div>
+                        <h1 className="text-2xl font-extrabold text-slate-900 mb-2">
+                            {locale === 'es' ? 'Biblioteca Viral — Solo Pro' : 'Viral Library — Pro Only'}
+                        </h1>
+                        <p className="text-slate-500 text-sm mb-6 leading-relaxed">
+                            {locale === 'es'
+                                ? 'Accede a la base de datos de los mejores contenidos virales. Disponible solo para usuarios Pro.'
+                                : 'Access the database of the best viral content. Available only for Pro subscribers.'}
+                        </p>
+                        <Link
+                            href={`/${locale}/pricing`}
+                            className="inline-flex items-center gap-2 px-6 py-3 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition-colors shadow-md w-full justify-center"
+                        >
+                            <Zap className="w-4 h-4" />
+                            {locale === 'es' ? 'Ver planes Pro' : 'See Pro plans'}
+                        </Link>
+                    </div>
+                </div>
+                <Footer />
+            </div>
+        )
+    }
 
     const staticCategories = [
         { id: 'hooks', icon: <Magnet className="h-5 w-5" />, color: 'from-blue-500 to-indigo-600', href: `/${locale}/viral-library/hooks` },

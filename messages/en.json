@@ -482,7 +482,7 @@
         "name_placeholder": "e.g. Sarah, FitWithMaria...",
         "style_label": "Style",
         "error_generic": "Something went wrong. Please try again.",
-        "limit_anonymous": "You've reached your daily free limit. Create a free account for more.",
+        "limit_anonymous": "Sign in to use this tool and access your 50 free monthly credits.",
         "limit_free": "You've used all your daily generations. Upgrade to Pro for more.",
         "form": {
             "topic_label": "Video topic or idea",
@@ -539,7 +539,7 @@
                 },
                 {
                     "q": "Is this tool free?",
-                    "a": "Yes, you can use it free up to 5 times a day without needing an account."
+                    "a": "Yes, it's free with a free account. You get 50 credits per month with no credit card required."
                 },
                 {
                     "q": "Does it work for Instagram Reels?",
@@ -750,7 +750,24 @@
         ],
         "features_pro": [
             "1,500 AI credits per month",
-            "20,000 credits on annual plan",
+            "All 20 AI tools unlocked",
+            "Viral Radar — track 25 accounts",
+            "Trend Discovery Engine & real-time alerts",
+            "Saved Inspiration Library",
+            "Competitor & video analyzer",
+            "Priority support"
+        ],
+        "features_pro_monthly": [
+            "1,500 AI credits per month",
+            "All 20 AI tools unlocked",
+            "Viral Radar — track 25 accounts",
+            "Trend Discovery Engine & real-time alerts",
+            "Saved Inspiration Library",
+            "Competitor & video analyzer",
+            "Priority support"
+        ],
+        "features_pro_yearly": [
+            "20,000 AI credits per year",
             "All 20 AI tools unlocked",
             "Viral Radar — track 25 accounts",
             "Trend Discovery Engine & real-time alerts",
