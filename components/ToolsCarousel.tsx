@@ -2,6 +2,9 @@
 
 import Link from 'next/link'
 import { useRef, useCallback, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
+import { useSession } from 'next-auth/react'
+import { useLocale } from 'next-intl'
 import { ToolIcon } from '@/components/tools/ToolIcon'
 
 export interface CarouselTool {
@@ -28,6 +31,9 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
     const dragStartX = useRef(0)
     const scrollStartLeft = useRef(0)
     const didDrag = useRef(false)
+    const router = useRouter()
+    const { status } = useSession()
+    const locale = useLocale()
 
     // Triple content: gives a full set-width of room to drag right before hitting scrollLeft=0
     const tripled = [...tools, ...tools, ...tools]
@@ -130,7 +136,13 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
                                 tabIndex={isMiddle ? 0 : -1}
                                 aria-hidden={!isMiddle}
                                 draggable={false}
-                                onClick={e => { if (didDrag.current) e.preventDefault() }}
+                                onClick={e => {
+                                    if (didDrag.current) { e.preventDefault(); return }
+                                    if (status !== 'authenticated') {
+                                        e.preventDefault()
+                                        router.push(`/${locale}/login?callbackUrl=${encodeURIComponent(tool.href)}`)
+                                    }
+                                }}
                                 className={`group flex w-52 shrink-0 flex-col gap-3 rounded-xl border p-4 transition-all duration-200 hover:-translate-y-0.5 ${
                                     dark
                                         ? 'border-white/10 bg-white/5 hover:border-brand-500/50 hover:bg-white/[0.08]'

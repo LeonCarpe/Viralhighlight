@@ -10,18 +10,6 @@ import Footer from '@/components/Footer'
 import { viralLibraryDB, type ScrapedVideo } from '@/lib/data/viral-library-db'
 import PostDetailModal from '@/components/viral-library/PostDetailModal'
 
-const SAVED_KEY = 'vhl_saved_posts'
-
-function loadSaved(): Set<string> {
-    if (typeof window === 'undefined') return new Set()
-    try {
-        const raw = localStorage.getItem(SAVED_KEY)
-        return new Set(raw ? JSON.parse(raw) : [])
-    } catch {
-        return new Set()
-    }
-}
-
 function formatNum(n: number): string {
     if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
     if (n >= 1_000) return `${(n / 1_000).toFixed(0)}K`
@@ -39,28 +27,52 @@ export default function SavedInspirationPage() {
     const tCommon = useTranslations()
     const [savedIds, setSavedIds] = useState<Set<string>>(new Set())
     const [selectedPost, setSelectedPost] = useState<ScrapedVideo | null>(null)
+    const [loading, setLoading] = useState(true)
 
-    useEffect(() => { setSavedIds(loadSaved()) }, [])
+    // Load saved IDs from API on mount
+    useEffect(() => {
+        fetch('/api/viral-library/saved')
+            .then(r => r.json())
+            .then(data => {
+                const ids = (data.items ?? []).map((item: { item_id: string }) => item.item_id)
+                setSavedIds(new Set(ids))
+            })
+            .catch(() => setSavedIds(new Set()))
+            .finally(() => setLoading(false))
+    }, [])
 
     const savedPosts = viralLibraryDB.filter(v => savedIds.has(v.id))
 
-    function unsave(id: string) {
-        setSavedIds(prev => {
-            const next = new Set(prev)
-            next.delete(id)
-            localStorage.setItem(SAVED_KEY, JSON.stringify(Array.from(next)))
-            return next
+    async function unsave(id: string) {
+        setSavedIds(prev => { const next = new Set(prev); next.delete(id); return next })
+        await fetch('/api/viral-library/saved', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ itemId: id }),
         })
     }
 
-    function toggleSave(post: ScrapedVideo) {
+    async function toggleSave(post: ScrapedVideo) {
+        const isSaved = savedIds.has(post.id)
         setSavedIds(prev => {
             const next = new Set(prev)
-            if (next.has(post.id)) next.delete(post.id)
+            if (isSaved) next.delete(post.id)
             else next.add(post.id)
-            localStorage.setItem(SAVED_KEY, JSON.stringify(Array.from(next)))
             return next
         })
+        if (isSaved) {
+            await fetch('/api/viral-library/saved', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ itemId: post.id }),
+            })
+        } else {
+            await fetch('/api/viral-library/saved', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: 'viral_post', itemId: post.id, data: post }),
+            })
+        }
     }
 
     return (
@@ -87,7 +99,13 @@ export default function SavedInspirationPage() {
             </div>
 
             <main className="mx-auto max-w-5xl px-4 sm:px-6 py-10">
-                {savedPosts.length === 0 ? (
+                {loading ? (
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {[1, 2, 3, 4, 5, 6].map(i => (
+                            <div key={i} className="h-40 rounded-2xl bg-white border border-slate-100 animate-pulse" />
+                        ))}
+                    </div>
+                ) : savedPosts.length === 0 ? (
                     <div className="text-center py-24 bg-white rounded-3xl border border-dashed border-slate-200 shadow-sm">
                         <div className="w-16 h-16 bg-slate-100 rounded-3xl flex items-center justify-center mx-auto mb-4">
                             <Bookmark className="w-8 h-8 text-slate-300" />

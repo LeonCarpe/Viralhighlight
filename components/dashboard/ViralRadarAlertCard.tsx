@@ -1,8 +1,17 @@
 import { useTranslations } from 'next-intl'
-import { ViralRadarNotification } from '@/lib/alerts/viral-radar-db'
-import { Bell, PlayCircle, ExternalLink, Activity } from 'lucide-react'
+import { PlayCircle, ExternalLink, Activity } from 'lucide-react'
 
-export default function ViralRadarAlertCard({ notification }: { notification: ViralRadarNotification }) {
+export interface ViralNotifItem {
+    id: string
+    title: string
+    message: string
+    videoUrl: string
+    timestamp: string
+    isRead: boolean
+    score?: number
+}
+
+export default function ViralRadarAlertCard({ notification }: { notification: ViralNotifItem }) {
     const t = useTranslations('viral_radar')
 
     return (
@@ -20,27 +29,36 @@ export default function ViralRadarAlertCard({ notification }: { notification: Vi
                         <h4 className={`text-sm font-bold ${!notification.isRead ? 'text-slate-900' : 'text-slate-700'}`}>
                             {notification.title}
                         </h4>
-                        <span className="text-xs font-medium text-slate-400">
-                            {new Date(notification.timestamp).toLocaleDateString()}
-                        </span>
+                        <div className="flex items-center gap-2">
+                            {notification.score != null && (
+                                <span className="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">
+                                    {notification.score}/100
+                                </span>
+                            )}
+                            <span className="text-xs font-medium text-slate-400">
+                                {new Date(notification.timestamp).toLocaleDateString()}
+                            </span>
+                        </div>
                     </div>
 
                     <p className={`text-sm ${!notification.isRead ? 'text-slate-700' : 'text-slate-500'} mb-4 leading-relaxed`}>
                         {notification.message}
                     </p>
 
-                    <div className="flex items-center gap-3">
-                        <a
-                            href={notification.videoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-700 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-lg transition-colors"
-                        >
-                            <PlayCircle className="w-3.5 h-3.5" />
-                            {t('analyze_video')}
-                            <ExternalLink className="w-3 h-3 ml-0.5 opacity-70" />
-                        </a>
-                    </div>
+                    {notification.videoUrl && notification.videoUrl !== '#' && (
+                        <div className="flex items-center gap-3">
+                            <a
+                                href={notification.videoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-700 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-lg transition-colors"
+                            >
+                                <PlayCircle className="w-3.5 h-3.5" />
+                                {t('analyze_video')}
+                                <ExternalLink className="w-3 h-3 ml-0.5 opacity-70" />
+                            </a>
+                        </div>
+                    )}
                 </div>
 
                 {!notification.isRead && (
