@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
+import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { RefreshCw } from 'lucide-react'
 import { getToolUrl } from '@/lib/utils'
@@ -25,7 +26,7 @@ const RELATED_MAPPING: Record<string, string[]> = {
 }
 
 interface ToolPageLayoutProps {
-    tool: ToolConfig
+    tool: ToolConfig | undefined
     FormComponent: React.ComponentType<{
         onSubmit: (input: Record<string, string>) => void
         loading: boolean
@@ -47,13 +48,26 @@ export default function ToolPageLayout({
     const tTools = useTranslations('tools')
     const locale = useLocale()
 
+    const pathname = usePathname()
+
     const [results, setResults] = useState<string[]>([])
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
 
-    const toolNameKey = tool.nameKey.split('.')[1]
-    const toolDescKey = tool.descriptionKey.split('.')[1]
+    const slug = pathname.split('/').pop() ?? ''
+    const resolvedTool: ToolConfig = tool ?? {
+        slug,
+        nameKey: `tools.${slug.replace(/-/g, '_')}.name`,
+        descriptionKey: `tools.${slug.replace(/-/g, '_')}.description`,
+        category: 'general',
+        isPremium: false,
+        icon: 'Wand2',
+        color: 'from-violet-500 to-purple-500',
+    }
+
+    const toolNameKey = resolvedTool.nameKey.split('.')[1]
+    const toolDescKey = resolvedTool.descriptionKey.split('.')[1]
     const toolName = tTools(`${toolNameKey}.name` as any)
     const toolDescription = tTools(`${toolDescKey}.description` as any)
 
@@ -66,7 +80,7 @@ export default function ToolPageLayout({
             const res = await fetch('/api/tools/generate', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ toolSlug: tool.slug, input, locale }),
+                body: JSON.stringify({ toolSlug: resolvedTool.slug, input, locale }),
             })
 
             const data = await res.json()
@@ -104,10 +118,10 @@ export default function ToolPageLayout({
         setTimeout(() => setCopiedIndex(null), 2000)
     }
 
-    const relatedSlugs = RELATED_MAPPING[tool.slug] || []
+    const relatedSlugs = RELATED_MAPPING[resolvedTool.slug] || []
     const relatedTools = relatedSlugs.length > 0
         ? toolList.filter(t => relatedSlugs.includes(t.slug))
-        : toolList.filter(t => t.slug !== tool.slug).slice(0, 3)
+        : toolList.filter(t => t.slug !== resolvedTool.slug).slice(0, 3)
 
     return (
         <div className="min-h-screen bg-slate-50">
@@ -115,15 +129,15 @@ export default function ToolPageLayout({
             <WebApplicationJsonLd
                 name={toolName}
                 description={toolDescription}
-                url={`${BASE_URL}/${locale}/tools/${tool.slug}`}
+                url={`${BASE_URL}/${locale}/tools/${resolvedTool.slug}`}
             />
             <Navbar />
 
             {/* ── Header ── */}
             <section className="border-b border-slate-200 bg-white px-4 py-8 sm:px-6">
                 <div className="mx-auto max-w-7xl flex items-center gap-4">
-                    <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${tool.color} shadow-sm border border-slate-100`}>
-                        <ToolIcon iconRef={tool.icon} className="text-white" size={24} />
+                    <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${resolvedTool.color} shadow-sm border border-slate-100`}>
+                        <ToolIcon iconRef={resolvedTool.icon} className="text-white" size={24} />
                     </div>
                     <div>
                         <h1 className="text-2xl font-bold tracking-tight text-slate-900">
@@ -218,8 +232,8 @@ export default function ToolPageLayout({
                         {/* Empty state */}
                         {!loading && results.length === 0 && !error && (
                             <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-white p-12 text-center shadow-sm">
-                                <div className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${tool.color} opacity-50 grayscale text-2xl`}>
-                                    <ToolIcon iconRef={tool.icon} size={24} />
+                                <div className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${resolvedTool.color} opacity-50 grayscale text-2xl`}>
+                                    <ToolIcon iconRef={resolvedTool.icon} size={24} />
                                 </div>
                                 <h3 className="text-lg font-bold text-slate-900">
                                     {tUi('ready_title')}
@@ -250,7 +264,7 @@ export default function ToolPageLayout({
                                 </div>
 
                                 <ToolResultsView
-                                    slug={tool.slug}
+                                    slug={resolvedTool.slug}
                                     results={results}
                                     locale={locale}
                                     copiedIndex={copiedIndex}
