@@ -3,21 +3,16 @@ import { Metadata } from 'next'
 import { useLocale, useTranslations } from 'next-intl'
 import ToolPageLayout from '@/components/tools/ToolPageLayout'
 import HookForm from '@/components/tools/forms/HookForm'
-import { getAllTools } from '@/lib/tools/registry'
+import toolConfig from './config.json'
 import Link from 'next/link'
 import { ArrowRight, Sparkles, Zap, Magnet, Hash } from 'lucide-react'
 
-export async function generateMetadata({ params: { locale, slug } }: { params: { locale: string, slug: string } }): Promise<Metadata> {
-    return getToolMetadata(slug, locale)
+export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+    return getToolMetadata(toolConfig.slug, locale)
 }
 
-export default async function SeoToolPage({ params: { slug, locale } }: { params: { slug: string, locale: string } }) {
-    const allTools = await getAllTools()
-    const tool = allTools[slug]
-
-    if (!tool) {
-        return <div>Tool not found</div>
-    }
+export default async function SeoToolPage({ params: { locale } }: { params: { locale: string } }) {
+    const tool = toolConfig as import('@/lib/tools/registry').ToolConfig
 
     // Standard SEO Page Content
     const examples = [
