@@ -6,11 +6,18 @@ import { z } from 'zod'
 
 const VALID_PLATFORMS = ['tiktok', 'instagram', 'youtube', 'twitter'] as const
 
+const PROFILE_URL: Record<string, (h: string) => string> = {
+    tiktok: h => `https://www.tiktok.com/@${h}`,
+    instagram: h => `https://www.instagram.com/${h}`,
+    youtube: h => `https://www.youtube.com/@${h}`,
+    twitter: h => `https://twitter.com/${h}`,
+}
+
 const addAccountSchema = z.object({
     platform: z.enum(VALID_PLATFORMS),
     handle: z.string().min(1).max(100).regex(/^@?[\w.]+$/),
-    displayName: z.string().min(1).max(150),
-    profileUrl: z.string().url().max(300),
+    displayName: z.string().min(1).max(150).optional(),
+    profileUrl: z.string().url().max(300).optional(),
     followerCount: z.number().int().min(0).optional(),
     avatarUrl: z.string().url().max(300).optional(),
 })
@@ -43,8 +50,11 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: parsed.error.flatten() }, { status: 422 })
     }
 
-    const { platform, handle, displayName, profileUrl, followerCount, avatarUrl } = parsed.data
-    const cleanHandle = handle.startsWith('@') ? handle : `@${handle}`
+    const { platform, followerCount, avatarUrl } = parsed.data
+    const cleanHandle = parsed.data.handle.startsWith('@') ? parsed.data.handle : `@${parsed.data.handle}`
+    const bareHandle = cleanHandle.replace('@', '')
+    const displayName = parsed.data.displayName ?? bareHandle
+    const profileUrl = parsed.data.profileUrl ?? PROFILE_URL[platform](bareHandle)
 
     const rows = await sql`
         INSERT INTO tracked_accounts (user_id, platform, handle, display_name, profile_url, follower_count, avatar_url)

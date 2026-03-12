@@ -53,12 +53,12 @@ export function SignupForm() {
             return
         }
 
-        window.location.href = `/${locale}/dashboard/viral-radar`
+        window.location.href = `/${locale}/dashboard`
     }
 
     async function handleGoogle() {
         setIsGoogleLoading(true)
-        await signIn('google', { callbackUrl: `/${locale}/dashboard/viral-radar` })
+        await signIn('google', { callbackUrl: `/${locale}/dashboard` })
     }
 
     if (success) {

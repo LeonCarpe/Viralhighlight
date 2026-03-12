@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { PlayCircle, ExternalLink, Activity } from 'lucide-react'
+import { PlayCircle, ExternalLink, Activity, Trash2 } from 'lucide-react'
 
 export interface ViralNotifItem {
     id: string
@@ -11,7 +11,7 @@ export interface ViralNotifItem {
     score?: number
 }
 
-export default function ViralRadarAlertCard({ notification }: { notification: ViralNotifItem }) {
+export default function ViralRadarAlertCard({ notification, onDelete }: { notification: ViralNotifItem; onDelete?: (id: string) => void }) {
     const t = useTranslations('viral_radar')
 
     return (
@@ -61,9 +61,20 @@ export default function ViralRadarAlertCard({ notification }: { notification: Vi
                     )}
                 </div>
 
-                {!notification.isRead && (
-                    <span className="w-2.5 h-2.5 rounded-full bg-blue-500 flex-shrink-0 mt-2 shadow-[0_0_0_4px_rgba(59,130,246,0.1)]"></span>
-                )}
+                <div className="flex flex-col items-center gap-2 flex-shrink-0">
+                    {!notification.isRead && (
+                        <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_0_4px_rgba(59,130,246,0.1)]"></span>
+                    )}
+                    {onDelete && (
+                        <button
+                            onClick={() => onDelete(notification.id)}
+                            className="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-md transition-all"
+                            title={t('delete_alert')}
+                        >
+                            <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                    )}
+                </div>
             </div>
         </div>
     )

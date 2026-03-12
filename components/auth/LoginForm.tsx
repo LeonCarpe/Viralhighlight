@@ -12,7 +12,7 @@ export function LoginForm() {
     const params = useParams()
     const searchParams = useSearchParams()
     const locale = (params?.locale as string) ?? 'en'
-    const callbackUrl = searchParams?.get('callbackUrl') ?? `/${locale}/dashboard/viral-radar`
+    const callbackUrl = searchParams?.get('callbackUrl') ?? `/${locale}/dashboard`
 
     const [isLoading, setIsLoading] = useState(false)
     const [isGoogleLoading, setIsGoogleLoading] = useState(false)

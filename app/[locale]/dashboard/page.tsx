@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { getTrendReport } from '@/lib/trend-engine/demo-data'
 import { viralLibraryDB } from '@/lib/data/viral-library-db'
+import { getTranslations } from 'next-intl/server'
 import {
     TrendingUp, Zap, BookmarkCheck, Flame, ArrowRight,
     Library, Radar, BarChart3, Lightbulb, ChevronRight,
@@ -21,63 +22,6 @@ function formatNum(n: number): string {
     return String(n)
 }
 
-const QUICK_LINKS = [
-    {
-        href: '/dashboard/viral-radar',
-        icon: Radar,
-        label: 'Viral Radar',
-        description: 'Track accounts & get alerts',
-        color: 'from-rose-500 to-orange-500',
-        bg: 'bg-rose-50',
-        iconColor: 'text-rose-600',
-    },
-    {
-        href: '/dashboard/trend-discovery',
-        icon: TrendingUp,
-        label: 'Trend Discovery',
-        description: 'Spot emerging patterns early',
-        color: 'from-emerald-500 to-teal-500',
-        bg: 'bg-emerald-50',
-        iconColor: 'text-emerald-600',
-    },
-    {
-        href: '/viral-library',
-        icon: Library,
-        label: 'Viral Library',
-        description: 'Browse high-performing content',
-        color: 'from-violet-500 to-brand-600',
-        bg: 'bg-violet-50',
-        iconColor: 'text-violet-600',
-    },
-    {
-        href: '/dashboard/saved-inspiration',
-        icon: BookmarkCheck,
-        label: 'Saved Ideas',
-        description: 'Your bookmarked inspiration',
-        color: 'from-amber-500 to-yellow-500',
-        bg: 'bg-amber-50',
-        iconColor: 'text-amber-600',
-    },
-    {
-        href: '/tools',
-        icon: Zap,
-        label: 'AI Tools',
-        description: '20 tools to create viral content',
-        color: 'from-brand-500 to-indigo-600',
-        bg: 'bg-brand-50',
-        iconColor: 'text-brand-600',
-    },
-    {
-        href: '/dashboard/comparison',
-        icon: BarChart3,
-        label: 'Comparison',
-        description: 'Compare content performance',
-        color: 'from-slate-500 to-slate-700',
-        bg: 'bg-slate-50',
-        iconColor: 'text-slate-600',
-    },
-]
-
 const TOP_TOOLS = [
     { name: 'Hook Generator', slug: 'hook-generator', category: 'hooks' },
     { name: 'Viral Trend Detector', slug: 'viral-trend-detector', category: 'analysis' },
@@ -86,13 +30,72 @@ const TOP_TOOLS = [
     { name: 'Script Generator', slug: 'script-generator', category: 'scripts' },
 ]
 
-export default function DashboardPage() {
+export default async function DashboardPage({ params }: { params: { locale: string } }) {
+    const { locale } = params
+    const t = await getTranslations('dashboard')
     const report = getTrendReport()
     const topPosts = viralLibraryDB
         .sort((a, b) => b.viralityScore - a.viralityScore)
         .slice(0, 6)
     const topTrends = report.overallTrends.slice(0, 4)
     const topHooks = report.hookTrends.slice(0, 3)
+
+    const QUICK_LINKS = [
+        {
+            href: `/${locale}/dashboard/viral-radar`,
+            icon: Radar,
+            label: t('nav_viral_radar'),
+            description: t('nav_viral_radar_desc'),
+            color: 'from-rose-500 to-orange-500',
+            bg: 'bg-rose-50',
+            iconColor: 'text-rose-600',
+        },
+        {
+            href: `/${locale}/dashboard/trend-discovery`,
+            icon: TrendingUp,
+            label: t('nav_trend_discovery'),
+            description: t('nav_trend_discovery_desc'),
+            color: 'from-emerald-500 to-teal-500',
+            bg: 'bg-emerald-50',
+            iconColor: 'text-emerald-600',
+        },
+        {
+            href: `/${locale}/viral-library`,
+            icon: Library,
+            label: t('nav_viral_library'),
+            description: t('nav_viral_library_desc'),
+            color: 'from-violet-500 to-brand-600',
+            bg: 'bg-violet-50',
+            iconColor: 'text-violet-600',
+        },
+        {
+            href: `/${locale}/dashboard/saved-inspiration`,
+            icon: BookmarkCheck,
+            label: t('nav_saved_ideas'),
+            description: t('nav_saved_ideas_desc'),
+            color: 'from-amber-500 to-yellow-500',
+            bg: 'bg-amber-50',
+            iconColor: 'text-amber-600',
+        },
+        {
+            href: `/${locale}/tools`,
+            icon: Zap,
+            label: t('nav_ai_tools'),
+            description: t('nav_ai_tools_desc'),
+            color: 'from-brand-500 to-indigo-600',
+            bg: 'bg-brand-50',
+            iconColor: 'text-brand-600',
+        },
+        {
+            href: `/${locale}/dashboard/comparison`,
+            icon: BarChart3,
+            label: t('nav_comparison'),
+            description: t('nav_comparison_desc'),
+            color: 'from-slate-500 to-slate-700',
+            bg: 'bg-slate-50',
+            iconColor: 'text-slate-600',
+        },
+    ]
 
     const PLATFORM_BADGE: Record<string, string> = {
         tiktok: 'bg-black text-white',
@@ -113,44 +116,44 @@ export default function DashboardPage() {
                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
                             </span>
-                            Intelligence Hub
+                            {t('hub_badge')}
                         </div>
                         <h1 className="mb-2 text-3xl font-extrabold tracking-tight md:text-4xl">
-                            Welcome back{' '}
-                            <span className="text-brand-400">Creator</span>
+                            {t('welcome')}{' '}
+                            <span className="text-brand-400">{t('welcome_creator')}</span>
                         </h1>
                         <p className="max-w-xl text-brand-100/80">
-                            Your viral content command center. Monitor trends, find inspiration, and generate content with AI.
+                            {t('subtitle')}
                         </p>
 
                         {/* Stats Strip */}
                         <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
                             <StatCard
                                 icon={<TrendingUp className="h-5 w-5" />}
-                                label="Active Trends"
+                                label={t('stat_active_trends')}
                                 value={report.totalTrendsDetected.toString()}
-                                sub={`${report.strongTrends} strong signals`}
+                                sub={`${report.strongTrends} ${t('stat_strong_signals')}`}
                                 color="from-emerald-700/50 to-teal-600/50"
                             />
                             <StatCard
                                 icon={<Flame className="h-5 w-5" />}
-                                label="Viral Posts"
+                                label={t('stat_viral_posts')}
                                 value={viralLibraryDB.length.toString()}
-                                sub="In your library"
+                                sub={t('stat_in_library')}
                                 color="from-rose-700/50 to-orange-600/50"
                             />
                             <StatCard
                                 icon={<Zap className="h-5 w-5" />}
-                                label="AI Tools"
+                                label={t('stat_ai_tools')}
                                 value="20"
-                                sub="Ready to use"
+                                sub={t('stat_ready')}
                                 color="from-brand-700/50 to-indigo-600/50"
                             />
                             <StatCard
                                 icon={<Hash className="h-5 w-5" />}
-                                label="Hook Patterns"
+                                label={t('stat_hook_patterns')}
                                 value={report.hookTrends.length.toString()}
-                                sub="Detected this week"
+                                sub={t('stat_detected_week')}
                                 color="from-amber-700/50 to-yellow-600/50"
                             />
                         </div>
@@ -190,13 +193,13 @@ export default function DashboardPage() {
                                 <div className="mb-5 flex items-center justify-between">
                                     <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
                                         <TrendingUp className="h-5 w-5 text-emerald-500" />
-                                        Trending Signals
+                                        {t('trending_signals')}
                                     </h2>
                                     <Link
-                                        href="/dashboard/trend-discovery"
+                                        href={`/${locale}/dashboard/trend-discovery`}
                                         className="flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700"
                                     >
-                                        See all <ChevronRight className="h-3.5 w-3.5" />
+                                        {t('see_all')} <ChevronRight className="h-3.5 w-3.5" />
                                     </Link>
                                 </div>
 
@@ -232,13 +235,13 @@ export default function DashboardPage() {
                                 <div className="mb-5 flex items-center justify-between">
                                     <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
                                         <Flame className="h-5 w-5 text-rose-500" />
-                                        Top Viral Content
+                                        {t('top_viral_content')}
                                     </h2>
                                     <Link
-                                        href="/viral-library"
+                                        href={`/${locale}/viral-library`}
                                         className="flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700"
                                     >
-                                        Browse library <ChevronRight className="h-3.5 w-3.5" />
+                                        {t('browse_library')} <ChevronRight className="h-3.5 w-3.5" />
                                     </Link>
                                 </div>
 
@@ -272,7 +275,7 @@ export default function DashboardPage() {
                             <section className="rounded-3xl bg-white p-6 shadow-sm border border-slate-100">
                                 <h2 className="mb-4 flex items-center gap-2 text-base font-bold text-slate-900">
                                     <Lightbulb className="h-5 w-5 text-amber-500" />
-                                    Hot Hook Patterns
+                                    {t('hot_hook_patterns')}
                                 </h2>
                                 <div className="space-y-3">
                                     {topHooks.map(hook => (
@@ -280,18 +283,18 @@ export default function DashboardPage() {
                                             <p className="text-xs font-bold text-slate-900 mb-1">&ldquo;{hook.template}&rdquo;</p>
                                             <p className="text-[11px] text-slate-500 line-clamp-2">{hook.whyItWorks}</p>
                                             <div className="mt-2 flex items-center gap-2">
-                                                <span className="text-[10px] font-bold text-emerald-600">{hook.postCount} posts</span>
+                                                <span className="text-[10px] font-bold text-emerald-600">{hook.postCount} {t('posts')}</span>
                                                 <span className="text-[10px] text-slate-400">·</span>
-                                                <span className="text-[10px] font-bold text-brand-600">{hook.avgEngagementRate.toFixed(1)}% eng.</span>
+                                                <span className="text-[10px] font-bold text-brand-600">{hook.avgEngagementRate.toFixed(1)}% {t('eng')}</span>
                                             </div>
                                         </div>
                                     ))}
                                 </div>
                                 <Link
-                                    href="/dashboard/trend-discovery"
+                                    href={`/${locale}/dashboard/trend-discovery`}
                                     className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-brand-100 bg-brand-50 py-2 text-xs font-bold text-brand-700 hover:bg-brand-100 transition-colors"
                                 >
-                                    View all patterns <ArrowRight className="h-3.5 w-3.5" />
+                                    {t('view_all_patterns')} <ArrowRight className="h-3.5 w-3.5" />
                                 </Link>
                             </section>
 
@@ -299,13 +302,13 @@ export default function DashboardPage() {
                             <section className="rounded-3xl bg-white p-6 shadow-sm border border-slate-100">
                                 <h2 className="mb-4 flex items-center gap-2 text-base font-bold text-slate-900">
                                     <Zap className="h-5 w-5 text-brand-500" />
-                                    Recommended Tools
+                                    {t('recommended_tools')}
                                 </h2>
                                 <div className="space-y-2">
                                     {TOP_TOOLS.map(tool => (
                                         <Link
                                             key={tool.slug}
-                                            href={`/tools/${tool.slug}`}
+                                            href={`/${locale}/tools/${tool.slug}`}
                                             className="flex items-center justify-between rounded-xl px-3 py-2 hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors group"
                                         >
                                             <div>
@@ -317,10 +320,10 @@ export default function DashboardPage() {
                                     ))}
                                 </div>
                                 <Link
-                                    href="/tools"
+                                    href={`/${locale}/tools`}
                                     className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-brand-100 bg-brand-50 py-2 text-xs font-bold text-brand-700 hover:bg-brand-100 transition-colors"
                                 >
-                                    All 20 tools <ArrowRight className="h-3.5 w-3.5" />
+                                    {t('all_tools')} <ArrowRight className="h-3.5 w-3.5" />
                                 </Link>
                             </section>
 
@@ -329,15 +332,15 @@ export default function DashboardPage() {
                                 <div className="absolute -right-6 -top-6 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
                                 <div className="relative z-10">
                                     <Flame className="mb-3 h-6 w-6 text-brand-200" />
-                                    <h3 className="mb-1.5 text-base font-bold">Go Pro</h3>
+                                    <h3 className="mb-1.5 text-base font-bold">{t('go_pro')}</h3>
                                     <p className="mb-4 text-sm text-brand-100/80 leading-relaxed">
-                                        Unlock real-time viral alerts, unlimited AI generations, and advanced trend analytics.
+                                        {t('go_pro_desc')}
                                     </p>
                                     <Link
-                                        href="/pricing"
+                                        href={`/${locale}/pricing`}
                                         className="block w-full rounded-xl bg-white py-2.5 text-center text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-50 transition-colors"
                                     >
-                                        Upgrade Now
+                                        {t('upgrade_now')}
                                     </Link>
                                 </div>
                             </div>
