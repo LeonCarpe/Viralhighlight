@@ -104,9 +104,15 @@ export default function ViralRadarPage() {
                 setShowModal(false)
                 setForm({ platform: 'tiktok', handle: '' })
             } else {
-                const err = await res.json()
-                setFormError(typeof err.error === 'string' ? err.error : t('error_add_tracker'))
+                let errMsg = t('error_add_tracker')
+                try {
+                    const err = await res.json()
+                    if (typeof err.error === 'string') errMsg = err.error
+                } catch { /* response was not JSON */ }
+                setFormError(errMsg)
             }
+        } catch {
+            setFormError(t('error_add_tracker'))
         } finally {
             setSubmitting(false)
         }

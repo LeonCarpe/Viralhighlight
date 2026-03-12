@@ -56,12 +56,21 @@ export async function POST(req: NextRequest) {
     const displayName = parsed.data.displayName ?? bareHandle
     const profileUrl = parsed.data.profileUrl ?? PROFILE_URL[platform](bareHandle)
 
-    const rows = await sql`
-        INSERT INTO tracked_accounts (user_id, platform, handle, display_name, profile_url, follower_count, avatar_url)
-        VALUES (${session.user.id}, ${platform}, ${cleanHandle}, ${displayName}, ${profileUrl}, ${followerCount ?? 0}, ${avatarUrl ?? null})
-        RETURNING *
-    `
-    return NextResponse.json({ account: rows[0] }, { status: 201 })
+    try {
+        const rows = await sql`
+            INSERT INTO tracked_accounts (user_id, platform, handle, display_name, profile_url, follower_count, avatar_url)
+            VALUES (${session.user.id}, ${platform}, ${cleanHandle}, ${displayName}, ${profileUrl}, ${followerCount ?? 0}, ${avatarUrl ?? null})
+            RETURNING *
+        `
+        return NextResponse.json({ account: rows[0] }, { status: 201 })
+    } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : ''
+        if (msg.includes('duplicate key') || msg.includes('unique constraint')) {
+            return NextResponse.json({ error: 'This account is already being tracked.' }, { status: 409 })
+        }
+        console.error('[viral-radar/accounts POST]', err)
+        return NextResponse.json({ error: 'Failed to add tracker' }, { status: 500 })
+    }
 }
 
 export async function DELETE(req: NextRequest) {

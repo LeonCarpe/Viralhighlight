@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import TrendDiscoveryClient from '@/components/trend-engine/TrendDiscoveryClient'
 import { getTrendReport } from '@/lib/trend-engine/demo-data'
+import { getTranslations } from 'next-intl/server'
 import { TrendingUp } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -10,8 +11,9 @@ export const metadata: Metadata = {
     description: 'Detect emerging social media trends before they go viral. Analyze hook patterns, content formats, and trending topics across platforms.',
 }
 
-export default function TrendDiscoveryPage() {
+export default async function TrendDiscoveryPage({ params }: { params: { locale: string } }) {
     const report = getTrendReport()
+    const t = await getTranslations('trend_discovery')
 
     return (
         <div className="min-h-screen bg-slate-50">
@@ -25,22 +27,21 @@ export default function TrendDiscoveryPage() {
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                         </span>
-                        Early Signal Detection
+                        {t('badge')}
                     </div>
                     <div className="flex items-center justify-center gap-3 mb-4">
                         <div className="w-12 h-12 bg-gradient-to-br from-emerald-400 to-brand-500 rounded-2xl flex items-center justify-center shadow-lg">
                             <TrendingUp className="w-6 h-6 text-white" />
                         </div>
                         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
-                            Trend Discovery
+                            {t('title')}
                         </h1>
                     </div>
                     <p className="text-lg text-slate-300 max-w-2xl mx-auto">
-                        Detect emerging hook patterns, formats, and topics before they go viral.
-                        Act while creators are still early.
+                        {t('subtitle')}
                     </p>
                     <p className="mt-3 text-xs text-slate-400">
-                        Last analyzed: {new Date(report.analyzedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                        {t('last_analyzed')} {new Date(report.analyzedAt).toLocaleDateString(params.locale === 'es' ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </p>
                 </div>
             </section>

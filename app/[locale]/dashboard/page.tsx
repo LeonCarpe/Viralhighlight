@@ -5,6 +5,8 @@ import Footer from '@/components/Footer'
 import { getTrendReport } from '@/lib/trend-engine/demo-data'
 import { viralLibraryDB } from '@/lib/data/viral-library-db'
 import { getTranslations } from 'next-intl/server'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth'
 import {
     TrendingUp, Zap, BookmarkCheck, Flame, ArrowRight,
     Library, Radar, BarChart3, Lightbulb, ChevronRight,
@@ -32,7 +34,11 @@ const TOP_TOOLS = [
 
 export default async function DashboardPage({ params }: { params: { locale: string } }) {
     const { locale } = params
-    const t = await getTranslations('dashboard')
+    const [t, session] = await Promise.all([
+        getTranslations('dashboard'),
+        getServerSession(authOptions),
+    ])
+    const isPro = (session?.user as { plan?: string } | null)?.plan === 'pro'
     const report = getTrendReport()
     const topPosts = viralLibraryDB
         .sort((a, b) => b.viralityScore - a.viralityScore)
@@ -327,23 +333,25 @@ export default async function DashboardPage({ params }: { params: { locale: stri
                                 </Link>
                             </section>
 
-                            {/* Pro Upgrade CTA */}
-                            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-indigo-700 p-6 text-white shadow-md">
-                                <div className="absolute -right-6 -top-6 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
-                                <div className="relative z-10">
-                                    <Flame className="mb-3 h-6 w-6 text-brand-200" />
-                                    <h3 className="mb-1.5 text-base font-bold">{t('go_pro')}</h3>
-                                    <p className="mb-4 text-sm text-brand-100/80 leading-relaxed">
-                                        {t('go_pro_desc')}
-                                    </p>
-                                    <Link
-                                        href={`/${locale}/pricing`}
-                                        className="block w-full rounded-xl bg-white py-2.5 text-center text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-50 transition-colors"
-                                    >
-                                        {t('upgrade_now')}
-                                    </Link>
+                            {/* Pro Upgrade CTA — hidden for Pro users */}
+                            {!isPro && (
+                                <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-indigo-700 p-6 text-white shadow-md">
+                                    <div className="absolute -right-6 -top-6 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
+                                    <div className="relative z-10">
+                                        <Flame className="mb-3 h-6 w-6 text-brand-200" />
+                                        <h3 className="mb-1.5 text-base font-bold">{t('go_pro')}</h3>
+                                        <p className="mb-4 text-sm text-brand-100/80 leading-relaxed">
+                                            {t('go_pro_desc')}
+                                        </p>
+                                        <Link
+                                            href={`/${locale}/pricing`}
+                                            className="block w-full rounded-xl bg-white py-2.5 text-center text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-50 transition-colors"
+                                        >
+                                            {t('upgrade_now')}
+                                        </Link>
+                                    </div>
                                 </div>
-                            </div>
+                            )}
                         </div>
 
                     </div>
