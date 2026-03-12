@@ -4,22 +4,28 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { usePathname } from 'next/navigation'
-import { useState, useEffect, useCallback } from 'react'
-import { Menu, X } from 'lucide-react'
+import { useState, useEffect, useCallback, useRef } from 'react'
+import { Menu, X, ChevronDown, LogOut, LayoutDashboard, Zap } from 'lucide-react'
+import { useSession, signOut } from 'next-auth/react'
 
 export default function Navbar() {
     const t = useTranslations('nav')
     const locale = useLocale()
     const pathname = usePathname()
+    const { data: session, status } = useSession()
     const [mobileOpen, setMobileOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
+    const [userMenuOpen, setUserMenuOpen] = useState(false)
+    const userMenuRef = useRef<HTMLDivElement>(null)
 
     const otherLocale = locale === 'en' ? 'es' : 'en'
     const otherLocaleLabel = locale === 'en' ? 'ES' : 'EN'
-    // Preserve current path when switching locale (replace /en/ with /es/ or vice versa)
     const otherLocalePath = pathname.replace(/^\/(en|es)/, `/${otherLocale}`) || `/${otherLocale}`
 
     const closeMobile = useCallback(() => setMobileOpen(false), [])
+
+    const isPro = (session?.user as { plan?: string } | null)?.plan === 'pro'
+    const firstName = session?.user?.name?.split(' ')[0] ?? session?.user?.email?.split('@')[0] ?? ''
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 8)
@@ -35,6 +41,18 @@ export default function Navbar() {
         document.addEventListener('keydown', handleKeyDown)
         return () => document.removeEventListener('keydown', handleKeyDown)
     }, [mobileOpen, closeMobile])
+
+    // Close user menu on outside click
+    useEffect(() => {
+        if (!userMenuOpen) return
+        const handleClick = (e: MouseEvent) => {
+            if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+                setUserMenuOpen(false)
+            }
+        }
+        document.addEventListener('mousedown', handleClick)
+        return () => document.removeEventListener('mousedown', handleClick)
+    }, [userMenuOpen])
 
     return (
         <header
@@ -110,18 +128,79 @@ export default function Navbar() {
                     >
                         {otherLocaleLabel}
                     </Link>
-                    <Link
-                        href={`/${locale}/login`}
-                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900"
-                    >
-                        {t('login')}
-                    </Link>
-                    <Link
-                        href={`/${locale}/signup`}
-                        className="btn-primary py-2 text-sm"
-                    >
-                        {t('signup')}
-                    </Link>
+
+                    {status === 'loading' ? (
+                        <div className="h-8 w-24 rounded-lg bg-zinc-100 animate-pulse" />
+                    ) : session ? (
+                        /* Logged-in user menu */
+                        <div className="relative" ref={userMenuRef}>
+                            <button
+                                onClick={() => setUserMenuOpen(v => !v)}
+                                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 shadow-xs transition-all hover:bg-zinc-50 hover:border-zinc-300"
+                            >
+                                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-[10px] font-black text-white uppercase">
+                                    {firstName.charAt(0)}
+                                </div>
+                                <span className="max-w-[100px] truncate">{firstName}</span>
+                                {isPro && (
+                                    <span className="rounded-full bg-brand-100 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-brand-700">
+                                        Pro
+                                    </span>
+                                )}
+                                <ChevronDown className={`h-3.5 w-3.5 text-zinc-400 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} />
+                            </button>
+
+                            {userMenuOpen && (
+                                <div className="absolute right-0 top-full mt-1.5 w-48 rounded-2xl border border-zinc-100 bg-white shadow-xl py-1.5 z-50">
+                                    <div className="px-4 py-2 border-b border-zinc-100 mb-1">
+                                        <p className="text-xs font-bold text-zinc-900 truncate">{session.user?.name ?? session.user?.email}</p>
+                                        <p className="text-[11px] text-zinc-400 truncate">{session.user?.email}</p>
+                                    </div>
+                                    <Link
+                                        href={`/${locale}/dashboard`}
+                                        onClick={() => setUserMenuOpen(false)}
+                                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors"
+                                    >
+                                        <LayoutDashboard className="h-4 w-4 text-zinc-400" />
+                                        Dashboard
+                                    </Link>
+                                    {!isPro && (
+                                        <Link
+                                            href={`/${locale}/pricing`}
+                                            onClick={() => setUserMenuOpen(false)}
+                                            className="flex items-center gap-2.5 px-4 py-2 text-sm text-brand-600 font-semibold hover:bg-brand-50 transition-colors"
+                                        >
+                                            <Zap className="h-4 w-4" />
+                                            {locale === 'es' ? 'Mejorar a Pro' : 'Upgrade to Pro'}
+                                        </Link>
+                                    )}
+                                    <button
+                                        onClick={() => { setUserMenuOpen(false); signOut({ callbackUrl: `/${locale}` }) }}
+                                        className="flex w-full items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors border-t border-zinc-100 mt-1"
+                                    >
+                                        <LogOut className="h-4 w-4 text-zinc-400" />
+                                        {locale === 'es' ? 'Cerrar sesión' : 'Sign out'}
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        /* Guest buttons */
+                        <>
+                            <Link
+                                href={`/${locale}/login`}
+                                className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900"
+                            >
+                                {t('login')}
+                            </Link>
+                            <Link
+                                href={`/${locale}/signup`}
+                                className="btn-primary py-2 text-sm"
+                            >
+                                {t('signup')}
+                            </Link>
+                        </>
+                    )}
                 </div>
 
                 {/* Mobile toggle */}
@@ -153,7 +232,6 @@ export default function Navbar() {
                             { href: `/${locale}/tools`, label: t('tools') },
                             { href: `/${locale}/dashboard/saved-inspiration`, label: t('viral_library') },
                             { href: `/${locale}/dashboard/viral-radar`, label: t('spy_agent') },
-                            { href: `/${locale}/dashboard/comparison`, label: t('comparison') },
                             { href: `/${locale}/pricing`, label: t('pricing') },
                         ].map(link => (
                             <Link
@@ -168,20 +246,49 @@ export default function Navbar() {
                     </div>
 
                     <div className="mt-4 flex flex-col gap-2.5 border-t border-zinc-100 pt-4">
-                        <Link
-                            href={`/${locale}/signup`}
-                            className="btn-primary w-full justify-center py-2.5"
-                            onClick={closeMobile}
-                        >
-                            {t('signup')}
-                        </Link>
-                        <Link
-                            href={`/${locale}/login`}
-                            className="btn-secondary w-full justify-center py-2.5"
-                            onClick={closeMobile}
-                        >
-                            {t('login')}
-                        </Link>
+                        {session ? (
+                            <>
+                                <div className="flex items-center gap-3 px-1 py-1">
+                                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-black text-white uppercase">
+                                        {firstName.charAt(0)}
+                                    </div>
+                                    <div>
+                                        <p className="text-sm font-bold text-zinc-900">{firstName}</p>
+                                        <p className="text-xs text-zinc-400">{isPro ? 'Pro' : 'Free'}</p>
+                                    </div>
+                                </div>
+                                <Link
+                                    href={`/${locale}/dashboard`}
+                                    className="btn-secondary w-full justify-center py-2.5"
+                                    onClick={closeMobile}
+                                >
+                                    Dashboard
+                                </Link>
+                                <button
+                                    onClick={() => { closeMobile(); signOut({ callbackUrl: `/${locale}` }) }}
+                                    className="w-full rounded-xl border border-zinc-200 py-2.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50"
+                                >
+                                    {locale === 'es' ? 'Cerrar sesión' : 'Sign out'}
+                                </button>
+                            </>
+                        ) : (
+                            <>
+                                <Link
+                                    href={`/${locale}/signup`}
+                                    className="btn-primary w-full justify-center py-2.5"
+                                    onClick={closeMobile}
+                                >
+                                    {t('signup')}
+                                </Link>
+                                <Link
+                                    href={`/${locale}/login`}
+                                    className="btn-secondary w-full justify-center py-2.5"
+                                    onClick={closeMobile}
+                                >
+                                    {t('login')}
+                                </Link>
+                            </>
+                        )}
                         <Link
                             href={otherLocalePath}
                             className="text-center text-xs font-medium text-zinc-400 transition-colors hover:text-zinc-600"
