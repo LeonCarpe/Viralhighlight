@@ -1,0 +1,58 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth'
+import { transcribeVideo } from '@/lib/transcription'
+import { sql } from '@/lib/db'
+
+/**
+ * POST /api/viral-radar/transcribe-video
+ *
+ * Body: { videoId: string, platform: string, caption: string }
+ *
+ * No credit cost — transcription is bundled with video analysis.
+ * Returns: { transcript, caption, on_screen_text, source }
+ */
+export async function POST(req: NextRequest) {
+    try {
+        const body = await req.json().catch(() => null)
+        if (!body?.videoId || !body?.platform || !body?.caption) {
+            return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
+        }
+
+        const session = await getServerSession(authOptions)
+        if (!session?.user?.id) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+        }
+
+        const userRow = await sql`SELECT plan FROM users WHERE id = ${session.user.id} LIMIT 1`
+        const plan = userRow[0]?.plan ?? 'free'
+
+        const { videoId, platform, caption } = body as {
+            videoId: string
+            platform: string
+            caption: string
+        }
+
+        const result = await transcribeVideo(videoId, platform, caption, plan)
+
+        // Cache transcript if we have a DB record for this video
+        const videoRows = await sql`
+            SELECT id FROM viral_videos WHERE platform = ${platform} AND video_id = ${videoId} LIMIT 1
+        `.catch(() => [])
+
+        if (videoRows[0]?.id) {
+            await sql`
+                INSERT INTO video_transcripts (video_id, transcript, caption, on_screen_text, source)
+                VALUES (${videoRows[0].id}, ${result.transcript}, ${caption}, ${result.on_screen_text}, ${result.source})
+                ON CONFLICT (video_id) DO UPDATE SET
+                    transcript = EXCLUDED.transcript,
+                    source = EXCLUDED.source
+            `.catch(() => {/* non-critical */})
+        }
+
+        return NextResponse.json(result)
+    } catch (err) {
+        console.error('[transcribe-video]', err)
+        return NextResponse.json({ error: 'Transcription failed' }, { status: 500 })
+    }
+}

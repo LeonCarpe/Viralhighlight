@@ -5,8 +5,9 @@ import Footer from '@/components/Footer'
 import ViralRadarAlertCard, { type ViralNotifItem } from '@/components/dashboard/ViralRadarAlertCard'
 import NicheDiscovery from '@/components/dashboard/NicheDiscovery'
 import MyAccountStats from '@/components/dashboard/MyAccountStats'
+import AccountAnalyzer from '@/components/dashboard/AccountAnalyzer'
 import ScriptExtractorModal, { type VideoData } from '@/components/dashboard/ScriptExtractorModal'
-import { Plus, Shield, Target, Bell, Flame, Zap, X, Trash2, Users, Search, Activity } from 'lucide-react'
+import { Plus, Shield, Target, Bell, Flame, Zap, X, Trash2, Users, Search, Activity, Microscope } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { useSession } from 'next-auth/react'
@@ -14,7 +15,7 @@ import Link from 'next/link'
 import type { TrackedAccount } from '@/lib/viral-radar/types'
 
 type Platform = 'tiktok' | 'instagram' | 'youtube' | 'twitter'
-type Tab = 'my-accounts' | 'discover' | 'tracked' | 'feed'
+type Tab = 'analyze' | 'my-accounts' | 'discover' | 'tracked' | 'feed'
 
 const PLATFORMS: { value: Platform; label: string }[] = [
     { value: 'tiktok', label: 'TikTok' },
@@ -44,7 +45,7 @@ export default function ViralRadarPage() {
     const { data: session } = useSession()
     const isPro = (session?.user as { plan?: string } | null)?.plan === 'pro'
 
-    const [activeTab, setActiveTab] = useState<Tab>('my-accounts')
+    const [activeTab, setActiveTab] = useState<Tab>('analyze')
 
     // Tracked accounts state
     const [accounts, setAccounts] = useState<TrackedAccount[]>([])
@@ -143,6 +144,7 @@ export default function ViralRadarPage() {
     }
 
     const TABS: { id: Tab; label: string; icon: React.ReactNode; badge?: number }[] = [
+        { id: 'analyze', label: t('tab_analyze'), icon: <Microscope className="w-4 h-4" /> },
         { id: 'my-accounts', label: t('tab_my_accounts'), icon: <Users className="w-4 h-4" /> },
         { id: 'discover', label: t('tab_discover'), icon: <Search className="w-4 h-4" /> },
         { id: 'tracked', label: t('tab_tracked'), icon: <Target className="w-4 h-4" />, badge: activeTrackers || undefined },
@@ -231,6 +233,9 @@ export default function ViralRadarPage() {
 
                 {/* Tab Content */}
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+
+                    {/* TAB: ANALYZE */}
+                    {activeTab === 'analyze' && <AccountAnalyzer />}
 
                     {/* TAB: MY ACCOUNTS */}
                     {activeTab === 'my-accounts' && <MyAccountStats />}

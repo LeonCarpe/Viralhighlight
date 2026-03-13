@@ -264,3 +264,77 @@ CREATE INDEX IF NOT EXISTS viral_alerts_created_at_idx ON viral_alerts(created_a
 
 -- Migration: add last_scanned_at to tracked_accounts if missing
 ALTER TABLE tracked_accounts ADD COLUMN IF NOT EXISTS last_scanned_at TIMESTAMPTZ;
+
+-- ── Viral Radar: Videos analizados (on-demand analysis) ───────────────────────
+CREATE TABLE IF NOT EXISTS viral_videos (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    platform            TEXT NOT NULL,
+    username            TEXT NOT NULL DEFAULT '',
+    video_id            TEXT NOT NULL,
+    video_url           TEXT,
+    thumbnail           TEXT,
+    caption             TEXT NOT NULL DEFAULT '',
+    hashtags            TEXT[] DEFAULT '{}',
+    views               BIGINT DEFAULT 0,
+    likes               BIGINT DEFAULT 0,
+    comments            BIGINT DEFAULT 0,
+    shares              BIGINT DEFAULT 0,
+    saves               BIGINT DEFAULT 0,
+    viral_score         INT DEFAULT 0,
+    engagement_rate     NUMERIC(8,4) DEFAULT 0,
+    posted_at           TIMESTAMPTZ,
+    analyzed_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (platform, video_id)
+);
+
+CREATE INDEX IF NOT EXISTS viral_videos_platform_idx ON viral_videos(platform);
+CREATE INDEX IF NOT EXISTS viral_videos_viral_score_idx ON viral_videos(viral_score DESC);
+
+-- ── Análisis completo de video viral ──────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS viral_analysis (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    video_id            UUID NOT NULL REFERENCES viral_videos(id) ON DELETE CASCADE,
+    user_id             UUID REFERENCES users(id) ON DELETE SET NULL,
+    hook_text           TEXT,
+    hook_type           TEXT,
+    hook_strength_score INT,
+    hook_explanation    TEXT,
+    script_structure    JSONB DEFAULT '{}',
+    viral_elements      TEXT[] DEFAULT '{}',
+    viral_reasoning     TEXT,
+    replication_steps   TEXT[] DEFAULT '{}',
+    generated_ideas     JSONB DEFAULT '[]',
+    analyzed_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (video_id, user_id)
+);
+
+CREATE INDEX IF NOT EXISTS viral_analysis_video_id_idx ON viral_analysis(video_id);
+CREATE INDEX IF NOT EXISTS viral_analysis_user_id_idx ON viral_analysis(user_id);
+
+-- ── Transcripciones de video ───────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS video_transcripts (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    video_id            UUID NOT NULL UNIQUE REFERENCES viral_videos(id) ON DELETE CASCADE,
+    transcript          TEXT NOT NULL,
+    caption             TEXT,
+    on_screen_text      TEXT[] DEFAULT '{}',
+    source              TEXT DEFAULT 'ai_estimated',
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ── Hooks virales detectados ───────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS viral_hooks (
+    id                      UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    platform                TEXT,
+    hook_text               TEXT NOT NULL,
+    hook_type               TEXT NOT NULL,
+    strength_score          INT DEFAULT 0,
+    views_when_detected     BIGINT DEFAULT 0,
+    source_video_id         TEXT,
+    niche                   TEXT,
+    created_at              TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS viral_hooks_platform_idx ON viral_hooks(platform);
+CREATE INDEX IF NOT EXISTS viral_hooks_hook_type_idx ON viral_hooks(hook_type);
+CREATE INDEX IF NOT EXISTS viral_hooks_strength_idx ON viral_hooks(strength_score DESC);
