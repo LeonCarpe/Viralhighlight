@@ -39,7 +39,7 @@ export default async function DashboardPage({ params }: { params: { locale: stri
         getServerSession(authOptions),
     ])
     const isPro = (session?.user as { plan?: string } | null)?.plan === 'pro'
-    const report = getTrendReport()
+    const report = getTrendReport(locale as 'en' | 'es')
     const topPosts = viralLibraryDB
         .sort((a, b) => b.viralityScore - a.viralityScore)
         .slice(0, 6)

@@ -162,7 +162,7 @@ export default function Navbar() {
                                         className="flex items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors"
                                     >
                                         <LayoutDashboard className="h-4 w-4 text-zinc-400" />
-                                        Dashboard
+                                        {t('dashboard')}
                                     </Link>
                                     {!isPro && (
                                         <Link
@@ -262,7 +262,7 @@ export default function Navbar() {
                                     className="btn-secondary w-full justify-center py-2.5"
                                     onClick={closeMobile}
                                 >
-                                    Dashboard
+                                    {t('dashboard')}
                                 </Link>
                                 <button
                                     onClick={() => { closeMobile(); signOut({ callbackUrl: `/${locale}` }) }}

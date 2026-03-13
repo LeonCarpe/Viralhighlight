@@ -21,7 +21,8 @@
         "login": "Log in",
         "signup": "Get started free",
         "switch_to": "Switch to",
-        "skip_to_content": "Skip to main content"
+        "skip_to_content": "Skip to main content",
+        "dashboard": "Dashboard"
     },
     "auth": {
         "login_title": "Welcome back",

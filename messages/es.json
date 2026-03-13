@@ -21,7 +21,8 @@
         "login": "Iniciar sesión",
         "signup": "Empieza gratis",
         "switch_to": "Cambiar a",
-        "skip_to_content": "Saltar al contenido"
+        "skip_to_content": "Saltar al contenido",
+        "dashboard": "Panel de control"
     },
     "auth": {
         "login_title": "Bienvenido de nuevo",

@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 }
 
 export default async function TrendDiscoveryPage({ params }: { params: { locale: string } }) {
-    const report = getTrendReport()
+    const { locale } = params
+    const report = getTrendReport(locale as 'en' | 'es')
     const t = await getTranslations('trend_discovery')
 
     return (
@@ -41,7 +42,7 @@ export default async function TrendDiscoveryPage({ params }: { params: { locale:
                         {t('subtitle')}
                     </p>
                     <p className="mt-3 text-xs text-slate-400">
-                        {t('last_analyzed')} {new Date(report.analyzedAt).toLocaleDateString(params.locale === 'es' ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                        {t('last_analyzed')} {new Date(report.analyzedAt).toLocaleDateString(locale === 'es' ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </p>
                 </div>
             </section>
