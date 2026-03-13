@@ -197,3 +197,70 @@ CREATE TABLE IF NOT EXISTS user_own_accounts (
 );
 
 CREATE INDEX IF NOT EXISTS user_own_accounts_user_id_idx ON user_own_accounts(user_id);
+
+-- ── Posts de cuentas rastreadas ───────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS posts (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    account_id          UUID NOT NULL REFERENCES tracked_accounts(id) ON DELETE CASCADE,
+    platform            TEXT NOT NULL,
+    post_url            TEXT NOT NULL,
+    thumbnail_url       TEXT,
+    caption             TEXT NOT NULL DEFAULT '',
+    hashtags            TEXT[] DEFAULT '{}',
+    views               BIGINT NOT NULL DEFAULT 0,
+    likes               BIGINT NOT NULL DEFAULT 0,
+    comments            BIGINT NOT NULL DEFAULT 0,
+    shares              BIGINT NOT NULL DEFAULT 0,
+    saves               BIGINT DEFAULT 0,
+    posted_at           TIMESTAMPTZ NOT NULL,
+    scanned_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    viral_score         INT DEFAULT 0,
+    viral_status        TEXT DEFAULT 'normal' CHECK (viral_status IN ('normal', 'rising', 'viral', 'high_viral')),
+    is_detected_viral   BOOLEAN DEFAULT FALSE
+);
+
+CREATE INDEX IF NOT EXISTS posts_account_id_idx ON posts(account_id);
+CREATE INDEX IF NOT EXISTS posts_posted_at_idx ON posts(posted_at DESC);
+CREATE INDEX IF NOT EXISTS posts_viral_score_idx ON posts(viral_score DESC);
+
+-- ── Baselines por cuenta ───────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS account_baselines (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    account_id          UUID NOT NULL UNIQUE REFERENCES tracked_accounts(id) ON DELETE CASCADE,
+    avg_views           NUMERIC DEFAULT 0,
+    avg_likes           NUMERIC DEFAULT 0,
+    avg_comments        NUMERIC DEFAULT 0,
+    avg_shares          NUMERIC DEFAULT 0,
+    avg_engagement_rate NUMERIC(6,4) DEFAULT 0,
+    posts_analyzed      INT DEFAULT 0,
+    calculated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ── Insights IA para posts virales ────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS ai_insights (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    post_id             UUID NOT NULL UNIQUE REFERENCES posts(id) ON DELETE CASCADE,
+    hook_breakdown      TEXT,
+    content_structure   TEXT,
+    storytelling_pattern TEXT,
+    why_viral           TEXT,
+    generated_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ── Alertas virales ───────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS viral_alerts (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id             UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    type                TEXT NOT NULL CHECK (type IN ('viral_post', 'high_viral', 'emerging_trend', 'early_viral')),
+    title               TEXT NOT NULL,
+    description         TEXT,
+    related_post_id     UUID REFERENCES posts(id) ON DELETE SET NULL,
+    is_read             BOOLEAN DEFAULT FALSE,
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS viral_alerts_user_id_idx ON viral_alerts(user_id);
+CREATE INDEX IF NOT EXISTS viral_alerts_created_at_idx ON viral_alerts(created_at DESC);
+
+-- Migration: add last_scanned_at to tracked_accounts if missing
+ALTER TABLE tracked_accounts ADD COLUMN IF NOT EXISTS last_scanned_at TIMESTAMPTZ;

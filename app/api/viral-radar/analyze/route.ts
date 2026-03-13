@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { analyzeViralPost, generateTrendInsight } from '@/lib/viral-radar/ai-analysis'
+import { sql } from '@/lib/db'
 import type { Post } from '@/lib/viral-radar/types'
 
 /**
@@ -24,19 +25,30 @@ export async function POST(req: NextRequest) {
 
             let postData: Post | null = post ?? null
 
-            if (!postData && postId && process.env.NEXT_PUBLIC_SUPABASE_URL) {
-                const { createClient } = await import('@/lib/supabase/server')
-                const supabase = await createClient()
-                const { data } = await supabase
-                    .from('posts')
-                    .select('*')
-                    .eq('id', postId)
-                    .single()
-                postData = data
+            // Look up in Neon if only an ID was provided
+            if (!postData && postId) {
+                const rows = await sql`SELECT * FROM posts WHERE id = ${postId} LIMIT 1`
+                if (rows.length) {
+                    const r = rows[0]
+                    postData = {
+                        id: r.id,
+                        accountId: r.account_id,
+                        platform: r.platform,
+                        postUrl: r.post_url,
+                        caption: r.caption,
+                        hashtags: r.hashtags ?? [],
+                        views: Number(r.views),
+                        likes: Number(r.likes),
+                        comments: Number(r.comments),
+                        shares: Number(r.shares),
+                        postedAt: r.posted_at,
+                        scannedAt: r.scanned_at,
+                    }
+                }
             }
 
+            // Demo fallback
             if (!postData) {
-                // Demo fallback
                 const { demoViralPosts } = await import('@/lib/viral-radar/demo-data')
                 const found = demoViralPosts.find(vp => vp.id === postId || vp.post.id === postId)
                 postData = found?.post ?? null
