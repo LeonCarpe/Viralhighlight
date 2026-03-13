@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { PlayCircle, ExternalLink, Activity, Trash2 } from 'lucide-react'
+import { PlayCircle, ExternalLink, Activity, Trash2, Film } from 'lucide-react'
 
 export interface ViralNotifItem {
     id: string
@@ -11,7 +11,15 @@ export interface ViralNotifItem {
     score?: number
 }
 
-export default function ViralRadarAlertCard({ notification, onDelete }: { notification: ViralNotifItem; onDelete?: (id: string) => void }) {
+export default function ViralRadarAlertCard({
+    notification,
+    onDelete,
+    onExtractScript,
+}: {
+    notification: ViralNotifItem
+    onDelete?: (id: string) => void
+    onExtractScript?: (notif: ViralNotifItem) => void
+}) {
     const t = useTranslations('viral_radar')
 
     return (
@@ -45,8 +53,8 @@ export default function ViralRadarAlertCard({ notification, onDelete }: { notifi
                         {notification.message}
                     </p>
 
-                    {notification.videoUrl && notification.videoUrl !== '#' && (
-                        <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 flex-wrap">
+                        {notification.videoUrl && notification.videoUrl !== '#' && (
                             <a
                                 href={notification.videoUrl}
                                 target="_blank"
@@ -57,8 +65,17 @@ export default function ViralRadarAlertCard({ notification, onDelete }: { notifi
                                 {t('analyze_video')}
                                 <ExternalLink className="w-3 h-3 ml-0.5 opacity-70" />
                             </a>
-                        </div>
-                    )}
+                        )}
+                        {onExtractScript && (
+                            <button
+                                onClick={() => onExtractScript(notification)}
+                                className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg transition-colors"
+                            >
+                                <Film className="w-3.5 h-3.5" />
+                                {t('replicate_script')}
+                            </button>
+                        )}
+                    </div>
                 </div>
 
                 <div className="flex flex-col items-center gap-2 flex-shrink-0">

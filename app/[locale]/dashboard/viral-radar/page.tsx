@@ -3,14 +3,18 @@
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ViralRadarAlertCard, { type ViralNotifItem } from '@/components/dashboard/ViralRadarAlertCard'
-import { Plus, Shield, Target, TrendingUp, Users, Bell, Flame, Zap, X, Trash2 } from 'lucide-react'
-import { useState, useEffect, useRef } from 'react'
+import NicheDiscovery from '@/components/dashboard/NicheDiscovery'
+import MyAccountStats from '@/components/dashboard/MyAccountStats'
+import ScriptExtractorModal, { type VideoData } from '@/components/dashboard/ScriptExtractorModal'
+import { Plus, Shield, Target, Bell, Flame, Zap, X, Trash2, Users, Search, Activity } from 'lucide-react'
+import { useState, useEffect } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { useSession } from 'next-auth/react'
 import Link from 'next/link'
 import type { TrackedAccount } from '@/lib/viral-radar/types'
 
 type Platform = 'tiktok' | 'instagram' | 'youtube' | 'twitter'
+type Tab = 'my-accounts' | 'discover' | 'tracked' | 'feed'
 
 const PLATFORMS: { value: Platform; label: string }[] = [
     { value: 'tiktok', label: 'TikTok' },
@@ -39,6 +43,10 @@ export default function ViralRadarPage() {
     const locale = useLocale()
     const { data: session } = useSession()
     const isPro = (session?.user as { plan?: string } | null)?.plan === 'pro'
+
+    const [activeTab, setActiveTab] = useState<Tab>('my-accounts')
+
+    // Tracked accounts state
     const [accounts, setAccounts] = useState<TrackedAccount[]>([])
     const [notifications, setNotifications] = useState<ViralNotifItem[]>([])
     const [loading, setLoading] = useState(true)
@@ -48,8 +56,8 @@ export default function ViralRadarPage() {
     const [submitting, setSubmitting] = useState(false)
     const [formError, setFormError] = useState('')
 
-    const alertsRef = useRef<HTMLDivElement>(null)
-    const trackersRef = useRef<HTMLDivElement>(null)
+    // Script extractor modal
+    const [scriptVideo, setScriptVideo] = useState<VideoData | null>(null)
 
     useEffect(() => {
         async function load() {
@@ -86,7 +94,6 @@ export default function ViralRadarPage() {
 
     const activeTrackers = accounts.filter(a => a.isActive).length
     const unreadAlerts = notifications.filter(n => !n.isRead).length
-    const highViralCount = notifications.filter(n => n.title.includes('High Viral')).length
 
     async function addTracker(e: React.FormEvent) {
         e.preventDefault()
@@ -108,7 +115,7 @@ export default function ViralRadarPage() {
                 try {
                     const err = await res.json()
                     if (typeof err.error === 'string') errMsg = err.error
-                } catch { /* response was not JSON */ }
+                } catch { /* not JSON */ }
                 setFormError(errMsg)
             }
         } catch {
@@ -130,6 +137,17 @@ export default function ViralRadarPage() {
     function markAllRead() {
         setNotifications(prev => prev.map(n => ({ ...n, isRead: true })))
     }
+
+    function openScriptFromNotif(notif: ViralNotifItem) {
+        setScriptVideo({ hookText: notif.message || notif.title })
+    }
+
+    const TABS: { id: Tab; label: string; icon: React.ReactNode; badge?: number }[] = [
+        { id: 'my-accounts', label: t('tab_my_accounts'), icon: <Users className="w-4 h-4" /> },
+        { id: 'discover', label: t('tab_discover'), icon: <Search className="w-4 h-4" /> },
+        { id: 'tracked', label: t('tab_tracked'), icon: <Target className="w-4 h-4" />, badge: activeTrackers || undefined },
+        { id: 'feed', label: t('tab_feed'), icon: <Activity className="w-4 h-4" />, badge: unreadAlerts || undefined },
+    ]
 
     return (
         <div className="flex min-h-screen flex-col bg-slate-50">
@@ -154,25 +172,25 @@ export default function ViralRadarPage() {
                         </div>
                     </div>
                 )}
+
                 {/* Header Banner */}
-                <div className="bg-brand-900 pt-20 pb-24 text-white">
+                <div className="bg-brand-900 pt-20 pb-10 text-white">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
-                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-800/50 text-brand-200 text-xs font-bold uppercase tracking-wider mb-4 border border-brand-700/50">
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-800/50 text-brand-200 text-xs font-bold uppercase tracking-wider mb-3 border border-brand-700/50">
                                     <Shield className="w-3.5 h-3.5" />
                                     {t('autonomous_tracking')}
                                     {isDemo && <span className="ml-1 text-amber-300">(demo)</span>}
                                 </div>
-                                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-2">
+                                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-1">
                                     {t('title')} <span className="text-brand-400">{t('alerts_subtitle')}</span>
                                 </h1>
-                                <p className="text-brand-100/80 text-lg max-w-xl">
+                                <p className="text-brand-100/80 text-base max-w-xl">
                                     {t('description')}
                                 </p>
                             </div>
-
-                            {isPro ? (
+                            {isPro && activeTab === 'tracked' && (
                                 <button
                                     onClick={() => setShowModal(true)}
                                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-brand-900 shadow-lg hover:bg-slate-50 transition-all hover:scale-[1.02]"
@@ -180,73 +198,153 @@ export default function ViralRadarPage() {
                                     <Plus className="w-4 h-4" />
                                     {t('new_tracker')}
                                 </button>
-                            ) : (
-                                <Link
-                                    href={`/${locale}/pricing`}
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/20 border border-white/30 px-5 py-3 text-sm font-bold text-white/70 cursor-not-allowed"
-                                >
-                                    <Zap className="w-4 h-4" />
-                                    {locale === 'es' ? 'Solo Pro' : 'Pro only'}
-                                </Link>
                             )}
-                        </div>
-
-                        {/* Stats Strip */}
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
-                            <button type="button" onClick={() => trackersRef.current?.scrollIntoView({ behavior: 'smooth' })} className="text-left">
-                                <StatCard
-                                    icon={<Users className="w-5 h-5" />}
-                                    label={t('tracked_accounts')}
-                                    value={loading ? '…' : activeTrackers.toString()}
-                                    sub={`${accounts.length} ${t('total')}`}
-                                    color="from-brand-700/50 to-brand-600/50"
-                                />
-                            </button>
-                            <button type="button" onClick={() => alertsRef.current?.scrollIntoView({ behavior: 'smooth' })} className="text-left">
-                                <StatCard
-                                    icon={<Flame className="w-5 h-5" />}
-                                    label={t('viral_posts')}
-                                    value={loading ? '…' : notifications.length.toString()}
-                                    sub={`${highViralCount} ${t('high_viral')}`}
-                                    color="from-rose-700/50 to-orange-600/50"
-                                />
-                            </button>
-                            <StatCard
-                                icon={<TrendingUp className="w-5 h-5" />}
-                                label={t('active_trends')}
-                                value="—"
-                                sub={t('detected_patterns')}
-                                color="from-emerald-700/50 to-teal-600/50"
-                            />
-                            <button type="button" onClick={() => alertsRef.current?.scrollIntoView({ behavior: 'smooth' })} className="text-left">
-                                <StatCard
-                                    icon={<Zap className="w-5 h-5" />}
-                                    label={t('new_alerts')}
-                                    value={loading ? '…' : unreadAlerts.toString()}
-                                    sub={t('unread')}
-                                    color="from-amber-700/50 to-yellow-600/50"
-                                />
-                            </button>
                         </div>
                     </div>
                 </div>
 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-12 mb-20">
-                    <div className="grid lg:grid-cols-3 gap-8">
+                {/* Tab Bar */}
+                <div className="bg-brand-950 border-b border-brand-800 sticky top-0 z-30 shadow-sm">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <div className="flex gap-1 overflow-x-auto scrollbar-none py-2">
+                            {TABS.map(tab => (
+                                <button
+                                    key={tab.id}
+                                    onClick={() => setActiveTab(tab.id)}
+                                    className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-colors ${activeTab === tab.id
+                                        ? 'bg-brand-600 text-white shadow-sm'
+                                        : 'text-brand-300 hover:text-white hover:bg-brand-800/50'
+                                        }`}
+                                >
+                                    {tab.icon}
+                                    {tab.label}
+                                    {tab.badge != null && tab.badge > 0 && (
+                                        <span className="flex-shrink-0 text-[10px] font-black bg-rose-500 text-white rounded-full w-4 h-4 flex items-center justify-center">
+                                            {tab.badge > 9 ? '9+' : tab.badge}
+                                        </span>
+                                    )}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                </div>
 
-                        {/* Feed Column */}
-                        <div className="lg:col-span-2 space-y-6" ref={alertsRef}>
-                            <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
-                                <div className="flex items-center justify-between mb-6">
-                                    <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                {/* Tab Content */}
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+
+                    {/* TAB: MY ACCOUNTS */}
+                    {activeTab === 'my-accounts' && <MyAccountStats />}
+
+                    {/* TAB: DISCOVER */}
+                    {activeTab === 'discover' && <NicheDiscovery />}
+
+                    {/* TAB: TRACKED */}
+                    {activeTab === 'tracked' && (
+                        <div className="max-w-2xl">
+                            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                                <div className="flex items-center justify-between mb-5">
+                                    <div>
+                                        <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                            <Target className="w-5 h-5 text-brand-500" />
+                                            {t('active_trackers')}
+                                        </h2>
+                                        <p className="text-sm text-slate-500 mt-0.5">
+                                            {accounts.length} {t('total')} · {activeTrackers} {t('active')}
+                                        </p>
+                                    </div>
+                                    {isPro && (
+                                        <button
+                                            onClick={() => setShowModal(true)}
+                                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 transition-colors"
+                                        >
+                                            <Plus className="w-4 h-4" />
+                                            {t('new_tracker')}
+                                        </button>
+                                    )}
+                                </div>
+
+                                {loading ? (
+                                    <div className="space-y-3">
+                                        {[1, 2, 3].map(i => (
+                                            <div key={i} className="h-14 rounded-xl bg-slate-100 animate-pulse" />
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <div className="space-y-2">
+                                        {accounts.map(account => (
+                                            <div key={account.id} className="group flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors">
+                                                <a
+                                                    href={account.profileUrl ?? '#'}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="flex items-center gap-3 min-w-0 flex-1"
+                                                >
+                                                    <div className="p-2 rounded-lg bg-brand-100 text-brand-600 flex-shrink-0">
+                                                        <PlatformIcon platform={account.platform} />
+                                                    </div>
+                                                    <div className="min-w-0">
+                                                        <p className="text-sm font-bold text-slate-900 truncate">{account.handle}</p>
+                                                        <p className="text-xs text-slate-500 capitalize flex items-center gap-1">
+                                                            <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${account.isActive ? 'bg-emerald-500' : 'bg-slate-300'}`} />
+                                                            {account.platform}
+                                                        </p>
+                                                    </div>
+                                                </a>
+                                                <button
+                                                    onClick={() => removeTracker(account.id)}
+                                                    className="opacity-0 group-hover:opacity-100 p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-md transition-all flex-shrink-0"
+                                                    title={t('remove_tracker')}
+                                                >
+                                                    <Trash2 className="w-4 h-4" />
+                                                </button>
+                                            </div>
+                                        ))}
+
+                                        {accounts.length === 0 && (
+                                            <div className="text-center py-10">
+                                                <Target className="w-8 h-8 text-slate-300 mx-auto mb-3" />
+                                                <p className="text-sm font-bold text-slate-900">{t('no_trackers_yet')}</p>
+                                                <p className="text-sm text-slate-500 mt-1">
+                                                    {isPro
+                                                        ? t('add_tracker_hint')
+                                                        : locale === 'es' ? 'Necesitas plan Pro para añadir rastreadores.' : 'You need a Pro plan to add trackers.'}
+                                                </p>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+
+                            {!isPro && (
+                                <div className="mt-4 bg-gradient-to-br from-brand-600 to-indigo-700 rounded-2xl p-6 text-white shadow-md relative overflow-hidden">
+                                    <div className="absolute top-0 right-0 -mt-6 -mr-6 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
+                                    <div className="relative z-10">
+                                        <Flame className="w-6 h-6 text-brand-200 mb-3" />
+                                        <h3 className="text-base font-bold mb-1">{t('sms_alerts_title')}</h3>
+                                        <p className="text-brand-100 text-sm mb-4 leading-relaxed">{t('sms_alerts_desc')}</p>
+                                        <Link
+                                            href={`/${locale}/pricing`}
+                                            className="block w-full py-2.5 px-4 bg-white text-brand-700 font-bold text-sm rounded-xl hover:bg-brand-50 transition-colors shadow-sm text-center"
+                                        >
+                                            {t('upgrade_now')}
+                                        </Link>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
+                    {/* TAB: VIRAL FEED */}
+                    {activeTab === 'feed' && (
+                        <div className="max-w-2xl">
+                            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                                <div className="flex items-center justify-between mb-5">
+                                    <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                                         <Bell className="w-5 h-5 text-brand-500" />
                                         {t('recent_activity')}
                                     </h2>
                                     {notifications.length > 0 && (
-                                        <button
-                                            onClick={markAllRead}
-                                            className="text-sm font-bold text-brand-600 hover:text-brand-700"
-                                        >
+                                        <button onClick={markAllRead} className="text-sm font-bold text-brand-600 hover:text-brand-700">
                                             {t('mark_all_read')}
                                         </button>
                                     )}
@@ -261,7 +359,12 @@ export default function ViralRadarPage() {
                                 ) : (
                                     <div className="space-y-4">
                                         {notifications.map(notif => (
-                                            <ViralRadarAlertCard key={notif.id} notification={notif} onDelete={deleteAlert} />
+                                            <ViralRadarAlertCard
+                                                key={notif.id}
+                                                notification={notif}
+                                                onDelete={deleteAlert}
+                                                onExtractScript={openScriptFromNotif}
+                                            />
                                         ))}
 
                                         {notifications.length === 0 && (
@@ -277,83 +380,7 @@ export default function ViralRadarPage() {
                                 )}
                             </div>
                         </div>
-
-                        {/* Sidebar Column */}
-                        <div className="space-y-6">
-                            <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200" ref={trackersRef}>
-                                <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
-                                    <Target className="w-5 h-5 text-brand-500" />
-                                    {t('active_trackers')}
-                                </h2>
-
-                                {loading ? (
-                                    <div className="space-y-3">
-                                        {[1, 2, 3].map(i => (
-                                            <div key={i} className="h-14 rounded-xl bg-slate-100 animate-pulse" />
-                                        ))}
-                                    </div>
-                                ) : (
-                                    <div className="space-y-3">
-                                        {accounts.map(account => (
-                                            <div key={account.id} className="group relative flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors">
-                                                <a
-                                                    href={account.profileUrl ?? '#'}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="flex items-center gap-3 min-w-0 flex-1"
-                                                >
-                                                    <div className="p-2 rounded-lg bg-brand-100 text-brand-600 flex-shrink-0">
-                                                        <PlatformIcon platform={account.platform} />
-                                                    </div>
-                                                    <div className="min-w-0">
-                                                        <p className="text-sm font-bold text-slate-900 truncate">{account.handle}</p>
-                                                        <p className="text-xs font-medium text-slate-500 capitalize flex items-center gap-1">
-                                                            <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${account.isActive ? 'bg-emerald-500' : 'bg-slate-300'}`}></span>
-                                                            {account.platform}
-                                                        </p>
-                                                    </div>
-                                                </a>
-
-                                                <button
-                                                    onClick={() => removeTracker(account.id)}
-                                                    className="opacity-0 group-hover:opacity-100 p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-md transition-all flex-shrink-0"
-                                                    title="Remove tracker"
-                                                >
-                                                    <Trash2 className="w-4 h-4" />
-                                                </button>
-                                            </div>
-                                        ))}
-
-                                        {accounts.length === 0 && (
-                                            <p className="text-sm text-slate-500 text-center py-6">
-                                                {t('no_trackers_yet')}
-                                            </p>
-                                        )}
-                                    </div>
-                                )}
-                            </div>
-
-                            {!isPro && (
-                                <div className="bg-gradient-to-br from-brand-600 to-indigo-700 rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
-                                    <div className="absolute top-0 right-0 -mt-6 -mr-6 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
-                                    <div className="relative z-10">
-                                        <TrendingUp className="w-6 h-6 text-brand-200 mb-4" />
-                                        <h3 className="text-lg font-bold mb-2">{t('sms_alerts_title')}</h3>
-                                        <p className="text-brand-100 text-sm mb-4 leading-relaxed">
-                                            {t('sms_alerts_desc')}
-                                        </p>
-                                        <Link
-                                            href={`/${locale}/pricing`}
-                                            className="block w-full py-2.5 px-4 bg-white text-brand-700 font-bold text-sm rounded-xl hover:bg-brand-50 transition-colors shadow-sm text-center"
-                                        >
-                                            {t('upgrade_now')}
-                                        </Link>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-
-                    </div>
+                    )}
                 </div>
             </main>
             <Footer />
@@ -422,31 +449,14 @@ export default function ViralRadarPage() {
                     </div>
                 </div>
             )}
-        </div>
-    )
-}
 
-function StatCard({
-    icon,
-    label,
-    value,
-    sub,
-    color,
-}: {
-    icon: React.ReactNode
-    label: string
-    value: string
-    sub: string
-    color: string
-}) {
-    return (
-        <div className={`bg-gradient-to-br ${color} backdrop-blur rounded-2xl p-4 border border-white/10`}>
-            <div className="flex items-center gap-2 text-white/70 mb-2">
-                {icon}
-                <span className="text-xs font-semibold uppercase tracking-wide">{label}</span>
-            </div>
-            <p className="text-3xl font-black text-white">{value}</p>
-            <p className="text-white/60 text-xs mt-1">{sub}</p>
+            {/* Script Extractor Modal */}
+            {scriptVideo && (
+                <ScriptExtractorModal
+                    videoData={scriptVideo}
+                    onClose={() => setScriptVideo(null)}
+                />
+            )}
         </div>
     )
 }

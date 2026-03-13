@@ -181,3 +181,19 @@ CREATE TABLE IF NOT EXISTS trends (
 CREATE INDEX IF NOT EXISTS trends_niche_idx ON trends(niche);
 CREATE INDEX IF NOT EXISTS trends_signal_score_idx ON trends(signal_score DESC);
 CREATE INDEX IF NOT EXISTS trends_last_updated_at_idx ON trends(last_updated_at DESC);
+
+-- ── Cuentas propias del usuario (Viral Radar — "Mis Cuentas") ─────────────────
+CREATE TABLE IF NOT EXISTS user_own_accounts (
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id             UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    platform            TEXT NOT NULL CHECK (platform IN ('tiktok', 'instagram', 'youtube', 'twitter')),
+    handle              TEXT NOT NULL,
+    niche               TEXT,
+    follower_count      BIGINT DEFAULT 0,
+    avg_views           BIGINT DEFAULT 0,
+    avg_engagement_rate NUMERIC(6,4) DEFAULT 0,
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (user_id, platform, handle)
+);
+
+CREATE INDEX IF NOT EXISTS user_own_accounts_user_id_idx ON user_own_accounts(user_id);
