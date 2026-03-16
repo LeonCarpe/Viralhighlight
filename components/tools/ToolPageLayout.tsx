@@ -12,6 +12,8 @@ import Footer from '@/components/Footer'
 import { ToolResultsView } from './ToolResultsView'
 import { ToolIcon } from './ToolIcon'
 import { ArrowRight } from 'lucide-react'
+import { useCreditStore } from '@/lib/credits/credit-store'
+import toast from 'react-hot-toast'
 import { FAQPageJsonLd, WebApplicationJsonLd } from '@/components/JsonLd'
 import CreditsBadge from '@/components/credits/CreditsBadge'
 
@@ -50,6 +52,8 @@ export default function ToolPageLayout({
 
     const pathname = usePathname()
 
+    const { updateRemaining } = useCreditStore()
+    const [input, setInput] = useState<Record<string, string>>({})
     const [results, setResults] = useState<string[]>([])
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
@@ -108,7 +112,12 @@ export default function ToolPageLayout({
                 return
             }
 
+            if (data.remaining !== undefined) {
+                updateRemaining(data.remaining)
+            }
+
             setResults(data.items || [])
+            toast.success(locale === 'es' ? '¡Generación completada!' : 'Generation successful!')
         } catch {
             setError(t('error_generic'))
         } finally {

@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useSession } from 'next-auth/react'
+import { useCreditStore } from '@/lib/credits/credit-store'
 import { Zap, AlertTriangle } from 'lucide-react'
 import Link from 'next/link'
 import { useLocale } from 'next-intl'
@@ -16,15 +17,13 @@ interface CreditInfo {
 export default function CreditsBadge() {
     const { data: session } = useSession()
     const locale = useLocale()
-    const [credits, setCredits] = useState<CreditInfo | null>(null)
+    const { credits, fetchCredits } = useCreditStore()
 
     useEffect(() => {
-        if (!session?.user) return
-        fetch('/api/credits/usage')
-            .then(r => r.json())
-            .then(data => setCredits(data))
-            .catch(() => null)
-    }, [session])
+        if (session?.user && !credits) {
+            fetchCredits()
+        }
+    }, [session, credits, fetchCredits])
 
     if (!session?.user || !credits) return null
 
