@@ -100,7 +100,11 @@ export default function ToolPageLayout({
             }
 
             if (!res.ok || data.error) {
-                setError(t('error_generic'))
+                const errorMsg = data.details || data.error || t('error_generic')
+                setError(errorMsg)
+                if (data.stack) {
+                    console.error('AI Generation Stack Trace:', data.stack)
+                }
                 return
             }
 

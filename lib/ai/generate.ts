@@ -2,8 +2,7 @@ import { InferenceClient } from '@huggingface/inference'
 import { getAllTools, getToolProcessor } from '@/lib/tools/registry'
 import { readFile } from 'fs/promises'
 import path from 'path'
-
-const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
+import { viralLibraryDB } from '@/lib/data/viral-library-db'
 
 export interface GenerateOptions {
     toolSlug: string
@@ -34,13 +33,11 @@ const DATASET_MAP: Record<string, string> = {
     'linkedin-hashtag-generator': 'viral_hashtags_dataset.json',
 }
 
-import { viralLibraryDB } from '@/lib/data/viral-library-db'
+// Module-level cache for dataset files
+const datasetCache = new Map<string, any>()
 
-// Module-level cache for dataset files (static JSON, safe to cache)
-const datasetCache = new Map<string, unknown>()
-
-async function loadDataset(fileName: string): Promise<unknown | null> {
-    if (datasetCache.has(fileName)) return datasetCache.get(fileName)!
+async function loadDataset(fileName: string): Promise<any | null> {
+    if (datasetCache.has(fileName)) return datasetCache.get(fileName)
     try {
         const filePath = path.join(process.cwd(), 'lib/data', fileName)
         const raw = await readFile(filePath, 'utf-8')
@@ -87,43 +84,64 @@ async function loadDatasetContext(slug: string, niche?: string): Promise<string>
     }
 }
 
-// Currently using Llama 3.1 8B for all plans as it is verified to work with the current router infrastructure
 export function getModelForPlan(plan?: string): string {
+    // Both plans use Llama 3.1 8B for stability
     return 'meta-llama/Llama-3.1-8B-Instruct'
 }
 
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
-    const { toolSlug, input, locale, userPlan } = options
-    const model = getModelForPlan(userPlan)
-
-    const allTools = await getAllTools()
-    const tool = allTools[toolSlug]
-
-    if (!tool) {
-        return { items: [], error: 'Tool not found' }
-    }
-
-    // Validate input (inputSchema is optional; skip validation for core tools without schema)
-    if (tool.inputSchema) {
-        const parsed = tool.inputSchema.safeParse(input)
-        if (!parsed.success) {
-            return { items: [], error: 'Invalid input' }
-        }
-    }
-
-    // Load dynamic processor
-    const processor = await getToolProcessor(toolSlug)
-    if (!processor || !processor.buildPrompt) {
-        console.error(`Missing processor logic for ${toolSlug}`)
-        return { items: [], error: 'Tool logic not initialized' }
-    }
+    const { toolSlug, input, locale, userPlan = 'free' } = options
+    console.log(`[AI] Starting generation for ${toolSlug}...`)
 
     try {
+        if (!process.env.HUGGINGFACE_API_KEY) {
+            console.error('[AI] CRITICAL: HUGGINGFACE_API_KEY is missing')
+            return { items: [], error: 'API Configuration Error' }
+        }
+
+        const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
+        const modelToUse = getModelForPlan(userPlan)
+        console.log(`[AI] Plan: ${userPlan}, Model: ${modelToUse}`)
+
+        const allTools = await getAllTools()
+        const tool = allTools[toolSlug]
+
+        if (!tool) {
+            console.error(`[AI] Tool not found for slug: ${toolSlug}`)
+            return { items: [], error: 'Tool not found' }
+        }
+
+        // Validate input (inputSchema is optional)
+        if (tool.inputSchema) {
+            const parsed = tool.inputSchema.safeParse(input)
+            if (!parsed.success) {
+                console.error(`[AI] Invalid input for tool ${toolSlug}:`, parsed.error)
+                return { items: [], error: 'Invalid input' }
+            }
+        }
+
+        // Load dynamic processor
+        const processor = await getToolProcessor(toolSlug)
+        if (!processor || !processor.buildPrompt) {
+            console.error(`[AI] Missing processor logic for ${toolSlug}`)
+            return { items: [], error: 'Tool logic not initialized' }
+        }
+
         const context = await loadDatasetContext(toolSlug, input.niche || input.topic)
+        console.log(`[AI] Dataset context loaded (${context.length} chars)`)
+
         const prompt = processor.buildPrompt(input, locale, context)
+        if (!prompt) {
+            console.error('[AI] Prompt builder returned empty string')
+            return { items: [], error: 'Failed to build prompt' }
+        }
+        console.log(`[AI] Prompt built (${prompt.length} chars)`)
+
+        console.log(`[AI] Calling HF API with model: ${modelToUse}`)
+        const startTime = Date.now()
 
         const completion = await hf.chatCompletion({
-            model,
+            model: modelToUse,
             messages: [
                 {
                     role: 'system',
@@ -134,16 +152,31 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
                     content: prompt,
                 },
             ],
-            temperature: 0.85,
-            max_tokens: 1200,
+            temperature: 0.7,
+            max_tokens: 1000,
         })
 
-        const rawOutput = completion.choices[0]?.message?.content || ''
-        const items = processor.parseOutput ? processor.parseOutput(rawOutput) : [rawOutput]
+        const duration = Date.now() - startTime
+        console.log(`[AI] HF Response received in ${duration}ms`)
 
-        return { items, modelUsed: model }
-    } catch (error) {
-        console.error('Generation error:', error)
-        return { items: [], error: 'Generation failed. Please try again.' }
+        const rawOutput = completion.choices[0]?.message?.content || ''
+        if (!rawOutput) {
+            console.error('[AI] Empty output from model')
+            return { items: [], error: 'AI returned empty result' }
+        }
+        console.log(`[AI] Raw output received (${rawOutput.length} chars)`)
+
+        const items = processor.parseOutput ? processor.parseOutput(rawOutput) : [rawOutput]
+        console.log(`[AI] Generated ${items.length} items`)
+
+        if (items.length === 0) {
+            console.warn('[AI] Parser returned 0 items. Raw output:', rawOutput.substring(0, 200))
+            return { items: [], error: 'Format parsing failed' }
+        }
+
+        return { items, modelUsed: modelToUse }
+    } catch (error: any) {
+        console.error('[AI] Exception in generateContent:', error)
+        return { items: [], error: `Generation failed: ${error.message || String(error)}` }
     }
 }

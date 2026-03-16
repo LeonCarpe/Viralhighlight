@@ -42,8 +42,10 @@ export async function POST(request: NextRequest) {
         }
 
         const { toolSlug, input, locale = 'en' } = body
+        console.log(`Generating content for tool: ${toolSlug}, userId: ${userId}, plan: ${userPlan}`)
 
         if (!toolSlug || !input) {
+            console.warn('Missing toolSlug or input in request')
             return NextResponse.json({ error: 'Missing toolSlug or input' }, { status: 400 })
         }
 
@@ -97,6 +99,7 @@ export async function POST(request: NextRequest) {
         const result = await generateContent({ toolSlug, input, locale, userPlan })
 
         if (result.error) {
+            console.error('Generation Result Error:', result.error)
             // Refund credits on AI error
             await import('@/lib/db').then(({ sql }) =>
                 sql`UPDATE users SET credits_remaining = credits_remaining + ${creditCost}, credits_used = credits_used - ${creditCost} WHERE id = ${userId}`
@@ -108,8 +111,12 @@ export async function POST(request: NextRequest) {
             { items: result.items, remaining },
             { headers: { 'X-Credits-Remaining': String(remaining) } }
         )
-    } catch (error) {
-        console.error('API Error:', error)
-        return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    } catch (error: any) {
+        console.error('API Error in /api/tools/generate:', error)
+        return NextResponse.json({
+            error: 'Internal server error',
+            details: error.message,
+            stack: error.stack
+        }, { status: 500 })
     }
 }
