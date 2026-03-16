@@ -13,7 +13,7 @@ const MAX_FIELD_LENGTH = 2_000
 
 export async function POST(request: NextRequest) {
     try {
-        // CSRF protection — Relaxed for debugging and updated with production URL
+        // CSRF protection - Ensure production and localhost are allowed
         const origin = request.headers.get('origin')
         const allowedOrigins = [
             process.env.NEXT_PUBLIC_APP_URL,
