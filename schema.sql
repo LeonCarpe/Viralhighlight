@@ -338,3 +338,18 @@ CREATE TABLE IF NOT EXISTS viral_hooks (
 CREATE INDEX IF NOT EXISTS viral_hooks_platform_idx ON viral_hooks(platform);
 CREATE INDEX IF NOT EXISTS viral_hooks_hook_type_idx ON viral_hooks(hook_type);
 CREATE INDEX IF NOT EXISTS viral_hooks_strength_idx ON viral_hooks(strength_score DESC);
+
+-- ── Cache de cuentas sociales (Instagram / TikTok) ────────────────────────────
+-- Almacena perfiles y posts para evitar llamadas repetidas a RapidAPI.
+CREATE TABLE IF NOT EXISTS viral_accounts (
+    id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    platform    TEXT NOT NULL,
+    username    TEXT NOT NULL,
+    data        JSONB NOT NULL DEFAULT '{}',   -- ScrapedInstagramAccount JSON
+    posts_data  JSONB DEFAULT NULL,            -- ScrapedInstagramPost[] JSON
+    fetched_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (platform, username)
+);
+
+CREATE INDEX IF NOT EXISTS viral_accounts_platform_username_idx ON viral_accounts(platform, username);
+CREATE INDEX IF NOT EXISTS viral_accounts_fetched_at_idx ON viral_accounts(fetched_at DESC);

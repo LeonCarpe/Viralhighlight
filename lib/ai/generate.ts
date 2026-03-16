@@ -87,11 +87,9 @@ async function loadDatasetContext(slug: string, niche?: string): Promise<string>
     }
 }
 
-// Free tier: Mistral 7B — Pro: Llama 3.1 8B (better reasoning)
+// Currently using Llama 3.1 8B for all plans as it is verified to work with the current router infrastructure
 export function getModelForPlan(plan?: string): string {
-    return plan === 'pro'
-        ? 'meta-llama/Llama-3.1-8B-Instruct'
-        : 'mistralai/Mistral-7B-Instruct-v0.3'
+    return 'meta-llama/Llama-3.1-8B-Instruct'
 }
 
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
