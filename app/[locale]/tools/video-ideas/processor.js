@@ -1,15 +1,22 @@
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'tiktok', tone = 'entertaining', target = 'general audience' } = input;
     const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
-    return `${lang} You are a viral content strategist. Generate 8 high-performing video ideas for ${platform} about "${topic || niche}" in the ${niche || 'general'} niche, targeting ${target}. Tone: ${tone}.
+    return `${lang} You are a world-class viral content strategist. 
+Generate 8 highly-specific and original video ideas for ${platform} about "${topic || niche}" in the ${niche || 'general'} niche, targeting ${target}. Tone: ${tone}.
 
-${context ? `VIRAL REFERENCE DATA:\n${context}\n\n` : ''}For each idea use this format:
-IDEA [N]: [Compelling video title]
-Format: [Tutorial/Story/POV/Challenge/Reaction/List/Transformation/Day-in-life]
-Hook: [First 3 seconds opening line]
-Why it works: [One sentence]
+${context ? `STRATEGIC CONTEXT & TRENDS:\n${context}\n\n` : ''}
+STRATEGY RULES:
+- Be extremely specific. Don't say "A video about healthy eating". Say "Why most [niche] enthusiasts are actually poisoning their bodies with [specific ingredient]".
+- Use proven viral formats: "The Truth About X", "I tried X for 30 days", "Mistakes to avoid", "POV".
+- Every idea MUST have a compelling hook that creates a curiosity gap.
 
-Return exactly 8 ideas using the format above. Each idea separated by a blank line.`;
+For each idea use this format:
+IDEA [N]: [High-impact video title]
+Format: [Viral format name]
+Hook: [The exact first sentence of the video — must be a pattern interrupt]
+Strategic Angle: [Why this will go viral — e.g., controversial, high utility, relatable]
+
+Return exactly 8 ideas. Separated by a blank line.`;
 };
 
 export const parseOutput = (output) => {

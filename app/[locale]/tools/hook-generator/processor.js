@@ -1,21 +1,26 @@
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'tiktok', tone = 'engaging', target = 'general audience' } = input;
     const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
-    return `${lang} You are a viral social media hook expert with deep knowledge of what stops scrollers. Generate 10 powerful, attention-grabbing hooks for a ${platform} video about "${topic || niche}" in the ${niche || 'general'} niche, targeting ${target}. Tone: ${tone}.
+    return `${lang} You are a viral social media hook expert. Your goal is to stop the scroller in less than 2 seconds. 
+Generate 10 powerful, high-retention hooks for a ${platform} video about "${topic || niche}" in the ${niche || 'general'} niche, targeting ${target}. Tone: ${tone}.
 
-${context ? `VIRAL REFERENCE DATA (use these proven patterns):\n${context}\n\n` : ''}HOOK FRAMEWORKS — use variety across these:
-1. Curiosity gap: "The one thing about [topic] nobody tells you..."
-2. Contradiction: "Stop doing [common thing]. Do this instead..."
-3. Bold claim: "I [achieved result] in [timeframe] using only this..."
-4. Negative hook: "Why [common belief] is actually destroying your [outcome]..."
-5. POV: "POV: You finally discover [transformation]..."
-6. Story open: "I was [problem state] until I found this..."
-7. Number hook: "5 [topic] mistakes that are killing your [outcome]..."
-8. Question hook: "Why does [surprising thing] happen every time you [action]?"
-9. Warning: "Do NOT [common action] until you watch this..."
-10. Confession: "I have to be honest about [topic]..."
+${context ? `VIRAL PSYCHOLOGY & REFERENCE DATA (Analysed from top performers):\n${context}\n\n` : ''}
+STRICT GUIDELINES:
+- NO generic advice. 
+- NO "ChatGPT-isms" (e.g., "Are you ready to...", "In this video...", "Unlock the secret").
+- Be specific: if the topic is money, use exact amounts. If it's fitness, use exact days or reps.
+- Use variety: don't start all hooks with the same word.
 
-Generate exactly 10 hooks. Return one hook per line. No numbering, no bullets, no explanations. Just the hooks.`;
+HOOK FRAMEWORKS TO USE (Mix and Match):
+1. THE ANCHOR-STRIKE: Start with a specific result + timeframe. "I made $4,320 in 11 days using this 1 odd tool."
+2. THE PATTERN INTERRUPT: Challenge a core belief. "Stop drinking water immediately after a workout. Here's why."
+3. THE NEGATIVE HOOK: Identify a silent killer. "The 1 specific habit that is destroying your productivity (and you don't even know you're doing it)."
+4. THE TRANSFORMATION: Before/After logic. "From 0 to 10k followers in 3 weeks with NO ads. Here is the process."
+5. THE CURIOSITY GAP: Start with a high-stakes question. "Why does [Topic] always fail when you [Action]?"
+6. THE POV: Relatability focused. "POV: You finally stopped [Bad Habit] and this happened."
+7. THE AUTHORITY: "I've analyzed 100+ [Topic] and I found 1 thing they all have in common."
+
+Generate exactly 10 hooks. Return one hook per line. No numbering, no bullets, no punctuation at the end. Just the text of the hooks.`;
 };
 
 export const parseOutput = (output) => {

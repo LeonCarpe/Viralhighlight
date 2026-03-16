@@ -49,32 +49,44 @@ async function loadDataset(fileName: string): Promise<any | null> {
     }
 }
 
-async function loadDatasetContext(slug: string, niche?: string): Promise<string> {
+async function loadDatasetContext(slug: string, niche?: string, topic?: string): Promise<string> {
     let contextString = ''
     try {
         const fileName = DATASET_MAP[slug] || (slug.includes('hook') ? 'viral_hooks_dataset.json' : slug.includes('hashtag') ? 'viral_hashtags_dataset.json' : null)
+
         if (fileName) {
             const data = await loadDataset(fileName)
             if (Array.isArray(data)) {
-                const relevant = data.find((item: any) =>
+                // Find niche-specific examples first
+                const nicheMatch = data.filter((item: any) =>
                     item.category?.toLowerCase() === niche?.toLowerCase() ||
-                    item.niche?.toLowerCase() === niche?.toLowerCase()
+                    item.niche?.toLowerCase() === niche?.toLowerCase() ||
+                    item.category?.toLowerCase() === topic?.toLowerCase()
                 )
-                if (relevant) {
-                    contextString += `Here are some proven high-performance examples for this niche: ${JSON.stringify(relevant)}\n\n`
+
+                if (nicheMatch.length > 0) {
+                    // Use a random sample from the niche to improve variety
+                    const sample = nicheMatch.sort(() => 0.5 - Math.random()).slice(0, 3)
+                    contextString += `PROVEN HIGH-PERFORMANCE PATTERNS FOR THIS NICHE:\n${JSON.stringify(sample, null, 2)}\n\n`
                 } else {
-                    contextString += `Here are some general viral examples for reference: ${JSON.stringify(data.slice(0, 3))}\n\n`
+                    // Fallback to general high-performers
+                    const generalSample = data.sort(() => 0.5 - Math.random()).slice(0, 3)
+                    contextString += `GENERAL VIRAL PATTERNS FOR REFERENCE:\n${JSON.stringify(generalSample, null, 2)}\n\n`
                 }
             }
         }
 
-        // Enhance with Viral Library Database Context
-        const viralDBMatches = viralLibraryDB.filter(v => !niche || v.niche.toLowerCase().includes(niche.toLowerCase()))
+        // Enhance with Viral Library Database Context (Real World Analysis)
+        const searchTerms = [niche, topic].filter(Boolean).map(t => t!.toLowerCase())
+        const viralDBMatches = viralLibraryDB.filter(v =>
+            searchTerms.some(term => v.niche.toLowerCase().includes(term) || v.caption.toLowerCase().includes(term))
+        )
+
         if (viralDBMatches.length > 0) {
-            const examples = viralDBMatches.slice(0, 2).map(v =>
-                `Format: ${v.format}, Hook Framework: ${v.hookType}, Proven Hook: "${v.hookText}", Why it worked: ${v.whyItWorked}`
-            ).join('\n')
-            contextString += `RECENT VIRAL DATA IN THIS NICHE:\n${examples}`
+            const examples = viralDBMatches.sort(() => 0.5 - Math.random()).slice(0, 3).map(v =>
+                `- Format: ${v.format}\n  Hook Framework: ${v.hookType}\n  Proven Hook: "${v.hookText}"\n  Why it worked: ${v.whyItWorked}\n  Retention Drivers: ${v.retentionDrivers.join(', ')}`
+            ).join('\n\n')
+            contextString += `RECENT VIRAL DATA & RETENTION ANALYSIS:\n${examples}\n`
         }
 
         return contextString
@@ -127,7 +139,8 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
             return { items: [], error: 'Tool logic not initialized' }
         }
 
-        const context = await loadDatasetContext(toolSlug, input.niche || input.topic)
+        const contextBase = input.niche || input.topic || ''
+        const context = await loadDatasetContext(toolSlug, input.niche, input.topic)
         console.log(`[AI] Dataset context loaded (${context.length} chars)`)
 
         const prompt = processor.buildPrompt(input, locale, context)
@@ -145,7 +158,18 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
             messages: [
                 {
                     role: 'system',
-                    content: 'You are an expert social media content creator. Follow instructions precisely. Return only the requested content, no explanations or extra text.',
+                    content: `You are a world-class Social Media Growth Strategist and Viral Content Creator. 
+Your goal is to generate content that stops the scroll, triggers high retention, and maximizes engagement (likes, saves, shares).
+
+GUIDELINES:
+1. Avoid generic, boring, or "AI-sounding" intros.
+2. Use Pattern Interrupts: start with something unexpected or a bold claim.
+3. Specificity is King: use exact numbers and concrete results whenever possible.
+4. Psychological Triggers: use curiosity gaps, loss aversion, or authority anchoring.
+5. NO CLICHÉS: Never use "Unlock the secret", "Are you tired of...", or "In this video...".
+6. Be punchy: shorter, more impactful sentences perform better.
+
+Follow instructions precisely. Return only the requested content.`,
                 },
                 {
                     role: 'user',

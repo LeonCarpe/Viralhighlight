@@ -1,26 +1,34 @@
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'tiktok', tone = 'engaging', target = 'general audience' } = input;
     const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
-    return `${lang} You are a professional viral video scriptwriter. Write a complete, ready-to-film video script for ${platform} about "${topic || niche}" in the ${niche || 'general'} niche, targeting ${target}. Tone: ${tone}.
+    return `${lang} You are a professional social media scriptwriter specialized in high-retention viral videos. 
+Write a complete, high-impact video script for ${platform} about "${topic || niche}" in the ${niche || 'general'} niche, targeting ${target}. Tone: ${tone}.
 
-${context ? `VIRAL REFERENCE DATA:\n${context}\n\n` : ''}Use this EXACT script structure with these labels:
+${context ? `VIRAL DATA & RETENTION ANALYSIS:\n${context}\n\n` : ''}
+SCRIPTWRITING RULES:
+- The opening line (HOOK) must be a pattern interrupt. Use a bold claim or a common misconception.
+- The context must create an "open loop" that forces the viewer to stay until the end.
+- Use "Bucket Brigades" (bridge phrases like "And here is the crazy part..." or "But it gets even better...") to maintain tension.
+- Write in a natural, spoken-human style. NO academic or robot language.
+
+Use this EXACT script structure:
 
 🎣 HOOK (0-3 sec):
-[Grabbing opening line — must stop the scroll instantly]
+[Grabbing opening line — specific, punchy, high energy]
 
-📖 CONTEXT (3-8 sec):
-[Quick relatable setup that makes viewer feel seen]
+📖 THE PROBLEM/STAKES (3-10 sec):
+[Why the viewer should care + the cost of ignoring this]
 
-💡 VALUE / MAIN CONTENT (8-45 sec):
-[Core content broken into 3-5 punchy points. Each point on its own line starting with a number or bullet]
+💡 THE SOLUTION/VALUE (10-40 sec):
+[Actionable, specific steps or insights. Focus on one unique "secret" or "mistake"]
 
-🔥 CLIMAX (45-55 sec):
-[Most surprising reveal, transformation moment, or biggest insight]
+🔥 THE RETENTION BOOST (40-50 sec):
+[One final unexpected tip or the "big reveal" promised at the start]
 
 📢 CTA (last 5 sec):
-[Specific call to action — follow, comment, save, or visit link]
+[Specific emotional CTA — e.g., "Hit + if you needed this" or "Send this to a [niche] friend"]
 
-Keep it punchy, conversational, and under 300 words total. Write it as if you are speaking directly to camera.`;
+Keep it under 250 words. Write as if you are talking to a friend, not lecturing an audience.`;
 };
 
 export const parseOutput = (output) => {

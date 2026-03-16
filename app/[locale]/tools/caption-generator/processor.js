@@ -2,17 +2,19 @@ export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'instagram', tone = 'engaging', target = 'general audience' } = input;
     const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
     const charLimit = platform === 'twitter' ? '280 characters' : platform === 'tiktok' ? '150 characters' : '2200 characters';
-    return `${lang} You are an expert ${platform} caption writer who understands the algorithm deeply. Generate 6 high-performing captions for a ${platform} post about "${topic || niche}" in the ${niche || 'general'} niche, targeting ${target}. Tone: ${tone}.
+    return `${lang} You are a world-class social media copywriter specialized in high-engagement ${platform} captions. 
+Generate 6 highly-optimized and original captions for a ${platform} post about "${topic || niche}" in the ${niche || 'general'} niche, targeting ${target}. Tone: ${tone}.
 
-${context ? `VIRAL REFERENCE DATA:\n${context}\n\n` : ''}Each caption must:
-- Start with a STRONG hook (first line visible before "more" button)
-- Use line breaks for readability on mobile
-- Include 1-2 relevant emojis used strategically (not excessively)
-- End with an engaging question OR clear call to action
-- Feel authentic and human, not corporate
-- Stay within ${charLimit}
+${context ? `STRATEGIC REFERENCE DATA (Proven high-performers):\n${context}\n\n` : ''}
+CAPTION RULES:
+- Start with a SCROLL-STOPPING hook. The first 10 words are the most important.
+- Use the "Show, Don't Tell" principle. Instead of "Check this out", use "POV: You find the exact [topic] solution you've been searching for."
+- Use white space strategically. Line breaks make long captions readable.
+- Tone should be punchy and relatable. 
+- Strategic Emojis: use exactly 2-4 emojis that reinforce the message, not as fillers.
+- End with a CLEAR Call-To-Value (CTV). Instead of "Like this", use "Save this if you're serious about [niche]" or "Send this to a [niche] friend".
 
-Return exactly 6 captions. Separate each with "---".`;
+Stay within ${charLimit}. Return exactly 6 captions. Separate each with "---".`;
 };
 
 export const parseOutput = (output) => {
