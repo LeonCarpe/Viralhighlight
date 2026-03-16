@@ -120,8 +120,7 @@ export async function POST(request: NextRequest) {
         console.error('API Error in /api/tools/generate:', error)
         return NextResponse.json({
             error: 'Internal server error',
-            details: error.message,
-            stack: error.stack
+            message: 'An unexpected error occurred. Please try again later.'
         }, { status: 500 })
     }
 }
