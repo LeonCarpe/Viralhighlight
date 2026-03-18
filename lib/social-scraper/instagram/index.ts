@@ -1,21 +1,26 @@
 /**
  * Instagram data pipeline.
  *
- * Priority:
- *   1. Neon cache (if fresh)
- *   2. RapidAPI (if RAPIDAPI_KEY is set)
- *   3. Demo library fallback (viralLibraryDB)
+ * Priority order (each step tried until one succeeds):
+ *   1. Neon cache   — always checked first (free, fast)
+ *   2. RapidAPI     — when RAPIDAPI_KEY is set
+ *   3. Apify        — when APIFY_API_KEY is set
+ *   4. ScraperAPI   — when SCRAPERAPI_KEY is set
+ *   5. Demo library — always available as last resort
+ *
+ * Provider rotation and fallback are handled by providerManager.
+ * This file owns the cache layer on top of provider results.
  */
 import { viralLibraryDB } from '@/lib/data/viral-library-db'
 import type { SocialPost, SocialAccount } from '@/lib/social/types'
 import type { ScrapedInstagramPost } from '../types'
-import { fetchInstagramProfile, fetchInstagramPosts } from './rapidapi'
+import { providerManager } from '@/lib/scrapers/provider-manager'
 import {
     getCachedAccount, setCachedAccount,
     getCachedPosts, setCachedPosts,
 } from './cache'
 
-function toSocialPost(p: ScrapedInstagramPost, username: string): SocialPost {
+function toSocialPost(p: ScrapedInstagramPost, username: string, isDemoOverride?: boolean): SocialPost {
     return {
         platform: 'instagram',
         username,
@@ -31,20 +36,29 @@ function toSocialPost(p: ScrapedInstagramPost, username: string): SocialPost {
         duration_seconds: p.duration_seconds,
         hashtags: p.hashtags,
         is_short: true, // Instagram is always vertical short-form
-        is_demo: false,
+        is_demo: isDemoOverride ?? false,
     }
 }
 
-/** Whether the RapidAPI key is configured */
+/**
+ * @deprecated Kept for backward compatibility with API routes that
+ * check this flag for the `has_real_data` response field.
+ * Prefer hasAnyRealProvider() for multi-provider awareness.
+ */
 export function hasRapidAPIKey(): boolean {
     return Boolean(process.env.RAPIDAPI_KEY)
+}
+
+/** True when at least one real scraping provider (non-fallback) is configured and within limits */
+export function hasAnyRealProvider(): boolean {
+    return providerManager.hasActiveProviders()
 }
 
 export async function getInstagramAccount(username: string): Promise<SocialAccount> {
     const clean = username.replace(/^@/, '').toLowerCase()
 
-    if (hasRapidAPIKey()) {
-        // 1. Check cache
+    if (hasAnyRealProvider()) {
+        // 1. Cache hit
         const cached = await getCachedAccount(clean)
         if (cached) {
             return {
@@ -59,24 +73,23 @@ export async function getInstagramAccount(username: string): Promise<SocialAccou
             }
         }
 
-        // 2. Fetch from RapidAPI
-        const profile = await fetchInstagramProfile(clean)
-        if (profile) {
-            await setCachedAccount(profile)
-            return {
-                platform: 'instagram',
-                username: clean,
-                display_name: profile.display_name || `@${clean}`,
-                thumbnail: profile.thumbnail,
-                follower_count: profile.follower_count,
-                video_count: profile.post_count,
-                profile_url: profile.profile_url,
-                is_demo: false,
-            }
+        // 2. Fetch via provider manager (RapidAPI → Apify → ScraperAPI → demo)
+        const { account, is_demo } = await providerManager.getAccountData(clean)
+        if (!is_demo) await setCachedAccount(account)
+
+        return {
+            platform: 'instagram',
+            username: clean,
+            display_name: account.display_name || `@${clean}`,
+            thumbnail: account.thumbnail,
+            follower_count: account.follower_count,
+            video_count: account.post_count,
+            profile_url: account.profile_url,
+            is_demo,
         }
     }
 
-    // 3. Demo fallback
+    // No providers configured at all
     return {
         platform: 'instagram',
         username: clean,
@@ -90,22 +103,22 @@ export async function getInstagramAccount(username: string): Promise<SocialAccou
 export async function getInstagramPosts(username: string, limit = 30): Promise<SocialPost[]> {
     const clean = username.replace(/^@/, '').toLowerCase()
 
-    if (hasRapidAPIKey()) {
-        // 1. Check cache
+    if (hasAnyRealProvider()) {
+        // 1. Cache hit
         const cached = await getCachedPosts(clean)
         if (cached?.length) {
-            return cached.slice(0, limit).map(p => toSocialPost(p, clean))
+            return cached.slice(0, limit).map(p => toSocialPost(p, clean, false))
         }
 
-        // 2. Fetch from RapidAPI
-        const raw = await fetchInstagramPosts(clean, limit)
-        if (raw.length) {
-            await setCachedPosts(clean, raw)
-            return raw.slice(0, limit).map(p => toSocialPost(p, clean))
+        // 2. Fetch via provider manager
+        const { posts, is_demo } = await providerManager.getPosts(clean, limit)
+        if (posts.length) {
+            if (!is_demo) await setCachedPosts(clean, posts)
+            return posts.slice(0, limit).map(p => toSocialPost(p, clean, is_demo))
         }
     }
 
-    // 3. Demo library fallback
+    // Demo library fallback
     const demo = viralLibraryDB
         .filter(v => v.platform === 'instagram')
         .slice(0, limit)

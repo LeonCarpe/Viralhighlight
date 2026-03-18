@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { checkAndDeductCredits } from '@/lib/credits/service'
-import { getInstagramAccount, getInstagramPosts, hasRapidAPIKey } from '@/lib/social-scraper/instagram'
+import { getInstagramAccount, getInstagramPosts, hasAnyRealProvider } from '@/lib/social-scraper/instagram'
 import { fetchAccount, fetchAccountVideos } from '@/lib/social'
 import { analyzeAccountVideos } from '@/lib/viral-analysis'
 import { sql } from '@/lib/db'
@@ -108,7 +108,7 @@ export async function POST(req: NextRequest) {
             all_posts: analysis.all_posts,
             total: posts.length,
             is_demo: analysis.is_demo,
-            has_real_data: platform === 'instagram' ? hasRapidAPIKey() : platform === 'youtube',
+            has_real_data: platform === 'instagram' ? hasAnyRealProvider() : platform === 'youtube',
             creditsRemaining: credit.remaining,
             plan,
         })
@@ -147,6 +147,6 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
         cached_posts: rows,
-        has_real_data: platform === 'instagram' ? hasRapidAPIKey() : platform === 'youtube',
+        has_real_data: platform === 'instagram' ? hasAnyRealProvider() : platform === 'youtube',
     })
 }
