@@ -24,6 +24,14 @@ export const metadata: Metadata = {
     },
     description: 'Hook generators, hashtag tools, bio builders and more. Free AI-powered tools for TikTok, Instagram and YouTube creators.',
     metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'),
+    icons: {
+        icon: [
+            { url: '/icon.png', type: 'image/png' },
+            { url: '/favicon.svg', type: 'image/svg+xml' },
+        ],
+        shortcut: '/favicon.svg',
+        apple: '/icon.png',
+    },
     openGraph: {
         type: 'website',
         siteName: 'ViralHighlight',
@@ -47,22 +55,22 @@ export default async function LocaleLayout({
             <body className={inter.className}>
                 <OrganizationJsonLd />
                 <SessionProvider>
-                <NextIntlClientProvider messages={messages}>
-                    <AnalyticsProvider>
-                        {children}
-                        <Toaster
-                            position="top-right"
-                            toastOptions={{
-                                duration: 4000,
-                                style: {
-                                    background: '#1e293b',
-                                    color: '#fff',
-                                    border: '1px solid rgba(255,255,255,0.1)',
-                                },
-                            }}
-                        />
-                    </AnalyticsProvider>
-                </NextIntlClientProvider>
+                    <NextIntlClientProvider messages={messages}>
+                        <AnalyticsProvider>
+                            {children}
+                            <Toaster
+                                position="top-right"
+                                toastOptions={{
+                                    duration: 4000,
+                                    style: {
+                                        background: '#1e293b',
+                                        color: '#fff',
+                                        border: '1px solid rgba(255,255,255,0.1)',
+                                    },
+                                }}
+                            />
+                        </AnalyticsProvider>
+                    </NextIntlClientProvider>
                 </SessionProvider>
                 <Analytics />
             </body>
