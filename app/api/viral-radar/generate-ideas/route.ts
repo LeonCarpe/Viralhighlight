@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
         const userRow = await sql`SELECT plan FROM users WHERE id = ${session.user.id} LIMIT 1`
         const plan = userRow[0]?.plan ?? 'free'
 
-        const credit = await checkAndDeductCredits(session.user.id, 1, 'generate-ideas', '')
+        const credit = await checkAndDeductCredits(session.user.id, 2, 'generate-ideas', '')
         if (!credit.ok) {
             return NextResponse.json(
                 { error: 'Insufficient credits', creditsRemaining: credit.remaining },

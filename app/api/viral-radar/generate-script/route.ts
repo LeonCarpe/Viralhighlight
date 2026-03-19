@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'hookText and userNiche are required' }, { status: 400 })
     }
 
-    const credit = await checkAndDeductCredits(session.user.id, 10, 'generate-script', '')
+    const credit = await checkAndDeductCredits(session.user.id, 20, 'generate-script', '')
     if (!credit.ok) {
         return NextResponse.json({ error: 'Insufficient credits', creditsRemaining: credit.remaining }, { status: 402 })
     }

@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     if (!niche) return NextResponse.json({ error: 'niche required' }, { status: 400 })
 
     // Check credits
-    const credit = await checkAndDeductCredits(session.user.id, 8, 'niche-insight', '')
+    const credit = await checkAndDeductCredits(session.user.id, 16, 'niche-insight', '')
     if (!credit.ok) {
         return NextResponse.json({ error: 'Insufficient credits', creditsRemaining: credit.remaining }, { status: 402 })
     }

@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
 
     const account = rows[0]
 
-    const credit = await checkAndDeductCredits(session.user.id, 8, 'account-analyze', '')
+    const credit = await checkAndDeductCredits(session.user.id, 16, 'account-analyze', '')
     if (!credit.ok) {
         return NextResponse.json({ error: 'Insufficient credits', creditsRemaining: credit.remaining }, { status: 402 })
     }
