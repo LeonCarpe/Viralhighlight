@@ -239,7 +239,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                 className="w-full py-3 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center gap-2 hover:bg-brand-700 transition-colors"
                             >
                                 <Brain className="w-4 h-4" />
-                                {t('analyze_this_video')} <span className="opacity-70 font-normal text-xs">(2 {t('credits')})</span>
+                                {t('analyze_this_video')} <span className="opacity-70 font-normal text-xs">(4 {t('credits')})</span>
                             </button>
                         )}
 
@@ -374,7 +374,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                     {loadingIdeas
                                         ? <div className="w-4 h-4 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
                                         : <Lightbulb className="w-4 h-4 text-amber-500" />}
-                                    {t('generate_ideas')} <span className="opacity-60 font-normal text-xs">(1 {t('credit')})</span>
+                                    {t('generate_ideas')} <span className="opacity-60 font-normal text-xs">(2 {t('credits')})</span>
                                 </button>
                             </div>
                         )}
