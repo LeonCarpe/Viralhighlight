@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
     stripe_customer_id  TEXT UNIQUE,
     credits_remaining   INT NOT NULL DEFAULT 50,
     credits_used        INT NOT NULL DEFAULT 0,
-    credits_reset_at    TIMESTAMPTZ NOT NULL DEFAULT (date_trunc('month', NOW()) + interval '1 month'),
+    credits_reset_at    TIMESTAMPTZ NOT NULL DEFAULT (NOW() + interval '30 days'),
     locale              TEXT NOT NULL DEFAULT 'en' CHECK (locale IN ('en', 'es')),
     created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()

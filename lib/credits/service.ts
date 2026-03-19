@@ -56,17 +56,14 @@ export async function checkAndDeductCredits(
 }
 
 export async function resetMonthlyCredits(): Promise<number> {
-    const nextReset = new Date()
-    nextReset.setMonth(nextReset.getMonth() + 1)
-    nextReset.setDate(1)
-    nextReset.setHours(0, 0, 0, 0)
-
+    // Advance each user's reset date by exactly 30 days from their previous reset,
+    // preserving their signup anniversary (not tied to the 1st of the month).
     const result = await sql`
         UPDATE users
         SET
             credits_remaining = CASE WHEN plan = 'pro' THEN ${PRO_MONTHLY_CREDITS} ELSE ${FREE_MONTHLY_CREDITS} END,
             credits_used      = 0,
-            credits_reset_at  = ${nextReset.toISOString()},
+            credits_reset_at  = credits_reset_at + interval '30 days',
             updated_at        = NOW()
         WHERE credits_reset_at <= NOW()
         RETURNING id
