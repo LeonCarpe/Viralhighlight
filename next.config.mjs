@@ -4,6 +4,18 @@ const withNextIntl = createNextIntlPlugin('./i18n.ts')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      // Permanent canonical redirect: www → non-www
+      // Prevents Google indexing duplicate www pages as "redirect pages"
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.viralhighlight.com' }],
+        destination: 'https://viralhighlight.com/:path*',
+        permanent: true,
+      },
+    ]
+  },
   images: {
     remotePatterns: [
       // User avatars from Google OAuth
