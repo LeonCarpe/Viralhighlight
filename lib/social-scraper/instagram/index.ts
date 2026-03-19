@@ -21,21 +21,6 @@ import {
     getCachedPosts, setCachedPosts,
 } from './cache'
 
-/**
- * Removes posts that fail basic sanity checks:
- * negative metrics, invalid timestamps, or wrong username.
- */
-function validatePosts(posts: ScrapedInstagramPost[], expectedUsername: string): ScrapedInstagramPost[] {
-    return posts.filter(p => {
-        if (!p.post_id) return false
-        if (p.likes < 0 || p.comments < 0 || p.views < 0) return false
-        if (isNaN(new Date(p.timestamp).getTime())) return false
-        // Some scrapers return wrong username; allow empty (not all providers fill it)
-        if (p.username && p.username !== expectedUsername) return false
-        return true
-    })
-}
-
 function toSocialPost(p: ScrapedInstagramPost, username: string, isDemoOverride?: boolean): SocialPost {
     return {
         platform: 'instagram',
@@ -124,7 +109,7 @@ export async function getInstagramAccount(username: string): Promise<SocialAccou
         display_name: `@${clean}`,
         thumbnail: '',
         profile_url: `https://instagram.com/${clean}`,
-        is_demo: !isDemoMode(), // only mark as demo when demo mode is on
+        is_demo: isDemoMode(),
     }
 }
 
@@ -138,12 +123,11 @@ export async function getInstagramPosts(username: string, limit = 30): Promise<S
             return cached.slice(0, limit).map(p => toSocialPost(p, clean, false))
         }
 
-        // 2. Fetch via provider manager
+        // 2. Fetch via provider manager (posts are already validated + filtered)
         const { posts, is_demo } = await providerManager.getPosts(clean, limit)
         if (posts.length) {
-            const validated = is_demo ? posts : validatePosts(posts, clean)
-            if (!is_demo && validated.length) await setCachedPosts(clean, validated)
-            return validated.slice(0, limit).map(p => toSocialPost(p, clean, is_demo))
+            if (!is_demo) await setCachedPosts(clean, posts)
+            return posts.slice(0, limit).map(p => toSocialPost(p, clean, is_demo))
         }
 
         // Real provider returned nothing → strict: empty array, demo: fall through

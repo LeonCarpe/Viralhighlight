@@ -6,6 +6,7 @@ import { getInstagramAccount, getInstagramPosts, hasAnyRealProvider } from '@/li
 import { fetchAccount, fetchAccountVideos } from '@/lib/social'
 import { analyzeAccountVideos } from '@/lib/viral-analysis'
 import { sql } from '@/lib/db'
+import type { DataConfidence } from '@/lib/data-validation'
 
 /**
  * POST /api/viral-radar/account
@@ -72,6 +73,14 @@ export async function POST(req: NextRequest) {
 
         const analysis = analyzeAccountVideos(username, posts)
 
+        // Derive data confidence from result quality
+        let data_confidence: DataConfidence = 'HIGH'
+        if (analysis.is_demo) {
+            data_confidence = 'LOW'
+        } else if (posts.length < 5) {
+            data_confidence = 'MEDIUM'
+        }
+
         // Persist viral candidates
         if (!analysis.is_demo) {
             for (const post of analysis.viral_candidates.slice(0, 10)) {
@@ -109,6 +118,7 @@ export async function POST(req: NextRequest) {
             total: posts.length,
             is_demo: analysis.is_demo,
             has_real_data: platform === 'instagram' ? hasAnyRealProvider() : platform === 'youtube',
+            data_confidence,
             creditsRemaining: credit.remaining,
             plan,
         })

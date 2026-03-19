@@ -17,7 +17,15 @@ interface UsageEntry {
     lastRequestAt: string | null
 }
 
+interface ReliabilityEntry {
+    successes: number
+    failures: number
+    /** Responses that were discarded by the data-validation layer */
+    invalidData: number
+}
+
 const cache = new Map<string, UsageEntry>()
+const reliability = new Map<string, ReliabilityEntry>()
 
 function currentMonthKey(): string {
     const d = new Date()
@@ -40,6 +48,47 @@ export function trackRequest(providerId: string): void {
     entry.requestsUsed++
     entry.lastRequestAt = new Date().toISOString()
     cache.set(providerId, entry)
+
+    const r = reliability.get(providerId) ?? { successes: 0, failures: 0, invalidData: 0 }
+    r.successes++
+    reliability.set(providerId, r)
+}
+
+export function trackFailure(providerId: string): void {
+    const r = reliability.get(providerId) ?? { successes: 0, failures: 0, invalidData: 0 }
+    r.failures++
+    reliability.set(providerId, r)
+}
+
+export function trackInvalidData(providerId: string): void {
+    const r = reliability.get(providerId) ?? { successes: 0, failures: 0, invalidData: 0 }
+    r.invalidData++
+    reliability.set(providerId, r)
+}
+
+/**
+ * Returns a 0..1 reliability score for the provider.
+ * Score = successes / (successes + failures + invalidData)
+ * Returns 1.0 when there are no observations yet (benefit of the doubt).
+ */
+export function getReliabilityScore(providerId: string): number {
+    const r = reliability.get(providerId)
+    if (!r) return 1.0
+    const total = r.successes + r.failures + r.invalidData
+    if (total === 0) return 1.0
+    return r.successes / total
+}
+
+/**
+ * Returns true when a provider has ≥5 observations and a reliability
+ * score below 0.2 — meaning it fails or returns bad data 80%+ of the time.
+ */
+export function isProviderUnreliable(providerId: string): boolean {
+    const r = reliability.get(providerId)
+    if (!r) return false
+    const total = r.successes + r.failures + r.invalidData
+    if (total < 5) return false
+    return getReliabilityScore(providerId) < 0.2
 }
 
 export function isOverLimit(providerId: string, monthlyLimit: number): boolean {
