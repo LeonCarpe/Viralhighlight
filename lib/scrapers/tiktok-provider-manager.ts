@@ -1,20 +1,22 @@
 /**
  * TikTok Provider Manager.
  *
- * Orchestrates the TikTok scraper providers with throttling and usage tracking.
- * No fallback provider at this layer — demo data is handled in
- * lib/social-scraper/tiktok/index.ts.
+ * Priority order:
+ *   1. Apify TikTok (tiktok-apify)      — primary, requires APIFY_API_KEY
+ *   2. RapidAPI TikTok (tiktok-rapidapi) — fallback, requires RAPIDAPI_KEY
  *
- * Currently uses only tiktokRapidApiProvider (same RAPIDAPI_KEY as Instagram).
+ * Demo data fallback is handled upstream in lib/social-scraper/tiktok/index.ts.
  */
 import type { ScraperProvider, ProviderStats } from './types'
 import type { ScrapedInstagramAccount, ScrapedInstagramPost } from '@/lib/social-scraper/types'
+import { tiktokApifyProvider } from './tiktok-apify-provider'
 import { tiktokRapidApiProvider } from './tiktok-rapidapi-provider'
-import { trackRequest, isOverLimit, getStats } from './usage-tracker'
+import { trackRequest, trackFailure, isOverLimit, getStats } from './usage-tracker'
 
-const ALL_PROVIDERS: ScraperProvider[] = [tiktokRapidApiProvider]
+const ALL_PROVIDERS: ScraperProvider[] = [tiktokApifyProvider, tiktokRapidApiProvider]
 
 const MIN_DELAY_MS: Record<string, number> = {
+    'tiktok-apify': 500,
     'tiktok-rapidapi': 500,
 }
 
@@ -60,10 +62,14 @@ class TikTokProviderManager {
                 const account = await provider.getAccountData(username)
                 if (account) {
                     trackRequest(provider.id)
+                    console.info(`[tiktok] account @${username} → ${provider.id} ✓`)
                     return { account, providerId: provider.id, is_demo: false }
                 }
+                trackFailure(provider.id)
+                console.warn(`[tiktok/${provider.id}] getAccountData @${username}: empty response`)
             } catch (err) {
-                console.error(`[tiktok/${provider.id}] getAccountData error:`, err)
+                trackFailure(provider.id)
+                console.error(`[tiktok/${provider.id}] getAccountData @${username}:`, err)
             }
         }
         return { account: null, providerId: 'none', is_demo: false }
@@ -76,10 +82,14 @@ class TikTokProviderManager {
                 const posts = await provider.getPosts(username, limit)
                 if (posts.length > 0) {
                     trackRequest(provider.id)
+                    console.info(`[tiktok] posts @${username} (${posts.length}) → ${provider.id} ✓`)
                     return { posts, providerId: provider.id, is_demo: false }
                 }
+                trackFailure(provider.id)
+                console.warn(`[tiktok/${provider.id}] getPosts @${username}: 0 posts`)
             } catch (err) {
-                console.error(`[tiktok/${provider.id}] getPosts error:`, err)
+                trackFailure(provider.id)
+                console.error(`[tiktok/${provider.id}] getPosts @${username}:`, err)
             }
         }
         return { posts: [], providerId: 'none', is_demo: false }

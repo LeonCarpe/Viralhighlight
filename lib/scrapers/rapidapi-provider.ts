@@ -311,7 +311,7 @@ export const rapidApiProvider: ScraperProvider = {
         return parseInt(process.env.RAPIDAPI_MONTHLY_LIMIT ?? '100')
     },
 
-    priority: 1,
+    priority: 2,
 
     isAvailable(): boolean {
         return Boolean(process.env.RAPIDAPI_KEY)
