@@ -74,8 +74,10 @@ export default function AccountAnalyzer() {
             if (!res.ok) {
                 if (res.status === 402) {
                     setError(t('insufficient_credits'))
+                } else if (data.code && ['no_posts_found', 'account_private'].includes(data.code)) {
+                    setError(t(data.code as Parameters<typeof t>[0]))
                 } else {
-                    setError(data.error ?? t('error_analyze'))
+                    setError(t('error_analyze'))
                 }
                 return
             }

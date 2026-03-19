@@ -879,6 +879,8 @@
         "field_avg_er": "Engagement Rate Promedio",
         "analyze_ai_btn": "Análisis IA (8 créditos)",
         "error_analyze": "Error al ejecutar el análisis. Inténtalo de nuevo.",
+        "no_posts_found": "No se encontraron publicaciones para esta cuenta. Verifica que el usuario sea correcto y el perfil sea público.",
+        "account_private": "Esta cuenta parece ser privada o no existe.",
         "ai_diagnosis": "Diagnóstico IA",
         "ai_strengths": "Fortalezas",
         "ai_gaps": "Áreas de Mejora",

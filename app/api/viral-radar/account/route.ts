@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
 
         if (!posts.length) {
             return NextResponse.json(
-                { error: 'No posts found. Check the username or try again later.' },
+                { error: 'No posts found', code: 'no_posts_found' },
                 { status: 404 }
             )
         }

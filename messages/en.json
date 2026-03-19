@@ -701,20 +701,6 @@
         "priv_sec2_title": "2. Usage Policy",
         "priv_sec2_desc": "Your data is never sold to third parties. We use industry-standard encryption to protect your information."
     },
-    "trend_discovery": {
-        "title": "Trend Discovery Engine",
-        "subtitle": "Detect emerging patterns before they go viral",
-        "tab_overview": "Emerging Trends",
-        "tab_hooks": "Trending Hooks",
-        "tab_formats": "Trending Formats",
-        "tab_topics": "Trending Topics",
-        "status_monitoring": "Monitoring",
-        "status_emerging": "Emerging",
-        "status_strong": "Strong Trend",
-        "generate_ideas": "Generate Ideas",
-        "your_action": "Your Action",
-        "why_emerging": "Why It's Emerging"
-    },
     "saved_inspiration": {
         "title": "Saved Inspiration",
         "subtitle": "Posts you've bookmarked from the Viral Library",
@@ -859,6 +845,8 @@
         "field_avg_er": "Avg. Engagement Rate",
         "analyze_ai_btn": "AI Analysis (8 credits)",
         "error_analyze": "Error running analysis. Please try again.",
+        "no_posts_found": "No posts found for this account. Check the username is correct and the profile is public.",
+        "account_private": "This account appears to be private or doesn't exist.",
         "ai_diagnosis": "AI Diagnosis",
         "ai_strengths": "Strengths",
         "ai_gaps": "Areas to Improve",

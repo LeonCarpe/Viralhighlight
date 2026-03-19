@@ -90,11 +90,12 @@ export function normalizePosts(
     }
 
     return rawItems
-        .filter(p => p.id ?? p.code ?? p.pk ?? p.shortcode)
+        // Use || not ?? so empty strings ("") are treated as missing
+        .filter(p => p.id || p.code || p.pk || p.shortcode)
         .map((p): ScrapedInstagramPost => {
             const text = captionText(p.caption)
-            const id = p.id ?? p.pk ?? p.code ?? p.shortcode ?? String(Date.now())
-            const shortcode = p.code ?? p.shortcode ?? id
+            const id = p.id || p.pk || p.code || p.shortcode || String(Date.now())
+            const shortcode = p.code || p.shortcode || id
             const ts = p.taken_at ?? p.timestamp
             return {
                 post_id: id,
