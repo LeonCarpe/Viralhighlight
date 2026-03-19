@@ -12,6 +12,7 @@ import type { SocialPost, SocialAccount } from '@/lib/social/types'
 import type { ScrapedInstagramPost } from '../types'
 import { tiktokProviderManager } from '@/lib/scrapers/tiktok-provider-manager'
 import { viralLibraryDB } from '@/lib/data/viral-library-db'
+import { isDemoMode } from '@/lib/demo-mode'
 
 function toSocialPost(
     p: ScrapedInstagramPost,
@@ -66,7 +67,7 @@ export async function getTikTokAccount(username: string): Promise<SocialAccount>
         display_name: `@${clean}`,
         thumbnail: '',
         profile_url: `https://tiktok.com/@${clean}`,
-        is_demo: true,
+        is_demo: isDemoMode(),
     }
 }
 
@@ -78,9 +79,13 @@ export async function getTikTokPosts(username: string, limit = 30): Promise<Soci
         if (posts.length) {
             return posts.slice(0, limit).map(p => toSocialPost(p, clean, is_demo))
         }
+        // Provider returned nothing
+        if (!isDemoMode()) return []
     }
 
-    // Demo library fallback
+    // Demo mode fallback only
+    if (!isDemoMode()) return []
+
     const demo = viralLibraryDB
         .filter(v => v.platform === 'tiktok')
         .slice(0, limit)

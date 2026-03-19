@@ -1,15 +1,14 @@
 /**
  * Provider Manager — orchestrates all scraper providers.
  *
- * Responsibilities:
- *  1. Priority ordering (lower priority number = tried first)
- *  2. Availability check (env key present + not over monthly limit)
- *  3. Per-provider rate limiting (min delay between calls)
- *  4. Automatic fallback when a provider fails or returns no data
- *  5. Usage tracking across the request lifecycle
+ * Strict mode (DEMO_MODE=false, default — production):
+ *   Real providers tried in priority order.
+ *   If all fail → returns { account: null } / { posts: [] }.
+ *   Demo data is NEVER injected silently.
  *
- * The fallback provider (demo data) is always last and always succeeds,
- * so callers are guaranteed a non-null result.
+ * Demo mode (DEMO_MODE=true):
+ *   Same priority. If all real providers fail → demo library fallback.
+ *   Use only for local dev, Vercel previews, and marketing demos.
  */
 import type { ScraperProvider, ProviderStats } from './types'
 import type { ScrapedInstagramAccount, ScrapedInstagramPost } from '@/lib/social-scraper/types'
@@ -18,15 +17,17 @@ import { apifyProvider } from './apify-provider'
 import { scraperApiProvider } from './scraperapi-provider'
 import { fallbackProvider } from './fallback-provider'
 import { trackRequest, isOverLimit, getStats } from './usage-tracker'
+import { isDemoMode } from '@/lib/demo-mode'
 
 // ── Registry ──────────────────────────────────────────────────────────────────
 
-const ALL_PROVIDERS: ScraperProvider[] = [
+const REAL_PROVIDERS: ScraperProvider[] = [
     rapidApiProvider,
     apifyProvider,
     scraperApiProvider,
-    fallbackProvider, // Must be last
 ]
+
+const ALL_PROVIDERS: ScraperProvider[] = [...REAL_PROVIDERS, fallbackProvider]
 
 // ── Rate limiting ─────────────────────────────────────────────────────────────
 
@@ -50,26 +51,18 @@ async function throttle(providerId: string): Promise<void> {
 
 // ── Routing ───────────────────────────────────────────────────────────────────
 
-/**
- * Returns providers available for this request, in priority order.
- * A provider is available if:
- *   - It has the required env var configured
- *   - Its monthly request count hasn't hit the limit (0 = unlimited)
- */
-function getActiveProviders(): ScraperProvider[] {
-    return ALL_PROVIDERS
-        .filter(p => {
-            if (!p.isAvailable()) return false
-            if (p.id === 'fallback') return true
-            return !isOverLimit(p.id, p.monthlyLimit)
-        })
+/** Real providers that are configured and within their monthly limit */
+function getActiveRealProviders(): ScraperProvider[] {
+    return REAL_PROVIDERS
+        .filter(p => p.isAvailable() && !isOverLimit(p.id, p.monthlyLimit))
         .sort((a, b) => a.priority - b.priority)
 }
 
 // ── Manager ───────────────────────────────────────────────────────────────────
 
 export interface AccountResult {
-    account: ScrapedInstagramAccount
+    /** null when all real providers failed and DEMO_MODE is false */
+    account: ScrapedInstagramAccount | null
     providerId: string
     is_demo: boolean
 }
@@ -86,63 +79,68 @@ export interface PostDetailResult {
 }
 
 class ProviderManager {
-    /**
-     * Fetches Instagram account data.
-     * Tries each provider in order; returns demo data only as last resort.
-     */
     async getAccountData(username: string): Promise<AccountResult> {
-        const providers = getActiveProviders()
+        const failures: string[] = []
 
-        for (const provider of providers) {
-            if (provider.id !== 'fallback') await throttle(provider.id)
+        for (const provider of getActiveRealProviders()) {
+            await throttle(provider.id)
             try {
                 const account = await provider.getAccountData(username)
                 if (account) {
-                    if (provider.id !== 'fallback') trackRequest(provider.id)
-                    return { account, providerId: provider.id, is_demo: provider.id === 'fallback' }
+                    trackRequest(provider.id)
+                    console.info(`[scraper] account @${username} → ${provider.id} ✓`)
+                    return { account, providerId: provider.id, is_demo: false }
                 }
+                failures.push(`${provider.id}: empty response`)
             } catch (err) {
-                console.error(`[scraper/${provider.id}] getAccountData error:`, err)
+                const reason = err instanceof Error ? err.message : String(err)
+                failures.push(`${provider.id}: ${reason}`)
+                console.error(`[scraper/${provider.id}] getAccountData @${username}:`, reason)
             }
         }
 
-        // Guaranteed non-null — fallback always succeeds
+        if (!isDemoMode()) {
+            console.warn(`[scraper] getAccountData @${username} — all providers failed (strict). ${failures.join(' | ') || 'No providers configured.'}`)
+            return { account: null, providerId: 'none', is_demo: false }
+        }
+
+        console.info(`[scraper] getAccountData @${username} — demo fallback (DEMO_MODE=true)`)
         const account = await fallbackProvider.getAccountData(username) as ScrapedInstagramAccount
         return { account, providerId: 'fallback', is_demo: true }
     }
 
-    /**
-     * Fetches recent posts for an Instagram account.
-     * Tries each provider in order; returns demo posts only as last resort.
-     */
     async getPosts(username: string, limit = 30): Promise<PostsResult> {
-        const providers = getActiveProviders()
+        const failures: string[] = []
 
-        for (const provider of providers) {
-            if (provider.id !== 'fallback') await throttle(provider.id)
+        for (const provider of getActiveRealProviders()) {
+            await throttle(provider.id)
             try {
                 const posts = await provider.getPosts(username, limit)
                 if (posts.length > 0) {
-                    if (provider.id !== 'fallback') trackRequest(provider.id)
-                    return { posts, providerId: provider.id, is_demo: provider.id === 'fallback' }
+                    trackRequest(provider.id)
+                    console.info(`[scraper] posts @${username} (${posts.length}) → ${provider.id} ✓`)
+                    return { posts, providerId: provider.id, is_demo: false }
                 }
+                failures.push(`${provider.id}: 0 posts`)
             } catch (err) {
-                console.error(`[scraper/${provider.id}] getPosts error:`, err)
+                const reason = err instanceof Error ? err.message : String(err)
+                failures.push(`${provider.id}: ${reason}`)
+                console.error(`[scraper/${provider.id}] getPosts @${username}:`, reason)
             }
         }
 
+        if (!isDemoMode()) {
+            console.warn(`[scraper] getPosts @${username} — all providers failed (strict). ${failures.join(' | ') || 'No providers configured.'}`)
+            return { posts: [], providerId: 'none', is_demo: false }
+        }
+
+        console.info(`[scraper] getPosts @${username} — demo fallback (DEMO_MODE=true)`)
         const posts = await fallbackProvider.getPosts(username, limit)
         return { posts, providerId: 'fallback', is_demo: true }
     }
 
-    /**
-     * Fetches details for a single post.
-     * Skips fallback since post IDs are provider-specific.
-     */
     async getPostDetails(postId: string): Promise<PostDetailResult> {
-        const providers = getActiveProviders().filter(p => p.id !== 'fallback')
-
-        for (const provider of providers) {
+        for (const provider of getActiveRealProviders()) {
             await throttle(provider.id)
             try {
                 const post = await provider.getPostDetails(postId)
@@ -151,22 +149,19 @@ class ProviderManager {
                     return { post, providerId: provider.id }
                 }
             } catch (err) {
-                console.error(`[scraper/${provider.id}] getPostDetails error:`, err)
+                console.error(`[scraper/${provider.id}] getPostDetails ${postId}:`, err)
             }
         }
-
-        // Try fallback with the post ID (works if it's a demo library ID)
-        const post = await fallbackProvider.getPostDetails(postId)
-        return { post, providerId: 'fallback' }
+        const post = isDemoMode() ? await fallbackProvider.getPostDetails(postId) : null
+        return { post, providerId: post ? 'fallback' : 'none' }
     }
 
     // ── Status / diagnostics ───────────────────────────────────────────────────
 
-    /** True if at least one real provider (not fallback) is configured */
     hasActiveProviders(): boolean {
-        return ALL_PROVIDERS
-            .filter(p => p.id !== 'fallback')
-            .some(p => p.isAvailable() && !isOverLimit(p.id, p.monthlyLimit))
+        return REAL_PROVIDERS.some(
+            p => p.isAvailable() && !isOverLimit(p.id, p.monthlyLimit)
+        )
     }
 
     /** Usage stats for all providers (for admin/debug endpoints) */
@@ -176,13 +171,13 @@ class ProviderManager {
         )
     }
 
-    /** Which providers are configured, available, and within limits */
     getProviderStatus(): Array<{
         id: string
         name: string
         configured: boolean
         withinLimit: boolean
         priority: number
+        isDemo: boolean
     }> {
         return ALL_PROVIDERS.map(p => ({
             id: p.id,
@@ -190,6 +185,7 @@ class ProviderManager {
             configured: p.isAvailable(),
             withinLimit: p.id === 'fallback' || !isOverLimit(p.id, p.monthlyLimit),
             priority: p.priority,
+            isDemo: p.id === 'fallback',
         }))
     }
 }

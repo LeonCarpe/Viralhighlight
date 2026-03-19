@@ -15,10 +15,26 @@ import { viralLibraryDB } from '@/lib/data/viral-library-db'
 import type { SocialPost, SocialAccount } from '@/lib/social/types'
 import type { ScrapedInstagramPost } from '../types'
 import { providerManager } from '@/lib/scrapers/provider-manager'
+import { isDemoMode } from '@/lib/demo-mode'
 import {
     getCachedAccount, setCachedAccount,
     getCachedPosts, setCachedPosts,
 } from './cache'
+
+/**
+ * Removes posts that fail basic sanity checks:
+ * negative metrics, invalid timestamps, or wrong username.
+ */
+function validatePosts(posts: ScrapedInstagramPost[], expectedUsername: string): ScrapedInstagramPost[] {
+    return posts.filter(p => {
+        if (!p.post_id) return false
+        if (p.likes < 0 || p.comments < 0 || p.views < 0) return false
+        if (isNaN(new Date(p.timestamp).getTime())) return false
+        // Some scrapers return wrong username; allow empty (not all providers fill it)
+        if (p.username && p.username !== expectedUsername) return false
+        return true
+    })
+}
 
 function toSocialPost(p: ScrapedInstagramPost, username: string, isDemoOverride?: boolean): SocialPost {
     return {
@@ -73,10 +89,22 @@ export async function getInstagramAccount(username: string): Promise<SocialAccou
             }
         }
 
-        // 2. Fetch via provider manager (RapidAPI → Apify → ScraperAPI → demo)
+        // 2. Fetch via provider manager
         const { account, is_demo } = await providerManager.getAccountData(clean)
-        if (!is_demo) await setCachedAccount(account)
 
+        if (!account) {
+            // Strict mode: provider failed, return minimal shell (no fake metrics)
+            return {
+                platform: 'instagram',
+                username: clean,
+                display_name: `@${clean}`,
+                thumbnail: '',
+                profile_url: `https://instagram.com/${clean}`,
+                is_demo: false,
+            }
+        }
+
+        if (!is_demo) await setCachedAccount(account)
         return {
             platform: 'instagram',
             username: clean,
@@ -89,14 +117,14 @@ export async function getInstagramAccount(username: string): Promise<SocialAccou
         }
     }
 
-    // No providers configured at all
+    // No providers configured
     return {
         platform: 'instagram',
         username: clean,
         display_name: `@${clean}`,
         thumbnail: '',
         profile_url: `https://instagram.com/${clean}`,
-        is_demo: true,
+        is_demo: !isDemoMode(), // only mark as demo when demo mode is on
     }
 }
 
@@ -113,12 +141,18 @@ export async function getInstagramPosts(username: string, limit = 30): Promise<S
         // 2. Fetch via provider manager
         const { posts, is_demo } = await providerManager.getPosts(clean, limit)
         if (posts.length) {
-            if (!is_demo) await setCachedPosts(clean, posts)
-            return posts.slice(0, limit).map(p => toSocialPost(p, clean, is_demo))
+            const validated = is_demo ? posts : validatePosts(posts, clean)
+            if (!is_demo && validated.length) await setCachedPosts(clean, validated)
+            return validated.slice(0, limit).map(p => toSocialPost(p, clean, is_demo))
         }
+
+        // Real provider returned nothing → strict: empty array, demo: fall through
+        if (!isDemoMode()) return []
     }
 
-    // Demo library fallback
+    // Demo mode fallback only
+    if (!isDemoMode()) return []
+
     const demo = viralLibraryDB
         .filter(v => v.platform === 'instagram')
         .slice(0, limit)
