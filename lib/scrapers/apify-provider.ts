@@ -7,9 +7,8 @@
  * Required env: APIFY_API_KEY
  * Optional env: APIFY_MONTHLY_LIMIT (default 500)
  *
- * Actors:
- *   apify/instagram-profile-scraper  — account metadata
- *   apify/instagram-scraper          — recent posts
+ * Actor:
+ *   apify/instagram-api-scraper      — account metadata + recent posts
  */
 import type { ScraperProvider } from './types'
 import type { ScrapedInstagramPost } from '@/lib/social-scraper/types'

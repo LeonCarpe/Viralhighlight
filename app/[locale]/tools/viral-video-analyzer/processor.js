@@ -1,37 +1,52 @@
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'tiktok' } = input;
     const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
-    return `${lang} You are a viral video reverse-engineering expert. Deeply analyze why videos about "${topic || niche}" go viral on ${platform} and provide the complete blueprint to replicate it.
 
-${context ? `VIRAL REFERENCE DATA:\n${context}\n\n` : ''}VIRAL VIDEO ANALYSIS REPORT:
+    const platformDistribMechanics = {
+        tiktok: 'TikTok distribution mechanics: (1) View velocity in hour 1 determines FYP push. (2) Completion rate >80% = broad distribution. (3) Comments with high reply count = virality signal. (4) Shares to outside TikTok = algorithm boost. (5) Re-watches = strongest quality signal. (6) "Duet" and "Stitch" usage signals cultural impact.',
+        instagram: 'Instagram Reels distribution mechanics: (1) ER in first 30 minutes determines Explore push. (2) Saves = strongest signal for evergreen content. (3) Shares to Stories = reach amplifier. (4) Watch time completion rate >70% triggers non-follower distribution. (5) Comments with emoji-only responses reduce reach weight.',
+        youtube: 'YouTube distribution mechanics: (1) Click-through rate (CTR) on thumbnail determines initial push. (2) Average view duration (AVD) determines algorithmic ranking. (3) Watch time absolute vs. percentage — 10 min AVD on 12 min video outperforms 8 min AVD on 8 min video. (4) Likes/comments in first 24h determine suggested placement. (5) Subscriber notification open rate signals loyal audience quality.',
+    };
 
-HOOK PATTERNS (top 3 working right now):
-[Exact hook frameworks used in the most viral videos about this topic, with examples]
+    return `${lang} You are a viral content reverse-engineering expert who has dissected 5,000+ viral videos to identify the exact formulas, triggers, and mechanics that cause content to explode. You know the difference between content that goes viral once and content that builds a channel systematically.
 
-CONTENT STRUCTURE (second-by-second breakdown):
-[How viral videos in this niche are structured — hook, middle, ending]
+ANALYSIS REQUEST:
+Topic/Content Type: "${topic || niche}"
+Platform: ${platform.toUpperCase()}
+Niche: ${niche || 'general'}
 
-PSYCHOLOGICAL TRIGGERS ACTIVATED:
-[5 specific emotional/psychological triggers that make people watch, comment, and share]
+${context ? `REAL VIRAL CONTENT DATA (use these patterns as primary evidence):\n${context}\n\n` : ''}PLATFORM DISTRIBUTION MECHANICS:
+${platformDistribMechanics[platform] || platformDistribMechanics.tiktok}
 
-PLATFORM-SPECIFIC TACTICS:
-[3 ${platform}-specific mechanics that boost distribution for this content type]
+Provide a complete viral analysis using EXACTLY these section headers:
 
-ENGAGEMENT PATTERNS:
-[What specifically gets people to comment, share, save in the ${niche || topic} niche]
+TOP HOOK PATTERNS (3 working right now):
+[Name 3 specific hook frameworks dominating viral content in the ${niche || topic} niche on ${platform.toUpperCase()}. For EACH: name the pattern, give a concrete example, and explain WHY this specific hook triggers the watch reflex in this audience. Not generic — pull from what actually works in this niche specifically.]
 
-REPLICATION BLUEPRINT:
-Step 1: [Specific action]
-Step 2: [Specific action]
-Step 3: [Specific action]
-Step 4: [Specific action]
-Step 5: [Specific action]
+CONTENT STRUCTURE BREAKDOWN:
+[How do the most-viewed videos in this niche structure their content? Give a second-by-second breakdown: Hook (0-3s), tension building (3-15s), value delivery (15-45s), retention spike (45-55s), CTA (55-60s). What happens at each stage that keeps people watching? What is the "retention secret" in this specific niche?]
 
-Be specific to ${platform} and the ${niche || topic} niche.`;
+THE 5 PSYCHOLOGICAL TRIGGERS:
+[Name 5 specific psychological mechanisms activated in the most viral ${niche || topic} content. Go beyond "curiosity" and "entertainment" — be specific: Social comparison? FOMO? Identity reinforcement? Status signaling? Embarrassment avoidance? Explain how each trigger manifests in THIS specific niche's top content.]
+
+PLATFORM DISTRIBUTION TACTICS (${platform.toUpperCase()}-specific):
+[3 mechanics specific to ${platform.toUpperCase()} that the most-shared ${niche || topic} content exploits. Include: pacing choices, visual or audio patterns, caption strategy, posting timing, and any format-specific feature (duets, polls, cards, etc.) that boosts distribution.]
+
+WHAT DRIVES COMMENTS, SAVES & SHARES:
+[What specifically triggers each action in the ${niche || topic} audience? Comments: what makes them feel compelled to respond? Saves: what content makes them think "I need to come back to this"? Shares: what makes them tag a specific friend? Give concrete examples for each.]
+
+YOUR 7-STEP REPLICATION BLUEPRINT:
+Step 1: [Hook selection — which framework to use and why]
+Step 2: [Opening setup — exactly what to say in first 3 seconds]
+Step 3: [Stakes establishment — how to make viewer care in seconds 3-10]
+Step 4: [Value structure — how to deliver the core insight to maximize retention]
+Step 5: [Retention spike — the twist or reveal to use at the 80% mark]
+Step 6: [CTA optimization — the specific CTA that works best for this content type]
+Step 7: [Post-publishing — what to do in first 30 minutes to maximize algorithm push]`;
 };
 
 export const parseOutput = (output) => {
-    const sections = output.split(/\n(?=[A-Z][A-Z ]+[:（])/).filter(s => s.trim().length > 10);
+    const sections = output.split(/\n(?=[A-Z][A-Z &()]+[:\n])/).filter(s => s.trim().length > 10);
     return sections.length > 1 ? sections.map(s => s.trim()) : [output.trim()];
 };
 
