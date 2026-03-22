@@ -143,22 +143,32 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         const context = await loadDatasetContext(toolSlug, input.niche, input.topic)
         console.log(`[AI] Dataset context loaded (${context.length} chars)`)
 
-        const prompt = processor.buildPrompt(input, locale, context)
-        if (!prompt) {
+        const basePrompt = processor.buildPrompt(input, locale, context)
+        if (!basePrompt) {
             console.error('[AI] Prompt builder returned empty string')
             return { items: [], error: 'Failed to build prompt' }
         }
-        console.log(`[AI] Prompt built (${prompt.length} chars)`)
+
+        // Append optional advanced fields (goal + extra_context) from the form
+        const extras: string[] = []
+        if (input.goal) extras.push(`Content goal: ${input.goal}`)
+        if (input.extra_context) extras.push(`Additional context: ${input.extra_context}`)
+        const prompt = extras.length
+            ? `${basePrompt}\n\n[ADDITIONAL REQUIREMENTS: ${extras.join(' | ')}]`
+            : basePrompt
+
+        console.log(`[AI] Prompt built (${prompt.length} chars)${extras.length ? ` + ${extras.length} advanced field(s)` : ''}`)
 
         console.log(`[AI] Calling HF API with model: ${modelToUse}`)
         const startTime = Date.now()
+        const maxTokens = tool.maxTokens ?? 1000
 
-        const completion = await hf.chatCompletion({
+        const hfCall = hf.chatCompletion({
             model: modelToUse,
             messages: [
                 {
                     role: 'system',
-                    content: `You are a world-class Social Media Growth Strategist and Viral Content Creator. 
+                    content: `You are a world-class Social Media Growth Strategist and Viral Content Creator.
 Your goal is to generate content that stops the scroll, triggers high retention, and maximizes engagement (likes, saves, shares).
 
 GUIDELINES:
@@ -177,8 +187,14 @@ Follow instructions precisely. Return only the requested content.`,
                 },
             ],
             temperature: 0.7,
-            max_tokens: 1000,
+            max_tokens: maxTokens,
         })
+
+        const timeoutPromise = new Promise<never>((_, reject) =>
+            setTimeout(() => reject(new Error('AI request timed out after 25s')), 25000)
+        )
+
+        const completion = await Promise.race([hfCall, timeoutPromise])
 
         const duration = Date.now() - startTime
         console.log(`[AI] HF Response received in ${duration}ms`)

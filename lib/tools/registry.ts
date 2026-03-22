@@ -10,6 +10,8 @@ export interface ToolConfig {
     isPremium: boolean
     icon: string
     color: string
+    // Max tokens for AI generation — default 1000, increase for long-form tools
+    maxTokens?: number
     // Optional: only present on SEO tools loaded server-side (not serialized to client components)
     inputSchema?: z.ZodSchema
 }
@@ -107,7 +109,8 @@ export const coreToolRegistry: Record<string, ToolConfig> = {
         category: 'writing',
         isPremium: false,
         icon: 'Play',
-        color: 'from-red-500 to-rose-600'
+        color: 'from-red-500 to-rose-600',
+        maxTokens: 2000,
     },
     'engagement-calculator': {
         slug: 'engagement-calculator',
@@ -204,18 +207,26 @@ export const coreToolRegistry: Record<string, ToolConfig> = {
 export const toolList = Object.values(coreToolRegistry)
 export const toolRegistry = coreToolRegistry
 
+// Module-level cache — avoids re-importing processors on every generation request
+const processorCache = new Map<string, { buildPrompt: Function; parseOutput?: Function } | null>()
+
 /**
  * Gets the actual processing logic for a tool.
+ * Cached at module level to avoid repeated dynamic imports.
  */
 export async function getToolProcessor(slug: string) {
+    if (processorCache.has(slug)) return processorCache.get(slug) ?? null
     try {
         const module = await import(`../../app/[locale]/tools/${slug}/processor.js`);
-        return {
+        const processor = {
             buildPrompt: module.buildPrompt || (module.default && module.default.buildPrompt) || module.default,
             parseOutput: module.parseOutput || (module.default && module.default.parseOutput)
         };
+        processorCache.set(slug, processor)
+        return processor;
     } catch (e) {
         console.error(`Failed to load processor for ${slug}`, e);
+        processorCache.set(slug, null)
         return null;
     }
 }

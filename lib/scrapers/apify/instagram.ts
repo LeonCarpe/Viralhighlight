@@ -1,9 +1,8 @@
 /**
  * Apify Instagram provider.
  *
- * Actors used:
- *   apify/instagram-profile-scraper — account metadata (fast ~10s)
- *   apify/instagram-scraper         — recent posts (medium ~30-45s)
+ * Actor used:
+ *   apify/instagram-api-scraper — profile metadata + recent posts
  *
  * Required env: APIFY_API_KEY
  */
@@ -96,8 +95,12 @@ export function isInstagramApifyAvailable(): boolean {
 export async function fetchInstagramAccount(username: string): Promise<ScrapedInstagramAccount | null> {
     const clean = username.replace(/^@/, '').toLowerCase()
     const results = await runActor<RawProfile>(
-        'apify~instagram-profile-scraper',
-        { usernames: [clean] },
+        'apify~instagram-api-scraper',
+        {
+            usernames: [clean],
+            resultsType: 'details',
+            resultsLimit: 1,
+        },
         1
     )
     if (!results?.length) return null
@@ -110,9 +113,9 @@ export async function fetchInstagramAccount(username: string): Promise<ScrapedIn
 export async function fetchInstagramPosts(username: string, limit = 30): Promise<ScrapedInstagramPost[]> {
     const clean = username.replace(/^@/, '').toLowerCase()
     const results = await runActor<RawPost>(
-        'apify~instagram-scraper',
+        'apify~instagram-api-scraper',
         {
-            directUrls: [`https://www.instagram.com/${clean}/`],
+            usernames: [clean],
             resultsType: 'posts',
             resultsLimit: Math.min(limit, 50),
         },

@@ -259,6 +259,18 @@
             "meta_title": "Detector de Tendencias Virales | ViralHighlight",
             "meta_description": "Descubre qué temas, hashtags y formatos de vídeo están arrasando en tu nicho en TikTok, Instagram y YouTube ahora mismo."
         },
+        "trending_hashtag_finder": {
+            "name": "Buscador de Hashtags en Tendencia",
+            "description": "Encuentra hashtags en tendencia para Instagram, TikTok y YouTube al instante. Introduce tu nicho y obtén las etiquetas que tu audiencia realmente busca.",
+            "meta_title": "Buscador de Hashtags en Tendencia — Instagram y TikTok | ViralHighlight",
+            "meta_description": "Descubre hashtags en tendencia para Instagram, TikTok y YouTube en segundos. Herramienta gratuita con IA — introduce tu nicho y obtén tags que multiplican tu alcance."
+        },
+        "instagram_reels_script_template": {
+            "name": "Plantilla de Guión para Instagram Reels",
+            "description": "Escribe un guión de alta retención para Reels con estructuras virales probadas. Gancho, desarrollo y CTA — listo para grabar en segundos.",
+            "meta_title": "Plantilla de Guión para Instagram Reels — Scripts Virales | ViralHighlight",
+            "meta_description": "Obtén una plantilla probada para guiones de Instagram Reels al instante. Estructura gancho, desarrollo y CTA optimizada para +90% de reproducción. Herramienta gratuita."
+        },
         "tiktok-hook-generator_name": "Generador de Hooks para TikTok",
         "tiktok-hook-generator_desc": "Genera automáticamente hooks para TikTok para aumentar tu alcance.",
         "tiktok-caption-generator_name": "Generador de Captions para TikTok",
@@ -498,7 +510,18 @@
             "timezone_explanation": "Usamos tu hora local para darte sugerencias precisas de acuerdo a donde publicas.",
             "discover_time_button": "Descubrir mi horario ideal ✨",
             "generate_button": "Generar ✨",
-            "generating": "Generando..."
+            "generating": "Generando...",
+            "advanced_label": "Opciones avanzadas",
+            "goal_label": "Objetivo del contenido",
+            "goal_default": "Sin objetivo específico",
+            "goal_viral": "Hacerse viral",
+            "goal_followers": "Ganar seguidores",
+            "goal_engagement": "Aumentar el engagement",
+            "goal_sales": "Generar ventas",
+            "goal_educate": "Educar a mi audiencia",
+            "goal_entertain": "Entretener",
+            "extra_label": "Contexto adicional (Opcional)",
+            "extra_placeholder": "Tono de marca, restricciones específicas, país objetivo, o cualquier cosa que la IA deba saber..."
         },
         "character_counter": {
             "text_label": "Texto",

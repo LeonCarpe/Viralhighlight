@@ -1,45 +1,95 @@
-import { useTranslations } from 'next-intl'
+import { Metadata } from 'next'
+import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import Link from 'next/link'
+import { blogPosts } from '@/lib/blog/posts'
+import { Clock, ArrowRight } from 'lucide-react'
 
-export default function BlogPage() {
-    const t = useTranslations('nav')
+export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+    return {
+        title: 'Blog — Social Media Growth Strategies & Tips | ViralHighlight',
+        description: 'Guides, strategies, and tips for growing on TikTok, Instagram, and YouTube. Hook writing, hashtag strategy, content planning, and more.',
+        alternates: {
+            canonical: `${BASE_URL}/${locale}/blog`,
+            languages: { en: `${BASE_URL}/en/blog`, es: `${BASE_URL}/es/blog` },
+        },
+    }
+}
+
+export default function BlogPage({ params: { locale } }: { params: { locale: string } }) {
+    const featured = blogPosts[0]
+    const rest = blogPosts.slice(1)
 
     return (
-        <div className="flex min-h-screen flex-col bg-slate-50">
+        <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
             <Navbar />
             <main className="flex-grow">
-                <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
-                    <div className="text-center">
-                        <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-                            {t('blog_title')}
-                        </h1>
-                        <p className="mx-auto mt-4 max-w-2xl text-xl text-slate-600">
-                            {t('blog_subtitle')}
-                        </p>
+                {/* Header */}
+                <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 py-16">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6">
+                        <div className="max-w-2xl">
+                            <p className="text-sm font-bold uppercase tracking-widest text-brand-600 mb-3">Blog</p>
+                            <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+                                Grow faster on social media
+                            </h1>
+                            <p className="mt-4 text-xl text-slate-600 dark:text-slate-400">
+                                Proven strategies for TikTok, Instagram, and YouTube creators.
+                            </p>
+                        </div>
                     </div>
+                </div>
 
-                    <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                        {/* Placeholder posts */}
-                        {[1, 2, 3].map((i) => (
-                            <div key={i} className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-md">
-                                <div className="aspect-video bg-slate-100 p-8 flex items-center justify-center text-slate-400 font-bold uppercase tracking-widest text-xs">
-                                    {t('feature_coming_soon')}
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
+                    {/* Featured post */}
+                    <Link
+                        href={`/${locale}/blog/${featured.slug}`}
+                        className="group mb-16 grid gap-0 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-shadow lg:grid-cols-2"
+                    >
+                        <div className={`flex items-center justify-center bg-gradient-to-br ${featured.coverGradient} p-16 min-h-[220px]`}>
+                            <span className="text-6xl font-black text-white/20 uppercase tracking-tighter leading-none text-center">
+                                {featured.category}
+                            </span>
+                        </div>
+                        <div className="flex flex-col justify-center p-8">
+                            <span className="text-xs font-bold uppercase tracking-widest text-brand-600 mb-3">{featured.category}</span>
+                            <h2 className="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 transition-colors">
+                                {featured.title}
+                            </h2>
+                            <p className="mt-3 text-slate-500 dark:text-slate-400 line-clamp-3">{featured.excerpt}</p>
+                            <div className="mt-6 flex items-center gap-4 text-sm text-slate-400">
+                                <span className="flex items-center gap-1.5"><Clock size={14} /> {featured.readTime} min read</span>
+                                <span>{new Date(featured.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                            </div>
+                            <div className="mt-4 flex items-center gap-1 text-brand-600 font-semibold text-sm">
+                                Read article <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform ml-1" />
+                            </div>
+                        </div>
+                    </Link>
+
+                    {/* Post grid */}
+                    <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                        {rest.map(post => (
+                            <Link
+                                key={post.slug}
+                                href={`/${locale}/blog/${post.slug}`}
+                                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-shadow"
+                            >
+                                <div className={`flex items-center justify-center bg-gradient-to-br ${post.coverGradient} p-10 h-36`}>
+                                    <span className="text-3xl font-black text-white/20 uppercase tracking-tighter">{post.category}</span>
                                 </div>
-                                <div className="p-6">
-                                    <div className="text-xs font-bold uppercase text-brand-600">{t('growth_tips')}</div>
-                                    <h3 className="mt-2 text-xl font-bold text-slate-900">{t('how_to_viral')}</h3>
-                                    <p className="mt-3 text-sm text-slate-500 line-clamp-2">
-                                        {t('how_to_viral_desc')}
-                                    </p>
-                                    <div className="mt-6">
-                                        <span className="text-sm font-medium text-slate-400 flex items-center gap-2">
-                                            {t('coming_soon')}
-                                        </span>
+                                <div className="flex flex-col flex-1 p-6">
+                                    <span className="text-xs font-bold uppercase tracking-widest text-brand-600 mb-2">{post.category}</span>
+                                    <h2 className="font-bold text-slate-900 dark:text-white group-hover:text-brand-600 transition-colors line-clamp-2">
+                                        {post.title}
+                                    </h2>
+                                    <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2 flex-1">{post.excerpt}</p>
+                                    <div className="mt-4 flex items-center gap-3 text-xs text-slate-400">
+                                        <span className="flex items-center gap-1"><Clock size={12} /> {post.readTime} min</span>
+                                        <span>{new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
                                     </div>
                                 </div>
-                            </div>
+                            </Link>
                         ))}
                     </div>
                 </div>

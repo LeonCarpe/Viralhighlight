@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
+import { sendCreditsLowEmail } from '@/lib/email'
 import { generateContent } from '@/lib/ai/generate'
 import { getAllTools } from '@/lib/tools/registry'
 import { getCreditCost } from '@/lib/credits/config'
@@ -10,6 +11,25 @@ import { getModelForPlan } from '@/lib/ai/generate'
 const VALID_LOCALES = ['en', 'es'] as const
 const MAX_BODY_SIZE = 10_000
 const MAX_FIELD_LENGTH = 2_000
+
+// In-memory rate limiting: max 20 requests per user per minute
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>()
+const RATE_LIMIT_MAX = 20
+const RATE_LIMIT_WINDOW_MS = 60_000
+
+function checkRateLimit(userId: string): { allowed: boolean; retryAfter?: number } {
+    const now = Date.now()
+    const entry = rateLimitMap.get(userId)
+    if (!entry || now >= entry.resetAt) {
+        rateLimitMap.set(userId, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
+        return { allowed: true }
+    }
+    if (entry.count >= RATE_LIMIT_MAX) {
+        return { allowed: false, retryAfter: Math.ceil((entry.resetAt - now) / 1000) }
+    }
+    entry.count++
+    return { allowed: true }
+}
 
 export async function POST(request: NextRequest) {
     try {
@@ -24,8 +44,7 @@ export async function POST(request: NextRequest) {
 
         if (origin && allowedOrigins.length > 0 && !allowedOrigins.includes(origin)) {
             console.warn(`[CSRF] Blocked request from unauthorized origin: ${origin}`)
-            // Temporarily allow all for debug if needed, but let's just add the correct ones first
-            // return NextResponse.json({ error: 'Forbidden', origin }, { status: 403 })
+            return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
         }
 
         // Auth check
@@ -39,6 +58,15 @@ export async function POST(request: NextRequest) {
 
         const userId = session.user.id
         const userPlan = (session.user.plan ?? 'free') as 'free' | 'pro'
+
+        // Rate limiting: 20 requests per minute per user
+        const rateCheck = checkRateLimit(userId)
+        if (!rateCheck.allowed) {
+            return NextResponse.json(
+                { error: 'rate_limit', message: 'Too many requests. Please wait a moment.' },
+                { status: 429, headers: { 'Retry-After': String(rateCheck.retryAfter) } }
+            )
+        }
 
         const body = await request.json()
         const bodyStr = JSON.stringify(body)
@@ -110,6 +138,18 @@ export async function POST(request: NextRequest) {
                 sql`UPDATE users SET credits_remaining = credits_remaining + ${creditCost}, credits_used = credits_used - ${creditCost} WHERE id = ${userId}`
             )
             return NextResponse.json({ error: result.error }, { status: 500 })
+        }
+
+        // Save to generation history (fire-and-forget)
+        import('@/lib/db').then(({ sql }) =>
+            sql`INSERT INTO generation_history (user_id, tool_slug, input_data, results, locale, credits_used)
+                VALUES (${userId}, ${toolSlug}, ${JSON.stringify(input)}, ${result.items}, ${locale}, ${creditCost})`
+        ).catch((err: unknown) => console.error('[History] Save failed:', err))
+
+        // Notify user when credits drop to 5 or below (fire-and-forget)
+        if (remaining !== undefined && remaining <= 5 && session.user.email) {
+            sendCreditsLowEmail(session.user.email, session.user.name ?? '', remaining)
+                .catch((err: unknown) => console.error('[Credits] Low-credit email failed:', err))
         }
 
         return NextResponse.json(

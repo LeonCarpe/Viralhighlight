@@ -14,16 +14,29 @@ export async function generateMetadata({ params: { locale } }: { params: { local
 export default async function SeoToolPage({ params: { locale } }: { params: { locale: string } }) {
     const tool = toolConfig as import('@/lib/tools/registry').ToolConfig
 
-    // Standard SEO Page Content
     const examples = [
-        "Example 1: Viral hook for any niche",
-        "Example 2: Engaging caption that drives clicks",
-        "Example 3: Optimized hashtags for maximum reach"
+        "🎣 HOOK: 'I gained 10,000 followers in 30 days doing this one thing every morning.' | BODY: Share the specific routine step-by-step, show the before/after in numbers. | CTA: 'Save this and try it for 7 days — then tell me the results.'",
+        "🎣 HOOK: 'Nobody told me this about [niche topic] and I wasted 6 months.' | BODY: Reveal the mistake, explain why it happens, give the correct approach. | CTA: 'Follow for more honest takes — I post every week.'",
+        "🎣 HOOK: '3 signs you're doing [niche thing] wrong (most people make #2).' | BODY: List each sign with a short explanation. | CTA: 'Which one are you guilty of? Drop it in the comments.'",
     ]
 
     const faq = [
-        { q: "Is this tool free?", a: "Yes, all our basic SEO tools are 100% free to use." },
-        { q: "How does it work?", a: "Our AI analyzes your niche and topic to generate high-performing assets." }
+        {
+            q: "What is an Instagram Reels script template?",
+            a: "It's a structured framework for your Reel: hook (first 2–3 seconds), body (the core value), and CTA (what to do next). This structure maximizes retention because viewers know what to expect and stay to get the payoff.",
+        },
+        {
+            q: "How long should an Instagram Reels script be?",
+            a: "For maximum reach, aim for 15–30 seconds (roughly 60–90 words when spoken). Reels under 30 seconds have the highest average completion rate, which is the #1 signal the algorithm uses to push content to new audiences.",
+        },
+        {
+            q: "Do I need to follow the script exactly?",
+            a: "No — use it as a framework. Add your personality, change the examples to fit your story, and keep your natural tone. The template gives you the proven structure; you provide the authentic voice.",
+        },
+        {
+            q: "What makes a good Reels hook?",
+            a: "A good hook creates an open loop in the first 2 seconds — something the brain can't ignore. Questions, bold claims, counterintuitive statements, or a 'wait for it' visual all work. Never start with 'Hey guys' or 'In this video'.",
+        },
     ]
 
     const mainToolsLinks = [
@@ -40,7 +53,7 @@ export default async function SeoToolPage({ params: { locale } }: { params: { lo
                 FormComponent={HookForm} // Generic form for SEO tools
                 examples={examples}
                 faq={faq}
-                seoText={`Skyrocket your reach with our free ${tool.slug.replace(/-/g, ' ')}. Optimized for social media SEO.`}
+                seoText="The difference between a Reel that gets 500 views and one that gets 500,000 is almost always the script structure — not the production quality. Instagram's algorithm measures completion rate above everything else. If viewers watch all the way through, the Reel gets pushed to new audiences. This means your hook must stop the scroll, your body must deliver on the hook's promise, and your CTA must create a reason to interact. Use this template as a repeatable system: test different hook styles, keep the body under 30 seconds, and always end with a question or a save prompt."
             />
 
             {/* Conversion Section: Internal Links to Main Tools */}

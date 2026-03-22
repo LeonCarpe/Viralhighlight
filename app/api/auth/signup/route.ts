@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
         VALUES (${email}, ${name}, ${passwordHash}, 'free', ${locale})
     `
 
-    sendWelcomeEmail({ to: email, name, locale }).catch(err =>
+    sendWelcomeEmail(email, name).catch(err =>
         console.error('[signup] Failed to send welcome email:', err)
     )
 

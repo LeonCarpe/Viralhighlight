@@ -53,11 +53,13 @@ export default function ToolPageLayout({
     const pathname = usePathname()
 
     const { updateRemaining } = useCreditStore()
-    const [input, setInput] = useState<Record<string, string>>({})
     const [results, setResults] = useState<string[]>([])
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
+    const [advancedOpen, setAdvancedOpen] = useState(false)
+    const [goal, setGoal] = useState('')
+    const [extraContext, setExtraContext] = useState('')
 
     const slug = pathname.split('/').pop() ?? ''
     const resolvedTool: ToolConfig = tool ?? {
@@ -75,7 +77,10 @@ export default function ToolPageLayout({
     const toolName = tTools(`${toolNameKey}.name` as any)
     const toolDescription = tTools(`${toolDescKey}.description` as any)
 
-    const handleGenerate = async (input: Record<string, string>) => {
+    const handleGenerate = async (formInput: Record<string, string>) => {
+        const input: Record<string, string> = { ...formInput }
+        if (goal) input.goal = goal
+        if (extraContext.trim()) input.extra_context = extraContext.trim()
         setLoading(true)
         setError(null)
         setResults([])
@@ -168,10 +173,62 @@ export default function ToolPageLayout({
                 <div className="mx-auto max-w-7xl grid gap-8 lg:grid-cols-12">
 
                     {/* Left: Form (sticky) */}
-                    <div className="lg:col-span-4 max-lg:order-2">
-                        <div className="sticky top-24 space-y-6">
+                    <div className="lg:col-span-4 max-lg:order-1">
+                        <div className="sticky top-24 space-y-4">
                             <div className="card p-5 shadow-sm border-slate-200">
                                 <FormComponent onSubmit={handleGenerate} loading={loading} />
+
+                                {/* Advanced options */}
+                                <div className="mt-4 pt-4 border-t border-slate-100">
+                                    <button
+                                        type="button"
+                                        onClick={() => setAdvancedOpen(v => !v)}
+                                        className="flex w-full items-center justify-between text-xs font-semibold text-slate-500 hover:text-slate-700 transition-colors"
+                                    >
+                                        <span className="flex items-center gap-1.5">
+                                            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
+                                            {t('form.advanced_label' as any)}
+                                        </span>
+                                        <svg className={`h-3.5 w-3.5 transition-transform ${advancedOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+                                    </button>
+
+                                    {advancedOpen && (
+                                        <div className="mt-3 space-y-3 animate-fade-in">
+                                            <div>
+                                                <label className="mb-1 block text-xs font-semibold text-slate-600">
+                                                    {t('form.goal_label' as any)}
+                                                </label>
+                                                <select
+                                                    value={goal}
+                                                    onChange={e => setGoal(e.target.value)}
+                                                    className="select-field text-sm"
+                                                    disabled={loading}
+                                                >
+                                                    <option value="">{t('form.goal_default' as any)}</option>
+                                                    <option value="go viral">{t('form.goal_viral' as any)}</option>
+                                                    <option value="gain followers">{t('form.goal_followers' as any)}</option>
+                                                    <option value="increase engagement">{t('form.goal_engagement' as any)}</option>
+                                                    <option value="drive sales">{t('form.goal_sales' as any)}</option>
+                                                    <option value="educate my audience">{t('form.goal_educate' as any)}</option>
+                                                    <option value="entertain">{t('form.goal_entertain' as any)}</option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label className="mb-1 block text-xs font-semibold text-slate-600">
+                                                    {t('form.extra_label' as any)}
+                                                </label>
+                                                <textarea
+                                                    value={extraContext}
+                                                    onChange={e => setExtraContext(e.target.value)}
+                                                    placeholder={t('form.extra_placeholder' as any)}
+                                                    rows={2}
+                                                    className="input-field resize-none text-sm"
+                                                    disabled={loading}
+                                                />
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
                             </div>
 
                             {/* Credits badge */}
@@ -212,7 +269,7 @@ export default function ToolPageLayout({
                     </div>
 
                     {/* Right: Results */}
-                    <div className="lg:col-span-8 max-lg:order-1 space-y-8">
+                    <div className="lg:col-span-8 max-lg:order-2 space-y-8">
                         {/* Error */}
                         {error && (
                             <div

@@ -1,25 +1,24 @@
 /**
- * Apify API client — shared async run + poll helper.
+ * Apify API client — async run + poll + multi-key rotation.
  *
- * Uses the async run pattern to avoid Vercel serverless timeout limits:
- *   1. POST /acts/{id}/runs          → start run, get runId
- *   2. GET  /actor-runs/{runId}       → poll until SUCCEEDED/FAILED
- *   3. GET  /datasets/{datasetId}/items → fetch results
+ * Key resolution order:
+ *   1. APIFY_API_KEYS  (comma-separated, e.g. "key1,key2")
+ *   2. APIFY_API_KEY   (single key, backward-compatible)
  *
- * Falls back to synchronous endpoint for small actors where latency < 25s.
+ * On auth/quota failure (HTTP 401/402/429) the offending key is marked bad
+ * and the next key is tried automatically (700ms delay between attempts).
  */
+
+import { getActiveKeys, markKeyFailed } from './key-manager'
+
+export { isApifyConfigured } from './key-manager'
 
 const BASE = 'https://api.apify.com/v2'
 const POLL_INTERVAL_MS = 2_000
-const MAX_WAIT_MS = 55_000  // stay under Vercel's 60s default function timeout
+const MAX_WAIT_MS = 55_000   // stay under Vercel's 60s function timeout
+const RETRY_DELAY_MS = 700
 
-export function getApifyToken(): string | undefined {
-    return process.env.APIFY_API_KEY
-}
-
-export function isApifyConfigured(): boolean {
-    return Boolean(process.env.APIFY_API_KEY)
-}
+// ── Internal helpers ──────────────────────────────────────────────────────────
 
 interface RunStatus {
     id: string
@@ -27,8 +26,13 @@ interface RunStatus {
     defaultDatasetId: string
 }
 
-/** Start an actor run and return immediately (async). */
-async function startRun(actorId: string, input: object, token: string): Promise<string | null> {
+interface StartRunResult {
+    runId: string | null
+    /** true = auth/quota error → caller should mark key as failed */
+    fatalError: boolean
+}
+
+async function startRun(actorId: string, input: object, token: string): Promise<StartRunResult> {
     try {
         const res = await fetch(`${BASE}/acts/${actorId}/runs?token=${token}`, {
             method: 'POST',
@@ -38,18 +42,21 @@ async function startRun(actorId: string, input: object, token: string): Promise<
         })
         if (!res.ok) {
             const body = await res.text().catch(() => '')
-            console.error(`[apify] startRun ${actorId} → HTTP ${res.status}: ${body.slice(0, 200)}`)
-            return null
+            const fatalError = res.status === 401 || res.status === 402 || res.status === 429
+            console.error(
+                `[apify] startRun ${actorId} → HTTP ${res.status}` +
+                `${fatalError ? ' (key failed)' : ''}: ${body.slice(0, 150)}`
+            )
+            return { runId: null, fatalError }
         }
         const data = await res.json()
-        return data?.data?.id ?? null
+        return { runId: data?.data?.id ?? null, fatalError: false }
     } catch (err) {
         console.error(`[apify] startRun ${actorId}:`, err)
-        return null
+        return { runId: null, fatalError: false }
     }
 }
 
-/** Poll run status until terminal state or timeout. Returns datasetId or null. */
 async function waitForRun(runId: string, token: string): Promise<string | null> {
     const deadline = Date.now() + MAX_WAIT_MS
     while (Date.now() < deadline) {
@@ -74,7 +81,6 @@ async function waitForRun(runId: string, token: string): Promise<string | null> 
     return null
 }
 
-/** Fetch all items from an Apify dataset. */
 async function fetchDataset<T>(datasetId: string, token: string, limit = 50): Promise<T[]> {
     try {
         const res = await fetch(
@@ -89,23 +95,55 @@ async function fetchDataset<T>(datasetId: string, token: string, limit = 50): Pr
     }
 }
 
+// ── Public API ────────────────────────────────────────────────────────────────
+
 /**
  * Run an actor and return dataset items.
- * Uses async pattern (start → poll → fetch) to avoid blocking too long.
+ * Rotates through all configured API keys on auth/quota failure.
  */
 export async function runActor<T>(
     actorId: string,
     input: object,
     limit = 50
 ): Promise<T[] | null> {
-    const token = getApifyToken()
-    if (!token) return null
+    const keys = getActiveKeys()
+    if (!keys.length) {
+        console.error('[apify] no API keys available — set APIFY_API_KEYS or APIFY_API_KEY')
+        return null
+    }
 
-    const runId = await startRun(actorId, input, token)
-    if (!runId) return null
+    for (let attempt = 0; attempt < keys.length; attempt++) {
+        const token = keys[attempt]
+        const label = `key[${attempt + 1}/${keys.length}]`
 
-    const datasetId = await waitForRun(runId, token)
-    if (!datasetId) return null
+        if (attempt > 0) {
+            await new Promise(r => setTimeout(r, RETRY_DELAY_MS))
+            console.info(`[apify] ${label} retrying ${actorId}`)
+        }
 
-    return fetchDataset<T>(datasetId, token, limit)
+        const { runId, fatalError } = await startRun(actorId, input, token)
+        if (!runId) {
+            if (fatalError) markKeyFailed(token)
+            console.warn(`[apify] ${label} startRun failed${fatalError ? ' (key marked bad)' : ''} — trying next`)
+            continue
+        }
+
+        const datasetId = await waitForRun(runId, token)
+        if (!datasetId) {
+            console.warn(`[apify] ${label} run did not succeed — trying next key`)
+            continue
+        }
+
+        const results = await fetchDataset<T>(datasetId, token, limit)
+        console.info(`[apify] ${label} ✓  ${actorId} → ${results.length} items`)
+        return results
+    }
+
+    console.error(`[apify] all ${keys.length} key(s) exhausted for actor: ${actorId}`)
+    return null
+}
+
+/** Returns the first active key (backward-compat helper). */
+export function getApifyToken(): string | undefined {
+    return getActiveKeys()[0]
 }

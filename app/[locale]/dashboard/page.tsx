@@ -10,7 +10,7 @@ import { authOptions } from '@/lib/auth'
 import {
     TrendingUp, Zap, BookmarkCheck, Flame, ArrowRight,
     Library, Radar, BarChart3, Lightbulb, ChevronRight,
-    Eye, Share2, Hash,
+    Eye, Share2, Hash, History,
 } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -91,6 +91,15 @@ export default async function DashboardPage({ params }: { params: { locale: stri
             color: 'from-brand-500 to-indigo-600',
             bg: 'bg-brand-50',
             iconColor: 'text-brand-600',
+        },
+        {
+            href: `/${locale}/dashboard/history`,
+            icon: History,
+            label: 'Generation History',
+            description: 'Your last 50 AI-generated results',
+            color: 'from-slate-500 to-slate-700',
+            bg: 'bg-slate-50',
+            iconColor: 'text-slate-600',
         },
         {
             href: `/${locale}/dashboard/comparison`,

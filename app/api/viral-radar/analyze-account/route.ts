@@ -4,15 +4,24 @@ import { authOptions } from '@/lib/auth'
 import { checkAndDeductCredits } from '@/lib/credits/service'
 import { fetchAccount, fetchAccountVideos } from '@/lib/social'
 import { analyzeAccountVideos } from '@/lib/viral-analysis'
+import { analyzePostContent } from '@/lib/viral-radar/content-analyzer'
+import { detectPatterns } from '@/lib/viral-radar/pattern-detector'
+import { generateScripts } from '@/lib/viral-radar/script-generator'
 import { sql } from '@/lib/db'
 
 /**
  * POST /api/viral-radar/analyze-account
  *
- * Body: { username: string, platform: 'youtube' | 'tiktok' | 'instagram', limit?: number }
+ * Body: { username, platform, limit?, niche? }
  *
- * Cost: 5 credits
- * Returns: { account, baseline, viral_candidates, all_posts, is_demo }
+ * Pipeline:
+ *   1. Fetch last 20–30 posts via Apify/RapidAPI
+ *   2. Score every post → detect viral candidates (score ≥ 45)
+ *   3. Analyze top 5 viral posts: format, hook, emotional triggers, structure
+ *   4. Detect cross-video patterns
+ *   5. Generate 3 original scripts inspired by patterns
+ *
+ * Cost: 10 credits
  */
 export async function POST(req: NextRequest) {
     try {
@@ -21,17 +30,18 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'Missing username or platform' }, { status: 400 })
         }
 
-        const { username, platform, limit = 30 } = body as {
+        const { username, platform, limit = 30, niche } = body as {
             username: string
             platform: 'youtube' | 'tiktok' | 'instagram'
             limit?: number
+            niche?: string
         }
 
         if (!['youtube', 'tiktok', 'instagram'].includes(platform)) {
             return NextResponse.json({ error: 'Invalid platform' }, { status: 400 })
         }
 
-        // Auth + credits
+        // ── Auth + credits ─────────────────────────────────────────────────────
         const session = await getServerSession(authOptions)
         if (!session?.user?.id) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -48,7 +58,7 @@ export async function POST(req: NextRequest) {
             )
         }
 
-        // Fetch social data (real for YouTube, demo library for TikTok/Instagram)
+        // ── Fetch social data ──────────────────────────────────────────────────
         const [account, posts] = await Promise.all([
             fetchAccount(platform, username),
             fetchAccountVideos(platform, username, Math.min(limit, 50)),
@@ -56,15 +66,28 @@ export async function POST(req: NextRequest) {
 
         if (!posts.length) {
             return NextResponse.json(
-                { error: 'No posts found', code: 'no_posts_found' },
+                { error: 'No posts found for this account. Check the username and platform.', code: 'no_posts_found' },
                 { status: 404 }
             )
         }
 
-        // Run viral detection pipeline
+        // ── Step 1: Viral detection ────────────────────────────────────────────
         const analysis = analyzeAccountVideos(username, posts)
 
-        // Cache viral candidates in DB for later reference
+        // Take top 5 viral candidates for deep analysis
+        const topViral = analysis.viral_candidates.slice(0, 5)
+
+        // ── Step 2: Per-video content analysis (rule-based, instant) ──────────
+        const contentAnalyses = topViral.map(p => analyzePostContent(p))
+
+        // ── Step 3: Cross-video pattern detection ─────────────────────────────
+        const patterns = detectPatterns(contentAnalyses)
+
+        // ── Step 4: Script generation (one AI call) ───────────────────────────
+        const viralHooks = contentAnalyses.map(a => a.hook).filter(Boolean)
+        const scripts = await generateScripts(patterns, platform, viralHooks, niche, plan)
+
+        // ── Cache viral candidates to DB ───────────────────────────────────────
         if (!analysis.is_demo) {
             for (const post of analysis.viral_candidates.slice(0, 10)) {
                 await sql`
@@ -90,6 +113,13 @@ export async function POST(req: NextRequest) {
             }
         }
 
+        // Merge content_analysis into each viral candidate for the response
+        const analysisMap = new Map(contentAnalyses.map(a => [a.post_id, a]))
+        const enrichedCandidates = analysis.viral_candidates.map(p => ({
+            ...p,
+            content_analysis: analysisMap.get(p.video_id) ?? null,
+        }))
+
         return NextResponse.json({
             account: account ?? {
                 platform,
@@ -100,9 +130,15 @@ export async function POST(req: NextRequest) {
                 is_demo: analysis.is_demo,
             },
             baseline: analysis.baseline,
-            viral_candidates: analysis.viral_candidates,
+            viral_candidates: enrichedCandidates,
             all_posts: analysis.all_posts,
             total: posts.length,
+            insights: {
+                avg_views:          patterns.avg_views,
+                avg_engagement:     patterns.avg_engagement_rate,
+                patterns_detected:  patterns,
+            },
+            scripts,
             is_demo: analysis.is_demo,
             creditsRemaining: credit.remaining,
             plan,

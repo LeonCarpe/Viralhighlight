@@ -259,6 +259,18 @@
             "meta_title": "Viral Trend Detector — Find Trending Topics | ViralHighlight",
             "meta_description": "Find out which topics, hashtags and video formats are going viral in your niche on TikTok, Instagram and YouTube right now."
         },
+        "trending_hashtag_finder": {
+            "name": "Trending Hashtag Finder",
+            "description": "Find trending hashtags for Instagram, TikTok, and YouTube instantly. Enter your niche and get tags your audience is actually searching for.",
+            "meta_title": "Free Hashtag Finder — Trending Hashtags for Instagram & TikTok | ViralHighlight",
+            "meta_description": "Find trending hashtags for Instagram, TikTok, and YouTube in seconds. Free AI-powered hashtag finder — enter your niche and instantly get tags that drive reach."
+        },
+        "instagram_reels_script_template": {
+            "name": "Instagram Reels Script Template",
+            "description": "Write a high-retention Reels script using proven viral structures. Hook, body, and CTA — ready to film in seconds.",
+            "meta_title": "Instagram Reels Script Template — Write Viral Scripts Fast | ViralHighlight",
+            "meta_description": "Get a proven Instagram Reels script template instantly. Hook, body, and CTA structure built for 90%+ completion rate. Free AI tool — fill the form and start filming."
+        },
         "tiktok-hook-generator_name": "TikTok Hook Generator",
         "tiktok-hook-generator_desc": "Automatically generate hooks for TikTok to increase reach.",
         "tiktok-caption-generator_name": "TikTok Caption Generator",
@@ -498,7 +510,18 @@
             "timezone_explanation": "We use your local time to give you accurate suggestions relative to when you post.",
             "discover_time_button": "Discover my best time ✨",
             "generate_button": "Generate ✨",
-            "generating": "Generating..."
+            "generating": "Generating...",
+            "advanced_label": "Advanced options",
+            "goal_label": "Content goal",
+            "goal_default": "No specific goal",
+            "goal_viral": "Go viral",
+            "goal_followers": "Gain followers",
+            "goal_engagement": "Increase engagement",
+            "goal_sales": "Drive sales",
+            "goal_educate": "Educate my audience",
+            "goal_entertain": "Entertain",
+            "extra_label": "Additional context (Optional)",
+            "extra_placeholder": "Brand voice, specific constraints, target country, or anything else the AI should know..."
         },
         "character_counter": {
             "text_label": "Text",
