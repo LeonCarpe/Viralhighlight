@@ -67,7 +67,7 @@ export async function getTikTokAccount(username: string): Promise<SocialAccount>
         display_name: `@${clean}`,
         thumbnail: '',
         profile_url: `https://tiktok.com/@${clean}`,
-        is_demo: isDemoMode(),
+        is_demo: true,
     }
 }
 
@@ -79,12 +79,10 @@ export async function getTikTokPosts(username: string, limit = 30): Promise<Soci
         if (posts.length) {
             return posts.slice(0, limit).map(p => toSocialPost(p, clean, is_demo))
         }
-        // Provider returned nothing
-        if (!isDemoMode()) return []
+        // Provider returned nothing — fall through to demo data
     }
 
-    // Demo mode fallback only
-    if (!isDemoMode()) return []
+    // Demo fallback — always available when no real providers configured
 
     const demo = viralLibraryDB
         .filter(v => v.platform === 'tiktok')

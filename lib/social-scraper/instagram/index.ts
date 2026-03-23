@@ -102,14 +102,14 @@ export async function getInstagramAccount(username: string): Promise<SocialAccou
         }
     }
 
-    // No providers configured
+    // No providers configured — return demo account shell
     return {
         platform: 'instagram',
         username: clean,
         display_name: `@${clean}`,
         thumbnail: '',
         profile_url: `https://instagram.com/${clean}`,
-        is_demo: isDemoMode(),
+        is_demo: true,
     }
 }
 
@@ -130,12 +130,10 @@ export async function getInstagramPosts(username: string, limit = 30): Promise<S
             return posts.slice(0, limit).map(p => toSocialPost(p, clean, is_demo))
         }
 
-        // Real provider returned nothing → strict: empty array, demo: fall through
-        if (!isDemoMode()) return []
+        // Real provider returned nothing — fall through to demo data
     }
 
-    // Demo mode fallback only
-    if (!isDemoMode()) return []
+    // Demo fallback — always available when no real providers configured
 
     const demo = viralLibraryDB
         .filter(v => v.platform === 'instagram')
