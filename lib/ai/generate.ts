@@ -1,4 +1,4 @@
-import { InferenceClient } from '@huggingface/inference'
+import OpenAI from 'openai'
 import { getAllTools, getToolProcessor } from '@/lib/tools/registry'
 import { readFile } from 'fs/promises'
 import path from 'path'
@@ -97,8 +97,9 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
 }
 
 export function getModelForPlan(plan?: string): string {
-    // Both plans use Llama 3.1 8B for stability
-    return 'meta-llama/Llama-3.1-8B-Instruct'
+    // Groq: 70B for pro, 70B for free (both free on Groq's tier)
+    void plan
+    return 'llama-3.3-70b-versatile'
 }
 
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
@@ -106,12 +107,15 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
     console.log(`[AI] Starting generation for ${toolSlug}...`)
 
     try {
-        if (!process.env.HUGGINGFACE_API_KEY) {
-            console.error('[AI] CRITICAL: HUGGINGFACE_API_KEY is missing')
+        if (!process.env.GROQ_API_KEY) {
+            console.error('[AI] CRITICAL: GROQ_API_KEY is missing')
             return { items: [], error: 'API Configuration Error' }
         }
 
-        const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
+        const groq = new OpenAI({
+            apiKey: process.env.GROQ_API_KEY,
+            baseURL: 'https://api.groq.com/openai/v1',
+        })
         const modelToUse = getModelForPlan(userPlan)
         console.log(`[AI] Plan: ${userPlan}, Model: ${modelToUse}`)
 
@@ -159,11 +163,11 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
 
         console.log(`[AI] Prompt built (${prompt.length} chars)${extras.length ? ` + ${extras.length} advanced field(s)` : ''}`)
 
-        console.log(`[AI] Calling HF API with model: ${modelToUse}`)
+        console.log(`[AI] Calling Groq API with model: ${modelToUse}`)
         const startTime = Date.now()
         const maxTokens = tool.maxTokens ?? 1000
 
-        const hfCall = hf.chatCompletion({
+        const completion = await groq.chat.completions.create({
             model: modelToUse,
             messages: [
                 {
@@ -190,14 +194,8 @@ Follow instructions precisely. Return only the requested content.`,
             max_tokens: maxTokens,
         })
 
-        const timeoutPromise = new Promise<never>((_, reject) =>
-            setTimeout(() => reject(new Error('AI request timed out after 25s')), 25000)
-        )
-
-        const completion = await Promise.race([hfCall, timeoutPromise])
-
         const duration = Date.now() - startTime
-        console.log(`[AI] HF Response received in ${duration}ms`)
+        console.log(`[AI] Groq response received in ${duration}ms`)
 
         const rawOutput = completion.choices[0]?.message?.content || ''
         if (!rawOutput) {
