@@ -52,10 +52,9 @@ export async function POST(req: NextRequest) {
 
         // ── YouTube: synchronous, always fast ──────────────────────────────────
         if (platform === 'youtube') {
-            const [account, posts] = await Promise.all([
-                fetchYouTubeAccount(clean).catch(() => null),
-                fetchYouTubeVideos(clean, safeLimit),
-            ])
+            // Fetch account first to get channel_id, then pass it to videos (avoids duplicate API call)
+            const account = await fetchYouTubeAccount(clean).catch(() => null)
+            const posts = await fetchYouTubeVideos(clean, safeLimit, account?.channel_id)
 
             const analysis = analyzeAccountVideos(clean, posts)
             const accountData = account ?? {

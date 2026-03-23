@@ -52,6 +52,9 @@ export default async function LocaleLayout({
 
     return (
         <html lang={locale} className={inter.variable}>
+            {/* Remove any dark class injected by old next-themes localStorage */}
+            {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+            <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.classList.remove('dark');localStorage.removeItem('theme')}catch(e){}` }} />
             <body className={inter.className}>
                 <OrganizationJsonLd />
                 <SessionProvider>

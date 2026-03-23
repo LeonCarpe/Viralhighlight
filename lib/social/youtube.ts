@@ -78,28 +78,33 @@ export async function fetchYouTubeAccount(handle: string): Promise<(SocialAccoun
     return null
 }
 
-export async function fetchYouTubeVideos(handle: string, limit = 30): Promise<SocialPost[]> {
+export async function fetchYouTubeVideos(handle: string, limit = 30, channelId?: string): Promise<SocialPost[]> {
     const key = process.env.YOUTUBE_API_KEY
     if (!key) return getYouTubeDemoPosts(handle).slice(0, limit)
 
-    const account = await fetchYouTubeAccount(handle)
-    if (!account) return []
+    // Use provided channelId or look it up (avoids double quota hit when called from route)
+    let resolvedChannelId = channelId
+    if (!resolvedChannelId) {
+        const account = await fetchYouTubeAccount(handle)
+        if (!account) return getYouTubeDemoPosts(handle).slice(0, limit)
+        resolvedChannelId = account.channel_id
+    }
 
     const count = Math.min(limit, 50)
 
     // Step 1: Get recent video IDs via search
     const searchRes = await fetch(
-        `${YT_BASE}/search?channelId=${account.channel_id}&type=video&order=date&part=id,snippet&maxResults=${count}&key=${key}`,
-        { next: { revalidate: 1800 } }
+        `${YT_BASE}/search?channelId=${resolvedChannelId}&type=video&order=date&part=id,snippet&maxResults=${count}&key=${key}`,
+        { cache: 'no-store' }
     )
     const searchData = await searchRes.json()
-    if (!searchData.items?.length) return []
+    if (!searchData.items?.length) return getYouTubeDemoPosts(handle).slice(0, limit)
 
     // Step 2: Batch-fetch stats for all videos
     const ids = (searchData.items as { id: { videoId: string } }[]).map(i => i.id.videoId).join(',')
     const statsRes = await fetch(
         `${YT_BASE}/videos?id=${ids}&part=statistics,contentDetails,snippet&key=${key}`,
-        { next: { revalidate: 1800 } }
+        { cache: 'no-store' }
     )
     const statsData = await statsRes.json()
 
