@@ -16,7 +16,7 @@ export { isApifyConfigured } from './key-manager'
 const BASE = 'https://api.apify.com/v2'
 const POLL_INTERVAL_MS = 2_000
 const MAX_WAIT_MS = 55_000   // stay under Vercel's 60s function timeout
-const RETRY_DELAY_MS = 700
+const RETRY_DELAY_MS = 100   // minimal delay between key retries (async start)
 
 // ── Internal helpers ──────────────────────────────────────────────────────────
 
@@ -38,7 +38,7 @@ async function startRun(actorId: string, input: object, token: string): Promise<
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(input),
-            signal: AbortSignal.timeout(15_000),
+            signal: AbortSignal.timeout(7_000),  // must be < Vercel Hobby 10s limit
         })
         if (!res.ok) {
             const body = await res.text().catch(() => '')

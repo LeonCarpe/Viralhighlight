@@ -57,8 +57,8 @@ export default function Navbar() {
     return (
         <header
             className={`sticky top-0 z-50 transition-all duration-200 ${scrolled
-                ? 'border-b border-zinc-200/80 bg-white/95 shadow-xs backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/95'
-                : 'border-b border-transparent bg-white/80 backdrop-blur-md dark:bg-zinc-950/80'
+                ? 'border-b border-zinc-200/80 bg-white/95 shadow-xs backdrop-blur-md'
+                : 'border-b border-transparent bg-white/80 backdrop-blur-md'
                 }`}
         >
             <a
@@ -78,7 +78,7 @@ export default function Navbar() {
                     aria-label="ViralHighlight home"
                     className="flex items-end gap-2.5 transition-opacity hover:opacity-85"
                 >
-                    <span className="text-[30px] font-bold leading-none tracking-tight text-zinc-950 dark:text-zinc-50">
+                    <span className="text-[30px] font-bold leading-none tracking-tight text-zinc-950">
                         Viral<span className="text-brand-600">Highlight</span>
                     </span>
                     <Image
@@ -96,25 +96,25 @@ export default function Navbar() {
                 <div className="hidden items-center gap-0.5 md:flex">
                     <Link
                         href={`/${locale}/tools`}
-                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900:bg-zinc-800:text-zinc-100"
                     >
                         {t('tools')}
                     </Link>
                     <Link
                         href={`/${locale}/dashboard/saved-inspiration`}
-                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900:bg-zinc-800:text-zinc-100"
                     >
                         {t('viral_library')}
                     </Link>
                     <Link
                         href={`/${locale}/dashboard/viral-radar`}
-                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900:bg-zinc-800:text-zinc-100"
                     >
                         {t('spy_agent')}
                     </Link>
                     <Link
                         href={`/${locale}/pricing`}
-                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900:bg-zinc-800:text-zinc-100"
                     >
                         {t('pricing')}
                     </Link>
@@ -124,7 +124,7 @@ export default function Navbar() {
                 <div className="hidden items-center gap-2 md:flex">
                     <Link
                         href={otherLocalePath}
-                        className="rounded-md px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400 transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
+                        className="rounded-md px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400 transition-colors hover:text-zinc-700:text-zinc-200"
                     >
                         {otherLocaleLabel}
                     </Link>
@@ -136,7 +136,7 @@ export default function Navbar() {
                         <div className="relative" ref={userMenuRef}>
                             <button
                                 onClick={() => setUserMenuOpen(v => !v)}
-                                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 shadow-xs transition-all hover:bg-zinc-50 hover:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:border-zinc-600"
+                                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 shadow-xs transition-all hover:bg-zinc-50 hover:border-zinc-300:bg-zinc-800:border-zinc-600"
                             >
                                 <div className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-[10px] font-black text-white uppercase">
                                     {firstName.charAt(0)}
@@ -151,15 +151,15 @@ export default function Navbar() {
                             </button>
 
                             {userMenuOpen && (
-                                <div className="absolute right-0 top-full mt-1.5 w-48 rounded-2xl border border-zinc-100 bg-white shadow-xl py-1.5 z-50 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-zinc-950/50">
-                                    <div className="px-4 py-2 border-b border-zinc-100 mb-1 dark:border-zinc-800">
-                                        <p className="text-xs font-bold text-zinc-900 truncate dark:text-zinc-100">{session.user?.name ?? session.user?.email}</p>
+                                <div className="absolute right-0 top-full mt-1.5 w-48 rounded-2xl border border-zinc-100 bg-white shadow-xl py-1.5 z-50">
+                                    <div className="px-4 py-2 border-b border-zinc-100 mb-1">
+                                        <p className="text-xs font-bold text-zinc-900 truncate">{session.user?.name ?? session.user?.email}</p>
                                         <p className="text-[11px] text-zinc-400 truncate">{session.user?.email}</p>
                                     </div>
                                     <Link
                                         href={`/${locale}/dashboard`}
                                         onClick={() => setUserMenuOpen(false)}
-                                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors dark:text-zinc-300 dark:hover:bg-zinc-800"
+                                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors:bg-zinc-800"
                                     >
                                         <LayoutDashboard className="h-4 w-4 text-zinc-400" />
                                         {t('dashboard')}
@@ -176,7 +176,7 @@ export default function Navbar() {
                                     )}
                                     <button
                                         onClick={() => { setUserMenuOpen(false); signOut({ callbackUrl: `/${locale}` }) }}
-                                        className="flex w-full items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors border-t border-zinc-100 mt-1 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:border-zinc-800"
+                                        className="flex w-full items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors border-t border-zinc-100 mt-1:bg-zinc-800"
                                     >
                                         <LogOut className="h-4 w-4 text-zinc-400" />
                                         {locale === 'es' ? 'Cerrar sesión' : 'Sign out'}
@@ -189,7 +189,7 @@ export default function Navbar() {
                         <>
                             <Link
                                 href={`/${locale}/login`}
-                                className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                                className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900:bg-zinc-800:text-zinc-100"
                             >
                                 {t('login')}
                             </Link>
@@ -205,7 +205,7 @@ export default function Navbar() {
 
                 {/* Mobile toggle */}
                 <button
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 md:hidden dark:text-zinc-300 dark:hover:bg-zinc-800"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 md:hidden:bg-zinc-800"
                     onClick={() => setMobileOpen(!mobileOpen)}
                     aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
                     aria-expanded={mobileOpen}
@@ -222,7 +222,7 @@ export default function Navbar() {
             {mobileOpen && (
                 <div
                     id="mobile-menu"
-                    className="border-t border-zinc-100 bg-white px-4 pb-5 pt-3 md:hidden dark:border-zinc-800 dark:bg-zinc-950"
+                    className="border-t border-zinc-100 bg-white px-4 pb-5 pt-3 md:hidden"
                     role="dialog"
                     aria-modal="true"
                     aria-label="Mobile navigation"
@@ -237,7 +237,7 @@ export default function Navbar() {
                             <Link
                                 key={link.href}
                                 href={link.href}
-                                className="rounded-lg px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                                className="rounded-lg px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-900:bg-zinc-800:text-zinc-100"
                                 onClick={closeMobile}
                             >
                                 {link.label}
@@ -245,7 +245,7 @@ export default function Navbar() {
                         ))}
                     </div>
 
-                    <div className="mt-4 flex flex-col gap-2.5 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+                    <div className="mt-4 flex flex-col gap-2.5 border-t border-zinc-100 pt-4">
                         {session ? (
                             <>
                                 <div className="flex items-center gap-3 px-1 py-1">
@@ -253,7 +253,7 @@ export default function Navbar() {
                                         {firstName.charAt(0)}
                                     </div>
                                     <div>
-                                        <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">{firstName}</p>
+                                        <p className="text-sm font-bold text-zinc-900">{firstName}</p>
                                         <p className="text-xs text-zinc-400">{isPro ? 'Pro' : 'Free'}</p>
                                     </div>
                                 </div>
@@ -266,7 +266,7 @@ export default function Navbar() {
                                 </Link>
                                 <button
                                     onClick={() => { closeMobile(); signOut({ callbackUrl: `/${locale}` }) }}
-                                    className="w-full rounded-xl border border-zinc-200 py-2.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                                    className="w-full rounded-xl border border-zinc-200 py-2.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50:bg-zinc-800"
                                 >
                                     {locale === 'es' ? 'Cerrar sesión' : 'Sign out'}
                                 </button>
