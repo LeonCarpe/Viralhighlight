@@ -18,7 +18,7 @@ import { getInstagramPosts, getInstagramAccount } from '@/lib/social-scraper/ins
  * Falls back to demo data when Apify is not configured or actor fails to start.
  */
 
-export const APIFY_ACTORS = {
+const APIFY_ACTORS = {
     instagram: 'apify~instagram-api-scraper',
     tiktok: 'clockworks~tiktok-scraper',
 } as const
