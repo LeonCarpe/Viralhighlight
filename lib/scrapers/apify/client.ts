@@ -147,3 +147,59 @@ export async function runActor<T>(
 export function getApifyToken(): string | undefined {
     return getActiveKeys()[0]
 }
+
+/**
+ * Start an actor run without waiting for it to complete.
+ * Returns the runId within ~3-5s (well under Vercel Hobby's 10s limit).
+ */
+export async function startActorRunAsync(
+    actorId: string,
+    input: object
+): Promise<string | null> {
+    const keys = getActiveKeys()
+    if (!keys.length) {
+        console.error('[apify] no API keys available')
+        return null
+    }
+    for (let i = 0; i < keys.length; i++) {
+        const token = keys[i]
+        if (i > 0) await new Promise(r => setTimeout(r, RETRY_DELAY_MS))
+        const { runId, fatalError } = await startRun(actorId, input, token)
+        if (runId) return runId
+        if (fatalError) markKeyFailed(token)
+    }
+    return null
+}
+
+/**
+ * Poll a run status and fetch results if succeeded.
+ * Each call completes in < 5s — safe for Vercel Hobby.
+ */
+export async function pollActorRunStatus<T>(
+    runId: string,
+    limit = 50
+): Promise<{ status: 'running' | 'succeeded' | 'failed'; items?: T[] }> {
+    const keys = getActiveKeys()
+    if (!keys.length) return { status: 'failed' }
+    const token = keys[0]
+
+    try {
+        const res = await fetch(`${BASE}/actor-runs/${runId}?token=${token}`, {
+            signal: AbortSignal.timeout(8_000),
+        })
+        if (!res.ok) return { status: 'failed' }
+        const data: { data: RunStatus } = await res.json()
+        const run = data.data
+
+        if (run.status === 'SUCCEEDED') {
+            const items = await fetchDataset<T>(run.defaultDatasetId, token, limit)
+            return { status: 'succeeded', items }
+        }
+        if (['FAILED', 'TIMED-OUT', 'ABORTED', 'ABORTING'].includes(run.status)) {
+            return { status: 'failed' }
+        }
+        return { status: 'running' }
+    } catch {
+        return { status: 'running' } // Transient error — assume still running
+    }
+}

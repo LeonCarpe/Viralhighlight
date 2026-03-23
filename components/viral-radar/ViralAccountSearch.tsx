@@ -1,14 +1,14 @@
 'use client'
 
-import { useState } from 'react'
-import { Search, Users, Eye, TrendingUp, ExternalLink, Info, Flame } from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { Search, Users, Eye, TrendingUp, ExternalLink, Info, Flame, Loader2 } from 'lucide-react'
 import type { ScoredPost } from '@/lib/viral-analysis'
 import PostCard from './PostCard'
 import VideoAnalysisPanel from '@/components/dashboard/VideoAnalysisPanel'
 
 type Platform = 'instagram' | 'tiktok' | 'youtube'
 type Filter = 'all' | 'viral'
-type Status = 'idle' | 'loading' | 'results' | 'error'
+type Status = 'idle' | 'loading' | 'polling' | 'results' | 'error'
 
 interface AccountInfo {
     display_name: string
@@ -72,13 +72,20 @@ function PlatformTab({ platform, active, onClick }: { platform: Platform; active
             className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-colors ${
                 active
                     ? 'bg-brand-600 text-white shadow-sm'
-                    : 'bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:text-brand-600'
+                    : 'bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:text-brand-600 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-brand-600 dark:hover:text-brand-400'
             }`}
         >
             {icons[platform]}
             {PLATFORM_LABELS[platform]}
         </button>
     )
+}
+
+interface PendingJob {
+    jobId: string
+    platform: 'instagram' | 'tiktok'
+    username: string
+    limit: number
 }
 
 export default function ViralAccountSearch() {
@@ -89,16 +96,59 @@ export default function ViralAccountSearch() {
     const [result, setResult] = useState<SearchResult | null>(null)
     const [filter, setFilter] = useState<Filter>('all')
     const [selectedPost, setSelectedPost] = useState<ScoredPost | null>(null)
+    const [pollSeconds, setPollSeconds] = useState(0)
+    const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
+    const pendingJobRef = useRef<PendingJob | null>(null)
+
+    useEffect(() => {
+        return () => { if (pollRef.current) clearInterval(pollRef.current) }
+    }, [])
+
+    function stopPolling() {
+        if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null }
+        pendingJobRef.current = null
+    }
+
+    async function pollJobStatus() {
+        const job = pendingJobRef.current
+        if (!job) return
+
+        try {
+            const url = `/api/viral-radar/browse-account/status?jobId=${encodeURIComponent(job.jobId)}&platform=${job.platform}&username=${encodeURIComponent(job.username)}&limit=${job.limit}`
+            const res = await fetch(url)
+            const data = await res.json()
+
+            if (data.pending) {
+                setPollSeconds(s => s + 3)
+                return
+            }
+
+            stopPolling()
+
+            if (!res.ok || data.error) {
+                setError(data.error ?? 'Scraping failed. Please try again.')
+                setStatus('error')
+                return
+            }
+
+            setResult(data)
+            setStatus('results')
+        } catch {
+            setPollSeconds(s => s + 3)
+        }
+    }
 
     async function search(handle?: string) {
         const clean = (handle ?? username).trim().replace(/^@/, '')
         if (!clean) return
 
+        stopPolling()
         setUsername(clean)
         setStatus('loading')
         setError('')
         setResult(null)
         setFilter('all')
+        setPollSeconds(0)
 
         try {
             const res = await fetch('/api/viral-radar/browse-account', {
@@ -114,6 +164,30 @@ export default function ViralAccountSearch() {
                 return
             }
 
+            if (data.pending && data.jobId) {
+                pendingJobRef.current = {
+                    jobId: data.jobId,
+                    platform: data.platform,
+                    username: data.username,
+                    limit: data.limit ?? 30,
+                }
+                setStatus('polling')
+                setPollSeconds(0)
+                await pollJobStatus()
+                pollRef.current = setInterval(async () => {
+                    setPollSeconds(s => {
+                        if (s >= 120) {
+                            stopPolling()
+                            setError('The scraper is taking too long. Please try again later.')
+                            setStatus('error')
+                        }
+                        return s
+                    })
+                    await pollJobStatus()
+                }, 3_000)
+                return
+            }
+
             setResult(data)
             setStatus('results')
         } catch {
@@ -124,117 +198,121 @@ export default function ViralAccountSearch() {
 
     const displayedPosts: ScoredPost[] =
         status === 'results' && result
-            ? filter === 'viral'
-                ? result.viral_candidates
-                : result.all_posts
+            ? filter === 'viral' ? result.viral_candidates : result.all_posts
             : []
 
     return (
         <div className="space-y-6">
-            {/* Platform selector */}
             <div className="flex flex-wrap gap-2">
                 {(['instagram', 'tiktok', 'youtube'] as Platform[]).map(p => (
                     <PlatformTab
                         key={p}
                         platform={p}
                         active={platform === p}
-                        onClick={() => { setPlatform(p); setResult(null); setStatus('idle') }}
+                        onClick={() => { stopPolling(); setPlatform(p); setResult(null); setStatus('idle') }}
                     />
                 ))}
             </div>
 
-            {/* Search form */}
-            <form
-                onSubmit={e => { e.preventDefault(); search() }}
-                className="flex gap-3"
-            >
+            <form onSubmit={e => { e.preventDefault(); search() }} className="flex gap-3">
                 <input
                     type="text"
                     value={username}
                     onChange={e => setUsername(e.target.value)}
                     placeholder={`@username on ${PLATFORM_LABELS[platform]}`}
-                    disabled={status === 'loading'}
-                    className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:bg-slate-50"
+                    disabled={status === 'loading' || status === 'polling'}
+                    className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder-zinc-500 dark:disabled:bg-zinc-800"
                 />
                 <button
                     type="submit"
-                    disabled={status === 'loading' || !username.trim()}
+                    disabled={status === 'loading' || status === 'polling' || !username.trim()}
                     className="px-6 py-3 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 transition-colors disabled:opacity-50 flex items-center gap-2 whitespace-nowrap"
                 >
-                    {status === 'loading' ? (
-                        <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                    {(status === 'loading' || status === 'polling') ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
                         <Search className="w-4 h-4" />
                     )}
-                    {status === 'loading' ? 'Loading…' : 'Analyze'}
+                    {status === 'loading' ? 'Starting…' : status === 'polling' ? 'Analyzing…' : 'Analyze'}
                 </button>
             </form>
 
-            {/* Demo hint — only when idle */}
             {status === 'idle' && (
-                <p className="text-sm text-slate-500 flex items-center gap-1.5">
-                    <Info className="w-3.5 h-3.5 flex-shrink-0 text-slate-400" />
+                <p className="text-sm text-slate-500 flex items-center gap-1.5 dark:text-zinc-400">
+                    <Info className="w-3.5 h-3.5 flex-shrink-0 text-slate-400 dark:text-zinc-500" />
                     No API key? Try:&nbsp;
                     <button
                         type="button"
                         onClick={() => search(DEMO_HINTS[platform])}
-                        className="text-brand-600 font-bold hover:underline"
+                        className="text-brand-600 font-bold hover:underline dark:text-brand-400"
                     >
                         @{DEMO_HINTS[platform]}
                     </button>
                 </p>
             )}
 
-            {/* Error state */}
+            {status === 'polling' && (
+                <div className="py-10 text-center">
+                    <Loader2 className="w-8 h-8 text-brand-500 animate-spin mx-auto mb-4" />
+                    <p className="text-sm font-bold text-slate-700 dark:text-zinc-200">
+                        Scraping @{username} on {PLATFORM_LABELS[platform]}…
+                    </p>
+                    <p className="text-xs text-slate-400 dark:text-zinc-500 mt-1">
+                        {pollSeconds}s · Usually 30–60s
+                    </p>
+                    <div className="mt-3 h-1.5 w-48 mx-auto rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+                        <div
+                            className="h-full bg-brand-500 rounded-full transition-all duration-1000"
+                            style={{ width: `${Math.min((pollSeconds / 60) * 100, 95)}%` }}
+                        />
+                    </div>
+                </div>
+            )}
+
             {status === 'error' && (
-                <div className="py-8 text-center bg-white rounded-2xl border border-rose-200">
-                    <p className="text-rose-600 text-sm font-bold mb-2">{error}</p>
-                    <button
-                        onClick={() => setStatus('idle')}
-                        className="text-sm text-brand-600 hover:underline font-medium"
-                    >
+                <div className="py-8 text-center bg-white rounded-2xl border border-rose-200 dark:bg-zinc-900 dark:border-rose-900/50">
+                    <p className="text-rose-600 text-sm font-bold mb-2 dark:text-rose-400">{error}</p>
+                    <button onClick={() => setStatus('idle')} className="text-sm text-brand-600 hover:underline font-medium dark:text-brand-400">
                         ← Try another account
                     </button>
                 </div>
             )}
 
-            {/* Results */}
             {status === 'results' && result && (
                 <div className="space-y-5">
-                    {/* Account header card */}
-                    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 dark:bg-zinc-900 dark:border-zinc-800">
                         <div className="flex items-start justify-between gap-4 mb-4">
                             <div className="flex items-center gap-3">
                                 {result.account.thumbnail ? (
                                     <img
                                         src={result.account.thumbnail}
                                         alt=""
-                                        className="w-14 h-14 rounded-full object-cover border-2 border-slate-100 flex-shrink-0"
+                                        className="w-14 h-14 rounded-full object-cover border-2 border-slate-100 flex-shrink-0 dark:border-zinc-800"
                                         onError={e => { (e.target as HTMLImageElement).style.display = 'none' }}
                                     />
                                 ) : (
-                                    <div className="w-14 h-14 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0">
-                                        <span className="text-brand-600 font-black text-xl">
+                                    <div className="w-14 h-14 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0 dark:bg-brand-900/30">
+                                        <span className="text-brand-600 font-black text-xl dark:text-brand-400">
                                             {result.account.display_name?.[0]?.toUpperCase() ?? '@'}
                                         </span>
                                     </div>
                                 )}
                                 <div>
                                     <div className="flex items-center gap-2 flex-wrap">
-                                        <p className="font-extrabold text-slate-900 text-base">
+                                        <p className="font-extrabold text-slate-900 text-base dark:text-zinc-100">
                                             {result.account.display_name}
                                         </p>
-                                        <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                                        <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400">
                                             {platform}
                                         </span>
                                         {result.is_demo && (
-                                            <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
+                                            <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full dark:text-amber-400 dark:bg-amber-900/30">
                                                 Demo data
                                             </span>
                                         )}
                                     </div>
                                     {result.account.follower_count != null && result.account.follower_count > 0 && (
-                                        <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
+                                        <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1 dark:text-zinc-400">
                                             <Users className="w-3 h-3" />
                                             {fmt(result.account.follower_count)} followers
                                         </p>
@@ -245,46 +323,36 @@ export default function ViralAccountSearch() {
                                 href={result.account.profile_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex-shrink-0 text-xs font-bold text-brand-600 hover:text-brand-800 flex items-center gap-1"
+                                className="flex-shrink-0 text-xs font-bold text-brand-600 hover:text-brand-800 flex items-center gap-1 dark:text-brand-400"
                             >
                                 <ExternalLink className="w-3 h-3" />
                                 View
                             </a>
                         </div>
 
-                        {/* Baseline metrics */}
-                        <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100">
-                            <div className="text-center">
-                                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-0.5">Avg Views</p>
-                                <p className="text-lg font-extrabold text-slate-900 flex items-center justify-center gap-1">
-                                    <Eye className="w-4 h-4 text-slate-400" />
-                                    {fmt(result.baseline.avgViews)}
-                                </p>
-                            </div>
-                            <div className="text-center">
-                                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-0.5">Avg ER</p>
-                                <p className="text-lg font-extrabold text-slate-900 flex items-center justify-center gap-1">
-                                    <TrendingUp className="w-4 h-4 text-slate-400" />
-                                    {(result.baseline.avgEngagementRate * 100).toFixed(1)}%
-                                </p>
-                            </div>
-                            <div className="text-center">
-                                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-0.5">Posts</p>
-                                <p className="text-lg font-extrabold text-slate-900">
-                                    {result.baseline.postsAnalyzed}
-                                </p>
-                            </div>
+                        <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100 dark:border-zinc-800">
+                            {[
+                                { label: 'Avg Views', value: fmt(result.baseline.avgViews), icon: <Eye className="w-4 h-4 text-slate-400" /> },
+                                { label: 'Avg ER', value: `${(result.baseline.avgEngagementRate * 100).toFixed(1)}%`, icon: <TrendingUp className="w-4 h-4 text-slate-400" /> },
+                                { label: 'Posts', value: String(result.baseline.postsAnalyzed), icon: null },
+                            ].map(({ label, value, icon }) => (
+                                <div key={label} className="text-center">
+                                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-0.5 dark:text-zinc-500">{label}</p>
+                                    <p className="text-lg font-extrabold text-slate-900 flex items-center justify-center gap-1 dark:text-zinc-100">
+                                        {icon}{value}
+                                    </p>
+                                </div>
+                            ))}
                         </div>
                     </div>
 
-                    {/* Filter bar */}
                     <div className="flex items-center gap-2">
                         <button
                             onClick={() => setFilter('all')}
                             className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
                                 filter === 'all'
-                                    ? 'bg-slate-900 text-white'
-                                    : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300'
+                                    ? 'bg-slate-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
+                                    : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-300'
                             }`}
                         >
                             All posts ({result.total})
@@ -294,29 +362,25 @@ export default function ViralAccountSearch() {
                             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
                                 filter === 'viral'
                                     ? 'bg-rose-600 text-white'
-                                    : 'bg-white border border-slate-200 text-slate-600 hover:border-rose-300 hover:text-rose-600'
+                                    : 'bg-white border border-slate-200 text-slate-600 hover:border-rose-300 hover:text-rose-600 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-300'
                             }`}
                         >
                             <Flame className="w-4 h-4" />
                             Viral ({result.viral_candidates.length})
                         </button>
-                        <span className="ml-auto text-xs text-slate-400">
+                        <span className="ml-auto text-xs text-slate-400 dark:text-zinc-500">
                             Click any post to extract its script
                         </span>
                     </div>
 
-                    {/* Posts grid */}
                     {displayedPosts.length === 0 ? (
-                        <div className="text-center py-14 bg-white rounded-2xl border border-slate-200">
-                            <Flame className="w-8 h-8 text-slate-300 mx-auto mb-3" />
-                            <p className="text-sm font-bold text-slate-700">
+                        <div className="text-center py-14 bg-white rounded-2xl border border-slate-200 dark:bg-zinc-900 dark:border-zinc-800">
+                            <Flame className="w-8 h-8 text-slate-300 mx-auto mb-3 dark:text-zinc-600" />
+                            <p className="text-sm font-bold text-slate-700 dark:text-zinc-300">
                                 {filter === 'viral' ? 'No viral posts found in this batch' : 'No posts found'}
                             </p>
                             {filter === 'viral' && (
-                                <button
-                                    onClick={() => setFilter('all')}
-                                    className="mt-2 text-xs font-bold text-brand-600 hover:underline"
-                                >
+                                <button onClick={() => setFilter('all')} className="mt-2 text-xs font-bold text-brand-600 hover:underline dark:text-brand-400">
                                     Show all posts →
                                 </button>
                             )}
@@ -324,23 +388,15 @@ export default function ViralAccountSearch() {
                     ) : (
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                             {displayedPosts.map(post => (
-                                <PostCard
-                                    key={post.video_id}
-                                    post={post}
-                                    onGetScript={setSelectedPost}
-                                />
+                                <PostCard key={post.video_id} post={post} onGetScript={setSelectedPost} />
                             ))}
                         </div>
                     )}
                 </div>
             )}
 
-            {/* Deep analysis panel — opens when user clicks "Get Script" */}
             {selectedPost && (
-                <VideoAnalysisPanel
-                    post={selectedPost}
-                    onClose={() => setSelectedPost(null)}
-                />
+                <VideoAnalysisPanel post={selectedPost} onClose={() => setSelectedPost(null)} />
             )}
         </div>
     )

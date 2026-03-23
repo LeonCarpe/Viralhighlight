@@ -1,16 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { fetchAccount, fetchAccountVideos } from '@/lib/social'
+import { fetchYouTubeAccount, fetchYouTubeVideos } from '@/lib/social/youtube'
 import { analyzeAccountVideos } from '@/lib/viral-analysis'
+import { startActorRunAsync, isApifyConfigured } from '@/lib/scrapers/apify/client'
+import { getTikTokPosts, getTikTokAccount } from '@/lib/social-scraper/tiktok'
+import { getInstagramPosts, getInstagramAccount } from '@/lib/social-scraper/instagram'
 
 /**
  * POST /api/viral-radar/browse-account
  *
- * Body: { username, platform, limit? }
+ * No auth required, no credit cost.
  *
- * Lightweight endpoint — no auth required, no credit cost.
- * Returns all posts with viral scoring. Demo data when no providers configured.
- * Deep AI analysis (hook + script + ideas) is done separately via analyze-video.
+ * YouTube   → synchronous (Google API, < 3s — safe on Vercel Hobby)
+ * Instagram → Apify async: starts actor run, returns { pending, jobId }
+ * TikTok    → same as Instagram
+ *
+ * Client polls GET /api/viral-radar/browse-account/status?jobId=xxx every 3s.
+ * Falls back to demo data when Apify is not configured or actor fails to start.
  */
+
+export const APIFY_ACTORS = {
+    instagram: 'apify~instagram-api-scraper',
+    tiktok: 'clockworks~tiktok-scraper',
+} as const
+
+function buildActorInput(platform: 'instagram' | 'tiktok', username: string, limit: number) {
+    if (platform === 'instagram') {
+        return { usernames: [username], resultsType: 'posts', resultsLimit: limit }
+    }
+    return { profiles: [`@${username}`], resultsPerPage: limit, shouldDownloadVideos: false }
+}
+
 export async function POST(req: NextRequest) {
     try {
         const body = await req.json().catch(() => null)
@@ -31,28 +50,65 @@ export async function POST(req: NextRequest) {
         const safeLimit = Math.min(Math.max(limit, 1), 50)
         const clean = username.replace(/^@/, '').toLowerCase().trim()
 
-        const [account, posts] = await Promise.all([
-            fetchAccount(platform, clean).catch(() => null),
-            fetchAccountVideos(platform, clean, safeLimit),
-        ])
+        // ── YouTube: synchronous, always fast ──────────────────────────────────
+        if (platform === 'youtube') {
+            const [account, posts] = await Promise.all([
+                fetchYouTubeAccount(clean).catch(() => null),
+                fetchYouTubeVideos(clean, safeLimit),
+            ])
 
-        const analysis = analyzeAccountVideos(clean, posts)
+            const analysis = analyzeAccountVideos(clean, posts)
+            const accountData = account ?? {
+                platform: 'youtube' as const,
+                username: clean,
+                display_name: `@${clean}`,
+                thumbnail: '',
+                profile_url: `https://youtube.com/@${clean}`,
+                is_demo: analysis.is_demo,
+            }
 
-        const accountData = account ?? {
-            platform,
-            username: clean,
-            display_name: `@${clean}`,
-            thumbnail: '',
-            profile_url: `https://${platform === 'youtube' ? 'youtube.com/@' : platform + '.com/@'}${clean}`,
-            is_demo: analysis.is_demo,
+            return NextResponse.json({
+                account: accountData,
+                all_posts: analysis.all_posts,
+                viral_candidates: analysis.viral_candidates,
+                baseline: analysis.baseline,
+                is_demo: analysis.is_demo,
+                total: analysis.all_posts.length,
+            })
         }
 
+        // ── Instagram / TikTok: async via Apify ────────────────────────────────
+
+        if (isApifyConfigured()) {
+            const actor = APIFY_ACTORS[platform as 'instagram' | 'tiktok']
+            const input = buildActorInput(platform as 'instagram' | 'tiktok', clean, safeLimit)
+            const jobId = await startActorRunAsync(actor, input)
+
+            if (jobId) {
+                return NextResponse.json({
+                    pending: true,
+                    jobId,
+                    platform,
+                    username: clean,
+                    limit: safeLimit,
+                })
+            }
+        }
+
+        // No Apify or actor failed to start → return demo data immediately
+        const [demoPosts, demoAccount] = await Promise.all([
+            platform === 'instagram' ? getInstagramPosts(clean, safeLimit) : getTikTokPosts(clean, safeLimit),
+            platform === 'instagram' ? getInstagramAccount(clean) : getTikTokAccount(clean),
+        ])
+
+        const analysis = analyzeAccountVideos(clean, demoPosts)
+
         return NextResponse.json({
-            account: accountData,
+            account: demoAccount,
             all_posts: analysis.all_posts,
             viral_candidates: analysis.viral_candidates,
             baseline: analysis.baseline,
-            is_demo: analysis.is_demo,
+            is_demo: true,
             total: analysis.all_posts.length,
         })
     } catch (err) {

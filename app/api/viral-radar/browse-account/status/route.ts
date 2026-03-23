@@ -1,0 +1,119 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { pollActorRunStatus } from '@/lib/scrapers/apify/client'
+import { normalizePost } from '@/lib/scrapers/apify/instagram'
+import { normalizeTikTokPost } from '@/lib/scrapers/apify/tiktok'
+import { analyzeAccountVideos } from '@/lib/viral-analysis'
+import type { SocialPost } from '@/lib/social/types'
+
+/**
+ * GET /api/viral-radar/browse-account/status
+ *
+ * Query params: jobId, platform, username, limit
+ *
+ * Polls an Apify actor run status. Each call < 5s (safe on Vercel Hobby).
+ * Returns:
+ *   { pending: true }                    — still running
+ *   { error: string }                    — failed
+ *   { account, all_posts, ... }          — succeeded (same shape as POST)
+ */
+export async function GET(req: NextRequest) {
+    const { searchParams } = new URL(req.url)
+    const jobId = searchParams.get('jobId')
+    const platform = searchParams.get('platform') as 'instagram' | 'tiktok' | null
+    const username = searchParams.get('username') ?? ''
+    const limit = parseInt(searchParams.get('limit') ?? '30', 10)
+
+    if (!jobId || !platform || !username) {
+        return NextResponse.json({ error: 'Missing jobId, platform or username' }, { status: 400 })
+    }
+    if (!['instagram', 'tiktok'].includes(platform)) {
+        return NextResponse.json({ error: 'Invalid platform' }, { status: 400 })
+    }
+
+    try {
+        const result = await pollActorRunStatus<Record<string, unknown>>(jobId, limit)
+
+        if (result.status === 'running') {
+            return NextResponse.json({ pending: true })
+        }
+
+        if (result.status === 'failed' || !result.items?.length) {
+            return NextResponse.json({ error: 'Scraping run failed or returned no data' }, { status: 502 })
+        }
+
+        // Normalize raw Apify items to ScrapedInstagramPost, then to SocialPost
+        const posts: SocialPost[] = result.items
+            .map((item): SocialPost | null => {
+                if (platform === 'instagram') {
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    const scraped = normalizePost(item as any, username)
+                    return {
+                        platform: 'instagram',
+                        username,
+                        video_id: scraped.post_id,
+                        caption: scraped.caption,
+                        views: scraped.views,
+                        likes: scraped.likes,
+                        comments: scraped.comments,
+                        shares: 0,
+                        timestamp: scraped.timestamp,
+                        video_url: scraped.video_url || `https://instagram.com/p/${scraped.shortcode}/`,
+                        thumbnail: scraped.thumbnail,
+                        duration_seconds: scraped.duration_seconds,
+                        hashtags: scraped.hashtags,
+                        is_short: true,
+                        is_demo: false,
+                    }
+                } else {
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    const scraped = normalizeTikTokPost(item as any, username)
+                    if (!scraped) return null
+                    return {
+                        platform: 'tiktok',
+                        username,
+                        video_id: scraped.post_id,
+                        caption: scraped.caption,
+                        views: scraped.views,
+                        likes: scraped.likes,
+                        comments: scraped.comments,
+                        shares: 0,
+                        timestamp: scraped.timestamp,
+                        video_url: scraped.video_url,
+                        thumbnail: scraped.thumbnail,
+                        duration_seconds: scraped.duration_seconds,
+                        hashtags: scraped.hashtags,
+                        is_short: true,
+                        is_demo: false,
+                    }
+                }
+            })
+            .filter((p): p is SocialPost => p !== null)
+
+        if (!posts.length) {
+            return NextResponse.json({ error: 'No valid posts found in actor results' }, { status: 502 })
+        }
+
+        const analysis = analyzeAccountVideos(username, posts)
+
+        const account = {
+            platform,
+            username,
+            display_name: `@${username}`,
+            thumbnail: '',
+            profile_url: `https://${platform}.com/@${username}`,
+            is_demo: false,
+        }
+
+        return NextResponse.json({
+            account,
+            all_posts: analysis.all_posts,
+            viral_candidates: analysis.viral_candidates,
+            baseline: analysis.baseline,
+            is_demo: false,
+            total: analysis.all_posts.length,
+        })
+    } catch (err) {
+        console.error('[browse-account/status]', err)
+        return NextResponse.json({ error: 'Status check failed' }, { status: 500 })
+    }
+}
