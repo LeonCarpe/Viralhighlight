@@ -142,7 +142,7 @@ export default function ToolPageLayout({
         : toolList.filter(t => t.slug !== resolvedTool.slug).slice(0, 3)
 
     return (
-        <div className="min-h-screen bg-slate-50">
+        <div className="min-h-screen bg-slate-50 dark:bg-zinc-950">
             <FAQPageJsonLd faqs={faq || []} />
             <WebApplicationJsonLd
                 name={toolName}
@@ -152,16 +152,16 @@ export default function ToolPageLayout({
             <Navbar />
 
             {/* ── Header ── */}
-            <section className="border-b border-slate-200 bg-white px-4 py-8 sm:px-6">
+            <section className="border-b border-slate-200 bg-white px-4 py-8 sm:px-6 dark:border-zinc-800 dark:bg-zinc-900">
                 <div className="mx-auto max-w-7xl flex items-center gap-4">
                     <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${resolvedTool.color} shadow-sm border border-slate-100`}>
                         <ToolIcon iconRef={resolvedTool.icon} className="text-white" size={24} />
                     </div>
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
                             {toolName}
                         </h1>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">
                             {toolDescription}
                         </p>
                     </div>
@@ -175,15 +175,15 @@ export default function ToolPageLayout({
                     {/* Left: Form (sticky) */}
                     <div className="lg:col-span-4 max-lg:order-1">
                         <div className="sticky top-24 space-y-4">
-                            <div className="card p-5 shadow-sm border-slate-200">
+                            <div className="card p-5 shadow-sm border-slate-200 dark:border-zinc-800">
                                 <FormComponent onSubmit={handleGenerate} loading={loading} />
 
                                 {/* Advanced options */}
-                                <div className="mt-4 pt-4 border-t border-slate-100">
+                                <div className="mt-4 pt-4 border-t border-slate-100 dark:border-zinc-800">
                                     <button
                                         type="button"
                                         onClick={() => setAdvancedOpen(v => !v)}
-                                        className="flex w-full items-center justify-between text-xs font-semibold text-slate-500 hover:text-slate-700 transition-colors"
+                                        className="flex w-full items-center justify-between text-xs font-semibold text-slate-500 hover:text-slate-700 transition-colors dark:text-zinc-400 dark:hover:text-zinc-200"
                                     >
                                         <span className="flex items-center gap-1.5">
                                             <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
@@ -195,7 +195,7 @@ export default function ToolPageLayout({
                                     {advancedOpen && (
                                         <div className="mt-3 space-y-3 animate-fade-in">
                                             <div>
-                                                <label className="mb-1 block text-xs font-semibold text-slate-600">
+                                                <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-zinc-400">
                                                     {t('form.goal_label' as any)}
                                                 </label>
                                                 <select
@@ -214,7 +214,7 @@ export default function ToolPageLayout({
                                                 </select>
                                             </div>
                                             <div>
-                                                <label className="mb-1 block text-xs font-semibold text-slate-600">
+                                                <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-zinc-400">
                                                     {t('form.extra_label' as any)}
                                                 </label>
                                                 <textarea
@@ -235,8 +235,8 @@ export default function ToolPageLayout({
                             <CreditsBadge />
 
                             {/* Related tools sidebar */}
-                            <div className="hidden lg:block card shadow-sm border-slate-200">
-                                <h3 className="text-sm font-semibold text-slate-900 mb-4 px-1">
+                            <div className="hidden lg:block card shadow-sm border-slate-200 dark:border-zinc-800">
+                                <h3 className="text-sm font-semibold text-slate-900 mb-4 px-1 dark:text-zinc-100">
                                     {t('related_tools')}
                                 </h3>
                                 <div className="space-y-3">
@@ -246,20 +246,20 @@ export default function ToolPageLayout({
                                             <Link
                                                 key={related.slug}
                                                 href={getToolUrl(locale, related.slug)}
-                                                className="group flex items-center gap-3 rounded-xl border border-slate-100 p-3 hover:border-brand-200 hover:bg-brand-50/50 transition-all"
+                                                className="group flex items-center gap-3 rounded-xl border border-slate-100 p-3 hover:border-brand-200 hover:bg-brand-50/50 transition-all dark:border-zinc-800 dark:hover:border-brand-800 dark:hover:bg-brand-950/30"
                                             >
                                                 <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${related.color} text-white shadow-sm`}>
                                                     <ToolIcon iconRef={related.icon} size={16} />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <p className="text-sm font-bold text-slate-900 truncate group-hover:text-brand-700">
+                                                    <p className="text-sm font-bold text-slate-900 truncate group-hover:text-brand-700 dark:text-zinc-100 dark:group-hover:text-brand-400">
                                                         {tTools(`${relatedNameKey}.name` as any)}
                                                     </p>
-                                                    <p className="text-[10px] text-slate-500 truncate uppercase tracking-wider font-medium">
+                                                    <p className="text-[10px] text-slate-500 truncate uppercase tracking-wider font-medium dark:text-zinc-500">
                                                         {related.slug.split('-').join(' ')}
                                                     </p>
                                                 </div>
-                                                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-brand-500 group-hover:translate-x-1 transition-all" aria-hidden="true" />
+                                                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-brand-500 group-hover:translate-x-1 transition-all dark:text-zinc-600 dark:group-hover:text-brand-400" aria-hidden="true" />
                                             </Link>
                                         )
                                     })}
@@ -285,7 +285,7 @@ export default function ToolPageLayout({
                         {loading && (
                             <div className="space-y-4 animate-pulse" aria-label="Loading results" aria-busy="true">
                                 {[1, 2, 3, 4, 5].map(i => (
-                                    <div key={i} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                                    <div key={i} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                                         <div className="flex justify-between items-start mb-3">
                                             <div className="h-4 w-1/4 rounded-md bg-slate-100" />
                                             <div className="h-8 w-20 rounded-md bg-slate-50" />
@@ -301,14 +301,14 @@ export default function ToolPageLayout({
 
                         {/* Empty state */}
                         {!loading && results.length === 0 && !error && (
-                            <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-white p-12 text-center shadow-sm">
+                            <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-white p-12 text-center shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
                                 <div className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${resolvedTool.color} opacity-50 grayscale text-2xl`}>
                                     <ToolIcon iconRef={resolvedTool.icon} size={24} />
                                 </div>
-                                <h3 className="text-lg font-bold text-slate-900">
+                                <h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100">
                                     {tUi('ready_title')}
                                 </h3>
-                                <p className="mt-2 text-sm text-slate-500 max-w-sm mx-auto">
+                                <p className="mt-2 text-sm text-slate-500 max-w-sm mx-auto dark:text-zinc-400">
                                     {tUi('ready_desc')}
                                 </p>
                             </div>
@@ -317,8 +317,8 @@ export default function ToolPageLayout({
                         {/* Results */}
                         {results.length > 0 && !loading && (
                             <div className="animate-slide-up space-y-6">
-                                <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-                                    <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                                <div className="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-zinc-800">
+                                    <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2 dark:text-zinc-100">
                                         {t('results_title')}
                                         <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-700">
                                             {results.length}
@@ -326,7 +326,7 @@ export default function ToolPageLayout({
                                     </h2>
                                     <button
                                         onClick={() => setResults([])}
-                                        className="flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors"
+                                        className="flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors dark:text-zinc-400 dark:hover:text-zinc-100 dark:bg-zinc-800 dark:hover:bg-zinc-700"
                                     >
                                         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                                         {t('regenerate')}
@@ -347,16 +347,16 @@ export default function ToolPageLayout({
 
                         {/* Examples + FAQ */}
                         {(examples?.length > 0 || faq?.length > 0) && (
-                            <div className="grid gap-8 lg:grid-cols-2 mt-12 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                            <div className="grid gap-8 lg:grid-cols-2 mt-12 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
                                 {examples?.length > 0 && (
                                     <div>
-                                        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">
+                                        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 dark:text-zinc-100 dark:border-zinc-800">
                                             <span className="text-brand-500" aria-hidden="true">✨</span>
                                             {t('examples_title')}
                                         </h3>
                                         <div className="space-y-3">
                                             {examples.map((ex, i) => (
-                                                <div key={i} className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-sm text-slate-700">
+                                                <div key={i} className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-sm text-slate-700 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-300">
                                                     {ex}
                                                 </div>
                                             ))}
@@ -366,14 +366,14 @@ export default function ToolPageLayout({
 
                                 {faq?.length > 0 && (
                                     <div>
-                                        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">
+                                        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 dark:text-zinc-100 dark:border-zinc-800">
                                             <span className="text-brand-500" aria-hidden="true">❓</span>
                                             {t('faq_title')}
                                         </h3>
                                         <div className="space-y-4">
                                             {faq.map((item, i) => (
                                                 <details key={i} className="group">
-                                                    <summary className="flex cursor-pointer items-center justify-between font-semibold text-slate-900 hover:text-brand-600">
+                                                    <summary className="flex cursor-pointer items-center justify-between font-semibold text-slate-900 hover:text-brand-600 dark:text-zinc-100 dark:hover:text-brand-400">
                                                         {item.q}
                                                         <svg
                                                             aria-hidden="true"
@@ -384,7 +384,7 @@ export default function ToolPageLayout({
                                                             <path d="M6 9l6 6 6-6" />
                                                         </svg>
                                                     </summary>
-                                                    <p className="mt-2 text-sm text-slate-600 leading-relaxed group-open:animate-fade-in">
+                                                    <p className="mt-2 text-sm text-slate-600 leading-relaxed group-open:animate-fade-in dark:text-zinc-400">
                                                         {item.a}
                                                     </p>
                                                 </details>
@@ -397,8 +397,8 @@ export default function ToolPageLayout({
 
                         {/* SEO text */}
                         {seoText && (
-                            <div className="mt-8 rounded-2xl bg-brand-50/50 p-8 border border-brand-100">
-                                <div className="prose prose-slate max-w-none text-sm text-slate-600 leading-relaxed">
+                            <div className="mt-8 rounded-2xl bg-brand-50/50 p-8 border border-brand-100 dark:bg-brand-950/20 dark:border-brand-900/50">
+                                <div className="prose prose-slate max-w-none text-sm text-slate-600 leading-relaxed dark:text-zinc-400">
                                     {seoText}
                                 </div>
                             </div>

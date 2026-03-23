@@ -42,7 +42,7 @@ export default function Footer() {
     ]
 
     return (
-        <footer className="border-t border-zinc-200 bg-zinc-50" role="contentinfo">
+        <footer className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950" role="contentinfo">
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
 
                 <div className="grid grid-cols-2 gap-6 sm:grid-cols-5">
@@ -54,7 +54,7 @@ export default function Footer() {
                             aria-label="ViralHighlight home"
                             className="flex items-end gap-1.5 transition-opacity hover:opacity-80"
                         >
-                            <span className="text-base font-bold leading-none tracking-tight text-zinc-950">
+                            <span className="text-base font-bold leading-none tracking-tight text-zinc-950 dark:text-zinc-50">
                                 Viral<span className="text-brand-600">Highlight</span>
                             </span>
                             <Image
@@ -77,9 +77,9 @@ export default function Footer() {
                                 {col.links.map(link => (
                                     <li key={link.href}>
                                         {'external' in link && link.external ? (
-                                            <a href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900">{link.label}</a>
+                                            <a href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200">{link.label}</a>
                                         ) : (
-                                            <Link href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900">{link.label}</Link>
+                                            <Link href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200">{link.label}</Link>
                                         )}
                                     </li>
                                 ))}
@@ -88,7 +88,7 @@ export default function Footer() {
                     ))}
                 </div>
 
-                <div className="mt-6 border-t border-zinc-200 pt-4">
+                <div className="mt-6 border-t border-zinc-200 pt-4 dark:border-zinc-800">
                     <p className="text-center text-[11px] text-zinc-400">&copy; {new Date().getFullYear()} ViralHighlight. {t('rights')}</p>
                 </div>
 
