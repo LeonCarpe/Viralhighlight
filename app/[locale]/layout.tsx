@@ -5,6 +5,7 @@ import { getMessages } from 'next-intl/server'
 import { OrganizationJsonLd } from '@/components/JsonLd'
 import { AnalyticsProvider } from '@/components/analytics-provider'
 import SessionProvider from '@/components/SessionProvider'
+import ThemeProvider from '@/components/ThemeProvider'
 import { Toaster } from 'react-hot-toast'
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — @vercel/analytics v2 types not resolved via subpath exports
@@ -51,12 +52,10 @@ export default async function LocaleLayout({
     const messages = await getMessages()
 
     return (
-        <html lang={locale} className={inter.variable}>
-            {/* Remove any dark class injected by old next-themes localStorage */}
-            {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-            <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.classList.remove('dark');localStorage.removeItem('theme')}catch(e){}` }} />
+        <html lang={locale} className={inter.variable} suppressHydrationWarning>
             <body className={inter.className}>
                 <OrganizationJsonLd />
+                <ThemeProvider>
                 <SessionProvider>
                     <NextIntlClientProvider messages={messages}>
                         <AnalyticsProvider>
@@ -75,6 +74,7 @@ export default async function LocaleLayout({
                         </AnalyticsProvider>
                     </NextIntlClientProvider>
                 </SessionProvider>
+                </ThemeProvider>
                 <Analytics />
             </body>
         </html>

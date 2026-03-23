@@ -12,6 +12,15 @@
   --radius: 0.5rem;
 }
 
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --muted: #a1a1aa;
+  --border: #27272a;
+  --surface: #18181b;
+  --surface-2: #27272a;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -73,6 +82,7 @@ body {
     @apply hover:bg-zinc-50 hover:border-zinc-300 hover:text-zinc-900 hover:-translate-y-px;
     @apply active:translate-y-0;
     @apply focus-visible:ring-zinc-400;
+    @apply dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:border-zinc-600 dark:hover:text-white;
   }
 
   .btn-secondary-lg {
@@ -80,12 +90,14 @@ body {
     @apply hover:bg-zinc-50 hover:border-zinc-300 hover:text-zinc-900 hover:-translate-y-px;
     @apply active:translate-y-0;
     @apply focus-visible:ring-zinc-400;
+    @apply dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:border-zinc-600 dark:hover:text-white;
   }
 
   .btn-ghost {
     @apply btn rounded-lg px-4 py-2 text-sm text-zinc-600;
     @apply hover:bg-zinc-100 hover:text-zinc-900;
     @apply focus-visible:ring-zinc-400;
+    @apply dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100;
   }
 
   .btn-outline-white {
@@ -99,6 +111,7 @@ body {
   .card {
     @apply rounded-xl border border-zinc-200 bg-white shadow-card;
     @apply transition-all duration-200;
+    @apply dark:border-zinc-800 dark:bg-zinc-900;
   }
 
   .card-p {
@@ -108,12 +121,14 @@ body {
   .card-hover {
     @apply card;
     @apply hover:shadow-card-hover hover:-translate-y-0.5 hover:border-zinc-300;
+    @apply dark:hover:border-zinc-700;
   }
 
   .card-interactive {
     @apply card cursor-pointer;
     @apply hover:shadow-card-hover hover:-translate-y-1 hover:border-brand-300;
     @apply active:translate-y-0 active:shadow-card;
+    @apply dark:hover:border-brand-700;
   }
 
   /* ── Inputs ── */
@@ -121,6 +136,7 @@ body {
     @apply w-full rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 shadow-xs;
     @apply transition-all duration-150;
     @apply focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100;
+    @apply dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder-zinc-500 dark:focus:border-brand-500 dark:focus:ring-brand-900;
   }
 
   .select-field {
@@ -138,6 +154,7 @@ body {
 
   .badge-default {
     @apply badge bg-zinc-100 text-zinc-600;
+    @apply dark:bg-zinc-800 dark:text-zinc-300;
   }
 
   .badge-brand {
@@ -192,15 +209,15 @@ body {
   }
 
   .body-lg {
-    @apply text-lg text-zinc-500 leading-relaxed;
+    @apply text-lg text-zinc-500 leading-relaxed dark:text-zinc-400;
   }
 
   .body-sm {
-    @apply text-sm text-zinc-500 leading-relaxed;
+    @apply text-sm text-zinc-500 leading-relaxed dark:text-zinc-400;
   }
 
   .label {
-    @apply text-xs font-semibold uppercase tracking-widest text-zinc-400;
+    @apply text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500;
   }
 
   /* ── Section layout ── */
@@ -233,7 +250,7 @@ body {
   }
 
   .section-title {
-    @apply heading-xl text-zinc-950;
+    @apply heading-xl text-zinc-950 dark:text-zinc-50;
   }
 
   .section-subtitle {
@@ -256,7 +273,7 @@ body {
 
   /* ── Misc ── */
   .divider {
-    @apply h-px w-full bg-zinc-200;
+    @apply h-px w-full bg-zinc-200 dark:bg-zinc-800;
   }
 
   .divider-dark {
@@ -265,14 +282,17 @@ body {
 
   .glass-light {
     @apply border border-zinc-200/60 bg-white/80 backdrop-blur-md;
+    @apply dark:border-zinc-700/60 dark:bg-zinc-900/80;
   }
 
   .mockup-window {
     @apply rounded-2xl border border-zinc-200 bg-white shadow-strong overflow-hidden;
+    @apply dark:border-zinc-800 dark:bg-zinc-900;
   }
 
   .mockup-titlebar {
     @apply flex items-center gap-1.5 border-b border-zinc-100 bg-zinc-50 px-4 py-3;
+    @apply dark:border-zinc-800 dark:bg-zinc-950;
   }
 
   .mockup-dot {
