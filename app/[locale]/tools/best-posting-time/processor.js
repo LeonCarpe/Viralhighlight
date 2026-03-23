@@ -1,6 +1,10 @@
 export const buildPrompt = (input, locale, context) => {
-    const lang = locale === 'es' ? 'Write everything in Spanish. Use English day names (Monday, Tuesday, etc.) for the day field only.' : 'Write everything in English.';
+    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
     const { niche, platform = 'instagram', location = 'Global' } = input;
+
+    const dayNames = locale === 'es'
+        ? 'Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo'
+        : 'Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday';
 
     const platformNotes = {
         tiktok: 'TikTok: First 1-2 hours determine FYP push. Peak windows: 6-10am, 12-3pm, 7-11pm local time. Tuesday-Thursday see highest FYP push rates.',
@@ -19,28 +23,28 @@ ${context ? `VIRAL TIMING DATA FROM SIMILAR CONTENT:\n${context}\n\n` : ''}PLATF
 
 Identify the 7 best posting time slots for the ${niche} niche on ${platform.toUpperCase()} targeting ${location}.
 
-Consider: audience daily routine (are they students, professionals, parents?), when they specifically open ${platform.toUpperCase()}, and the algorithm engagement windows that trigger distribution.
+Consider: audience daily routine, when they specifically open ${platform.toUpperCase()}, and the algorithm engagement windows.
 
 Output EXACTLY 7 lines, one per optimal time slot, in this format:
 DayName|HH:MM|Brief reason this specific time works for the ${niche} niche audience
 
-Example format:
-Tuesday|19:30|Evening prime time when fitness audiences unwind and discover new content after work
-
 Rules:
-- DayName must be the full English day name (Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday)
+- DayName must be one of: ${dayNames}
 - HH:MM must be 24-hour format (e.g. 07:30, 19:00)
 - Reason should be 1 sentence specific to this niche and platform
 - Output ONLY the 7 lines — no intro text, no headers, no extra explanation`;
 };
 
 export const parseOutput = (raw) => {
-    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const allDays = [
+        'Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday',
+        'Lunes','Martes','Miércoles','Miercoles','Jueves','Viernes','Sábado','Sabado','Domingo'
+    ];
     return raw.split('\n')
         .map(l => l.trim())
         .filter(l => {
             const parts = l.split('|');
-            return parts.length >= 3 && days.some(d => l.startsWith(d));
+            return parts.length >= 3 && allDays.some(d => l.startsWith(d));
         });
 };
 

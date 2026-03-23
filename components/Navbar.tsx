@@ -7,7 +7,6 @@ import { usePathname } from 'next/navigation'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { Menu, X, ChevronDown, LogOut, LayoutDashboard, Zap } from 'lucide-react'
 import { useSession, signOut } from 'next-auth/react'
-import ThemeToggle from '@/components/ThemeToggle'
 
 export default function Navbar() {
     const t = useTranslations('nav')
@@ -123,7 +122,6 @@ export default function Navbar() {
 
                 {/* Right side */}
                 <div className="hidden items-center gap-2 md:flex">
-                    <ThemeToggle />
                     <Link
                         href={otherLocalePath}
                         className="rounded-md px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400 transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
