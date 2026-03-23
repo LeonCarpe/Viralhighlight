@@ -1,51 +1,47 @@
 export const buildPrompt = (input, locale, context) => {
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = locale === 'es' ? 'Write everything in Spanish. Use English day names (Monday, Tuesday, etc.) for the day field only.' : 'Write everything in English.';
     const { niche, platform = 'instagram', location = 'Global' } = input;
 
-    const platformAlgorithmNotes = {
-        tiktok: 'TikTok distributes content globally over 48-72 hours but the first 1-2 hours of engagement velocity determines if it gets pushed. The algorithm doesn\'t rely on follower timezone as heavily — peak posting times are 6-10am, 12-3pm, and 7-11pm (audience\'s local time). Tuesday-Thursday see highest FYP push rates.',
-        instagram: 'Instagram Reels algorithm measures engagement rate in the first 30 minutes. The window matters more than volume. Peak times: 7-9am (morning commute), 12-2pm (lunch), 7-10pm (prime time). Wednesday and Friday show the highest organic reach. Stories get max views at 8-9am and 9-11pm.',
-        youtube: 'YouTube distributes videos over days and weeks — the timing matters less than the first 24h CTR and watch time. Best upload windows: Thursday/Friday 2-4pm (viewers binge over weekend). Shorts peak: 7-9am, 12-2pm, 8-10pm. YouTube Search is evergreen — post consistently over viral timing.',
+    const platformNotes = {
+        tiktok: 'TikTok: First 1-2 hours determine FYP push. Peak windows: 6-10am, 12-3pm, 7-11pm local time. Tuesday-Thursday see highest FYP push rates.',
+        instagram: 'Instagram Reels: Engagement in first 30 minutes triggers algorithm. Peak: 7-9am, 12-2pm, 7-10pm. Wednesday and Friday show highest organic reach.',
+        youtube: 'YouTube: Best upload windows for weekend binge: Thursday/Friday 2-4pm. Shorts peak: 7-9am, 12-2pm, 8-10pm.',
     };
 
-    const algoNote = platformAlgorithmNotes[platform] || platformAlgorithmNotes.instagram;
-
-    return `${lang} You are a social media algorithm and publishing optimization expert who has analyzed the timing data of 100,000+ posts across TikTok, Instagram, and YouTube. You know exactly when different niches see peak audience activity and which time windows trigger algorithmic distribution boosts.
+    return `${lang} You are a social media publishing optimization expert who has analyzed the timing data of 100,000+ posts across all platforms.
 
 ANALYSIS REQUEST:
-- Platform: ${platform.toUpperCase()}
-- Content Niche: ${niche}
-- Target Location/Timezone: ${location}
+Platform: ${platform.toUpperCase()}
+Content Niche: ${niche}
+Target Location: ${location}
 
-${context ? `VIRAL TIMING DATA FROM SIMILAR CONTENT:\n${context}\n\n` : ''}PLATFORM ALGORITHM CONTEXT:
-${algoNote}
+${context ? `VIRAL TIMING DATA FROM SIMILAR CONTENT:\n${context}\n\n` : ''}PLATFORM ALGORITHM CONTEXT: ${platformNotes[platform] || platformNotes.instagram}
 
-Create a comprehensive posting time strategy using EXACTLY these sections:
+Identify the 7 best posting time slots for the ${niche} niche on ${platform.toUpperCase()} targeting ${location}.
 
-WEEKLY OPTIMAL SCHEDULE:
-[For each day of the week, give a specific recommended posting time (e.g., "Tuesday — 7:30pm local time") with a 1-line reason why this day/time works for the ${niche} niche on ${platform.toUpperCase()}. Mark the top 3 highest-priority slots with ★.]
+Consider: audience daily routine (are they students, professionals, parents?), when they specifically open ${platform.toUpperCase()}, and the algorithm engagement windows that trigger distribution.
 
-NICHE-SPECIFIC AUDIENCE BEHAVIOR:
-[When does the ${niche} audience specifically tend to be online? Consider their daily routine — are they students, professionals, stay-at-home, fitness morning people, evening scrollers? What triggers them to open ${platform.toUpperCase()} at specific times?]
+Output EXACTLY 7 lines, one per optimal time slot, in this format:
+DayName|HH:MM|Brief reason this specific time works for the ${niche} niche audience
 
-ALGORITHM TIMING WINDOWS:
-[Explain the specific engagement window that determines algorithmic push on ${platform.toUpperCase()}. How long does a creator have to accumulate enough engagement before the algorithm promotes or suppresses the post? What ER threshold must be hit in that window?]
+Example format:
+Tuesday|19:30|Evening prime time when fitness audiences unwind and discover new content after work
 
-CONTENT TYPE TIMING BREAKDOWN:
-[Different content types perform at different times. Break down: educational content (when does it peak?), entertainment (when?), trending/reactive content (when to post for maximum velocity?), long-form (best day?). Customize specifically for ${niche}.]
-
-3 TIMING EXPERIMENTS TO RUN THIS MONTH:
-1. [Specific A/B timing test to identify YOUR personal optimal window]
-2. [Second experiment]
-3. [Third experiment with what metric to track]
-
-TIMEZONE STRATEGY FOR ${location.toUpperCase()}:
-[If posting globally, which primary timezone to optimize for and why. If ${location} is a specific region, give the exact clock times adjusted for that timezone, including when to avoid posting due to low activity periods.]`;
+Rules:
+- DayName must be the full English day name (Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday)
+- HH:MM must be 24-hour format (e.g. 07:30, 19:00)
+- Reason should be 1 sentence specific to this niche and platform
+- Output ONLY the 7 lines — no intro text, no headers, no extra explanation`;
 };
 
 export const parseOutput = (raw) => {
-    const sections = raw.split(/\n(?=[A-Z][A-Z &()★]+[:\n])/).filter(s => s.trim().length > 10);
-    return sections.length > 1 ? sections.map(s => s.trim()) : raw.split('\n').filter(l => l.trim().length > 0);
+    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    return raw.split('\n')
+        .map(l => l.trim())
+        .filter(l => {
+            const parts = l.split('|');
+            return parts.length >= 3 && days.some(d => l.startsWith(d));
+        });
 };
 
 export default { buildPrompt, parseOutput };
