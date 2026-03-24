@@ -71,11 +71,15 @@ export function EngagementCalculator() {
             label = { es: 'Esperando datos...', en: 'Waiting for data...', color: 'text-slate-500', bg: 'bg-slate-50', border: 'border-slate-200' }
         }
 
+        const totalEngagement = valLikes + valComments + valShares
+        const isImpossible = isViewBased && valViews > 0 && totalEngagement > valViews
+
         return {
             rate: rate.toFixed(2),
             rawRate: rate,
             label,
-            isViewBased
+            isViewBased,
+            isImpossible,
         }
     }, [platform, followers, views, likes, comments, shares])
 
@@ -256,7 +260,12 @@ export function EngagementCalculator() {
                             </span>
                         </div>
 
-                        <p className="text-sm text-slate-400 mt-8 max-w-sm">
+                        {calculation.isImpossible && (
+                            <div className="mt-6 flex items-center gap-2 rounded-xl border border-red-400/40 bg-red-500/20 px-4 py-2.5 text-sm font-semibold text-red-300">
+                                ⚠️ {locale === 'es' ? 'Las interacciones no pueden superar las visualizaciones' : 'Interactions cannot exceed views'}
+                            </div>
+                        )}
+                        <p className="text-sm text-slate-400 mt-6 max-w-sm">
                             {calculation.isViewBased
                                 ? (locale === 'es' ? 'Calculado basado en visualizaciones. Las vistas determinan el éxito en algoritmos de For You / Shorts.' : 'Calculated against view count. Views determine success in For You / Shorts algorithms.')
                                 : (locale === 'es' ? 'Calculado basado en tus seguidores. Representa la lealtad promedio de tu audiencia base.' : 'Calculated against follower base. Represents average loyalty of your core audience.')
