@@ -34,12 +34,6 @@ function fmt(n?: number): string {
     return n.toLocaleString()
 }
 
-const DEMO_HINTS: Record<Platform, string> = {
-    instagram: 'natgeo',
-    tiktok: 'charlidamelio',
-    youtube: 'mkbhd',
-}
-
 const PLATFORM_LABELS: Record<Platform, string> = {
     instagram: 'Instagram',
     tiktok: 'TikTok',
@@ -97,6 +91,7 @@ export default function ViralAccountSearch() {
     const [filter, setFilter] = useState<Filter>('all')
     const [selectedPost, setSelectedPost] = useState<ScoredPost | null>(null)
     const [pollSeconds, setPollSeconds] = useState(0)
+    const [apifyJobId, setApifyJobId] = useState<string | null>(null)
     const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
     const pendingJobRef = useRef<PendingJob | null>(null)
 
@@ -119,6 +114,7 @@ export default function ViralAccountSearch() {
             const data = await res.json()
 
             if (data.pending) {
+                console.log(`[viral-radar] polling ${job.platform}/${job.username} — run ${job.jobId} still running (${pollSeconds}s)`)
                 setPollSeconds(s => s + 3)
                 return
             }
@@ -126,14 +122,17 @@ export default function ViralAccountSearch() {
             stopPolling()
 
             if (!res.ok || data.error) {
+                console.error(`[viral-radar] run ${job.jobId} failed — HTTP ${res.status}:`, data)
                 setError(data.error ?? 'Scraping failed. Please try again.')
                 setStatus('error')
                 return
             }
 
+            console.log(`[viral-radar] run ${job.jobId} succeeded — ${data.total} posts`)
             setResult(data)
             setStatus('results')
-        } catch {
+        } catch (err) {
+            console.error('[viral-radar] poll fetch error:', err)
             setPollSeconds(s => s + 3)
         }
     }
@@ -171,6 +170,8 @@ export default function ViralAccountSearch() {
                     username: data.username,
                     limit: data.limit ?? 30,
                 }
+                setApifyJobId(data.jobId)
+                console.log(`[viral-radar] started Apify run ${data.jobId} for ${data.platform}/@${data.username}`)
                 setStatus('polling')
                 setPollSeconds(0)
                 await pollJobStatus()
@@ -240,14 +241,9 @@ export default function ViralAccountSearch() {
             {status === 'idle' && (
                 <p className="text-sm text-slate-500 flex items-center gap-1.5 dark:text-zinc-400">
                     <Info className="w-3.5 h-3.5 flex-shrink-0 text-slate-400 dark:text-zinc-500" />
-                    No API key? Try:&nbsp;
-                    <button
-                        type="button"
-                        onClick={() => search(DEMO_HINTS[platform])}
-                        className="text-brand-600 font-bold hover:underline dark:text-brand-400"
-                    >
-                        @{DEMO_HINTS[platform]}
-                    </button>
+                    {platform === 'youtube'
+                        ? 'Enter any YouTube channel handle to analyze their content.'
+                        : 'Powered by Apify — enter any public account to analyze their viral posts.'}
                 </p>
             )}
 
@@ -270,8 +266,13 @@ export default function ViralAccountSearch() {
             )}
 
             {status === 'error' && (
-                <div className="py-8 text-center bg-white rounded-2xl border border-rose-200 dark:bg-zinc-900 dark:border-rose-900/50">
+                <div className="py-8 text-center bg-white rounded-2xl border border-rose-200 dark:bg-zinc-900 dark:border-rose-900/50 px-6">
                     <p className="text-rose-600 text-sm font-bold mb-2 dark:text-rose-400">{error}</p>
+                    {apifyJobId && (
+                        <p className="text-xs text-slate-400 dark:text-zinc-500 mb-3 font-mono">
+                            Apify run ID: {apifyJobId}
+                        </p>
+                    )}
                     <button onClick={() => setStatus('idle')} className="text-sm text-brand-600 hover:underline font-medium dark:text-brand-400">
                         ← Try another account
                     </button>

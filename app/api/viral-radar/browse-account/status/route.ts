@@ -37,8 +37,14 @@ export async function GET(req: NextRequest) {
             return NextResponse.json({ pending: true })
         }
 
-        if (result.status === 'failed' || !result.items?.length) {
-            return NextResponse.json({ error: 'Scraping run failed or returned no data' }, { status: 502 })
+        if (result.status === 'failed') {
+            return NextResponse.json({ error: 'Apify actor run failed. Check your Apify dashboard for details.' }, { status: 502 })
+        }
+        if (!result.items?.length) {
+            return NextResponse.json(
+                { error: `No posts found for @${username} on ${platform}. The account may be private, very new, or the username may be incorrect.` },
+                { status: 404 }
+            )
         }
 
         // Normalize raw Apify items to ScrapedInstagramPost, then to SocialPost

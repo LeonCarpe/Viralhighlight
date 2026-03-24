@@ -2,8 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { fetchYouTubeAccount, fetchYouTubeVideos } from '@/lib/social/youtube'
 import { analyzeAccountVideos } from '@/lib/viral-analysis'
 import { startActorRunAsync, isApifyConfigured } from '@/lib/scrapers/apify/client'
-import { getTikTokPosts, getTikTokAccount } from '@/lib/social-scraper/tiktok'
-import { getInstagramPosts, getInstagramAccount } from '@/lib/social-scraper/instagram'
 
 /**
  * POST /api/viral-radar/browse-account
@@ -15,7 +13,7 @@ import { getInstagramPosts, getInstagramAccount } from '@/lib/social-scraper/ins
  * TikTok    → same as Instagram
  *
  * Client polls GET /api/viral-radar/browse-account/status?jobId=xxx every 3s.
- * Falls back to demo data when Apify is not configured or actor fails to start.
+ * Returns a 503 error when Apify is not configured (no demo fallback).
  */
 
 const APIFY_ACTORS = {
@@ -52,63 +50,67 @@ export async function POST(req: NextRequest) {
 
         // ── YouTube: synchronous, always fast ──────────────────────────────────
         if (platform === 'youtube') {
-            // Fetch account first to get channel_id, then pass it to videos (avoids duplicate API call)
-            const account = await fetchYouTubeAccount(clean).catch(() => null)
-            const posts = await fetchYouTubeVideos(clean, safeLimit, account?.channel_id)
-
-            const analysis = analyzeAccountVideos(clean, posts)
-            const accountData = account ?? {
-                platform: 'youtube' as const,
-                username: clean,
-                display_name: `@${clean}`,
-                thumbnail: '',
-                profile_url: `https://youtube.com/@${clean}`,
-                is_demo: analysis.is_demo,
+            if (!process.env.YOUTUBE_API_KEY) {
+                return NextResponse.json(
+                    { error: 'YouTube API key not configured. Add YOUTUBE_API_KEY to your environment variables.' },
+                    { status: 503 }
+                )
             }
 
+            const account = await fetchYouTubeAccount(clean).catch(() => null)
+            if (!account) {
+                return NextResponse.json(
+                    { error: `YouTube channel "@${clean}" not found. Check the handle and try again.` },
+                    { status: 404 }
+                )
+            }
+
+            const posts = await fetchYouTubeVideos(clean, safeLimit, account.channel_id)
+            if (!posts.length) {
+                return NextResponse.json(
+                    { error: `No videos found for "@${clean}". The channel may be empty or restricted.` },
+                    { status: 404 }
+                )
+            }
+
+            const analysis = analyzeAccountVideos(clean, posts)
+
             return NextResponse.json({
-                account: accountData,
+                account,
                 all_posts: analysis.all_posts,
                 viral_candidates: analysis.viral_candidates,
                 baseline: analysis.baseline,
-                is_demo: analysis.is_demo,
+                is_demo: false,
                 total: analysis.all_posts.length,
             })
         }
 
         // ── Instagram / TikTok: async via Apify ────────────────────────────────
 
-        if (isApifyConfigured()) {
-            const actor = APIFY_ACTORS[platform as 'instagram' | 'tiktok']
-            const input = buildActorInput(platform as 'instagram' | 'tiktok', clean, safeLimit)
-            const jobId = await startActorRunAsync(actor, input)
-
-            if (jobId) {
-                return NextResponse.json({
-                    pending: true,
-                    jobId,
-                    platform,
-                    username: clean,
-                    limit: safeLimit,
-                })
-            }
+        if (!isApifyConfigured()) {
+            return NextResponse.json(
+                { error: 'Apify API key not configured. Add APIFY_API_KEY to your environment variables.' },
+                { status: 503 }
+            )
         }
 
-        // No Apify or actor failed to start → return demo data immediately
-        const [demoPosts, demoAccount] = await Promise.all([
-            platform === 'instagram' ? getInstagramPosts(clean, safeLimit) : getTikTokPosts(clean, safeLimit),
-            platform === 'instagram' ? getInstagramAccount(clean) : getTikTokAccount(clean),
-        ])
+        const actor = APIFY_ACTORS[platform as 'instagram' | 'tiktok']
+        const input = buildActorInput(platform as 'instagram' | 'tiktok', clean, safeLimit)
+        const jobId = await startActorRunAsync(actor, input)
 
-        const analysis = analyzeAccountVideos(clean, demoPosts)
+        if (!jobId) {
+            return NextResponse.json(
+                { error: 'Failed to start scraper. Check that your Apify API key is valid and has credits available.' },
+                { status: 502 }
+            )
+        }
 
         return NextResponse.json({
-            account: demoAccount,
-            all_posts: analysis.all_posts,
-            viral_candidates: analysis.viral_candidates,
-            baseline: analysis.baseline,
-            is_demo: true,
-            total: analysis.all_posts.length,
+            pending: true,
+            jobId,
+            platform,
+            username: clean,
+            limit: safeLimit,
         })
     } catch (err) {
         console.error('[browse-account]', err)

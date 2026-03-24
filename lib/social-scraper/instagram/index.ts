@@ -126,11 +126,17 @@ export async function getInstagramPosts(username: string, limit = 30): Promise<S
         // 2. Fetch via provider manager (posts are already validated + filtered)
         const { posts, is_demo } = await providerManager.getPosts(clean, limit)
         if (posts.length) {
-            if (!is_demo) await setCachedPosts(clean, posts)
-            return posts.slice(0, limit).map(p => toSocialPost(p, clean, is_demo))
+            // Quality gate: require at least one post with real metrics (views or likes > 0).
+            // Guards against RapidAPI returning stub/empty posts (e.g. 1 post with all zeros).
+            const hasRealMetrics = posts.some(p => p.views > 0 || p.likes > 0)
+            if (hasRealMetrics) {
+                if (!is_demo) await setCachedPosts(clean, posts)
+                return posts.slice(0, limit).map(p => toSocialPost(p, clean, is_demo))
+            }
+            console.warn(`[instagram] @${clean}: all ${posts.length} post(s) have 0 views and 0 likes — falling through to demo`)
         }
 
-        // Real provider returned nothing — fall through to demo data
+        // Real provider returned nothing or zero-metric data — fall through to demo data
     }
 
     // Demo fallback — always available when no real providers configured

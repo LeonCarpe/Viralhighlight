@@ -1,4 +1,6 @@
 import createNextIntlPlugin from 'next-intl/plugin'
+import { withSentryConfig } from '@sentry/nextjs'
+import { withLogtail } from '@logtail/next'
 
 const withNextIntl = createNextIntlPlugin('./i18n.ts')
 
@@ -27,7 +29,8 @@ const nextConfig = {
       "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
       "font-src 'self' fonts.gstatic.com",
       "img-src 'self' data: blob: *.cdninstagram.com *.tiktokcdn.com i.ytimg.com pbs.twimg.com lh3.googleusercontent.com placehold.co",
-      "connect-src 'self' *.huggingface.co *.neon.tech *.supabase.co api.stripe.com *.vercel-insights.com va.vercel-scripts.com",
+      // Sentry tunnel goes through /monitoring (self), BetterStack logs to in.logs.betterstack.com
+      "connect-src 'self' *.huggingface.co *.neon.tech *.supabase.co api.stripe.com *.vercel-insights.com va.vercel-scripts.com in.logs.betterstack.com",
       "frame-src 'self' js.stripe.com hooks.stripe.com",
       "object-src 'none'",
       "base-uri 'self'",
@@ -51,4 +54,21 @@ const nextConfig = {
   },
 }
 
-export default withNextIntl(nextConfig)
+const sentryOptions = {
+  // Upload source maps to Sentry on build (requires SENTRY_AUTH_TOKEN)
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  // Route Sentry requests through /monitoring to avoid ad-blockers blocking sentry.io
+  tunnelRoute: '/monitoring',
+  // Hide source maps from bundle (security)
+  hideSourceMaps: true,
+  // Silence Sentry build output
+  silent: true,
+  // Disable Sentry telemetry
+  disableLogger: true,
+}
+
+export default withSentryConfig(
+  withLogtail(withNextIntl(nextConfig)),
+  sentryOptions
+)

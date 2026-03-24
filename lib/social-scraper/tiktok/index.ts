@@ -12,7 +12,6 @@ import type { SocialPost, SocialAccount } from '@/lib/social/types'
 import type { ScrapedInstagramPost } from '../types'
 import { tiktokProviderManager } from '@/lib/scrapers/tiktok-provider-manager'
 import { viralLibraryDB } from '@/lib/data/viral-library-db'
-import { isDemoMode } from '@/lib/demo-mode'
 
 function toSocialPost(
     p: ScrapedInstagramPost,
@@ -77,9 +76,14 @@ export async function getTikTokPosts(username: string, limit = 30): Promise<Soci
     if (hasTikTokProvider()) {
         const { posts, is_demo } = await tiktokProviderManager.getPosts(clean, limit)
         if (posts.length) {
-            return posts.slice(0, limit).map(p => toSocialPost(p, clean, is_demo))
+            // Quality gate: require at least one post with real metrics (views or likes > 0).
+            const hasRealMetrics = posts.some(p => p.views > 0 || p.likes > 0)
+            if (hasRealMetrics) {
+                return posts.slice(0, limit).map(p => toSocialPost(p, clean, is_demo))
+            }
+            console.warn(`[tiktok] @${clean}: all ${posts.length} post(s) have 0 views and 0 likes — falling through to demo`)
         }
-        // Provider returned nothing — fall through to demo data
+        // Provider returned nothing or zero-metric data — fall through to demo data
     }
 
     // Demo fallback — always available when no real providers configured
