@@ -33,16 +33,21 @@ export async function GET(req: NextRequest) {
     try {
         const result = await pollActorRunStatus<Record<string, unknown>>(jobId, limit)
 
+        console.log(`[status/${jobId}] apify_status=${result.status} items=${result.items?.length ?? 0}`)
+        if (result.items?.length) {
+            console.log(`[status/${jobId}] first item keys:`, Object.keys(result.items[0]).join(', '))
+        }
+
         if (result.status === 'running') {
             return NextResponse.json({ pending: true })
         }
 
         if (result.status === 'failed') {
-            return NextResponse.json({ error: 'Apify actor run failed. Check your Apify dashboard for details.' }, { status: 502 })
+            return NextResponse.json({ error: 'Apify actor run failed. Check your Apify dashboard for details.', runId: jobId }, { status: 502 })
         }
         if (!result.items?.length) {
             return NextResponse.json(
-                { error: `No posts found for @${username} on ${platform}. The account may be private, very new, or the username may be incorrect.` },
+                { error: `No posts found for @${username} on ${platform}. The account may be private, very new, or the username may be incorrect.`, runId: jobId },
                 { status: 404 }
             )
         }

@@ -262,6 +262,19 @@ export default function ViralAccountSearch() {
                             style={{ width: `${Math.min((pollSeconds / 60) * 100, 95)}%` }}
                         />
                     </div>
+                    {apifyJobId && (
+                        <p className="mt-3 text-[11px] text-slate-400 dark:text-zinc-600 font-mono">
+                            run:{' '}
+                            <a
+                                href={`https://console.apify.com/actors/runs/${apifyJobId}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline hover:text-brand-500"
+                            >
+                                {apifyJobId}
+                            </a>
+                        </p>
+                    )}
                 </div>
             )}
 
@@ -270,7 +283,15 @@ export default function ViralAccountSearch() {
                     <p className="text-rose-600 text-sm font-bold mb-2 dark:text-rose-400">{error}</p>
                     {apifyJobId && (
                         <p className="text-xs text-slate-400 dark:text-zinc-500 mb-3 font-mono">
-                            Apify run ID: {apifyJobId}
+                            Run:{' '}
+                            <a
+                                href={`https://console.apify.com/actors/runs/${apifyJobId}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline hover:text-brand-600 dark:hover:text-brand-400"
+                            >
+                                {apifyJobId}
+                            </a>
                         </p>
                     )}
                     <button onClick={() => setStatus('idle')} className="text-sm text-brand-600 hover:underline font-medium dark:text-brand-400">
