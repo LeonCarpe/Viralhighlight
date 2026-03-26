@@ -12,6 +12,7 @@ const nextConfig = {
       // Viral Radar — post thumbnails from social platforms
       { protocol: 'https', hostname: '*.tiktokcdn.com' },
       { protocol: 'https', hostname: '*.cdninstagram.com' },
+      { protocol: 'https', hostname: '*.fbcdn.net' },
       { protocol: 'https', hostname: 'i.ytimg.com' },
       { protocol: 'https', hostname: 'pbs.twimg.com' },
       // Placeholder images for demo/avatars
@@ -27,7 +28,7 @@ const nextConfig = {
       "script-src 'self' 'unsafe-inline' 'unsafe-eval' *.vercel-scripts.com va.vercel-scripts.com",
       "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
       "font-src 'self' fonts.gstatic.com",
-      "img-src 'self' data: blob: *.cdninstagram.com *.tiktokcdn.com i.ytimg.com pbs.twimg.com lh3.googleusercontent.com placehold.co",
+      "img-src 'self' data: blob: *.cdninstagram.com *.fbcdn.net *.tiktokcdn.com i.ytimg.com pbs.twimg.com lh3.googleusercontent.com placehold.co",
       // Sentry tunnel goes through /monitoring (self), BetterStack logs to in.logs.betterstack.com
       "connect-src 'self' *.huggingface.co *.neon.tech *.supabase.co api.stripe.com *.vercel-insights.com va.vercel-scripts.com in.logs.betterstack.com",
       "frame-src 'self' js.stripe.com hooks.stripe.com",

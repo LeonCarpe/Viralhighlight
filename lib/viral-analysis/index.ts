@@ -1,6 +1,6 @@
 import type { SocialPost } from '@/lib/social/types'
-import { computeBaseline, scorePost, calcEngagementRate } from '@/lib/viral-radar/scoring'
-import type { Post, AccountBaseline } from '@/lib/viral-radar/types'
+import { computeBaseline, calcEngagementRate } from '@/lib/viral-radar/scoring'
+import type { Post, AccountBaseline, ViralStatus } from '@/lib/viral-radar/types'
 
 /** Maps a SocialPost to the internal Post type used by the scoring engine */
 function toPost(sp: SocialPost): Post {
@@ -20,6 +20,43 @@ function toPost(sp: SocialPost): Post {
         postedAt: sp.timestamp,
         scannedAt: new Date().toISOString(),
     }
+}
+
+/**
+ * Historical viral scoring — designed for account analysis, not live monitoring.
+ *
+ * The real-time scoring algorithm penalizes old posts via growth velocity
+ * (a 6-month-old post with 10M views looks "slow"). For historical comparison
+ * we care only about outperformance vs the account baseline.
+ *
+ * For video posts: compare views to avgViews
+ * For image posts (views=0): compare likes to avgLikes
+ * Score: ~23 at 1x, ~45 at 3x, ~65 at 5x, ~80 at 8x, ~100 at 20x
+ */
+function scoreHistoricalPost(
+    sp: SocialPost,
+    baseline: AccountBaseline,
+): { score: number; status: ViralStatus; viewsMultiplier: number } {
+    const isVideo = sp.views > 0
+    const metric = isVideo ? sp.views : sp.likes
+    const baselineMetric = isVideo
+        ? (baseline.avgViews || baseline.avgLikes)
+        : (baseline.avgLikes || baseline.avgViews)
+
+    if (!baselineMetric || !metric) return { score: 0, status: 'normal', viewsMultiplier: 0 }
+
+    const multiplier = metric / baselineMetric
+    const capped = Math.min(multiplier, 20)
+    // log curve: 1x→23, 3x→45, 5x→63, 10x→79, 20x→100
+    const score = Math.min(Math.round(25 * Math.log(capped + 1) / Math.log(21) * 4), 100)
+
+    const status: ViralStatus =
+        score >= 85 ? 'high_viral' :
+        score >= 70 ? 'viral' :
+        score >= 45 ? 'rising' :
+        'normal'
+
+    return { score, status, viewsMultiplier: multiplier }
 }
 
 export interface ScoredPost extends SocialPost {
@@ -66,13 +103,13 @@ export function analyzeAccountVideos(username: string, posts: SocialPost[]): Acc
     const all_posts: ScoredPost[] = posts.map((sp, i) => {
         const post = converted[i]
         const hoursOld = Math.max((Date.now() - new Date(sp.timestamp).getTime()) / 3_600_000, 0.5)
-        const result = scorePost({ post, baseline, hoursOld })
+        const { score, status, viewsMultiplier } = scoreHistoricalPost(sp, baseline)
         return {
             ...sp,
-            viral_score: result.score,
-            viral_status: result.status,
+            viral_score: score,
+            viral_status: status,
             engagement_rate: calcEngagementRate(post),
-            views_multiplier: result.viewsMultiplier,
+            views_multiplier: viewsMultiplier,
             hours_old: hoursOld,
         }
     })

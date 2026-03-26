@@ -117,11 +117,18 @@ export async function GET(req: NextRequest) {
 
         const analysis = analyzeAccountVideos(username, posts)
 
+        // Try to extract profile picture from scraped items (apify/instagram-scraper returns ownerProfilePicUrl)
+        const rawFirst = result.items[0] as Record<string, unknown>
+        const profilePic =
+            (rawFirst?.ownerProfilePicUrl as string | undefined) ||
+            (rawFirst?.authorMeta as Record<string, unknown> | undefined)?.avatar as string | undefined ||
+            ''
+
         const account = {
             platform,
             username,
             display_name: `@${username}`,
-            thumbnail: '',
+            thumbnail: profilePic,
             profile_url: `https://${platform}.com/@${username}`,
             is_demo: false,
         }
