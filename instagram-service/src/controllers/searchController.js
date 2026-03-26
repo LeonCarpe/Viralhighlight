@@ -1,6 +1,6 @@
 'use strict'
 
-const { searchUsers } = require('../services/instagramService')
+const { searchUsersDirect } = require('../services/instagramService')
 const cache = require('../cache/cacheService')
 
 /**
@@ -26,7 +26,7 @@ async function search(req, res) {
     }
 
     try {
-        const users = await searchUsers(q)
+        const users = await searchUsersDirect(q)
         cache.set(cacheKey, users, cache.TTL.SEARCH)
         return res.json({ users, cached: false })
     } catch (err) {

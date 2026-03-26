@@ -95,7 +95,8 @@ export default function ViralAccountSearch() {
     const [error, setError] = useState('')
     const [result, setResult] = useState<SearchResult | null>(null)
     const [filter, setFilter] = useState<Filter>('all')
-    const [sortBy, setSortBy] = useState<SortBy>('views')
+    const [sortBy, setSortBy] = useState<SortBy>('recent')
+    const [allLoaded, setAllLoaded] = useState(false)
     const [loadingMore, setLoadingMore] = useState(false)
     const [selectedPost, setSelectedPost] = useState<ScoredPost | null>(null)
     const [pollSeconds, setPollSeconds] = useState(0)
@@ -187,6 +188,7 @@ export default function ViralAccountSearch() {
         setError('')
         setResult(null)
         setFilter('all')
+        setAllLoaded(false)
         setPollSeconds(0)
 
         try {
@@ -242,7 +244,7 @@ export default function ViralAccountSearch() {
                 body: JSON.stringify({ username, platform, limit: 500 }),
             })
             const data = await res.json()
-            if (res.ok && data.all_posts) setResult(data)
+            if (res.ok && data.all_posts) { setResult(data); setAllLoaded(true) }
         } catch { /* silencioso */ } finally {
             setLoadingMore(false)
         }
@@ -508,7 +510,7 @@ export default function ViralAccountSearch() {
                                     <PostCard key={post.video_id} post={post} onGetScript={setSelectedPost} />
                                 ))}
                             </div>
-                            {result.total >= 15 && (
+                            {!allLoaded && result.total >= 15 && (
                                 <div className="text-center pt-2">
                                     <button
                                         onClick={loadMore}

@@ -95,21 +95,34 @@ async function fetchWithRetry(url, options, attempt = 0) {
 
 // ── Búsqueda de usuarios ──────────────────────────────────────────────────────
 
+function normalizeSearchUsers(data) {
+    if (!data.users || !Array.isArray(data.users)) return []
+    return data.users.map(({ user }) => ({
+        id:              user.pk ?? user.id ?? '',
+        username:        user.username ?? '',
+        full_name:       user.full_name ?? '',
+        profile_pic_url: user.profile_pic_url ?? '',
+        is_verified:     user.is_verified ?? false,
+        is_private:      user.is_private ?? user.friendship_status?.is_private ?? false,
+        followers_approx: parseSocialContext(user.social_context),
+    }))
+}
+
+/** Búsqueda sin rate limiter — para el dropdown de autocompletado (rápido) */
+async function searchUsersDirect(query) {
+    const url = `${SEARCH_URL}?query=${encodeURIComponent(query)}&context=blended&rank_token=&include_reel=true`
+    const res = await fetchWithRetry(url, { method: 'GET', headers: getSearchHeaders() })
+    const data = await res.json()
+    return normalizeSearchUsers(data)
+}
+
+/** Búsqueda con rate limiter — para el pipeline de análisis de perfil */
 async function searchUsers(query) {
     return enqueue(async () => {
         const url = `${SEARCH_URL}?query=${encodeURIComponent(query)}&context=blended&rank_token=&include_reel=true`
         const res = await fetchWithRetry(url, { method: 'GET', headers: getSearchHeaders() })
         const data = await res.json()
-        if (!data.users || !Array.isArray(data.users)) return []
-        return data.users.map(({ user }) => ({
-            id:              user.pk ?? user.id ?? '',
-            username:        user.username ?? '',
-            full_name:       user.full_name ?? '',
-            profile_pic_url: user.profile_pic_url ?? '',
-            is_verified:     user.is_verified ?? false,
-            is_private:      user.is_private ?? user.friendship_status?.is_private ?? false,
-            followers_approx: parseSocialContext(user.social_context),
-        }))
+        return normalizeSearchUsers(data)
     })
 }
 
@@ -141,7 +154,7 @@ function normalizePost(node) {
         likes:     node.edge_liked_by?.count ?? node.like_count ?? 0,
         comments:  node.edge_media_to_comment?.count ?? node.comment_count ?? 0,
         // play_count = vistas reales en Reels; video_view_count = vídeos normales
-        views:     node.play_count ?? node.video_view_count ?? node.view_count ?? 0,
+        views:     node.play_count ?? node.ig_play_count ?? node.video_view_count ?? node.view_count ?? 0,
         thumbnail: node.display_url ?? node.thumbnail_url ?? node.image_versions2?.candidates?.[0]?.url ?? '',
         video_url: node.video_url ?? '',
         timestamp: node.taken_at_timestamp
@@ -280,4 +293,4 @@ async function fetchProfileWeb(username) {
     return { profile, posts }
 }
 
-module.exports = { searchUsers, fetchProfile }
+module.exports = { searchUsers, searchUsersDirect, fetchProfile }

@@ -117,19 +117,37 @@ export async function GET(req: NextRequest) {
 
         const analysis = analyzeAccountVideos(username, posts)
 
-        // Try to extract profile picture from scraped items (apify/instagram-scraper returns ownerProfilePicUrl)
+        // Extract profile data from first scraped item
+        // Instagram scraper fields: ownerFullName, ownerProfilePicUrl, followersCount
+        // TikTok scraper fields: authorMeta.name, authorMeta.avatar, authorMeta.fans
         const rawFirst = result.items[0] as Record<string, unknown>
+        const authorMeta = rawFirst?.authorMeta as Record<string, unknown> | undefined
+
         const profilePic =
             (rawFirst?.ownerProfilePicUrl as string | undefined) ||
-            (rawFirst?.authorMeta as Record<string, unknown> | undefined)?.avatar as string | undefined ||
+            (authorMeta?.avatar as string | undefined) ||
             ''
+
+        const displayName =
+            (rawFirst?.ownerFullName as string | undefined) ||
+            (rawFirst?.displayName as string | undefined) ||
+            (authorMeta?.name as string | undefined) ||
+            username
+
+        const followerCount =
+            (rawFirst?.followersCount as number | undefined) ||
+            (authorMeta?.fans as number | undefined) ||
+            undefined
 
         const account = {
             platform,
             username,
-            display_name: `@${username}`,
+            display_name: displayName,
             thumbnail: profilePic,
-            profile_url: `https://${platform}.com/@${username}`,
+            follower_count: followerCount,
+            profile_url: platform === 'tiktok'
+                ? `https://www.tiktok.com/@${username}`
+                : `https://www.instagram.com/${username}/`,
             is_demo: false,
         }
 
