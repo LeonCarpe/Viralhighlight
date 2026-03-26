@@ -24,8 +24,9 @@ const APIFY_ACTORS = {
 
 function buildActorInput(platform: 'instagram' | 'tiktok', username: string, limit: number) {
     if (platform === 'instagram') {
+        // apify/instagram-scraper (browser automation) requires directUrls, not usernames
         return {
-            usernames: [username],
+            directUrls: [`https://www.instagram.com/${username}/`],
             resultsType: 'posts',
             resultsLimit: limit,
         }
