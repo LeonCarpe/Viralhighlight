@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { fetchYouTubeAccount, fetchYouTubeVideos } from '@/lib/social/youtube'
+import { fetchAccount, fetchAccountVideos } from '@/lib/social'
 import { analyzeAccountVideos } from '@/lib/viral-analysis'
 import { startActorRunAsync, isApifyConfigured } from '@/lib/scrapers/apify/client'
+import type { SocialPost } from '@/lib/social/types'
 
 /**
  * POST /api/viral-radar/browse-account
@@ -91,7 +93,39 @@ export async function POST(req: NextRequest) {
             })
         }
 
-        // ── Instagram / TikTok: async via Apify ────────────────────────────────
+        // ── Instagram / TikTok: try fast providers first (RapidAPI / cache) ──
+        // If they return real posts within 7s, respond immediately (no polling).
+        // Otherwise fall through to the reliable Apify browser actor (60–90s).
+        const FAST_TIMEOUT_MS = 7_000
+        const fastPosts = await Promise.race([
+            fetchAccountVideos(platform, clean, safeLimit).catch((): SocialPost[] => []),
+            new Promise<SocialPost[]>(resolve => setTimeout(() => resolve([]), FAST_TIMEOUT_MS)),
+        ])
+
+        if (fastPosts.length && !fastPosts.some(p => p.is_demo)) {
+            console.log(`[browse-account] fast path: ${fastPosts.length} posts for ${platform}/@${clean}`)
+            const [account] = await Promise.all([
+                fetchAccount(platform, clean).catch(() => null),
+            ])
+            const analysis = analyzeAccountVideos(clean, fastPosts)
+            return NextResponse.json({
+                account: account ?? {
+                    platform,
+                    username: clean,
+                    display_name: `@${clean}`,
+                    thumbnail: '',
+                    profile_url: `https://${platform}.com/@${clean}`,
+                    is_demo: false,
+                },
+                all_posts: analysis.all_posts,
+                viral_candidates: analysis.viral_candidates,
+                baseline: analysis.baseline,
+                is_demo: false,
+                total: analysis.all_posts.length,
+            })
+        }
+
+        // ── Apify async (reliable browser actor, 60–90s) ───────────────────────
 
         if (!isApifyConfigured()) {
             return NextResponse.json(

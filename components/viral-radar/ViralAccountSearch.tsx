@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useTranslations } from 'next-intl'
 import { Search, Users, Eye, TrendingUp, ExternalLink, Info, Flame, Loader2 } from 'lucide-react'
 import type { ScoredPost } from '@/lib/viral-analysis'
 import PostCard from './PostCard'
@@ -85,6 +86,8 @@ interface PendingJob {
 }
 
 export default function ViralAccountSearch() {
+    const t = useTranslations('viral_radar')
+
     const [platform, setPlatform] = useState<Platform>('instagram')
     const [username, setUsername] = useState('')
     const [status, setStatus] = useState<Status>('idle')
@@ -117,7 +120,7 @@ export default function ViralAccountSearch() {
         // Timeout check — clean, no side-effects inside state updater
         if (Date.now() - pollStartRef.current > POLL_TIMEOUT_MS) {
             stopPolling()
-            setError('The scraper is taking too long (>3 min). Please try again later.')
+            setError(t('browse_timeout'))
             setStatus('error')
             return
         }
@@ -137,7 +140,7 @@ export default function ViralAccountSearch() {
 
             if (!res.ok || data.error) {
                 console.error(`[viral-radar] run ${job.jobId} failed — HTTP ${res.status}:`, data)
-                setError(data.error ?? 'Scraping failed. Please try again.')
+                setError(data.error ?? t('browse_network_error'))
                 setStatus('error')
                 return
             }
@@ -173,7 +176,7 @@ export default function ViralAccountSearch() {
             const data = await res.json()
 
             if (!res.ok) {
-                setError(data.error ?? 'Failed to load account data')
+                setError(data.error ?? t('browse_network_error'))
                 setStatus('error')
                 return
             }
@@ -202,7 +205,7 @@ export default function ViralAccountSearch() {
             setResult(data)
             setStatus('results')
         } catch {
-            setError('Network error. Please try again.')
+            setError(t('browse_network_error'))
             setStatus('error')
         }
     }
@@ -233,7 +236,7 @@ export default function ViralAccountSearch() {
                     type="text"
                     value={username}
                     onChange={e => setUsername(e.target.value)}
-                    placeholder={`@username on ${PLATFORM_LABELS[platform]}`}
+                    placeholder={`@username · ${PLATFORM_LABELS[platform]}`}
                     disabled={status === 'loading' || status === 'polling'}
                     className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder-zinc-500 dark:disabled:bg-zinc-800"
                 />
@@ -247,7 +250,11 @@ export default function ViralAccountSearch() {
                     ) : (
                         <Search className="w-4 h-4" />
                     )}
-                    {status === 'loading' ? 'Starting…' : status === 'polling' ? 'Analyzing…' : 'Analyze'}
+                    {status === 'loading'
+                        ? t('browse_starting')
+                        : status === 'polling'
+                        ? t('analyzing')
+                        : t('analyzer_btn')}
                 </button>
             </form>
 
@@ -255,8 +262,8 @@ export default function ViralAccountSearch() {
                 <p className="text-sm text-slate-500 flex items-center gap-1.5 dark:text-zinc-400">
                     <Info className="w-3.5 h-3.5 flex-shrink-0 text-slate-400 dark:text-zinc-500" />
                     {platform === 'youtube'
-                        ? 'Enter any YouTube channel handle to analyze their content.'
-                        : 'Powered by Apify — enter any public account to analyze their viral posts.'}
+                        ? t('browse_yt_hint')
+                        : t('browse_apify_hint', { platform: PLATFORM_LABELS[platform] })}
                 </p>
             )}
 
@@ -264,15 +271,15 @@ export default function ViralAccountSearch() {
                 <div className="py-10 text-center">
                     <Loader2 className="w-8 h-8 text-brand-500 animate-spin mx-auto mb-4" />
                     <p className="text-sm font-bold text-slate-700 dark:text-zinc-200">
-                        Scraping @{username} on {PLATFORM_LABELS[platform]}…
+                        {t('browse_scraping', { username, platform: PLATFORM_LABELS[platform] })}
                     </p>
                     <p className="text-xs text-slate-400 dark:text-zinc-500 mt-1">
-                        {pollSeconds}s · Usually 60–120s
+                        {pollSeconds}s · {t('browse_poll_hint')}
                     </p>
                     <div className="mt-3 h-1.5 w-48 mx-auto rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
                         <div
                             className="h-full bg-brand-500 rounded-full transition-all duration-1000"
-                            style={{ width: `${Math.min((pollSeconds / 120) * 100, 95)}%` }}
+                            style={{ width: `${Math.min((pollSeconds / 90) * 100, 95)}%` }}
                         />
                     </div>
                     {displayJobId && (
@@ -308,7 +315,7 @@ export default function ViralAccountSearch() {
                         </p>
                     )}
                     <button onClick={() => setStatus('idle')} className="text-sm text-brand-600 hover:underline font-medium dark:text-brand-400">
-                        ← Try another account
+                        {t('browse_try_another')}
                     </button>
                 </div>
             )}
@@ -344,7 +351,7 @@ export default function ViralAccountSearch() {
                                     {result.account.follower_count != null && result.account.follower_count > 0 && (
                                         <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1 dark:text-zinc-400">
                                             <Users className="w-3 h-3" />
-                                            {fmt(result.account.follower_count)} followers
+                                            {fmt(result.account.follower_count)} {t('browse_followers')}
                                         </p>
                                     )}
                                 </div>
@@ -356,15 +363,15 @@ export default function ViralAccountSearch() {
                                 className="flex-shrink-0 text-xs font-bold text-brand-600 hover:text-brand-800 flex items-center gap-1 dark:text-brand-400"
                             >
                                 <ExternalLink className="w-3 h-3" />
-                                View
+                                {t('view_profile')}
                             </a>
                         </div>
 
                         <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100 dark:border-zinc-800">
                             {[
-                                { label: 'Avg Views', value: fmt(result.baseline.avgViews), icon: <Eye className="w-4 h-4 text-slate-400" /> },
-                                { label: 'Avg ER', value: `${(result.baseline.avgEngagementRate * 100).toFixed(1)}%`, icon: <TrendingUp className="w-4 h-4 text-slate-400" /> },
-                                { label: 'Posts', value: String(result.baseline.postsAnalyzed), icon: null },
+                                { label: t('browse_avg_views'), value: fmt(result.baseline.avgViews), icon: <Eye className="w-4 h-4 text-slate-400" /> },
+                                { label: t('browse_avg_er'), value: `${(result.baseline.avgEngagementRate * 100).toFixed(1)}%`, icon: <TrendingUp className="w-4 h-4 text-slate-400" /> },
+                                { label: t('browse_posts_count'), value: String(result.baseline.postsAnalyzed), icon: null },
                             ].map(({ label, value, icon }) => (
                                 <div key={label} className="text-center">
                                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-0.5 dark:text-zinc-500">{label}</p>
@@ -385,7 +392,7 @@ export default function ViralAccountSearch() {
                                     : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-300'
                             }`}
                         >
-                            All posts ({result.total})
+                            {t('browse_all_posts', { n: result.total })}
                         </button>
                         <button
                             onClick={() => setFilter('viral')}
@@ -396,10 +403,10 @@ export default function ViralAccountSearch() {
                             }`}
                         >
                             <Flame className="w-4 h-4" />
-                            Viral ({result.viral_candidates.length})
+                            {t('browse_viral_n', { n: result.viral_candidates.length })}
                         </button>
                         <span className="ml-auto text-xs text-slate-400 dark:text-zinc-500">
-                            Click any post to extract its script
+                            {t('browse_filter_hint')}
                         </span>
                     </div>
 
@@ -407,11 +414,11 @@ export default function ViralAccountSearch() {
                         <div className="text-center py-14 bg-white rounded-2xl border border-slate-200 dark:bg-zinc-900 dark:border-zinc-800">
                             <Flame className="w-8 h-8 text-slate-300 mx-auto mb-3 dark:text-zinc-600" />
                             <p className="text-sm font-bold text-slate-700 dark:text-zinc-300">
-                                {filter === 'viral' ? 'No viral posts found in this batch' : 'No posts found'}
+                                {filter === 'viral' ? t('browse_no_viral_batch') : t('no_viral_found')}
                             </p>
                             {filter === 'viral' && (
                                 <button onClick={() => setFilter('all')} className="mt-2 text-xs font-bold text-brand-600 hover:underline dark:text-brand-400">
-                                    Show all posts →
+                                    {t('show_all_posts')} →
                                 </button>
                             )}
                         </div>

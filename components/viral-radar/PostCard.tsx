@@ -1,6 +1,7 @@
 'use client'
 
 import { Eye, Heart, MessageCircle, FileText } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import type { ScoredPost } from '@/lib/viral-analysis'
 
 function fmt(n: number): string {
@@ -34,6 +35,7 @@ interface Props {
 }
 
 export default function PostCard({ post, onGetScript }: Props) {
+    const t = useTranslations('viral_radar')
     return (
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md hover:border-brand-300 transition-all group">
             {/* Thumbnail — 9:16 vertical */}
@@ -86,7 +88,7 @@ export default function PostCard({ post, onGetScript }: Props) {
                     onClick={() => onGetScript(post)}
                     className="w-full py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-brand-600 transition-colors"
                 >
-                    Get Script →
+                    {t('browse_get_script')}
                 </button>
             </div>
         </div>
