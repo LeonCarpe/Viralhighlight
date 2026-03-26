@@ -103,6 +103,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                     videoUrl: post.video_url,
                     thumbnail: post.thumbnail,
                     viralScore: post.viral_score,
+                    locale,
                 }),
             })
             const data = await res.json()
@@ -131,6 +132,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                     videoId: post.video_id,
                     platform: post.platform,
                     caption: post.caption,
+                    locale,
                 }),
             })
             const data = await res.json()

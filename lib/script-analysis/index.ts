@@ -20,13 +20,15 @@ export async function analyzeScript(
     views: number,
     likes: number,
     comments: number,
-    plan?: string
+    plan?: string,
+    locale?: string
 ): Promise<ScriptStructure | null> {
     if (!process.env.HUGGINGFACE_API_KEY) return buildFallback(caption)
 
     if (!caption?.trim()) return null
 
     const perf = `${views.toLocaleString()} views · ${likes.toLocaleString()} likes · ${comments.toLocaleString()} comments`
+    const langNote = locale === 'es' ? ' Respond in Spanish.' : ' Respond in English.'
 
     const prompt = `You are an expert content strategist. Analyze this viral video:
 
@@ -57,7 +59,7 @@ Use the actual content from the script. Return JSON only.`
         const completion = await hf.chatCompletion({
             model,
             messages: [
-                { role: 'system', content: 'You are an expert content strategist. Return only valid JSON.' },
+                { role: 'system', content: `You are an expert content strategist. Return only valid JSON.${langNote}` },
                 { role: 'user', content: prompt },
             ],
             temperature: 0.4,

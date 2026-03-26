@@ -58,17 +58,18 @@ export async function POST(req: NextRequest) {
             shares = 0, saves,
             videoUrl = '', thumbnail = '',
             transcript, viralScore = 0,
+            locale,
         } = body as {
             videoId: string; platform: string; caption: string
             views?: number; likes?: number; comments?: number
             shares?: number; saves?: number; videoUrl?: string; thumbnail?: string
-            transcript?: string; viralScore?: number
+            transcript?: string; viralScore?: number; locale?: string
         }
 
         // Run hook detection and script analysis in parallel
         const [hook, script] = await Promise.all([
-            detectHook(caption, transcript, plan),
-            analyzeScript(caption, views, likes, comments, plan),
+            detectHook(caption, transcript, plan, locale),
+            analyzeScript(caption, views, likes, comments, plan, locale),
         ])
 
         // Upsert video in DB

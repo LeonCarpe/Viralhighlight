@@ -25,7 +25,8 @@ export async function transcribeVideo(
     videoId: string,
     platform: string,
     caption: string,
-    plan?: string
+    plan?: string,
+    locale?: string
 ): Promise<TranscriptResult> {
     const hashtags = Array.from(new Set(Array.from((caption.match(/#\w+/g) ?? []))))
     const on_screen_text = hashtags.map(h => h.slice(1))
@@ -44,7 +45,7 @@ export async function transcribeVideo(
     }
 
     // Fallback: AI-estimated transcript from caption
-    const transcript = await aiEstimateTranscript(caption, platform, plan)
+    const transcript = await aiEstimateTranscript(caption, platform, plan, locale)
 
     return {
         transcript,
@@ -54,8 +55,10 @@ export async function transcribeVideo(
     }
 }
 
-async function aiEstimateTranscript(caption: string, platform: string, plan?: string): Promise<string> {
+async function aiEstimateTranscript(caption: string, platform: string, plan?: string, locale?: string): Promise<string> {
     if (!process.env.HUGGINGFACE_API_KEY) return caption
+
+    const langNote = locale === 'es' ? ' Write in Spanish.' : ' Write in English.'
 
     try {
         const model = getModelForPlan(plan)
@@ -67,7 +70,7 @@ async function aiEstimateTranscript(caption: string, platform: string, plan?: st
                     content:
                         'You are a content analyst. Based on a social media video caption or title, ' +
                         'reconstruct the likely spoken script in 150–200 words. Write in first person as the creator. ' +
-                        'Do not add introductions or explanations — just the script.',
+                        `Do not add introductions or explanations — just the script.${langNote}`,
                 },
                 {
                     role: 'user',

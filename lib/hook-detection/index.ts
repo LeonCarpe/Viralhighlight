@@ -27,7 +27,8 @@ export interface HookAnalysis {
 export async function detectHook(
     caption: string,
     transcript?: string,
-    plan?: string
+    plan?: string,
+    locale?: string
 ): Promise<HookAnalysis | null> {
     if (!process.env.HUGGINGFACE_API_KEY) return buildFallback(caption)
 
@@ -36,6 +37,7 @@ export async function detectHook(
 
     // Analyse the opening — first 300 chars ≈ 3–5 seconds of speech
     const opening = text.slice(0, 300)
+    const langNote = locale === 'es' ? ' Respond in Spanish.' : ' Respond in English.'
 
     const prompt = `You are a viral content analyst. Analyze this video opening:
 
@@ -55,7 +57,7 @@ Return ONLY valid JSON, no other text:
         const completion = await hf.chatCompletion({
             model,
             messages: [
-                { role: 'system', content: 'You are an expert viral content analyst. Return only valid JSON.' },
+                { role: 'system', content: `You are an expert viral content analyst. Return only valid JSON.${langNote}` },
                 { role: 'user', content: prompt },
             ],
             temperature: 0.3,

@@ -42,7 +42,7 @@ function extractHashtags(caption: string): string[] {
 function mapServicePosts(data: Record<string, unknown>, username: string): SocialPost[] {
     const posts = (data.all_posts as Record<string, unknown>[]) ?? []
     return posts
-        .filter(p => (p.type as string) === 'reel' || (p.is_video as boolean) === true)
+        .filter(p => (p.type as string) === 'reel')
         .map(p => ({
         platform:         'instagram' as const,
         username,
@@ -78,21 +78,30 @@ async function callInstagramService(username: string, limit: number): Promise<{ 
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     if (secret) headers['Authorization'] = `Bearer ${secret}`
 
-    const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}?limit=${limit}`, {
+    // Request 4x more posts so we have enough reels after filtering out photos/carousels
+    const fetchLimit = Math.min(limit * 4, 200)
+
+    const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}?limit=${fetchLimit}`, {
         headers,
-        signal: AbortSignal.timeout(120_000),
+        signal: AbortSignal.timeout(20_000),  // 20s — fail fast so Apify can take over
     })
 
     if (!res.ok) {
-        const body = await res.text().catch(() => '')
-        throw new Error(`instagram-service HTTP ${res.status}: ${body.slice(0, 200)}`)
+        let errorMsg = `HTTP ${res.status}`
+        try {
+            const errBody = await res.json() as Record<string, unknown>
+            errorMsg = (errBody.error as string) ?? errorMsg
+        } catch { /* use default */ }
+        const err = Object.assign(new Error(errorMsg), { statusCode: res.status })
+        throw err
     }
 
     const data    = await res.json() as Record<string, unknown>
     const posts   = mapServicePosts(data, username)
     const profile = (data.profile as Record<string, unknown>) ?? {}
     const account = mapServiceAccount(profile)
-    return { posts, account }
+    // Return at most the originally-requested limit of reels
+    return { posts: posts.slice(0, limit), account }
 }
 
 // ── Route handler ──────────────────────────────────────────────────────────────
@@ -175,8 +184,17 @@ export async function POST(req: NextRequest) {
                     total:            analysis.all_posts.length,
                 })
             } catch (e) {
-                console.warn('[browse-account] instagram-service failed, falling through:', (e as Error).message)
-                // fall through to RapidAPI / Apify
+                const err = e as Error & { statusCode?: number }
+                // 4xx = client error (private account, not found) — return directly, no fallback
+                if (err.statusCode && err.statusCode >= 400 && err.statusCode < 500) {
+                    const friendly =
+                        err.statusCode === 404
+                            ? `No se encontró la cuenta @${clean} o es privada.`
+                            : err.message
+                    return NextResponse.json({ error: friendly }, { status: err.statusCode })
+                }
+                // Timeout / 5xx → fall through to RapidAPI / Apify
+                console.warn('[browse-account] instagram-service failed, falling through:', err.message)
             }
         }
 

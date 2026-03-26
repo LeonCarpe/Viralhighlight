@@ -27,13 +27,14 @@ export async function POST(req: NextRequest) {
         const userRow = await sql`SELECT plan FROM users WHERE id = ${session.user.id} LIMIT 1`
         const plan = userRow[0]?.plan ?? 'free'
 
-        const { videoId, platform, caption } = body as {
+        const { videoId, platform, caption, locale } = body as {
             videoId: string
             platform: string
             caption: string
+            locale?: string
         }
 
-        const result = await transcribeVideo(videoId, platform, caption, plan)
+        const result = await transcribeVideo(videoId, platform, caption, plan, locale)
 
         // Cache transcript if we have a DB record for this video
         const videoRows = await sql`
