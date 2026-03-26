@@ -17,13 +17,18 @@ import { startActorRunAsync, isApifyConfigured } from '@/lib/scrapers/apify/clie
  */
 
 const APIFY_ACTORS = {
-    instagram: 'apify~instagram-api-scraper',
-    tiktok: 'clockworks~tiktok-scraper',
+    // apify/instagram-scraper uses browser automation (works when API-based actors are blocked)
+    instagram: process.env.APIFY_INSTAGRAM_ACTOR ?? 'apify~instagram-scraper',
+    tiktok: process.env.APIFY_TIKTOK_ACTOR ?? 'clockworks~tiktok-scraper',
 } as const
 
 function buildActorInput(platform: 'instagram' | 'tiktok', username: string, limit: number) {
     if (platform === 'instagram') {
-        return { usernames: [username], resultsType: 'posts', resultsLimit: limit }
+        return {
+            usernames: [username],
+            resultsType: 'posts',
+            resultsLimit: limit,
+        }
     }
     return { profiles: [`@${username}`], resultsPerPage: limit, shouldDownloadVideos: false }
 }
