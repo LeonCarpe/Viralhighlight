@@ -69,6 +69,8 @@ export async function GET(req: NextRequest) {
                 if (platform === 'instagram') {
                     // eslint-disable-next-line @typescript-eslint/no-explicit-any
                     const scraped = normalizePost(item as any, username)
+                    // Only include videos/reels, skip photos and carousels
+                    if (!scraped.is_video && !scraped.is_reel) return null
                     return {
                         platform: 'instagram',
                         username,

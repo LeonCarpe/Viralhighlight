@@ -41,7 +41,9 @@ function extractHashtags(caption: string): string[] {
 
 function mapServicePosts(data: Record<string, unknown>, username: string): SocialPost[] {
     const posts = (data.all_posts as Record<string, unknown>[]) ?? []
-    return posts.map(p => ({
+    return posts
+        .filter(p => (p.type as string) === 'reel' || (p.is_video as boolean) === true)
+        .map(p => ({
         platform:         'instagram' as const,
         username,
         video_id:         (p.shortcode as string) || (p.id as string),

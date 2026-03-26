@@ -195,7 +195,7 @@ export default function ViralAccountSearch() {
             const res = await fetch('/api/viral-radar/browse-account', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username: clean, platform, limit: 15 }),
+                body: JSON.stringify({ username: clean, platform, limit: 20 }),
             })
             const data = await res.json()
 
@@ -241,7 +241,7 @@ export default function ViralAccountSearch() {
             const res = await fetch('/api/viral-radar/browse-account', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, platform, limit: 500 }),
+                body: JSON.stringify({ username, platform, limit: 100 }),
             })
             const data = await res.json()
             if (res.ok && data.all_posts) { setResult(data); setAllLoaded(true) }
@@ -510,7 +510,7 @@ export default function ViralAccountSearch() {
                                     <PostCard key={post.video_id} post={post} onGetScript={setSelectedPost} />
                                 ))}
                             </div>
-                            {!allLoaded && result.total >= 15 && (
+                            {!allLoaded && result.total >= 10 && (
                                 <div className="text-center pt-2">
                                     <button
                                         onClick={loadMore}
