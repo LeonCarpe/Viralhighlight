@@ -1,6 +1,5 @@
 import createNextIntlPlugin from 'next-intl/plugin'
 import { withSentryConfig } from '@sentry/nextjs'
-import { withLogtail } from '@logtail/next'
 
 const withNextIntl = createNextIntlPlugin('./i18n.ts')
 
@@ -69,6 +68,6 @@ const sentryOptions = {
 }
 
 export default withSentryConfig(
-  withLogtail(withNextIntl(nextConfig)),
+  withNextIntl(nextConfig),
   sentryOptions
 )
