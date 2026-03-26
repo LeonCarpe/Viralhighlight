@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: instagram-service
+    runtime: node
+    plan: free          # cambia a "starter" ($7/mes) para no tener cold starts
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        generateValue: false   # Render asigna PORT automáticamente
+      # Configura estas variables en el panel de Render (no en este fichero):
+      #   INSTAGRAM_SESSION_ID
+      #   INSTAGRAM_CSRF_TOKEN
+      #   INSTAGRAM_DS_USER_ID
+      #   INSTAGRAM_MID
+      #   API_SECRET         ← genera uno aleatorio y ponlo también en INSTAGRAM_SERVICE_SECRET en Vercel
+      #   REQUEST_INTERVAL_MS=600
+      #   POSTS_LIMIT=50
