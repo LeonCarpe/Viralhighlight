@@ -40,6 +40,8 @@ const PLATFORM_LABELS: Record<Platform, string> = {
     youtube: 'YouTube',
 }
 
+const POLL_TIMEOUT_MS = 180_000  // 3 min — browser actor takes longer than API actor
+
 function PlatformTab({ platform, active, onClick }: { platform: Platform; active: boolean; onClick: () => void }) {
     const icons: Record<Platform, React.ReactNode> = {
         instagram: (
@@ -91,9 +93,12 @@ export default function ViralAccountSearch() {
     const [filter, setFilter] = useState<Filter>('all')
     const [selectedPost, setSelectedPost] = useState<ScoredPost | null>(null)
     const [pollSeconds, setPollSeconds] = useState(0)
-    const [apifyJobId, setApifyJobId] = useState<string | null>(null)
+
+    // Refs — synchronously updated, always accurate regardless of React batching
     const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
     const pendingJobRef = useRef<PendingJob | null>(null)
+    const lastJobIdRef = useRef<string | null>(null)   // persists after stopPolling for error display
+    const pollStartRef = useRef<number>(0)              // timestamp when polling started
 
     useEffect(() => {
         return () => { if (pollRef.current) clearInterval(pollRef.current) }
@@ -102,11 +107,20 @@ export default function ViralAccountSearch() {
     function stopPolling() {
         if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null }
         pendingJobRef.current = null
+        // lastJobIdRef intentionally NOT cleared — needed for error display
     }
 
     async function pollJobStatus() {
         const job = pendingJobRef.current
         if (!job) return
+
+        // Timeout check — clean, no side-effects inside state updater
+        if (Date.now() - pollStartRef.current > POLL_TIMEOUT_MS) {
+            stopPolling()
+            setError('The scraper is taking too long (>3 min). Please try again later.')
+            setStatus('error')
+            return
+        }
 
         try {
             const url = `/api/viral-radar/browse-account/status?jobId=${encodeURIComponent(job.jobId)}&platform=${job.platform}&username=${encodeURIComponent(job.username)}&limit=${job.limit}`
@@ -114,8 +128,8 @@ export default function ViralAccountSearch() {
             const data = await res.json()
 
             if (data.pending) {
-                console.log(`[viral-radar] polling ${job.platform}/${job.username} — run ${job.jobId} still running (${pollSeconds}s)`)
                 setPollSeconds(s => s + 3)
+                console.log(`[viral-radar] run ${job.jobId} still running (${Math.round((Date.now() - pollStartRef.current) / 1000)}s)`)
                 return
             }
 
@@ -142,6 +156,7 @@ export default function ViralAccountSearch() {
         if (!clean) return
 
         stopPolling()
+        lastJobIdRef.current = null
         setUsername(clean)
         setStatus('loading')
         setError('')
@@ -164,28 +179,23 @@ export default function ViralAccountSearch() {
             }
 
             if (data.pending && data.jobId) {
+                // Set refs synchronously — always visible in next render regardless of batching
+                lastJobIdRef.current = data.jobId
                 pendingJobRef.current = {
                     jobId: data.jobId,
                     platform: data.platform,
                     username: data.username,
                     limit: data.limit ?? 30,
                 }
-                setApifyJobId(data.jobId)
-                console.log(`[viral-radar] started Apify run ${data.jobId} for ${data.platform}/@${data.username}`)
+                pollStartRef.current = Date.now()
+
+                console.log(`[viral-radar] started run ${data.jobId} for ${data.platform}/@${data.username}`)
                 setStatus('polling')
                 setPollSeconds(0)
+
+                // First immediate poll, then interval every 3s
                 await pollJobStatus()
-                pollRef.current = setInterval(async () => {
-                    setPollSeconds(s => {
-                        if (s >= 120) {
-                            stopPolling()
-                            setError('The scraper is taking too long. Please try again later.')
-                            setStatus('error')
-                        }
-                        return s
-                    })
-                    await pollJobStatus()
-                }, 3_000)
+                pollRef.current = setInterval(() => { pollJobStatus() }, 3_000)
                 return
             }
 
@@ -201,6 +211,9 @@ export default function ViralAccountSearch() {
         status === 'results' && result
             ? filter === 'viral' ? result.viral_candidates : result.all_posts
             : []
+
+    // Job ID for display — during polling use ref (synchronous), in error it also persists
+    const displayJobId = lastJobIdRef.current
 
     return (
         <div className="space-y-6">
@@ -254,24 +267,24 @@ export default function ViralAccountSearch() {
                         Scraping @{username} on {PLATFORM_LABELS[platform]}…
                     </p>
                     <p className="text-xs text-slate-400 dark:text-zinc-500 mt-1">
-                        {pollSeconds}s · Usually 30–60s
+                        {pollSeconds}s · Usually 60–120s
                     </p>
                     <div className="mt-3 h-1.5 w-48 mx-auto rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
                         <div
                             className="h-full bg-brand-500 rounded-full transition-all duration-1000"
-                            style={{ width: `${Math.min((pollSeconds / 60) * 100, 95)}%` }}
+                            style={{ width: `${Math.min((pollSeconds / 120) * 100, 95)}%` }}
                         />
                     </div>
-                    {apifyJobId && (
+                    {displayJobId && (
                         <p className="mt-3 text-[11px] text-slate-400 dark:text-zinc-600 font-mono">
                             run:{' '}
                             <a
-                                href={`https://console.apify.com/actors/runs/${apifyJobId}`}
+                                href={`https://console.apify.com/actors/runs/${displayJobId}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="underline hover:text-brand-500"
                             >
-                                {apifyJobId}
+                                {displayJobId}
                             </a>
                         </p>
                     )}
@@ -281,16 +294,16 @@ export default function ViralAccountSearch() {
             {status === 'error' && (
                 <div className="py-8 text-center bg-white rounded-2xl border border-rose-200 dark:bg-zinc-900 dark:border-rose-900/50 px-6">
                     <p className="text-rose-600 text-sm font-bold mb-2 dark:text-rose-400">{error}</p>
-                    {apifyJobId && (
+                    {displayJobId && (
                         <p className="text-xs text-slate-400 dark:text-zinc-500 mb-3 font-mono">
                             Run:{' '}
                             <a
-                                href={`https://console.apify.com/actors/runs/${apifyJobId}`}
+                                href={`https://console.apify.com/actors/runs/${displayJobId}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="underline hover:text-brand-600 dark:hover:text-brand-400"
                             >
-                                {apifyJobId}
+                                {displayJobId}
                             </a>
                         </p>
                     )}
@@ -327,11 +340,6 @@ export default function ViralAccountSearch() {
                                         <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400">
                                             {platform}
                                         </span>
-                                        {result.is_demo && (
-                                            <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full dark:text-amber-400 dark:bg-amber-900/30">
-                                                Demo data
-                                            </span>
-                                        )}
                                     </div>
                                     {result.account.follower_count != null && result.account.follower_count > 0 && (
                                         <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1 dark:text-zinc-400">
