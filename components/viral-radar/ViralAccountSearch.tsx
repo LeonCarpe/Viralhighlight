@@ -96,8 +96,15 @@ export default function ViralAccountSearch() {
     const [result, setResult] = useState<SearchResult | null>(null)
     const [filter, setFilter] = useState<Filter>('all')
     const [sortBy, setSortBy] = useState<SortBy>('views')
+    const [loadingMore, setLoadingMore] = useState(false)
     const [selectedPost, setSelectedPost] = useState<ScoredPost | null>(null)
     const [pollSeconds, setPollSeconds] = useState(0)
+
+    // Suggestions dropdown
+    type Suggestion = { username: string; full_name: string; profile_pic_url: string; is_verified: boolean }
+    const [suggestions, setSuggestions] = useState<Suggestion[]>([])
+    const [showSuggestions, setShowSuggestions] = useState(false)
+    const inputRef = useRef<HTMLInputElement>(null)
 
     // Refs — synchronously updated, always accurate regardless of React batching
     const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -108,6 +115,19 @@ export default function ViralAccountSearch() {
     useEffect(() => {
         return () => { if (pollRef.current) clearInterval(pollRef.current) }
     }, [])
+
+    // Debounced real-time suggestions
+    useEffect(() => {
+        const q = username.replace(/^@/, '').trim()
+        if (q.length < 2 || platform !== 'instagram') { setSuggestions([]); return }
+        const timer = setTimeout(async () => {
+            try {
+                const res = await fetch(`/api/viral-radar/browse-account/search?q=${encodeURIComponent(q)}&platform=${platform}`)
+                if (res.ok) setSuggestions(await res.json())
+            } catch { /* silent */ }
+        }, 300)
+        return () => clearTimeout(timer)
+    }, [username, platform])
 
     function stopPolling() {
         if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null }
@@ -173,7 +193,7 @@ export default function ViralAccountSearch() {
             const res = await fetch('/api/viral-radar/browse-account', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username: clean, platform, limit: 30 }),
+                body: JSON.stringify({ username: clean, platform, limit: 15 }),
             })
             const data = await res.json()
 
@@ -212,6 +232,22 @@ export default function ViralAccountSearch() {
         }
     }
 
+    async function loadMore() {
+        if (!result || loadingMore) return
+        setLoadingMore(true)
+        try {
+            const res = await fetch('/api/viral-radar/browse-account', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, platform, limit: 500 }),
+            })
+            const data = await res.json()
+            if (res.ok && data.all_posts) setResult(data)
+        } catch { /* silencioso */ } finally {
+            setLoadingMore(false)
+        }
+    }
+
     const displayedPosts: ScoredPost[] = (() => {
         if (status !== 'results' || !result) return []
         const base = filter === 'viral' ? result.viral_candidates : result.all_posts
@@ -236,14 +272,41 @@ export default function ViralAccountSearch() {
             </div>
 
             <form onSubmit={e => { e.preventDefault(); search() }} className="flex gap-3">
-                <input
-                    type="text"
-                    value={username}
-                    onChange={e => setUsername(e.target.value)}
-                    placeholder={`@username · ${PLATFORM_LABELS[platform]}`}
-                    disabled={status === 'loading' || status === 'polling'}
-                    className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder-zinc-500 dark:disabled:bg-zinc-800"
-                />
+                <div className="relative flex-1">
+                    <input
+                        ref={inputRef}
+                        type="text"
+                        value={username}
+                        onChange={e => { setUsername(e.target.value); setShowSuggestions(true) }}
+                        onFocus={() => setShowSuggestions(true)}
+                        onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
+                        placeholder={`@username · ${PLATFORM_LABELS[platform]}`}
+                        disabled={status === 'loading' || status === 'polling'}
+                        className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder-zinc-500 dark:disabled:bg-zinc-800"
+                    />
+                    {showSuggestions && suggestions.length > 0 && (
+                        <ul className="absolute z-50 left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden dark:bg-zinc-900 dark:border-zinc-700">
+                            {suggestions.slice(0, 6).map(s => (
+                                <li key={s.username}>
+                                    <button
+                                        type="button"
+                                        onMouseDown={() => { setUsername(s.username); setShowSuggestions(false); search(s.username) }}
+                                        className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-zinc-800 text-left transition-colors"
+                                    >
+                                        {s.profile_pic_url
+                                            ? <img src={`/api/img?url=${encodeURIComponent(s.profile_pic_url)}`} className="w-8 h-8 rounded-full object-cover flex-shrink-0" alt="" />
+                                            : <div className="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0 text-brand-600 font-black text-sm">{s.username[0]?.toUpperCase()}</div>
+                                        }
+                                        <div className="min-w-0">
+                                            <p className="text-sm font-bold text-slate-900 dark:text-zinc-100 truncate">@{s.username} {s.is_verified && '✓'}</p>
+                                            {s.full_name && <p className="text-xs text-slate-400 dark:text-zinc-500 truncate">{s.full_name}</p>}
+                                        </div>
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
                 <button
                     type="submit"
                     disabled={status === 'loading' || status === 'polling' || !username.trim()}
@@ -439,11 +502,27 @@ export default function ViralAccountSearch() {
                             )}
                         </div>
                     ) : (
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                            {displayedPosts.map(post => (
-                                <PostCard key={post.video_id} post={post} onGetScript={setSelectedPost} />
-                            ))}
-                        </div>
+                        <>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                                {displayedPosts.map(post => (
+                                    <PostCard key={post.video_id} post={post} onGetScript={setSelectedPost} />
+                                ))}
+                            </div>
+                            {result.total >= 15 && (
+                                <div className="text-center pt-2">
+                                    <button
+                                        onClick={loadMore}
+                                        disabled={loadingMore}
+                                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 hover:border-brand-400 hover:text-brand-600 transition-colors disabled:opacity-50 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-300"
+                                    >
+                                        {loadingMore
+                                            ? <><Loader2 className="w-4 h-4 animate-spin" />{t('analyzing')}…</>
+                                            : <>↓ {t('browse_load_more')}</>
+                                        }
+                                    </button>
+                                </div>
+                            )}
+                        </>
                     )}
                 </div>
             )}

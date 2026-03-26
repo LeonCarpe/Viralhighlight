@@ -1,0 +1,19 @@
+{
+  "name": "instagram-scraper-service",
+  "version": "1.0.0",
+  "description": "Self-hosted Instagram data service for ViralHighlight — uses your own session cookies, no paid APIs",
+  "main": "src/app.js",
+  "type": "commonjs",
+  "engines": { "node": ">=18.0.0" },
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

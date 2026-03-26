@@ -70,13 +70,13 @@ function mapServiceAccount(profile: Record<string, unknown>): SocialAccount {
     }
 }
 
-async function callInstagramService(username: string): Promise<{ posts: SocialPost[]; account: SocialAccount }> {
+async function callInstagramService(username: string, limit: number): Promise<{ posts: SocialPost[]; account: SocialAccount }> {
     const base   = process.env.INSTAGRAM_SERVICE_URL!.replace(/\/$/, '')
     const secret = process.env.INSTAGRAM_SERVICE_SECRET ?? ''
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     if (secret) headers['Authorization'] = `Bearer ${secret}`
 
-    const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}`, {
+    const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}?limit=${limit}`, {
         headers,
         signal: AbortSignal.timeout(120_000),
     })
@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'Invalid platform' }, { status: 400 })
         }
 
-        const safeLimit = Math.min(Math.max(limit, 1), 100)
+        const safeLimit = Math.min(Math.max(limit, 1), 500)
         const clean     = username.replace(/^@/, '').toLowerCase().trim()
 
         // ── YouTube: synchronous ───────────────────────────────────────────────
@@ -155,7 +155,7 @@ export async function POST(req: NextRequest) {
         if (platform === 'instagram' && process.env.INSTAGRAM_SERVICE_URL) {
             try {
                 console.log(`[browse-account] instagram-service: fetching @${clean}`)
-                const { posts, account } = await callInstagramService(clean)
+                const { posts, account } = await callInstagramService(clean, safeLimit)
                 if (!posts.length) {
                     return NextResponse.json(
                         { error: `No posts found for @${clean}. The account may be private or the username is incorrect.` },
