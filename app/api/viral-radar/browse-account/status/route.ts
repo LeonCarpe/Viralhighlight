@@ -52,6 +52,17 @@ export async function GET(req: NextRequest) {
             )
         }
 
+        // Detect Apify error objects returned as dataset items (e.g. no_items, private account)
+        const firstItem = result.items[0] as Record<string, unknown>
+        if (typeof firstItem?.error === 'string') {
+            const desc = (firstItem.errorDescription as string) ?? firstItem.error
+            console.error(`[status/${jobId}] Apify actor error item: ${firstItem.error} — ${desc}`)
+            return NextResponse.json(
+                { error: `Apify: ${desc} (@${username} may be private or not found)`, runId: jobId },
+                { status: 422 }
+            )
+        }
+
         // Normalize raw Apify items to ScrapedInstagramPost, then to SocialPost
         const posts: SocialPost[] = result.items
             .map((item): SocialPost | null => {
