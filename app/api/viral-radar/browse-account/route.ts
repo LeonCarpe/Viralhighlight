@@ -3,38 +3,97 @@ import { fetchYouTubeAccount, fetchYouTubeVideos } from '@/lib/social/youtube'
 import { fetchAccount, fetchAccountVideos } from '@/lib/social'
 import { analyzeAccountVideos } from '@/lib/viral-analysis'
 import { startActorRunAsync, isApifyConfigured } from '@/lib/scrapers/apify/client'
-import type { SocialPost } from '@/lib/social/types'
+import type { SocialPost, SocialAccount } from '@/lib/social/types'
 
 /**
  * POST /api/viral-radar/browse-account
  *
- * No auth required, no credit cost.
+ * Provider priority for Instagram:
+ *   1. instagram-service (INSTAGRAM_SERVICE_URL) — synchronous, ~5-15s, uses own cookies
+ *   2. RapidAPI / cache fast-path — synchronous, 7s timeout
+ *   3. Apify browser actor — async polling, 60-90s
  *
- * YouTube   → synchronous (Google API, < 3s — safe on Vercel Hobby)
- * Instagram → Apify async: starts actor run, returns { pending, jobId }
- * TikTok    → same as Instagram
- *
- * Client polls GET /api/viral-radar/browse-account/status?jobId=xxx every 3s.
- * Returns a 503 error when Apify is not configured (no demo fallback).
+ * YouTube → synchronous (Google API, < 3s)
+ * TikTok  → RapidAPI fast-path → Apify async
  */
 
 const APIFY_ACTORS = {
-    // apify/instagram-scraper uses browser automation (works when API-based actors are blocked)
     instagram: process.env.APIFY_INSTAGRAM_ACTOR ?? 'apify~instagram-scraper',
-    tiktok: process.env.APIFY_TIKTOK_ACTOR ?? 'clockworks~tiktok-scraper',
+    tiktok:    process.env.APIFY_TIKTOK_ACTOR    ?? 'clockworks~tiktok-scraper',
 } as const
 
 function buildActorInput(platform: 'instagram' | 'tiktok', username: string, limit: number) {
     if (platform === 'instagram') {
-        // apify/instagram-scraper (browser automation) requires directUrls, not usernames
         return {
-            directUrls: [`https://www.instagram.com/${username}/`],
-            resultsType: 'posts',
+            directUrls:   [`https://www.instagram.com/${username}/`],
+            resultsType:  'posts',
             resultsLimit: limit,
         }
     }
     return { profiles: [`@${username}`], resultsPerPage: limit, shouldDownloadVideos: false }
 }
+
+// ── instagram-service helpers ──────────────────────────────────────────────────
+
+function extractHashtags(caption: string): string[] {
+    return [...(caption.match(/#[\w\u00C0-\u017F]+/g) ?? [])].map(h => h.slice(1).toLowerCase())
+}
+
+function mapServicePosts(data: Record<string, unknown>, username: string): SocialPost[] {
+    const posts = (data.all_posts as Record<string, unknown>[]) ?? []
+    return posts.map(p => ({
+        platform:         'instagram' as const,
+        username,
+        video_id:         (p.shortcode as string) || (p.id as string),
+        caption:          (p.caption as string) ?? '',
+        views:            (p.views as number)    ?? 0,
+        likes:            (p.likes as number)    ?? 0,
+        comments:         (p.comments as number) ?? 0,
+        shares:           0,
+        timestamp:        (p.timestamp as string) || new Date().toISOString(),
+        video_url:        (p.url as string)       ?? '',
+        thumbnail:        (p.thumbnail as string) ?? '',
+        hashtags:         extractHashtags((p.caption as string) ?? ''),
+        duration_seconds: (p.duration as number)  || undefined,
+        is_demo:          false,
+    }))
+}
+
+function mapServiceAccount(profile: Record<string, unknown>): SocialAccount {
+    return {
+        platform:       'instagram',
+        username:       profile.username as string,
+        display_name:   (profile.full_name as string) || (profile.username as string),
+        thumbnail:      (profile.profile_pic as string) ?? '',
+        follower_count: (profile.followers as number)   ?? 0,
+        profile_url:    (profile.profile_url as string) ?? `https://www.instagram.com/${profile.username}/`,
+    }
+}
+
+async function callInstagramService(username: string): Promise<{ posts: SocialPost[]; account: SocialAccount }> {
+    const base   = process.env.INSTAGRAM_SERVICE_URL!.replace(/\/$/, '')
+    const secret = process.env.INSTAGRAM_SERVICE_SECRET ?? ''
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+    if (secret) headers['Authorization'] = `Bearer ${secret}`
+
+    const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}`, {
+        headers,
+        signal: AbortSignal.timeout(120_000),
+    })
+
+    if (!res.ok) {
+        const body = await res.text().catch(() => '')
+        throw new Error(`instagram-service HTTP ${res.status}: ${body.slice(0, 200)}`)
+    }
+
+    const data    = await res.json() as Record<string, unknown>
+    const posts   = mapServicePosts(data, username)
+    const profile = (data.profile as Record<string, unknown>) ?? {}
+    const account = mapServiceAccount(profile)
+    return { posts, account }
+}
+
+// ── Route handler ──────────────────────────────────────────────────────────────
 
 export async function POST(req: NextRequest) {
     try {
@@ -43,20 +102,20 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'Missing username or platform' }, { status: 400 })
         }
 
-        const { username, platform, limit = 30 } = body as {
-            username: string
-            platform: 'youtube' | 'tiktok' | 'instagram'
-            limit?: number
+        const { username, platform, limit = 50 } = body as {
+            username:  string
+            platform:  'youtube' | 'tiktok' | 'instagram'
+            limit?:    number
         }
 
         if (!['youtube', 'tiktok', 'instagram'].includes(platform)) {
             return NextResponse.json({ error: 'Invalid platform' }, { status: 400 })
         }
 
-        const safeLimit = Math.min(Math.max(limit, 1), 50)
-        const clean = username.replace(/^@/, '').toLowerCase().trim()
+        const safeLimit = Math.min(Math.max(limit, 1), 100)
+        const clean     = username.replace(/^@/, '').toLowerCase().trim()
 
-        // ── YouTube: synchronous, always fast ──────────────────────────────────
+        // ── YouTube: synchronous ───────────────────────────────────────────────
         if (platform === 'youtube') {
             if (!process.env.YOUTUBE_API_KEY) {
                 return NextResponse.json(
@@ -82,20 +141,44 @@ export async function POST(req: NextRequest) {
             }
 
             const analysis = analyzeAccountVideos(clean, posts)
-
             return NextResponse.json({
                 account,
-                all_posts: analysis.all_posts,
+                all_posts:        analysis.all_posts,
                 viral_candidates: analysis.viral_candidates,
-                baseline: analysis.baseline,
-                is_demo: false,
-                total: analysis.all_posts.length,
+                baseline:         analysis.baseline,
+                is_demo:          false,
+                total:            analysis.all_posts.length,
             })
         }
 
-        // ── Instagram / TikTok: try fast providers first (RapidAPI / cache) ──
-        // If they return real posts within 7s, respond immediately (no polling).
-        // Otherwise fall through to the reliable Apify browser actor (60–90s).
+        // ── instagram-service (priority 1 for Instagram) ───────────────────────
+        if (platform === 'instagram' && process.env.INSTAGRAM_SERVICE_URL) {
+            try {
+                console.log(`[browse-account] instagram-service: fetching @${clean}`)
+                const { posts, account } = await callInstagramService(clean)
+                if (!posts.length) {
+                    return NextResponse.json(
+                        { error: `No posts found for @${clean}. The account may be private or the username is incorrect.` },
+                        { status: 404 }
+                    )
+                }
+                console.log(`[browse-account] instagram-service OK: ${posts.length} posts for @${clean}`)
+                const analysis = analyzeAccountVideos(clean, posts)
+                return NextResponse.json({
+                    account,
+                    all_posts:        analysis.all_posts,
+                    viral_candidates: analysis.viral_candidates,
+                    baseline:         analysis.baseline,
+                    is_demo:          false,
+                    total:            analysis.all_posts.length,
+                })
+            } catch (e) {
+                console.warn('[browse-account] instagram-service failed, falling through:', (e as Error).message)
+                // fall through to RapidAPI / Apify
+            }
+        }
+
+        // ── RapidAPI / cache fast-path (priority 2) ────────────────────────────
         const FAST_TIMEOUT_MS = 7_000
         const fastPosts = await Promise.race([
             fetchAccountVideos(platform, clean, safeLimit).catch((): SocialPost[] => []),
@@ -104,32 +187,28 @@ export async function POST(req: NextRequest) {
 
         if (fastPosts.length && !fastPosts.some(p => p.is_demo)) {
             console.log(`[browse-account] fast path: ${fastPosts.length} posts for ${platform}/@${clean}`)
-            const [account] = await Promise.all([
-                fetchAccount(platform, clean).catch(() => null),
-            ])
+            const account = await fetchAccount(platform, clean).catch(() => null)
             const analysis = analyzeAccountVideos(clean, fastPosts)
             return NextResponse.json({
                 account: account ?? {
                     platform,
                     username: clean,
                     display_name: `@${clean}`,
-                    thumbnail: '',
-                    profile_url: `https://${platform}.com/@${clean}`,
-                    is_demo: false,
+                    thumbnail:    '',
+                    profile_url:  `https://${platform}.com/@${clean}`,
                 },
-                all_posts: analysis.all_posts,
+                all_posts:        analysis.all_posts,
                 viral_candidates: analysis.viral_candidates,
-                baseline: analysis.baseline,
-                is_demo: false,
-                total: analysis.all_posts.length,
+                baseline:         analysis.baseline,
+                is_demo:          false,
+                total:            analysis.all_posts.length,
             })
         }
 
-        // ── Apify async (reliable browser actor, 60–90s) ───────────────────────
-
+        // ── Apify async (priority 3, 60-90s) ───────────────────────────────────
         if (!isApifyConfigured()) {
             return NextResponse.json(
-                { error: 'Apify API key not configured. Add APIFY_API_KEY to your environment variables.' },
+                { error: 'No scraper configured. Add INSTAGRAM_SERVICE_URL or APIFY_API_KEY to your environment variables.' },
                 { status: 503 }
             )
         }
@@ -145,13 +224,7 @@ export async function POST(req: NextRequest) {
             )
         }
 
-        return NextResponse.json({
-            pending: true,
-            jobId,
-            platform,
-            username: clean,
-            limit: safeLimit,
-        })
+        return NextResponse.json({ pending: true, jobId, platform, username: clean, limit: safeLimit })
     } catch (err) {
         console.error('[browse-account]', err)
         return NextResponse.json({ error: 'Failed to load account data' }, { status: 500 })

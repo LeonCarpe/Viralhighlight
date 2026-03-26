@@ -18,6 +18,7 @@ interface Props {
 }
 
 function CopyButton({ text, label }: { text: string; label?: string }) {
+    const t = useTranslations('viral_radar')
     const [copied, setCopied] = useState(false)
     async function copy() {
         await navigator.clipboard.writeText(text)
@@ -30,7 +31,7 @@ function CopyButton({ text, label }: { text: string; label?: string }) {
             className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 hover:text-brand-600 transition-colors"
         >
             {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
-            {label ?? (copied ? 'Copied' : 'Copy')}
+            {label ?? (copied ? t('copied') : t('copy'))}
         </button>
     )
 }
@@ -191,7 +192,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                         post.viral_status === 'rising' ? 'bg-amber-100 text-amber-700' :
                                             'bg-slate-100 text-slate-600'
                                     }`}>
-                                    {post.viral_status.replace('_', ' ')}
+                                    {t(`status_${post.viral_status}` as any)}
                                 </span>
                             </div>
                             <p className="text-sm font-semibold text-slate-800 line-clamp-2 leading-snug">
@@ -270,7 +271,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                     </div>
                                     <div className="flex items-center gap-3">
                                         <span className="text-xs font-bold bg-amber-200 text-amber-800 px-2 py-0.5 rounded-full capitalize">
-                                            {hook.hook_type.replace('_', ' ')}
+                                            {t(`hook_type_${hook.hook_type}` as any)}
                                         </span>
                                         <div className="flex items-center gap-1.5 flex-1">
                                             <div className="h-1.5 flex-1 bg-amber-200 rounded-full overflow-hidden">
