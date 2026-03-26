@@ -43,7 +43,7 @@ export default function PostCard({ post, onGetScript }: Props) {
                 <div className="absolute inset-0 bg-slate-100">
                     {post.thumbnail ? (
                         <img
-                            src={post.thumbnail}
+                            src={`/api/img?url=${encodeURIComponent(post.thumbnail)}`}
                             alt=""
                             className="w-full h-full object-cover"
                             loading="lazy"

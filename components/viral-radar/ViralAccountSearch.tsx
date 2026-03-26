@@ -9,6 +9,7 @@ import VideoAnalysisPanel from '@/components/dashboard/VideoAnalysisPanel'
 
 type Platform = 'instagram' | 'tiktok' | 'youtube'
 type Filter = 'all' | 'viral'
+type SortBy = 'recent' | 'views'
 type Status = 'idle' | 'loading' | 'polling' | 'results' | 'error'
 
 interface AccountInfo {
@@ -94,6 +95,7 @@ export default function ViralAccountSearch() {
     const [error, setError] = useState('')
     const [result, setResult] = useState<SearchResult | null>(null)
     const [filter, setFilter] = useState<Filter>('all')
+    const [sortBy, setSortBy] = useState<SortBy>('views')
     const [selectedPost, setSelectedPost] = useState<ScoredPost | null>(null)
     const [pollSeconds, setPollSeconds] = useState(0)
 
@@ -210,10 +212,12 @@ export default function ViralAccountSearch() {
         }
     }
 
-    const displayedPosts: ScoredPost[] =
-        status === 'results' && result
-            ? filter === 'viral' ? result.viral_candidates : result.all_posts
-            : []
+    const displayedPosts: ScoredPost[] = (() => {
+        if (status !== 'results' || !result) return []
+        const base = filter === 'viral' ? result.viral_candidates : result.all_posts
+        if (sortBy === 'views') return [...base].sort((a, b) => b.views - a.views)
+        return base // 'recent' = API order (newest first)
+    })()
 
     // Job ID for display — during polling use ref (synchronous), in error it also persists
     const displayJobId = lastJobIdRef.current
@@ -327,7 +331,7 @@ export default function ViralAccountSearch() {
                             <div className="flex items-center gap-3">
                                 {result.account.thumbnail ? (
                                     <img
-                                        src={result.account.thumbnail}
+                                        src={`/api/img?url=${encodeURIComponent(result.account.thumbnail)}`}
                                         alt=""
                                         className="w-14 h-14 rounded-full object-cover border-2 border-slate-100 flex-shrink-0 dark:border-zinc-800"
                                         onError={e => { (e.target as HTMLImageElement).style.display = 'none' }}
@@ -383,7 +387,7 @@ export default function ViralAccountSearch() {
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                         <button
                             onClick={() => setFilter('all')}
                             className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
@@ -405,9 +409,21 @@ export default function ViralAccountSearch() {
                             <Flame className="w-4 h-4" />
                             {t('browse_viral_n', { n: result.viral_candidates.length })}
                         </button>
-                        <span className="ml-auto text-xs text-slate-400 dark:text-zinc-500">
-                            {t('browse_filter_hint')}
-                        </span>
+                        <div className="ml-auto flex items-center gap-1 bg-slate-100 rounded-lg p-1 dark:bg-zinc-800">
+                            <button
+                                onClick={() => setSortBy('views')}
+                                className={`px-3 py-1 rounded-md text-xs font-bold transition-colors ${sortBy === 'views' ? 'bg-white text-slate-900 shadow-sm dark:bg-zinc-700 dark:text-zinc-100' : 'text-slate-500 dark:text-zinc-400'}`}
+                            >
+                                <Eye className="w-3 h-3 inline mr-1" />
+                                {t('browse_avg_views')}
+                            </button>
+                            <button
+                                onClick={() => setSortBy('recent')}
+                                className={`px-3 py-1 rounded-md text-xs font-bold transition-colors ${sortBy === 'recent' ? 'bg-white text-slate-900 shadow-sm dark:bg-zinc-700 dark:text-zinc-100' : 'text-slate-500 dark:text-zinc-400'}`}
+                            >
+                                🕐 {t('browse_sort_recent')}
+                            </button>
+                        </div>
                     </div>
 
                     {displayedPosts.length === 0 ? (
