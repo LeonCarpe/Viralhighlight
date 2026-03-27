@@ -81,9 +81,10 @@ async function callInstagramService(username: string, limit: number): Promise<{ 
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     if (secret) headers['Authorization'] = `Bearer ${secret}`
 
-    // Always fetch the maximum to get as many reels as possible in a single call.
-    // Reels are sparse in an account's post list; fetching 200 posts gives ~30–80 reels.
-    const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}?limit=200`, {
+    // Fetch 4x more posts than requested so we have enough reels after filtering photos/carousels.
+    // Cap at 100 to keep response time fast — 200 posts caused frequent 55s timeouts.
+    const fetchLimit = Math.min(limit * 4, 100)
+    const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}?limit=${fetchLimit}`, {
         headers,
         signal: AbortSignal.timeout(55_000),  // 55s — within Pro maxDuration=60; Hobby still uses Apify fallback
     })
