@@ -97,41 +97,70 @@ async function fetchWithRetry(url, options, attempt = 0) {
 // ── Búsqueda de usuarios ──────────────────────────────────────────────────────
 
 function normalizeSearchUsers(data) {
-    if (!data.users || !Array.isArray(data.users)) return []
-    return data.users.map(({ user }) => ({
-        id:              user.pk ?? user.id ?? '',
-        username:        user.username ?? '',
-        full_name:       user.full_name ?? '',
-        profile_pic_url: user.profile_pic_url ?? '',
-        is_verified:     user.is_verified ?? false,
-        is_private:      user.is_private ?? user.friendship_status?.is_private ?? false,
-        followers_approx: parseSocialContext(user.social_context),
-    }))
+    // Instagram returns either { users: [{user: {...}}] } or { users: [{pk, username, ...}] }
+    const list = data.users ?? data.accounts ?? data.list ?? []
+    if (!Array.isArray(list) || list.length === 0) return []
+    return list.map(item => {
+        // Support both wrapped { user: {...} } and direct user objects
+        const user = (item.user && typeof item.user === 'object') ? item.user : item
+        if (!user || !user.username) return null
+        return {
+            id:              user.pk ?? user.id ?? user.user_id ?? '',
+            username:        user.username ?? '',
+            full_name:       user.full_name ?? user.fullname ?? '',
+            profile_pic_url: user.profile_pic_url ?? user.profile_pic ?? '',
+            is_verified:     user.is_verified ?? false,
+            is_private:      user.is_private ?? user.friendship_status?.is_private ?? false,
+            followers_approx: parseSocialContext(user.social_context),
+        }
+    }).filter(Boolean)
 }
 
+const MOB_SEARCH_URL = 'https://i.instagram.com/api/v1/users/search/'
+
 /** Búsqueda sin rate limiter — para el dropdown de autocompletado (rápido).
+ *  web/topsearch usa browser headers; mobile /users/search/ usa mobile headers.
  *  No usa fetchWithRetry para no bloquear 30s en 429; devuelve [] en cualquier error. */
 async function searchUsersDirect(query) {
-    const url = `${SEARCH_URL}?query=${encodeURIComponent(query)}&context=blended&rank_token=&include_reel=true`
-    try {
-        const res = await fetch(url, {
-            method:  'GET',
-            headers: getSearchHeaders(),
-            signal:  AbortSignal.timeout(3_000),
-        })
-        if (!res.ok) return []
-        const data = await res.json()
-        return normalizeSearchUsers(data)
-    } catch {
-        return []
+    const attempts = [
+        { url: `${SEARCH_URL}?query=${encodeURIComponent(query)}&context=blended&rank_token=&include_reel=true`, headers: getSearchHeaders() },
+        { url: `${MOB_SEARCH_URL}?q=${encodeURIComponent(query)}&count=10`, headers: getMobileHeaders() },
+    ]
+    for (const { url, headers } of attempts) {
+        try {
+            const res = await fetch(url, {
+                method:  'GET',
+                headers,
+                signal:  AbortSignal.timeout(5_000),
+            })
+            if (!res.ok) continue
+            const data = await res.json()
+            const users = normalizeSearchUsers(data)
+            if (users.length > 0) return users
+        } catch {
+            // try next endpoint
+        }
     }
+    return []
 }
 
 /** Búsqueda con rate limiter — para el pipeline de análisis de perfil */
 async function searchUsers(query) {
     return enqueue(async () => {
-        const url = `${SEARCH_URL}?query=${encodeURIComponent(query)}&context=blended&rank_token=&include_reel=true`
-        const res = await fetchWithRetry(url, { method: 'GET', headers: getSearchHeaders() })
+        // Web endpoint (blocked from cloud IPs) — try fast, no retries
+        try {
+            const url = `${SEARCH_URL}?query=${encodeURIComponent(query)}&context=blended&rank_token=&include_reel=true`
+            const res = await fetch(url, { method: 'GET', headers: getSearchHeaders(), signal: AbortSignal.timeout(3_000) })
+            if (res.ok) {
+                const data = await res.json()
+                const users = normalizeSearchUsers(data)
+                if (users.length > 0) return users
+            }
+        } catch { /* fall through to mobile */ }
+
+        // Mobile endpoint — works from cloud IPs with app User-Agent
+        const mobUrl = `${MOB_SEARCH_URL}?q=${encodeURIComponent(query)}&count=10`
+        const res = await fetchWithRetry(mobUrl, { method: 'GET', headers: getMobileHeaders() })
         const data = await res.json()
         return normalizeSearchUsers(data)
     })

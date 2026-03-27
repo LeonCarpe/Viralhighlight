@@ -29,6 +29,27 @@ router.get('/health', (req, res) => {
 // ── GET /search?q= ────────────────────────────────────────────────────────────
 router.get('/search', search)
 
+// ── GET /debug-search?q= — raw Instagram response (no normalize) ──────────────
+router.get('/debug-search', async (req, res) => {
+    const { getSearchHeaders } = require('../utils/headers')
+    const q = (req.query.q ?? 'messi').toString().trim()
+    const results = {}
+    const endpoints = [
+        `https://www.instagram.com/web/search/topsearch/?query=${encodeURIComponent(q)}&context=blended&rank_token=&include_reel=true`,
+        `https://i.instagram.com/api/v1/users/search/?q=${encodeURIComponent(q)}&count=10`,
+    ]
+    for (const url of endpoints) {
+        try {
+            const r = await fetch(url, { method: 'GET', headers: getSearchHeaders(), signal: AbortSignal.timeout(8000) })
+            const text = await r.text()
+            results[url] = { status: r.status, body: text.slice(0, 500) }
+        } catch (e) {
+            results[url] = { error: e.message }
+        }
+    }
+    res.json(results)
+})
+
 // ── GET /profile/:username ────────────────────────────────────────────────────
 router.get('/profile/:username', profile)
 
