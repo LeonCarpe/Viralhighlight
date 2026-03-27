@@ -75,7 +75,7 @@ function mapServiceAccount(profile: Record<string, unknown>): SocialAccount {
     }
 }
 
-async function callInstagramService(username: string, limit: number): Promise<{ posts: SocialPost[]; account: SocialAccount }> {
+async function callInstagramService(username: string, limit: number): Promise<{ posts: SocialPost[]; account: SocialAccount; hasAll: boolean }> {
     const base   = process.env.INSTAGRAM_SERVICE_URL!.replace(/\/$/, '')
     const secret = process.env.INSTAGRAM_SERVICE_SECRET ?? ''
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
