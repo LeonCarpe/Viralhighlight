@@ -5,6 +5,9 @@ import { analyzeAccountVideos } from '@/lib/viral-analysis'
 import { startActorRunAsync, isApifyConfigured } from '@/lib/scrapers/apify/client'
 import type { SocialPost, SocialAccount } from '@/lib/social/types'
 
+// Allow up to 60s on Vercel Pro (ignored on Hobby — hard limit 10s)
+export const maxDuration = 60
+
 /**
  * POST /api/viral-radar/browse-account
  *
@@ -26,7 +29,7 @@ function buildActorInput(platform: 'instagram' | 'tiktok', username: string, lim
     if (platform === 'instagram') {
         return {
             directUrls:   [`https://www.instagram.com/${username}/`],
-            resultsType:  'posts',
+            resultsType:  'reels',
             resultsLimit: limit,
         }
     }
@@ -83,7 +86,7 @@ async function callInstagramService(username: string, limit: number): Promise<{ 
 
     const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}?limit=${fetchLimit}`, {
         headers,
-        signal: AbortSignal.timeout(20_000),  // 20s — fail fast so Apify can take over
+        signal: AbortSignal.timeout(55_000),  // 55s — within Pro maxDuration=60; Hobby still uses Apify fallback
     })
 
     if (!res.ok) {

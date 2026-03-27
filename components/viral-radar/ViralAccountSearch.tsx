@@ -117,6 +117,11 @@ export default function ViralAccountSearch() {
         return () => { if (pollRef.current) clearInterval(pollRef.current) }
     }, [])
 
+    // Warm up instagram-service on mount so Render free-tier is awake before user searches
+    useEffect(() => {
+        fetch('/api/viral-radar/browse-account/warmup').catch(() => {})
+    }, [])
+
     // Debounced real-time suggestions
     useEffect(() => {
         const q = username.replace(/^@/, '').trim()
