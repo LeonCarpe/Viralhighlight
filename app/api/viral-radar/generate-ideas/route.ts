@@ -57,6 +57,7 @@ export async function POST(req: NextRequest) {
 
         const {
             hookText,
+            fullContent = '',
             viralElements = [],
             structure = [],
             viralReasoning = '',
@@ -65,6 +66,7 @@ export async function POST(req: NextRequest) {
             locale = 'en',
         } = body as {
             hookText: string
+            fullContent?: string
             viralElements?: string[]
             structure?: string[]
             viralReasoning?: string
@@ -77,10 +79,11 @@ export async function POST(req: NextRequest) {
         const structureStr = structure.length ? structure.join(' → ') : 'Hook → Content → CTA'
         const elementsStr = viralElements.length ? viralElements.join(', ') : 'engaging hook, clear value'
 
+        const contentRef = fullContent?.trim() ? fullContent.slice(0, 500) : hookText
         const prompt = `You are a viral content strategist. Based on a proven viral video, generate 5-7 new content ideas for the same niche.
 
 ORIGINAL VIRAL VIDEO:
-Hook: "${hookText}"
+Full script/content: "${contentRef}"
 Structure: ${structureStr}
 What made it viral: ${viralReasoning || 'Strong hook and valuable content'}
 Viral elements: ${elementsStr}

@@ -16,6 +16,7 @@ interface GeneratedScript {
 
 export interface VideoData {
     hookText: string
+    fullContent?: string     // full caption / transcript — the actual script of the video
     contentStructure?: string
     whyItWorked?: string
     callToAction?: string
@@ -86,6 +87,7 @@ export default function ScriptExtractorModal({ video, videoData, onClose }: Prop
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     hookText: effective.hookText,
+                    fullContent: effective.fullContent ?? '',
                     contentStructure: effective.contentStructure ?? '',
                     whyItWorked: effective.whyItWorked ?? '',
                     callToAction: effective.callToAction ?? '',
@@ -154,10 +156,22 @@ export default function ScriptExtractorModal({ video, videoData, onClose }: Prop
                             </div>
 
                             <div className="space-y-3">
-                                <div className="rounded-xl border border-brand-200 bg-brand-50 p-4">
-                                    <p className="text-[10px] font-black uppercase text-brand-600 mb-1">{t('script_hook_label')}</p>
-                                    <p className="text-sm font-semibold text-brand-900">"{effective.hookText}"</p>
-                                </div>
+                                {/* Full content / transcript — primary reference */}
+                                {effective.fullContent ? (
+                                    <div className="rounded-xl border border-brand-200 bg-brand-50 p-4">
+                                        <p className="text-[10px] font-black uppercase text-brand-600 mb-1">
+                                            {t('script_hook_label')} — Guión completo
+                                        </p>
+                                        <p className="text-sm text-brand-900 leading-relaxed whitespace-pre-line line-clamp-6">
+                                            {effective.fullContent}
+                                        </p>
+                                    </div>
+                                ) : (
+                                    <div className="rounded-xl border border-brand-200 bg-brand-50 p-4">
+                                        <p className="text-[10px] font-black uppercase text-brand-600 mb-1">{t('script_hook_label')}</p>
+                                        <p className="text-sm font-semibold text-brand-900">"{effective.hookText}"</p>
+                                    </div>
+                                )}
 
                                 {effective.contentStructure && (
                                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">

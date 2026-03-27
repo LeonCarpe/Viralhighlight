@@ -150,6 +150,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     hookText: hook?.hook_text ?? post.caption.slice(0, 120),
+                    fullContent: transcript ?? post.caption,  // full script for relevant ideas
                     viralElements: script?.viral_elements ?? [],
                     structure: script?.structure ?? [],
                     viralReasoning: script?.viral_reasoning ?? '',
@@ -169,6 +170,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
     function openScriptModal() {
         setScriptModalVideo({
             hookText: hook?.hook_text ?? post.caption.slice(0, 150),
+            fullContent: transcript ?? post.caption,  // full video script, not just hook
             contentStructure: script?.structure?.join(' → '),
             whyItWorked: script?.viral_reasoning,
             locale,
