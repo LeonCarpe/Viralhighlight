@@ -133,7 +133,7 @@ export async function POST(req: NextRequest) {
         if (platform === 'youtube') {
             if (!process.env.YOUTUBE_API_KEY) {
                 return NextResponse.json(
-                    { error: 'YouTube API key not configured. Add YOUTUBE_API_KEY to your environment variables.' },
+                    { error: 'YouTube no está configurado. Añade YOUTUBE_API_KEY a las variables de entorno para activar esta función.' },
                     { status: 503 }
                 )
             }
@@ -141,7 +141,7 @@ export async function POST(req: NextRequest) {
             const account = await fetchYouTubeAccount(clean).catch(() => null)
             if (!account) {
                 return NextResponse.json(
-                    { error: `YouTube channel "@${clean}" not found. Check the handle and try again.` },
+                    { error: `Canal "@${clean}" no encontrado en YouTube. Comprueba el handle e inténtalo de nuevo.` },
                     { status: 404 }
                 )
             }
@@ -149,7 +149,7 @@ export async function POST(req: NextRequest) {
             const posts = await fetchYouTubeVideos(clean, safeLimit, account.channel_id)
             if (!posts.length) {
                 return NextResponse.json(
-                    { error: `No videos found for "@${clean}". The channel may be empty or restricted.` },
+                    { error: `No se encontraron vídeos para "@${clean}". El canal puede estar vacío o restringido.` },
                     { status: 404 }
                 )
             }

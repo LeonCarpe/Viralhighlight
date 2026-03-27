@@ -946,7 +946,7 @@
     "browse_scraping": "Analyzing @{username} on {platform}…",
     "browse_no_viral_batch": "No viral posts detected in this batch",
     "browse_get_script": "Get Script →",
-    "browse_yt_hint": "Enter any YouTube channel handle to analyze their content.",
+    "browse_yt_hint": "Enter a YouTube channel handle (e.g. @MrBeast). Requires YOUTUBE_API_KEY to be configured.",
     "browse_apify_hint": "Enter any public {platform} account to analyze viral posts.",
     "browse_timeout": "The scraper is taking too long (>3 min). Please try again.",
     "browse_network_error": "Network error. Please try again.",

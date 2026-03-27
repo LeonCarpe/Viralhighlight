@@ -43,11 +43,11 @@ export async function GET(req: NextRequest) {
         }
 
         if (result.status === 'failed') {
-            return NextResponse.json({ error: 'Apify actor run failed. Check your Apify dashboard for details.', runId: jobId }, { status: 502 })
+            return NextResponse.json({ error: `No se encontraron publicaciones para @${username}. La cuenta puede ser privada o el usuario incorrecto.` }, { status: 502 })
         }
         if (!result.items?.length) {
             return NextResponse.json(
-                { error: `No posts found for @${username} on ${platform}. The account may be private, very new, or the username may be incorrect.`, runId: jobId },
+                { error: `No se encontraron publicaciones para @${username}. La cuenta puede ser privada, muy nueva, o el usuario incorrecto.` },
                 { status: 404 }
             )
         }
@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
             const desc = (firstItem.errorDescription as string) ?? firstItem.error
             console.error(`[status/${jobId}] Apify actor error item: ${firstItem.error} — ${desc}`)
             return NextResponse.json(
-                { error: `Apify: ${desc} (@${username} may be private or not found)`, runId: jobId },
+                { error: `No se encontraron publicaciones para @${username}. La cuenta puede ser privada o el usuario incorrecto.` },
                 { status: 422 }
             )
         }

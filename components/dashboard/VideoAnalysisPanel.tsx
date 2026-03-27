@@ -326,15 +326,6 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                         <p className="text-sm text-emerald-800 leading-relaxed">{script.viral_reasoning}</p>
                                     </div>
                                 )}
-
-                                {script.replication_steps.length > 0 && (
-                                    <div className="rounded-xl border border-violet-200 bg-violet-50 p-4 space-y-2">
-                                        <p className="text-[10px] font-black uppercase text-violet-600 mb-2">{t('replication_steps')}</p>
-                                        {script.replication_steps.map((step, i) => (
-                                            <p key={i} className="text-sm text-violet-800">{step}</p>
-                                        ))}
-                                    </div>
-                                )}
                             </div>
                         )}
 

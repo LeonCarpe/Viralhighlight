@@ -980,7 +980,7 @@
     "browse_scraping": "Analizando @{username} en {platform}…",
     "browse_no_viral_batch": "No se detectaron posts virales en este lote",
     "browse_get_script": "Extraer Guión →",
-    "browse_yt_hint": "Introduce cualquier canal de YouTube para analizar su contenido.",
+    "browse_yt_hint": "Introduce el handle de un canal de YouTube (ej: @MrBeast). Requiere YOUTUBE_API_KEY configurada.",
     "browse_apify_hint": "Introduce cualquier cuenta pública de {platform} para analizar sus posts virales.",
     "browse_timeout": "El scraper está tardando demasiado (>3 min). Inténtalo de nuevo.",
     "browse_network_error": "Error de red. Inténtalo de nuevo.",
