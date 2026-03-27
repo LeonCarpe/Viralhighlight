@@ -5,8 +5,7 @@ export const runtime = 'nodejs'
 /**
  * GET /api/viral-radar/browse-account/search?q=&platform=
  * Returns quick account suggestions for the search dropdown.
- * For Instagram: proxies to instagram-service /search
- * For TikTok/YouTube: returns empty (no fast search available)
+ * For Instagram: proxies to instagram-service /search (mobile API endpoint)
  */
 export async function GET(req: NextRequest) {
     const q        = req.nextUrl.searchParams.get('q')?.trim() ?? ''
@@ -23,7 +22,7 @@ export async function GET(req: NextRequest) {
 
             const res = await fetch(`${base}/search?q=${encodeURIComponent(q)}`, {
                 headers,
-                signal: AbortSignal.timeout(4000),
+                signal: AbortSignal.timeout(6000),
             })
             if (!res.ok) return NextResponse.json([])
             const data = await res.json() as { users?: unknown[] }
