@@ -81,12 +81,12 @@ async function callInstagramService(username: string, limit: number): Promise<{ 
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     if (secret) headers['Authorization'] = `Bearer ${secret}`
 
-    // Fetch 4x more posts than requested so we have enough reels after filtering photos/carousels.
-    // Cap at 100 to keep response time fast — 200 posts caused frequent 55s timeouts.
-    const fetchLimit = Math.min(limit * 4, 100)
-    const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}?limit=${fetchLimit}`, {
+    // instagram-service uses a dedicated Reels endpoint (/api/v1/clips/user/) —
+    // it returns ONLY reels, no photos/carousels. Pass limit directly, no multiplier needed.
+    // Each page = 20 reels; limit=20 → 1 page (~3s), limit=50 → 3 pages (~15s).
+    const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}?limit=${limit}`, {
         headers,
-        signal: AbortSignal.timeout(55_000),  // 55s — within Pro maxDuration=60; Hobby still uses Apify fallback
+        signal: AbortSignal.timeout(55_000),
     })
 
     if (!res.ok) {
@@ -103,8 +103,7 @@ async function callInstagramService(username: string, limit: number): Promise<{ 
     const posts   = mapServicePosts(data, username)
     const profile = (data.profile as Record<string, unknown>) ?? {}
     const account = mapServiceAccount(profile)
-    // Return ALL available reels — no slicing. Client will hide "load more".
-    return { posts, account }
+    return { posts, account, hasAll: posts.length < limit }
 }
 
 // ── Route handler ──────────────────────────────────────────────────────────────
@@ -169,7 +168,7 @@ export async function POST(req: NextRequest) {
         if (platform === 'instagram' && process.env.INSTAGRAM_SERVICE_URL) {
             try {
                 console.log(`[browse-account] instagram-service: fetching @${clean}`)
-                const { posts, account } = await callInstagramService(clean, safeLimit)
+                const { posts, account, hasAll } = await callInstagramService(clean, safeLimit)
                 if (!posts.length) {
                     return NextResponse.json(
                         { error: `No posts found for @${clean}. The account may be private or the username is incorrect.` },
@@ -185,7 +184,7 @@ export async function POST(req: NextRequest) {
                     baseline:         analysis.baseline,
                     is_demo:          false,
                     total:            analysis.all_posts.length,
-                    has_all_posts:    true,  // fetched max already; no need for load-more
+                    has_all_posts:    hasAll,  // true when fewer reels returned than requested (no more available)
                 })
             } catch (e) {
                 const err = e as Error & { statusCode?: number }
