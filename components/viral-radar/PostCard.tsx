@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Eye, Heart, MessageCircle, FileText, Play, X } from 'lucide-react'
+import { Eye, Heart, MessageCircle, FileText, Play, X, ExternalLink } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import type { ScoredPost } from '@/lib/viral-analysis'
 
@@ -18,8 +18,14 @@ const PLATFORM_COLORS: Record<string, string> = {
     instagram: 'bg-purple-600',
 }
 
+const PLATFORM_NAMES: Record<string, string> = {
+    instagram: 'Instagram',
+    tiktok: 'TikTok',
+    youtube: 'YouTube',
+}
+
 function ViralBadge({ status, score }: { status: string; score: number }) {
-    if (score < 45) return null
+    if (score < 30) return null
     const style =
         status === 'high_viral' ? 'bg-rose-500 text-white' :
         status === 'viral'      ? 'bg-orange-500 text-white' :
@@ -31,19 +37,6 @@ function ViralBadge({ status, score }: { status: string; score: number }) {
     )
 }
 
-/** Returns an embed iframe URL for Instagram/TikTok, or null if not embeddable */
-function getEmbedUrl(post: ScoredPost): string | null {
-    const url = post.video_url ?? ''
-    if (post.platform === 'instagram') {
-        const m = url.match(/\/(?:p|reel)\/([A-Za-z0-9_-]+)/)
-        if (m) return `https://www.instagram.com/p/${m[1]}/embed/`
-    }
-    if (post.platform === 'tiktok' && post.video_id) {
-        return `https://www.tiktok.com/embed/${post.video_id}/`
-    }
-    return null
-}
-
 interface Props {
     post: ScoredPost
     onGetScript: (post: ScoredPost) => void
@@ -51,8 +44,8 @@ interface Props {
 
 export default function PostCard({ post, onGetScript }: Props) {
     const t = useTranslations('viral_radar')
-    const [showVideo, setShowVideo] = useState(false)
-    const embedUrl = getEmbedUrl(post)
+    const [showPreview, setShowPreview] = useState(false)
+    const hasMedia = !!(post.video_url || post.thumbnail)
 
     return (
         <>
@@ -82,31 +75,17 @@ export default function PostCard({ post, onGetScript }: Props) {
                         {/* Viral badge top-right */}
                         <ViralBadge status={post.viral_status} score={post.viral_score} />
 
-                        {/* Play button — inline embed when available, otherwise external link */}
-                        {post.video_url && (
-                            embedUrl ? (
-                                <button
-                                    type="button"
-                                    onClick={() => setShowVideo(true)}
-                                    className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30"
-                                >
-                                    <div className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-                                        <Play className="w-5 h-5 text-slate-900 fill-slate-900 ml-0.5" />
-                                    </div>
-                                </button>
-                            ) : (
-                                <a
-                                    href={post.video_url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={e => e.stopPropagation()}
-                                    className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30"
-                                >
-                                    <div className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-                                        <Play className="w-5 h-5 text-slate-900 fill-slate-900 ml-0.5" />
-                                    </div>
-                                </a>
-                            )
+                        {/* Play button — opens thumbnail lightbox */}
+                        {hasMedia && (
+                            <button
+                                type="button"
+                                onClick={() => setShowPreview(true)}
+                                className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30"
+                            >
+                                <div className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+                                    <Play className="w-5 h-5 text-slate-900 fill-slate-900 ml-0.5" />
+                                </div>
+                            </button>
                         )}
                     </div>
                 </div>
@@ -139,28 +118,59 @@ export default function PostCard({ post, onGetScript }: Props) {
                 </div>
             </div>
 
-            {/* Inline video modal overlay */}
-            {showVideo && embedUrl && (
+            {/* Thumbnail lightbox — no iframe, just preview + external link */}
+            {showPreview && (
                 <div
                     className="fixed inset-0 z-[100] bg-black/85 flex items-center justify-center p-4"
-                    onClick={() => setShowVideo(false)}
+                    onClick={() => setShowPreview(false)}
                 >
-                    <div className="relative" onClick={e => e.stopPropagation()}>
+                    <div
+                        className="relative bg-zinc-900 rounded-2xl overflow-hidden w-full max-w-xs shadow-2xl"
+                        onClick={e => e.stopPropagation()}
+                    >
                         <button
                             type="button"
-                            onClick={() => setShowVideo(false)}
-                            className="absolute -top-10 right-0 flex items-center gap-1.5 text-white/80 hover:text-white text-sm font-bold transition-colors"
+                            onClick={() => setShowPreview(false)}
+                            className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/60 flex items-center justify-center text-white hover:bg-black/90 transition-colors"
                         >
-                            <X className="w-4 h-4" /> Cerrar
+                            <X className="w-4 h-4" />
                         </button>
-                        <iframe
-                            src={embedUrl}
-                            className="rounded-xl border-0 block"
-                            style={{ width: '340px', height: '620px' }}
-                            allowFullScreen
-                            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
-                            loading="lazy"
-                        />
+
+                        {post.thumbnail ? (
+                            <img
+                                src={`/api/img?url=${encodeURIComponent(post.thumbnail)}`}
+                                alt=""
+                                className="w-full aspect-[9/16] object-cover"
+                            />
+                        ) : (
+                            <div className="w-full aspect-[9/16] bg-zinc-800 flex items-center justify-center">
+                                <Play className="w-14 h-14 text-zinc-600" />
+                            </div>
+                        )}
+
+                        <div className="p-4">
+                            {post.caption && (
+                                <p className="text-sm text-white/80 line-clamp-3 mb-3 leading-relaxed">
+                                    {post.caption.slice(0, 160)}
+                                </p>
+                            )}
+                            <div className="flex items-center gap-4 text-xs text-white/50 mb-4">
+                                <span><Eye className="w-3 h-3 inline mr-1" />{fmt(post.views)}</span>
+                                <span><Heart className="w-3 h-3 inline mr-1" />{fmt(post.likes)}</span>
+                                <span><MessageCircle className="w-3 h-3 inline mr-1" />{fmt(post.comments)}</span>
+                            </div>
+                            {post.video_url && (
+                                <a
+                                    href={post.video_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-full py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-brand-700 transition-colors"
+                                >
+                                    <ExternalLink className="w-4 h-4" />
+                                    Ver en {PLATFORM_NAMES[post.platform] ?? post.platform}
+                                </a>
+                            )}
+                        </div>
                     </div>
                 </div>
             )}

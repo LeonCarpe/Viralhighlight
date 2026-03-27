@@ -1,7 +1,5 @@
-import { InferenceClient } from '@huggingface/inference'
+import OpenAI from 'openai'
 import { getModelForPlan } from '@/lib/ai/generate'
-
-const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
 
 export type HookType =
     | 'curiosity'
@@ -30,7 +28,7 @@ export async function detectHook(
     plan?: string,
     locale?: string
 ): Promise<HookAnalysis | null> {
-    if (!process.env.HUGGINGFACE_API_KEY) return buildFallback(caption, locale)
+    if (!process.env.GROQ_API_KEY) return buildFallback(caption, locale)
 
     const text = transcript ?? caption
     if (!text?.trim()) return null
@@ -39,22 +37,15 @@ export async function detectHook(
     const opening = text.slice(0, 300)
     const langNote = locale === 'es' ? ' Respond in Spanish.' : ' Respond in English.'
 
-    const prompt = `You are a viral content analyst. Analyze this video opening:
-
-"${opening}"
-
-Identify:
-1. The hook text (first 1-2 sentences that grab attention)
-2. Hook type: one of [curiosity, question, bold_statement, list, story, emotional, contrarian, transformation]
-3. Hook strength score: 0-10 (10 = extremely compelling)
-4. Brief explanation (1 sentence)
-
-Return ONLY valid JSON, no other text:
-{"hook_text":"...","hook_type":"...","hook_strength_score":8,"hook_explanation":"..."}`
+    const prompt = `You are a viral content analyst. Analyze this video opening:\n\n"${opening}"\n\nIdentify:\n1. The hook text (first 1-2 sentences that grab attention)\n2. Hook type: one of [curiosity, question, bold_statement, list, story, emotional, contrarian, transformation]\n3. Hook strength score: 0-10 (10 = extremely compelling)\n4. Brief explanation (1 sentence)\n\nReturn ONLY valid JSON, no other text:\n{"hook_text":"...","hook_type":"...","hook_strength_score":8,"hook_explanation":"..."}`
 
     try {
+        const groq = new OpenAI({
+            apiKey: process.env.GROQ_API_KEY,
+            baseURL: 'https://api.groq.com/openai/v1',
+        })
         const model = getModelForPlan(plan)
-        const completion = await hf.chatCompletion({
+        const completion = await groq.chat.completions.create({
             model,
             messages: [
                 { role: 'system', content: `You are an expert viral content analyst. Return only valid JSON.${langNote}` },
@@ -87,6 +78,14 @@ function buildFallback(caption: string, locale?: string): HookAnalysis {
     else if (/fui|estaba|perdí|gané|me pasó|i (was|went|lost|gained)/i.test(opening)) hook_type = 'story'
     else if (/cómo|así es como|how i|transform|went from/i.test(opening)) hook_type = 'transformation'
     else if (/imagina|qué pasaría|y si|imagine|what if/i.test(opening)) hook_type = 'curiosity'
+    else if (/amor|miedo|lloré|increíble|emocionante|love|fear|cried|incredible|shocking/i.test(opening)) hook_type = 'emotional'
+
+    // Score based on detected signals
+    let hook_strength_score = 5
+    if (opening.includes('?')) hook_strength_score = 7
+    if (/\d+/.test(opening)) hook_strength_score = Math.max(hook_strength_score, 7)
+    if (opening.length > 60) hook_strength_score = Math.max(hook_strength_score, 6)
+    if (hook_type === 'contrarian' || hook_type === 'emotional') hook_strength_score = 8
 
     const explanations: Record<HookType, [string, string]> = {
         question:       ['Genera curiosidad inmediata con una pregunta que el espectador quiere responder.', 'Generates immediate curiosity with a question the viewer wants to answer.'],
@@ -102,7 +101,7 @@ function buildFallback(caption: string, locale?: string): HookAnalysis {
     return {
         hook_text: opening.split('\n')[0].slice(0, 100),
         hook_type,
-        hook_strength_score: 6,
+        hook_strength_score,
         hook_explanation: es ? explanations[hook_type][0] : explanations[hook_type][1],
     }
 }

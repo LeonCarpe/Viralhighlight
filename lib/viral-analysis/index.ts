@@ -53,7 +53,7 @@ function scoreHistoricalPost(
     const status: ViralStatus =
         score >= 85 ? 'high_viral' :
         score >= 70 ? 'viral' :
-        score >= 45 ? 'rising' :
+        score >= 30 ? 'rising' :
         'normal'
 
     return { score, status, viewsMultiplier: multiplier }
@@ -115,7 +115,7 @@ export function analyzeAccountVideos(username: string, posts: SocialPost[]): Acc
     })
 
     const viral_candidates = all_posts
-        .filter(p => p.viral_score >= 45)
+        .filter(p => p.viral_score >= 30)
         .sort((a, b) => b.viral_score - a.viral_score)
 
     return { baseline, all_posts, viral_candidates, is_demo: isDemo }
