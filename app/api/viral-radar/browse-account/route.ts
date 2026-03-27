@@ -81,10 +81,9 @@ async function callInstagramService(username: string, limit: number): Promise<{ 
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     if (secret) headers['Authorization'] = `Bearer ${secret}`
 
-    // Request 4x more posts so we have enough reels after filtering out photos/carousels
-    const fetchLimit = Math.min(limit * 4, 200)
-
-    const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}?limit=${fetchLimit}`, {
+    // Always fetch the maximum to get as many reels as possible in a single call.
+    // Reels are sparse in an account's post list; fetching 200 posts gives ~30–80 reels.
+    const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}?limit=200`, {
         headers,
         signal: AbortSignal.timeout(55_000),  // 55s — within Pro maxDuration=60; Hobby still uses Apify fallback
     })
@@ -103,8 +102,8 @@ async function callInstagramService(username: string, limit: number): Promise<{ 
     const posts   = mapServicePosts(data, username)
     const profile = (data.profile as Record<string, unknown>) ?? {}
     const account = mapServiceAccount(profile)
-    // Return at most the originally-requested limit of reels
-    return { posts: posts.slice(0, limit), account }
+    // Return ALL available reels — no slicing. Client will hide "load more".
+    return { posts, account }
 }
 
 // ── Route handler ──────────────────────────────────────────────────────────────
@@ -185,6 +184,7 @@ export async function POST(req: NextRequest) {
                     baseline:         analysis.baseline,
                     is_demo:          false,
                     total:            analysis.all_posts.length,
+                    has_all_posts:    true,  // fetched max already; no need for load-more
                 })
             } catch (e) {
                 const err = e as Error & { statusCode?: number }

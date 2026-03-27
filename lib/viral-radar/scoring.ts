@@ -13,9 +13,20 @@ export function calcEngagementRate(post: Post): number {
     return interactions / post.views
 }
 
+/** Returns the median value of a sorted or unsorted numeric array */
+function median(values: number[]): number {
+    if (!values.length) return 0
+    const sorted = [...values].sort((a, b) => a - b)
+    const mid = Math.floor(sorted.length / 2)
+    return sorted.length % 2 !== 0
+        ? sorted[mid]
+        : (sorted[mid - 1] + sorted[mid]) / 2
+}
+
 /**
  * Computes an account's baseline from a list of recent posts.
  * Uses the last 20–30 posts.
+ * Uses median (not mean) so a single viral outlier doesn't skew the baseline.
  */
 export function computeBaseline(accountId: string, posts: Post[]): AccountBaseline {
     const recent = posts.slice(0, 30)
@@ -34,24 +45,13 @@ export function computeBaseline(accountId: string, posts: Post[]): AccountBaseli
         }
     }
 
-    const sum = recent.reduce(
-        (acc, p) => ({
-            views: acc.views + p.views,
-            likes: acc.likes + p.likes,
-            comments: acc.comments + p.comments,
-            shares: acc.shares + p.shares,
-            er: acc.er + calcEngagementRate(p),
-        }),
-        { views: 0, likes: 0, comments: 0, shares: 0, er: 0 }
-    )
-
     return {
         accountId,
-        avgViews: sum.views / count,
-        avgLikes: sum.likes / count,
-        avgComments: sum.comments / count,
-        avgShares: sum.shares / count,
-        avgEngagementRate: sum.er / count,
+        avgViews: median(recent.map(p => p.views)),
+        avgLikes: median(recent.map(p => p.likes)),
+        avgComments: median(recent.map(p => p.comments)),
+        avgShares: median(recent.map(p => p.shares)),
+        avgEngagementRate: median(recent.map(p => calcEngagementRate(p))),
         postsAnalyzed: count,
         calculatedAt: new Date().toISOString(),
     }

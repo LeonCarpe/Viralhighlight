@@ -27,6 +27,7 @@ interface SearchResult {
     all_posts: ScoredPost[]
     total: number
     is_demo: boolean
+    has_all_posts?: boolean  // server already fetched maximum; no load-more needed
 }
 
 function fmt(n?: number): string {
@@ -170,6 +171,7 @@ export default function ViralAccountSearch() {
             console.log(`[viral-radar] run ${job.jobId} succeeded — ${data.total} posts`)
             setResult(data)
             setStatus('results')
+            if (data.has_all_posts) setAllLoaded(true)
         } catch (err) {
             console.error('[viral-radar] poll fetch error:', err)
             setPollSeconds(s => s + 3)
@@ -227,6 +229,7 @@ export default function ViralAccountSearch() {
 
             setResult(data)
             setStatus('results')
+            if (data.has_all_posts) setAllLoaded(true)
         } catch {
             setError(t('browse_network_error'))
             setStatus('error')
