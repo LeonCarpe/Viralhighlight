@@ -21,6 +21,14 @@ function requiresLogin(pathname: string): boolean {
 export async function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl
 
+    // Permanent redirect for root URL — ensures Google treats it as 308 (permanent)
+    // instead of next-intl's default 307 (temporary), which would prevent consolidation.
+    if (pathname === '/') {
+        const url = request.nextUrl.clone()
+        url.pathname = '/en'
+        return NextResponse.redirect(url, 308)
+    }
+
     if (!requiresLogin(pathname)) {
         return intlMiddleware(request)
     }
