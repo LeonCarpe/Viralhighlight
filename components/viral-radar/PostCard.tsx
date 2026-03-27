@@ -1,6 +1,6 @@
 'use client'
 
-import { Eye, Heart, MessageCircle, FileText } from 'lucide-react'
+import { Eye, Heart, MessageCircle, FileText, Play } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import type { ScoredPost } from '@/lib/viral-analysis'
 
@@ -63,6 +63,21 @@ export default function PostCard({ post, onGetScript }: Props) {
 
                     {/* Viral badge top-right */}
                     <ViralBadge status={post.viral_status} score={post.viral_score} />
+
+                    {/* Play button — opens post in new tab */}
+                    {post.video_url && (
+                        <a
+                            href={post.video_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={e => e.stopPropagation()}
+                            className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30"
+                        >
+                            <div className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+                                <Play className="w-5 h-5 text-slate-900 fill-slate-900 ml-0.5" />
+                            </div>
+                        </a>
+                    )}
                 </div>
             </div>
 

@@ -16,6 +16,7 @@ const SEARCH_URL   = 'https://www.instagram.com/web/search/topsearch/'
 const WEB_PROF_URL = 'https://www.instagram.com/api/v1/users/web_profile_info/'
 const MOB_USER_URL = 'https://i.instagram.com/api/v1/users/{id}/info/'
 const MOB_FEED_URL = 'https://i.instagram.com/api/v1/feed/user/{id}/'
+const MOB_REELS_URL = 'https://i.instagram.com/api/v1/clips/user/'
 
 const MAX_RETRIES  = 1
 const RETRY_DELAYS = [8_000, 15_000]
@@ -108,12 +109,22 @@ function normalizeSearchUsers(data) {
     }))
 }
 
-/** Búsqueda sin rate limiter — para el dropdown de autocompletado (rápido) */
+/** Búsqueda sin rate limiter — para el dropdown de autocompletado (rápido).
+ *  No usa fetchWithRetry para no bloquear 30s en 429; devuelve [] en cualquier error. */
 async function searchUsersDirect(query) {
     const url = `${SEARCH_URL}?query=${encodeURIComponent(query)}&context=blended&rank_token=&include_reel=true`
-    const res = await fetchWithRetry(url, { method: 'GET', headers: getSearchHeaders() })
-    const data = await res.json()
-    return normalizeSearchUsers(data)
+    try {
+        const res = await fetch(url, {
+            method:  'GET',
+            headers: getSearchHeaders(),
+            signal:  AbortSignal.timeout(3_000),
+        })
+        if (!res.ok) return []
+        const data = await res.json()
+        return normalizeSearchUsers(data)
+    } catch {
+        return []
+    }
 }
 
 /** Búsqueda con rate limiter — para el pipeline de análisis de perfil */
@@ -210,12 +221,61 @@ async function fetchMobileFeed(userId, username, limit) {
     return allPosts.slice(0, limit)
 }
 
+// ── Reels (tab Clips/Reels del perfil) ────────────────────────────────────────
+
+/**
+ * Obtiene SOLO reels usando el endpoint de Clips.
+ * A diferencia de fetchMobileFeed, aquí los items están envueltos en item.media
+ * y la paginación usa paging_info.max_id.
+ *
+ * @param {string} userId
+ * @param {string} username  (solo para logs)
+ * @param {number} limit
+ * @returns {Promise<object[]>}
+ */
+async function fetchReelsFeed(userId, username, limit) {
+    limit          = limit ?? parseInt(process.env.POSTS_LIMIT ?? '50', 10)
+    const pageSize = Math.min(limit, 20)
+
+    const allReels = []
+    let maxId      = null
+    let page       = 0
+
+    while (allReels.length < limit) {
+        const params = new URLSearchParams({ target_user_id: String(userId), page_size: String(pageSize) })
+        if (maxId) params.append('max_id', maxId)
+
+        const res = await enqueue(() => fetchWithRetry(MOB_REELS_URL, {
+            method:  'POST',
+            headers: { ...getMobileHeaders(), 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+            body:    params.toString(),
+        }))
+        const body      = await res.json()
+        const items     = body?.items ?? []
+        const moreAvail = body?.paging_info?.more_available ?? false
+        const nextMaxId = body?.paging_info?.max_id ?? null
+
+        // Reels envuelven el objeto media en item.media
+        const normalized = items.map(item => normalizePost(item.media ?? item)).filter(p => p.id)
+        allReels.push(...normalized)
+        page++
+
+        console.log(`[instagram] Reels @${username} pág ${page}: ${normalized.length} reels (total ${allReels.length}/${limit})`)
+
+        if (!moreAvail || !nextMaxId || normalized.length === 0) break
+        maxId = nextMaxId
+    }
+
+    return allReels.slice(0, limit)
+}
+
 // ── Perfil completo (multi-endpoint) ──────────────────────────────────────────
 
 /**
- * 1. Busca el usuario por nombre exacto para obtener el ID (sin 429)
- * 2. Usa la API móvil para el feed de posts (menos restringida)
- * 3. Fallback al endpoint web_profile_info si la API móvil falla
+ * 1. Busca el usuario por nombre exacto para obtener el ID
+ * 2. Obtiene reels vía endpoint de Clips (tab Reels del perfil)
+ * 3. Fallback a feed general filtrado a vídeos
+ * 4. Fallback final al endpoint web
  */
 async function fetchProfile(username, limit) {
     // ── Paso 1: buscar el usuario para obtener su ID ──────────────────────────
@@ -234,17 +294,27 @@ async function fetchProfile(username, limit) {
         return enqueue(() => fetchProfileWeb(username))
     }
 
-    // ── Paso 2: posts vía feed móvil (sin llamada extra de usuario — ya tenemos datos de search) ──
+    // ── Paso 2: reels vía endpoint de Clips (tab Reels del perfil) ──────────────
     let posts = []
     try {
-        posts = await fetchMobileFeed(userId, username, limit)
+        posts = await fetchReelsFeed(userId, username, limit)
+        if (!posts.length) throw new Error('Sin reels en clips endpoint, probando feed general')
+        console.log(`[instagram] Reels endpoint OK: ${posts.length} reels para @${username}`)
     } catch (e) {
-        console.warn(`[instagram] Feed móvil falló: ${e.message}`)
-        // Fallback al endpoint web
+        console.warn(`[instagram] Reels endpoint falló: ${e.message}`)
+        // Fallback al feed general, filtrando solo vídeos
         try {
-            const webResult = await enqueue(() => fetchProfileWeb(username))
-            posts = webResult.posts
-        } catch {}
+            const all = await fetchMobileFeed(userId, username, limit)
+            posts = all.filter(p => p.type === 'reel')
+            console.log(`[instagram] Feed general fallback: ${posts.length} reels de ${all.length} posts`)
+        } catch (e2) {
+            console.warn(`[instagram] Feed móvil falló: ${e2.message}`)
+            // Fallback final al endpoint web
+            try {
+                const webResult = await enqueue(() => fetchProfileWeb(username))
+                posts = webResult.posts.filter(p => p.type === 'reel')
+            } catch {}
+        }
     }
 
     // ── Construir profile (usando datos de search, sin request extra) ─────────
