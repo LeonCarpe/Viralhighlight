@@ -24,6 +24,19 @@ const PLATFORM_NAMES: Record<string, string> = {
     youtube: 'YouTube',
 }
 
+/** CDN video URL = can be played directly with <video>.
+ *  Instagram/TikTok web page URLs cannot be embedded. */
+function isDirectVideoUrl(url: string): boolean {
+    if (!url) return false
+    if (url.includes('cdninstagram.com')) return true
+    if (url.includes('fbcdn.net')) return true
+    if (url.includes('tiktokcdn.com') || url.includes('tiktok-cdn')) return true
+    if (url.includes('vm.tiktok.com') || url.includes('vt.tiktok.com')) return true
+    // Generic mp4 on a non-platform-page domain
+    if (url.includes('.mp4') && !url.includes('instagram.com/p/') && !url.includes('instagram.com/reel/')) return true
+    return false
+}
+
 function ViralBadge({ status, score }: { status: string; score: number }) {
     if (score < 30) return null
     const style =
@@ -44,48 +57,108 @@ interface Props {
 
 export default function PostCard({ post, onGetScript }: Props) {
     const t = useTranslations('viral_radar')
-    const [showPreview, setShowPreview] = useState(false)
+    const [playing, setPlaying] = useState(false)
+    const [videoError, setVideoError] = useState(false)
+    const [showFallback, setShowFallback] = useState(false)
+
+    const directVideoUrl = isDirectVideoUrl(post.video_url) ? post.video_url : null
+
+    function handlePlay() {
+        if (directVideoUrl) {
+            setPlaying(true)
+            setVideoError(false)
+        } else {
+            // No CDN URL — open lightbox with thumbnail + external link
+            setShowFallback(true)
+        }
+    }
+
+    function handleVideoError() {
+        setVideoError(true)
+        setPlaying(false)
+        setShowFallback(true)
+    }
+
     const hasMedia = !!(post.video_url || post.thumbnail)
+    const externalUrl = post.video_url || null
 
     return (
         <>
             <div className="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md hover:border-brand-300 transition-all group dark:bg-zinc-900 dark:border-zinc-800">
-                {/* Thumbnail — 9:16 vertical */}
+                {/* Thumbnail / Video — 9:16 vertical */}
                 <div className="relative w-full" style={{ paddingBottom: '177.78%' }}>
                     <div className="absolute inset-0 bg-slate-100 dark:bg-zinc-800">
-                        {post.thumbnail ? (
-                            <img
-                                src={`/api/img?url=${encodeURIComponent(post.thumbnail)}`}
-                                alt=""
-                                className="w-full h-full object-cover"
-                                loading="lazy"
-                                onError={e => { (e.target as HTMLImageElement).style.display = 'none' }}
-                            />
+
+                        {/* Inline video player */}
+                        {playing && directVideoUrl && !videoError ? (
+                            <>
+                                <video
+                                    src={directVideoUrl}
+                                    autoPlay
+                                    controls
+                                    playsInline
+                                    className="w-full h-full object-cover"
+                                    onError={handleVideoError}
+                                />
+                                {/* Close button */}
+                                <button
+                                    type="button"
+                                    onClick={() => setPlaying(false)}
+                                    className="absolute top-2 left-2 z-10 w-7 h-7 rounded-full bg-black/70 flex items-center justify-center text-white hover:bg-black/90"
+                                >
+                                    <X className="w-3.5 h-3.5" />
+                                </button>
+                                {/* Open externally */}
+                                {externalUrl && (
+                                    <a
+                                        href={externalUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="absolute bottom-2 right-2 z-10 flex items-center gap-1 text-[10px] font-bold text-white bg-black/60 px-2 py-1 rounded-full hover:bg-black/90"
+                                    >
+                                        <ExternalLink className="w-3 h-3" />
+                                        {PLATFORM_NAMES[post.platform] ?? post.platform}
+                                    </a>
+                                )}
+                            </>
                         ) : (
-                            <div className="w-full h-full flex items-center justify-center">
-                                <FileText className="w-8 h-8 text-slate-300 dark:text-zinc-600" />
-                            </div>
-                        )}
+                            <>
+                                {/* Thumbnail */}
+                                {post.thumbnail ? (
+                                    <img
+                                        src={`/api/img?url=${encodeURIComponent(post.thumbnail)}`}
+                                        alt=""
+                                        className="w-full h-full object-cover"
+                                        loading="lazy"
+                                        onError={e => { (e.target as HTMLImageElement).style.display = 'none' }}
+                                    />
+                                ) : (
+                                    <div className="w-full h-full flex items-center justify-center">
+                                        <FileText className="w-8 h-8 text-slate-300 dark:text-zinc-600" />
+                                    </div>
+                                )}
 
-                        {/* Platform badge top-left */}
-                        <div className={`absolute top-2 left-2 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full ${PLATFORM_COLORS[post.platform] ?? 'bg-slate-600'}`}>
-                            {post.platform}
-                        </div>
-
-                        {/* Viral badge top-right */}
-                        <ViralBadge status={post.viral_status} score={post.viral_score} />
-
-                        {/* Play button — opens thumbnail lightbox */}
-                        {hasMedia && (
-                            <button
-                                type="button"
-                                onClick={() => setShowPreview(true)}
-                                className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30"
-                            >
-                                <div className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-                                    <Play className="w-5 h-5 text-slate-900 fill-slate-900 ml-0.5" />
+                                {/* Platform badge */}
+                                <div className={`absolute top-2 left-2 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full ${PLATFORM_COLORS[post.platform] ?? 'bg-slate-600'}`}>
+                                    {post.platform}
                                 </div>
-                            </button>
+
+                                {/* Viral badge */}
+                                <ViralBadge status={post.viral_status} score={post.viral_score} />
+
+                                {/* Play button */}
+                                {hasMedia && (
+                                    <button
+                                        type="button"
+                                        onClick={handlePlay}
+                                        className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30"
+                                    >
+                                        <div className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+                                            <Play className="w-5 h-5 text-slate-900 fill-slate-900 ml-0.5" />
+                                        </div>
+                                    </button>
+                                )}
+                            </>
                         )}
                     </div>
                 </div>
@@ -96,18 +169,9 @@ export default function PostCard({ post, onGetScript }: Props) {
                         {post.caption?.split('\n')[0]?.slice(0, 80) || '—'}
                     </p>
                     <div className="flex items-center gap-3 text-[11px] text-slate-400 dark:text-zinc-500 mb-3">
-                        <span className="flex items-center gap-0.5">
-                            <Eye className="w-3 h-3" />
-                            {fmt(post.views)}
-                        </span>
-                        <span className="flex items-center gap-0.5">
-                            <Heart className="w-3 h-3" />
-                            {fmt(post.likes)}
-                        </span>
-                        <span className="flex items-center gap-0.5">
-                            <MessageCircle className="w-3 h-3" />
-                            {fmt(post.comments)}
-                        </span>
+                        <span className="flex items-center gap-0.5"><Eye className="w-3 h-3" />{fmt(post.views)}</span>
+                        <span className="flex items-center gap-0.5"><Heart className="w-3 h-3" />{fmt(post.likes)}</span>
+                        <span className="flex items-center gap-0.5"><MessageCircle className="w-3 h-3" />{fmt(post.comments)}</span>
                     </div>
                     <button
                         onClick={() => onGetScript(post)}
@@ -118,11 +182,11 @@ export default function PostCard({ post, onGetScript }: Props) {
                 </div>
             </div>
 
-            {/* Thumbnail lightbox — no iframe, just preview + external link */}
-            {showPreview && (
+            {/* Fallback lightbox — for when no CDN URL or video failed */}
+            {showFallback && (
                 <div
                     className="fixed inset-0 z-[100] bg-black/85 flex items-center justify-center p-4"
-                    onClick={() => setShowPreview(false)}
+                    onClick={() => setShowFallback(false)}
                 >
                     <div
                         className="relative bg-zinc-900 rounded-2xl overflow-hidden w-full max-w-xs shadow-2xl"
@@ -130,7 +194,7 @@ export default function PostCard({ post, onGetScript }: Props) {
                     >
                         <button
                             type="button"
-                            onClick={() => setShowPreview(false)}
+                            onClick={() => setShowFallback(false)}
                             className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/60 flex items-center justify-center text-white hover:bg-black/90 transition-colors"
                         >
                             <X className="w-4 h-4" />
@@ -159,9 +223,9 @@ export default function PostCard({ post, onGetScript }: Props) {
                                 <span><Heart className="w-3 h-3 inline mr-1" />{fmt(post.likes)}</span>
                                 <span><MessageCircle className="w-3 h-3 inline mr-1" />{fmt(post.comments)}</span>
                             </div>
-                            {post.video_url && (
+                            {externalUrl && (
                                 <a
-                                    href={post.video_url}
+                                    href={externalUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="w-full py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-brand-700 transition-colors"
