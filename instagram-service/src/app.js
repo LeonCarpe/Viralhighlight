@@ -19,6 +19,8 @@ app.use((req, res, next) => {
     const allowed = [
         'http://localhost:3000',
         'http://localhost:3001',
+        'https://viralhighlight.com',
+        'https://www.viralhighlight.com',
         process.env.ALLOWED_ORIGIN,
     ].filter(Boolean)
 

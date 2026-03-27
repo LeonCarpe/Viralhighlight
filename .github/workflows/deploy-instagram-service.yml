@@ -1,0 +1,29 @@
+name: Deploy instagram-service to Oracle Cloud
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'instagram-service/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.ORACLE_HOST }}
+          username: ubuntu
+          key: ${{ secrets.ORACLE_SSH_KEY }}
+          script: |
+            cd /opt/viralhighlight
+            git pull origin main
+            cd instagram-service
+            npm install --omit=dev
+            pm2 restart instagram-service || pm2 start ecosystem.config.js
+            pm2 save
+            echo "✅ Deployed at $(date)"
