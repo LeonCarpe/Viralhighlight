@@ -20,6 +20,7 @@ export interface VideoData {
     whyItWorked?: string
     callToAction?: string
     retentionDrivers?: string[]
+    locale?: string
 }
 
 interface Props {
@@ -91,6 +92,7 @@ export default function ScriptExtractorModal({ video, videoData, onClose }: Prop
                     retentionDrivers: (effective.retentionDrivers ?? []).join(', '),
                     userNiche,
                     userContext,
+                    locale: effective.locale ?? 'en',
                 }),
             })
             const data = await res.json()

@@ -171,6 +171,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
             hookText: hook?.hook_text ?? post.caption.slice(0, 150),
             contentStructure: script?.structure?.join(' → '),
             whyItWorked: script?.viral_reasoning,
+            locale,
         })
     }
 
@@ -404,6 +405,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                                         onClick={() => setScriptModalVideo({
                                                             hookText: idea.hook,
                                                             contentStructure: idea.script_outline?.join(' → '),
+                                                            locale,
                                                         })}
                                                         className="text-xs font-bold text-brand-600 hover:text-brand-800 whitespace-nowrap"
                                                     >
