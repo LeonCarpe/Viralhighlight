@@ -156,25 +156,103 @@ function publicHeaders(lsd = '') {
 
 // ── Profile info ──────────────────────────────────────────────────────────────
 
-async function getUserInfo(username) {
+/**
+ * Intenta obtener el perfil via web_profile_info (www o i.instagram.com).
+ * Algunos datacenters tienen bloqueado i.instagram.com pero no www.
+ */
+async function fetchProfileFromApi(username) {
     const lsd = await getLsd()
-    const res = await fetch(
-        `https://i.instagram.com/api/v1/users/web_profile_info/?username=${encodeURIComponent(username)}`,
-        {
-            headers: { ...publicHeaders(lsd), 'Content-Type': 'application/json' },
-            signal: AbortSignal.timeout(10_000),
+    const hosts = ['https://www.instagram.com', 'https://i.instagram.com']
+
+    for (const host of hosts) {
+        try {
+            const res = await fetch(
+                `${host}/api/v1/users/web_profile_info/?username=${encodeURIComponent(username)}`,
+                {
+                    headers: { ...publicHeaders(lsd), 'Content-Type': 'application/json' },
+                    signal: AbortSignal.timeout(8_000),
+                }
+            )
+            if (res.status === 404) throw Object.assign(new Error(`Usuario @${username} no encontrado`), { statusCode: 404 })
+            if (res.status === 403) throw Object.assign(new Error(`La cuenta @${username} es privada`), { statusCode: 403 })
+            if (res.status === 401) { console.warn(`[public-api] ${host} devolvió 401`); continue }
+            if (!res.ok) { console.warn(`[public-api] ${host} devolvió ${res.status}`); continue }
+
+            const body = await res.json()
+            const user = body?.data?.user
+            if (!user) { console.warn(`[public-api] ${host} devolvió respuesta vacía`); continue }
+            if (user.is_private) throw Object.assign(new Error(`La cuenta @${username} es privada`), { statusCode: 403 })
+
+            console.log(`[public-api] perfil obtenido via ${host}`)
+            return user
+        } catch (e) {
+            if (e.statusCode) throw e  // 404 / 403 → propagar directamente
+            console.warn(`[public-api] ${host} error: ${e.message}`)
         }
-    )
+    }
+    return null
+}
 
-    if (res.status === 404) throw Object.assign(new Error(`Usuario @${username} no encontrado`), { statusCode: 404 })
-    if (res.status === 401 || res.status === 403) throw new Error(`web_profile_info HTTP ${res.status}`)
-    if (!res.ok) throw new Error(`web_profile_info HTTP ${res.status}`)
+/**
+ * Extrae el ID y datos básicos del perfil del HTML público de Instagram.
+ * Fallback cuando los endpoints JSON bloquean IPs de datacenter.
+ */
+async function fetchProfileFromHtml(username) {
+    const res = await fetch(`https://www.instagram.com/${encodeURIComponent(username)}/`, {
+        headers: {
+            'User-Agent':              CHROME_UA,
+            'Accept':                  'text/html,application/xhtml+xml',
+            'Accept-Language':         'en-US,en;q=0.9',
+            'Sec-Fetch-Dest':          'document',
+            'Sec-Fetch-Mode':          'navigate',
+            'Sec-Fetch-Site':          'none',
+            'Upgrade-Insecure-Requests': '1',
+        },
+        signal: AbortSignal.timeout(12_000),
+    })
 
-    const body = await res.json()
-    const user = body?.data?.user
-    if (!user) throw new Error('Respuesta vacía de web_profile_info')
-    if (user.is_private) throw Object.assign(new Error(`La cuenta @${username} es privada`), { statusCode: 403 })
-    return user
+    if (!res.ok) throw new Error(`HTML HTTP ${res.status}`)
+    const html = await res.text()
+
+    // Instagram muestra login wall si bloquea la IP — detectarlo
+    if (html.includes('login_required') || (html.includes('/accounts/login') && !html.includes('"user_id"'))) {
+        throw new Error('Instagram requiere login desde esta IP')
+    }
+
+    const isPrivate = html.match(/"is_private"\s*:\s*(true)/)?.[1] === 'true'
+    if (isPrivate) throw Object.assign(new Error(`La cuenta @${username} es privada`), { statusCode: 403 })
+
+    const idMatch = html.match(/"user_id"\s*:\s*"(\d+)"/)
+                 ?? html.match(/"id"\s*:\s*"(\d{7,20})"[^}]{0,60}"username"\s*:\s*"${username}"/)
+    if (!idMatch) throw new Error(`No se pudo extraer user_id de @${username} del HTML`)
+
+    const followers = html.match(/"edge_followed_by"\s*:\s*\{"count"\s*:\s*(\d+)/)
+                   ?? html.match(/"follower_count"\s*:\s*(\d+)/)
+    const fullName  = html.match(/"full_name"\s*:\s*"([^"]*)"/)
+    const pic       = html.match(/"profile_pic_url(?:_hd)?"\s*:\s*"([^"]*)"/)
+
+    console.log(`[public-api] perfil extraído del HTML de @${username}`)
+    return {
+        id:              idMatch[1],
+        username,
+        full_name:       fullName?.[1] ?? '',
+        biography:       '',
+        profile_pic_url: pic?.[1]?.replace(/\\u0026/g, '&') ?? '',
+        is_private:      false,
+        is_verified:     false,
+        follower_count:  followers ? parseInt(followers[1]) : 0,
+        following_count: 0,
+        media_count:     0,
+    }
+}
+
+async function getUserInfo(username) {
+    // Intento 1: endpoints JSON (www + i.instagram.com)
+    const apiUser = await fetchProfileFromApi(username)
+    if (apiUser) return apiUser
+
+    // Intento 2: scraping del HTML público
+    return fetchProfileFromHtml(username)
 }
 
 // ── Reels via GraphQL ─────────────────────────────────────────────────────────
