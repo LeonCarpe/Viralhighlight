@@ -76,6 +76,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
     const [hook, setHook] = useState<HookAnalysis | null>(null)
     const [script, setScript] = useState<ScriptStructure | null>(null)
     const [transcript, setTranscript] = useState<string | null>(null)
+    const [transcriptSource, setTranscriptSource] = useState<'youtube_description' | 'caption_text' | 'ai_estimated' | null>(null)
     const [ideas, setIdeas] = useState<ContentIdea[] | null>(null)
     const [error, setError] = useState('')
 
@@ -136,7 +137,10 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                 }),
             })
             const data = await res.json()
-            if (res.ok) setTranscript(data.transcript ?? data.caption)
+            if (res.ok) {
+                setTranscript(data.transcript ?? data.caption)
+                setTranscriptSource(data.source ?? 'ai_estimated')
+            }
         } catch { /* non-critical */ }
         finally { setLoadingTranscript(false) }
     }
@@ -348,11 +352,22 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
 
                         {transcript && (
                             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
-                                <div className="flex items-center justify-between">
-                                    <p className="text-[10px] font-black uppercase text-slate-500">{t('transcript')}</p>
+                                <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2">
+                                        <p className="text-[10px] font-black uppercase text-slate-500">
+                                            {transcriptSource === 'youtube_description' ? t('transcript') :
+                                             transcriptSource === 'caption_text' ? (locale === 'es' ? 'Texto del post' : 'Post text') :
+                                             (locale === 'es' ? 'Guión estimado (IA)' : 'Estimated script (AI)')}
+                                        </p>
+                                        {transcriptSource === 'ai_estimated' && (
+                                            <span className="text-[9px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full font-bold">
+                                                {locale === 'es' ? 'basado en descripción' : 'based on caption'}
+                                            </span>
+                                        )}
+                                    </div>
                                     <CopyButton text={transcript} />
                                 </div>
-                                <p className="text-sm text-slate-700 leading-relaxed">{transcript}</p>
+                                <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{transcript}</p>
                             </div>
                         )}
 
