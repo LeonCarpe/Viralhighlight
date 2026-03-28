@@ -31,7 +31,7 @@ import { sql } from '@/lib/db'
 export async function POST(req: NextRequest) {
     try {
         const body = await req.json().catch(() => null)
-        if (!body?.videoId || !body?.platform || !body?.caption) {
+        if (!body?.videoId || !body?.platform) {
             return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
         }
 
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
         }
 
         const {
-            videoId, platform, caption,
+            videoId, platform, caption = '',
             views = 0, likes = 0, comments = 0,
             shares = 0, saves,
             videoUrl = '', thumbnail = '',

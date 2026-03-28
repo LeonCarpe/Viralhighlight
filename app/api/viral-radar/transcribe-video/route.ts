@@ -15,7 +15,7 @@ import { sql } from '@/lib/db'
 export async function POST(req: NextRequest) {
     try {
         const body = await req.json().catch(() => null)
-        if (!body?.videoId || !body?.platform || !body?.caption) {
+        if (!body?.videoId || !body?.platform) {
             return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
         }
 
@@ -27,10 +27,10 @@ export async function POST(req: NextRequest) {
         const userRow = await sql`SELECT plan FROM users WHERE id = ${session.user.id} LIMIT 1`
         const plan = userRow[0]?.plan ?? 'free'
 
-        const { videoId, platform, caption, locale } = body as {
+        const { videoId, platform, caption = '', locale } = body as {
             videoId: string
             platform: string
-            caption: string
+            caption?: string
             locale?: string
         }
 

@@ -1,8 +1,6 @@
-import { InferenceClient } from '@huggingface/inference'
+import OpenAI from 'openai'
 import { getModelForPlan } from '@/lib/ai/generate'
 import { fetchYouTubeDescription } from '@/lib/social/youtube'
-
-const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
 
 export interface TranscriptResult {
     transcript: string
@@ -24,7 +22,7 @@ export interface TranscriptResult {
 export async function transcribeVideo(
     videoId: string,
     platform: string,
-    caption: string,
+    caption: string = '',
     plan?: string,
     locale?: string
 ): Promise<TranscriptResult> {
@@ -44,7 +42,7 @@ export async function transcribeVideo(
         }
     }
 
-    // Fallback: AI-estimated transcript from caption
+    // Fallback: AI-estimated transcript from caption using Groq
     const transcript = await aiEstimateTranscript(caption, platform, plan, locale)
 
     return {
@@ -56,13 +54,18 @@ export async function transcribeVideo(
 }
 
 async function aiEstimateTranscript(caption: string, platform: string, plan?: string, locale?: string): Promise<string> {
-    if (!process.env.HUGGINGFACE_API_KEY) return caption
+    if (!process.env.GROQ_API_KEY) return caption
 
-    const langNote = locale === 'es' ? ' Write in Spanish.' : ' Write in English.'
+    const es = locale === 'es' || /[áéíóúñ¡¿ü]/i.test(caption)
+    const langNote = es ? ' Escribe en español.' : ' Write in English.'
 
     try {
+        const groq = new OpenAI({
+            apiKey: process.env.GROQ_API_KEY,
+            baseURL: 'https://api.groq.com/openai/v1',
+        })
         const model = getModelForPlan(plan)
-        const completion = await hf.chatCompletion({
+        const completion = await groq.chat.completions.create({
             model,
             messages: [
                 {
@@ -80,7 +83,7 @@ async function aiEstimateTranscript(caption: string, platform: string, plan?: st
             temperature: 0.5,
             max_tokens: 400,
         })
-        return completion.choices[0]?.message?.content ?? caption
+        return completion.choices[0]?.message?.content?.trim() ?? caption
     } catch {
         return caption
     }
