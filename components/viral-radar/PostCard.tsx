@@ -55,7 +55,9 @@ interface Props {
 export default function PostCard({ post, onGetScript }: Props) {
     const t = useTranslations('viral_radar')
 
-    const directVideoUrl = isDirectVideoUrl(post.video_url) ? post.video_url : null
+    const directVideoUrl = isDirectVideoUrl(post.video_url)
+        ? `/api/video-proxy?url=${encodeURIComponent(post.video_url)}`
+        : null
 
     const videoRef    = useRef<HTMLVideoElement>(null)
     const hoverTimer  = useRef<ReturnType<typeof setTimeout> | null>(null)

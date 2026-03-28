@@ -3,10 +3,25 @@ import { fetchYouTubeAccount, fetchYouTubeVideos } from '@/lib/social/youtube'
 import { fetchAccount, fetchAccountVideos } from '@/lib/social'
 import { analyzeAccountVideos } from '@/lib/viral-analysis'
 import { startActorRunAsync, isApifyConfigured } from '@/lib/scrapers/apify/client'
+import { upsertUsername } from '@/lib/search/instagram-username-cache'
 import type { SocialPost, SocialAccount } from '@/lib/social/types'
 
 // Allow up to 60s on Vercel Pro (ignored on Hobby — hard limit 10s)
 export const maxDuration = 60
+
+/** Cache account username in Neon for instant dropdown (fire-and-forget) */
+function cacheAccount(account: SocialAccount | Record<string, unknown>, platform: string) {
+    if (!process.env.DATABASE_URL) return
+    const a = account as Record<string, unknown>
+    upsertUsername({
+        username:        String(a.username ?? ''),
+        full_name:       String(a.display_name ?? a.full_name ?? ''),
+        followers:       Number(a.followers ?? a.follower_count ?? 0),
+        is_verified:     Boolean(a.is_verified ?? false),
+        profile_pic_url: String(a.thumbnail ?? a.profile_pic ?? ''),
+        platform,
+    }).catch(() => {})
+}
 
 /**
  * POST /api/viral-radar/browse-account
@@ -177,6 +192,8 @@ export async function POST(req: NextRequest) {
                 }
                 console.log(`[browse-account] instagram-service OK: ${posts.length} posts for @${clean}`)
                 const analysis = analyzeAccountVideos(clean, posts)
+                // Cache username for instant dropdown
+                cacheAccount(account, platform)
                 return NextResponse.json({
                     account,
                     all_posts:        analysis.all_posts,
@@ -206,14 +223,16 @@ export async function POST(req: NextRequest) {
             console.log(`[browse-account] fast path: ${fastPosts.length} posts for ${platform}/@${clean}`)
             const account = await fetchAccount(platform, clean).catch(() => null)
             const analysis = analyzeAccountVideos(clean, fastPosts)
+            const acct = account ?? {
+                platform,
+                username: clean,
+                display_name: `@${clean}`,
+                thumbnail:    '',
+                profile_url:  `https://${platform}.com/@${clean}`,
+            }
+            cacheAccount(acct, platform)
             return NextResponse.json({
-                account: account ?? {
-                    platform,
-                    username: clean,
-                    display_name: `@${clean}`,
-                    thumbnail:    '',
-                    profile_url:  `https://${platform}.com/@${clean}`,
-                },
+                account: acct,
                 all_posts:        analysis.all_posts,
                 viral_candidates: analysis.viral_candidates,
                 baseline:         analysis.baseline,

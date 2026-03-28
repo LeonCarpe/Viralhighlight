@@ -324,7 +324,9 @@ function normalizeReel(media) {
         comments:  media.comment_count ?? media.edge_media_to_comment?.count ?? 0,
         views:     media.play_count    ?? media.ig_play_count ?? media.video_view_count ?? 0,
         thumbnail: media.image_versions2?.candidates?.[0]?.url ?? media.thumbnail_url ?? media.display_url ?? '',
-        video_url: media.video_url ?? '',
+        video_url: media.video_url
+                ?? media.video_versions?.[0]?.url
+                ?? '',
         timestamp: media.taken_at
             ? new Date(media.taken_at * 1000).toISOString()
             : media.taken_at_timestamp

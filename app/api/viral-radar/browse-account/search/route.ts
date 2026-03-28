@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { searchUsernames } from '@/lib/search/instagram-username-cache'
 
 export const runtime = 'nodejs'
 
 /**
  * GET /api/viral-radar/browse-account/search?q=&platform=
- * Returns quick account suggestions for the search dropdown.
- * For Instagram: proxies to instagram-service /search (mobile API endpoint)
+ *
+ * Priority:
+ *   1. Neon username cache (~10ms) — instant dropdown
+ *   2. instagram-service /search (1-4s fallback, also upserts results into cache)
  */
 export async function GET(req: NextRequest) {
     const q        = req.nextUrl.searchParams.get('q')?.trim() ?? ''
@@ -13,6 +16,25 @@ export async function GET(req: NextRequest) {
 
     if (q.length < 2) return NextResponse.json([])
 
+    // ── 1. Neon cache (instant) ──────────────────────────────────────────────
+    if (process.env.DATABASE_URL) {
+        try {
+            const cached = await searchUsernames(q, 8)
+            if (cached.length > 0) {
+                return NextResponse.json(cached.map(u => ({
+                    id:              '',
+                    username:        u.username,
+                    full_name:       u.full_name,
+                    profile_pic_url: u.profile_pic_url,
+                    is_verified:     u.is_verified,
+                    is_private:      false,
+                    followers_approx: u.followers,
+                })))
+            }
+        } catch { /* fall through to instagram-service */ }
+    }
+
+    // ── 2. instagram-service fallback ────────────────────────────────────────
     if (platform === 'instagram' && process.env.INSTAGRAM_SERVICE_URL) {
         try {
             const base   = process.env.INSTAGRAM_SERVICE_URL.replace(/\/$/, '')
@@ -26,7 +48,26 @@ export async function GET(req: NextRequest) {
             })
             if (!res.ok) return NextResponse.json([])
             const data = await res.json() as { users?: unknown[] }
-            return NextResponse.json(data.users ?? [])
+            const users = data.users ?? []
+
+            // Cache results in background (don't block response)
+            if (process.env.DATABASE_URL && Array.isArray(users) && users.length > 0) {
+                import('@/lib/search/instagram-username-cache').then(({ upsertUsername }) => {
+                    for (const u of users as Array<Record<string, unknown>>) {
+                        if (u.username) {
+                            upsertUsername({
+                                username:        String(u.username),
+                                full_name:       String(u.full_name ?? ''),
+                                followers:       Number(u.followers_approx ?? 0),
+                                is_verified:     Boolean(u.is_verified),
+                                profile_pic_url: String(u.profile_pic_url ?? ''),
+                            }).catch(() => {})
+                        }
+                    }
+                }).catch(() => {})
+            }
+
+            return NextResponse.json(users)
         } catch {
             return NextResponse.json([])
         }

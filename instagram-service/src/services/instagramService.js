@@ -192,7 +192,7 @@ function normalizePost(node) {
         // play_count = vistas reales en Reels; video_view_count = vídeos normales
         views:     node.play_count ?? node.ig_play_count ?? node.video_view_count ?? node.view_count ?? 0,
         thumbnail: node.display_url ?? node.thumbnail_url ?? node.image_versions2?.candidates?.[0]?.url ?? '',
-        video_url: node.video_url ?? '',
+        video_url: node.video_url ?? node.video_versions?.[0]?.url ?? '',
         timestamp: node.taken_at_timestamp
                      ? new Date(node.taken_at_timestamp * 1000).toISOString()
                      : node.taken_at
