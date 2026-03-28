@@ -2,100 +2,193 @@ import OpenAI from 'openai'
 import { getModelForPlan } from '@/lib/ai/generate'
 import { fetchYouTubeDescription } from '@/lib/social/youtube'
 
+function isCdnVideoUrl(url: string): boolean {
+    if (!url) return false
+    return url.includes('cdninstagram.com') || url.includes('fbcdn.net') ||
+           url.includes('tiktokcdn.com') || url.includes('tiktok-cdn') ||
+           (url.includes('.mp4') && !url.includes('instagram.com/'))
+}
+
 export interface TranscriptResult {
-    transcript: string
+    /** Raw post caption */
     caption: string
+    /** Actual spoken words from Whisper audio transcription — null when unavailable */
+    spoken_words: string | null
+    /** AI-generated script for replication (uses spoken_words if available, else caption) */
+    estimated_script: string | null
+    /** For backward compat — same as spoken_words ?? estimated_script ?? caption */
+    transcript: string
     on_screen_text: string[]
-    source: 'youtube_description' | 'caption_text' | 'ai_estimated'
+    source: 'youtube_description' | 'whisper' | 'caption_text' | 'ai_estimated'
 }
 
 /**
- * Retrieves or estimates the transcript for a social media video.
- *
- * YouTube: Uses the video description as the primary transcript source.
- *
- * Instagram / TikTok:
- *   1. If the caption has enough real text (>250 chars cleaned), use it directly.
- *      Many creators write their full script in the caption.
- *   2. Otherwise, use AI to generate a script specifically tied to the caption content.
- *      This is an ESTIMATE, not an actual audio transcript.
+ * Three-layer transcript pipeline:
+ *  1. spoken_words  — actual audio via Groq Whisper (requires CDN video URL)
+ *  2. transcript    — best available text for script replication
+ *  3. estimated_script — AI script for replication (uses spoken words when available)
  */
 export async function transcribeVideo(
     videoId: string,
     platform: string,
     caption: string = '',
+    videoUrl?: string,
     plan?: string,
     locale?: string
 ): Promise<TranscriptResult> {
     const hashtags = Array.from(new Set(Array.from((caption.match(/#\w+/g) ?? []))))
     const on_screen_text = hashtags.map(h => h.slice(1))
 
-    // YouTube: Use description if available (often contains timestamps + spoken content)
+    // ── YouTube: description ──────────────────────────────────────────────────
     if (platform === 'youtube') {
         const description = await fetchYouTubeDescription(videoId)
         if (description && description.length > 100) {
-            return { transcript: description, caption, on_screen_text, source: 'youtube_description' }
+            return {
+                caption, spoken_words: null, on_screen_text,
+                estimated_script: description,
+                transcript: description,
+                source: 'youtube_description',
+            }
         }
     }
 
-    // If caption has substantial real text, return it cleaned (many creators put the full script in caption)
+    // ── Whisper: actual audio transcription ───────────────────────────────────
+    const spoken_words = (videoUrl && isCdnVideoUrl(videoUrl))
+        ? await transcribeWithWhisper(videoUrl, locale)
+        : null
+
+    if (spoken_words) {
+        // We have real audio — generate acting script from it
+        const estimated_script = await aiExpandScript(spoken_words, platform, plan, locale)
+        return {
+            caption, spoken_words, on_screen_text,
+            estimated_script,
+            transcript: spoken_words,
+            source: 'whisper',
+        }
+    }
+
+    // ── No audio access: use caption text ────────────────────────────────────
     const captionBody = caption
-        .replace(/#\w+/g, '')         // strip hashtags
-        .replace(/@\w[\w.]+/g, '')    // strip @mentions
-        .replace(/https?:\/\/\S+/g, '') // strip URLs
+        .replace(/#\w+/g, '')
+        .replace(/@\w[\w.]+/g, '')
+        .replace(/https?:\/\/\S+/g, '')
         .replace(/\s{2,}/g, ' ')
         .trim()
 
     if (captionBody.length > 250) {
-        return { transcript: captionBody, caption, on_screen_text, source: 'caption_text' }
+        // Caption is the script itself — no AI needed
+        return {
+            caption, spoken_words: null, on_screen_text,
+            estimated_script: captionBody,
+            transcript: captionBody,
+            source: 'caption_text',
+        }
     }
 
-    // Fallback: AI-estimated script, specific to this video's content
-    const transcript = await aiEstimateTranscript(captionBody || caption, platform, plan, locale)
-
-    return { transcript, caption, on_screen_text, source: 'ai_estimated' }
+    // ── AI estimate from caption ──────────────────────────────────────────────
+    const estimated_script = await aiEstimateScript(captionBody || caption, platform, plan, locale)
+    return {
+        caption, spoken_words: null, on_screen_text,
+        estimated_script,
+        transcript: estimated_script ?? caption,
+        source: 'ai_estimated',
+    }
 }
 
-async function aiEstimateTranscript(caption: string, platform: string, plan?: string, locale?: string): Promise<string> {
-    if (!process.env.GROQ_API_KEY) return caption
+// ── Whisper via Groq ──────────────────────────────────────────────────────────
 
-    const es = locale === 'es' || /[áéíóúñ¡¿ü]/i.test(caption)
-    const captionForPrompt = caption.slice(0, 400)
-
-    const prompt = es
-        ? `Reel viral de Instagram con esta descripción del creador: "${captionForPrompt}"
-
-Escribe el guión verbal del vídeo (120-180 palabras):
-- Primera persona, tono conversacional
-- Empieza con un gancho directo que refleje exactamente el tema de la descripción
-- Desarrolla los puntos, productos, ideas o situaciones CONCRETAS que menciona la descripción
-- NO uses fórmulas genéricas como "Hola a todos" o "Bienvenidos"
-- Si la descripción tiene poco texto, inventa lo mínimo — sé honesto diciendo "probablemente el creador..."
-- Solo el guión, sin explicaciones adicionales`
-        : `Viral Instagram reel with this creator caption: "${captionForPrompt}"
-
-Write the video's verbal script (120-180 words):
-- First person, conversational tone
-- Open with a direct hook that specifically reflects the caption topic
-- Develop the exact concepts, products, situations, or ideas mentioned in the caption
-- Do NOT use generic openers like "Hey everyone" or "Welcome back"
-- If the caption has little text, be honest: start with "The creator likely..."
-- Script only, no additional explanations`
+async function transcribeWithWhisper(videoUrl: string, locale?: string): Promise<string | null> {
+    if (!process.env.GROQ_API_KEY) return null
+    const MAX_BYTES = 24 * 1024 * 1024   // 24 MB — Groq limit is 25 MB
 
     try {
-        const groq = new OpenAI({
-            apiKey: process.env.GROQ_API_KEY,
-            baseURL: 'https://api.groq.com/openai/v1',
+        const videoRes = await fetch(videoUrl, {
+            headers: { 'User-Agent': 'Mozilla/5.0' },
+            signal: AbortSignal.timeout(20_000),
         })
-        const model = getModelForPlan(plan)
+        if (!videoRes.ok) return null
+
+        // Check size before downloading everything
+        const contentLength = parseInt(videoRes.headers.get('content-length') ?? '0')
+        if (contentLength > MAX_BYTES) {
+            console.log(`[whisper] Video too large (${(contentLength / 1024 / 1024).toFixed(1)} MB), skipping`)
+            return null
+        }
+
+        const buffer = await videoRes.arrayBuffer()
+        if (buffer.byteLength > MAX_BYTES) return null
+
+        const formData = new FormData()
+        formData.append('file', new Blob([buffer], { type: 'video/mp4' }), 'reel.mp4')
+        formData.append('model', 'whisper-large-v3-turbo')
+        formData.append('response_format', 'text')
+        if (locale === 'es') formData.append('language', 'es')
+
+        const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${process.env.GROQ_API_KEY}` },
+            body: formData,
+            signal: AbortSignal.timeout(30_000),
+        })
+
+        if (!res.ok) {
+            console.warn(`[whisper] Groq error ${res.status}: ${(await res.text()).slice(0, 200)}`)
+            return null
+        }
+
+        const text = await res.text()
+        return text.trim() || null
+    } catch (e) {
+        console.warn('[whisper] Failed:', (e as Error).message)
+        return null
+    }
+}
+
+// ── AI helpers ────────────────────────────────────────────────────────────────
+
+/** Expands an actual audio transcript into a full acting script */
+async function aiExpandScript(spokenWords: string, platform: string, plan?: string, locale?: string): Promise<string | null> {
+    if (!process.env.GROQ_API_KEY) return spokenWords
+
+    const es = locale === 'es' || /[áéíóúñ¡¿ü]/i.test(spokenWords)
+    const prompt = es
+        ? `Este es el guión hablado de un reel de Instagram:\n\n"${spokenWords.slice(0, 800)}"\n\nConviértelo en un guión de actuación completo con:\n- El texto hablado limpio y estructurado por secciones (Gancho / Desarrollo / CTA)\n- Indicaciones de tono o énfasis entre corchetes cuando sea relevante\n- No añadas nada que no esté en el texto original\n- Solo el guión, sin explicaciones`
+        : `This is the spoken script of an Instagram reel:\n\n"${spokenWords.slice(0, 800)}"\n\nConvert it into a full acting script with:\n- Clean spoken text structured by sections (Hook / Body / CTA)\n- Tone or emphasis cues in brackets where relevant\n- Do not add anything not in the original text\n- Script only, no explanations`
+
+    try {
+        const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
         const completion = await groq.chat.completions.create({
-            model,
+            model: getModelForPlan(plan),
+            messages: [{ role: 'user', content: prompt }],
+            temperature: 0.3,
+            max_tokens: 600,
+        })
+        return completion.choices[0]?.message?.content?.trim() ?? spokenWords
+    } catch {
+        return spokenWords
+    }
+}
+
+/** Estimates a script from a short caption when no audio is available */
+async function aiEstimateScript(caption: string, platform: string, plan?: string, locale?: string): Promise<string | null> {
+    if (!process.env.GROQ_API_KEY || !caption.trim()) return null
+
+    const es = locale === 'es' || /[áéíóúñ¡¿ü]/i.test(caption)
+    const prompt = es
+        ? `Reel de Instagram con esta descripción: "${caption.slice(0, 400)}"\n\nEscribe el guión verbal estimado (120-180 palabras):\n- Primera persona, tono conversacional\n- Empieza con un gancho que refleje el tema específico de la descripción\n- Usa los conceptos, productos o ideas concretas de la descripción\n- NO uses "Hola a todos" ni fórmulas genéricas\n- Solo el guión, sin explicaciones`
+        : `Instagram reel with this caption: "${caption.slice(0, 400)}"\n\nWrite the estimated verbal script (120-180 words):\n- First person, conversational tone\n- Open with a hook specific to the caption topic\n- Use the exact concepts, products, or ideas from the caption\n- Do NOT use "Hey everyone" or generic openers\n- Script only, no explanations`
+
+    try {
+        const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
+        const completion = await groq.chat.completions.create({
+            model: getModelForPlan(plan),
             messages: [{ role: 'user', content: prompt }],
             temperature: 0.7,
             max_tokens: 400,
         })
-        return completion.choices[0]?.message?.content?.trim() ?? caption
+        return completion.choices[0]?.message?.content?.trim() ?? null
     } catch {
-        return caption
+        return null
     }
 }

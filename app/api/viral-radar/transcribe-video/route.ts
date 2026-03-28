@@ -7,10 +7,10 @@ import { sql } from '@/lib/db'
 /**
  * POST /api/viral-radar/transcribe-video
  *
- * Body: { videoId: string, platform: string, caption: string }
+ * Body: { videoId, platform, caption?, videoUrl?, locale? }
  *
  * No credit cost — transcription is bundled with video analysis.
- * Returns: { transcript, caption, on_screen_text, source }
+ * Returns: { caption, spoken_words, estimated_script, transcript, on_screen_text, source }
  */
 export async function POST(req: NextRequest) {
     try {
@@ -27,14 +27,15 @@ export async function POST(req: NextRequest) {
         const userRow = await sql`SELECT plan FROM users WHERE id = ${session.user.id} LIMIT 1`
         const plan = userRow[0]?.plan ?? 'free'
 
-        const { videoId, platform, caption = '', locale } = body as {
+        const { videoId, platform, caption = '', videoUrl, locale } = body as {
             videoId: string
             platform: string
             caption?: string
+            videoUrl?: string
             locale?: string
         }
 
-        const result = await transcribeVideo(videoId, platform, caption, plan, locale)
+        const result = await transcribeVideo(videoId, platform, caption, videoUrl, plan, locale)
 
         // Cache transcript if we have a DB record for this video
         const videoRows = await sql`

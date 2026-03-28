@@ -75,8 +75,14 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
 
     const [hook, setHook] = useState<HookAnalysis | null>(null)
     const [script, setScript] = useState<ScriptStructure | null>(null)
+    const [transcriptData, setTranscriptData] = useState<{
+        spoken_words: string | null
+        estimated_script: string | null
+        caption_text: string
+        source: string
+    } | null>(null)
     const [transcript, setTranscript] = useState<string | null>(null)
-    const [transcriptSource, setTranscriptSource] = useState<'youtube_description' | 'caption_text' | 'ai_estimated' | null>(null)
+    const [transcriptSource, setTranscriptSource] = useState<string | null>(null)
     const [ideas, setIdeas] = useState<ContentIdea[] | null>(null)
     const [error, setError] = useState('')
 
@@ -123,7 +129,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
     }
 
     async function fetchTranscript() {
-        if (transcript) return
+        if (transcriptData) return
         setLoadingTranscript(true)
         try {
             const res = await fetch('/api/viral-radar/transcribe-video', {
@@ -133,12 +139,20 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                     videoId: post.video_id,
                     platform: post.platform,
                     caption: post.caption,
+                    videoUrl: post.video_url,   // CDN URL → enables Whisper
                     locale,
                 }),
             })
             const data = await res.json()
             if (res.ok) {
-                setTranscript(data.transcript ?? data.caption)
+                setTranscriptData({
+                    spoken_words:     data.spoken_words   ?? null,
+                    estimated_script: data.estimated_script ?? data.transcript ?? null,
+                    caption_text:     data.caption || post.caption,
+                    source:           data.source ?? 'ai_estimated',
+                })
+                // backward compat for generateIdeas / openScriptModal
+                setTranscript(data.spoken_words ?? data.estimated_script ?? data.transcript ?? post.caption)
                 setTranscriptSource(data.source ?? 'ai_estimated')
             }
         } catch { /* non-critical */ }
@@ -337,37 +351,78 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                             </div>
                         )}
 
-                        {/* Transcript */}
-                        {hook && !transcript && (
+                        {/* Transcript — button to load */}
+                        {hook && !transcriptData && (
                             <button
                                 onClick={fetchTranscript}
                                 disabled={loadingTranscript}
                                 className="flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-brand-600 transition-colors disabled:opacity-50"
                             >
                                 {loadingTranscript
-                                    ? <><div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" /> {t('loading_transcript')}...</>
-                                    : <><TrendingUp className="w-3.5 h-3.5" /> {t('view_transcript')}</>}
+                                    ? <><div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" /> {locale === 'es' ? 'Cargando...' : 'Loading...'}...</>
+                                    : <><TrendingUp className="w-3.5 h-3.5" /> {locale === 'es' ? 'Ver texto, audio y guión' : 'View text, audio & script'}</>}
                             </button>
                         )}
 
-                        {transcript && (
-                            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
-                                <div className="flex items-center justify-between gap-2">
-                                    <div className="flex items-center gap-2">
-                                        <p className="text-[10px] font-black uppercase text-slate-500">
-                                            {transcriptSource === 'youtube_description' ? t('transcript') :
-                                             transcriptSource === 'caption_text' ? (locale === 'es' ? 'Texto del post' : 'Post text') :
-                                             (locale === 'es' ? 'Guión estimado (IA)' : 'Estimated script (AI)')}
-                                        </p>
-                                        {transcriptSource === 'ai_estimated' && (
-                                            <span className="text-[9px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full font-bold">
-                                                {locale === 'es' ? 'basado en descripción' : 'based on caption'}
-                                            </span>
-                                        )}
+                        {/* Three content panels */}
+                        {transcriptData && (
+                            <div className="space-y-3">
+
+                                {/* 1 — Texto del post */}
+                                {transcriptData.caption_text && (
+                                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+                                        <div className="flex items-center justify-between">
+                                            <p className="text-[10px] font-black uppercase text-slate-500">
+                                                📄 {locale === 'es' ? 'Texto del post' : 'Post text'}
+                                            </p>
+                                            <CopyButton text={transcriptData.caption_text} />
+                                        </div>
+                                        <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{transcriptData.caption_text}</p>
                                     </div>
-                                    <CopyButton text={transcript} />
-                                </div>
-                                <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{transcript}</p>
+                                )}
+
+                                {/* 2 — Palabras habladas (Whisper) */}
+                                {transcriptData.spoken_words ? (
+                                    <div className="rounded-xl border border-violet-200 bg-violet-50 p-4 space-y-2">
+                                        <div className="flex items-center justify-between">
+                                            <div className="flex items-center gap-1.5">
+                                                <p className="text-[10px] font-black uppercase text-violet-600">
+                                                    🎙️ {locale === 'es' ? 'Palabras del vídeo' : 'Spoken words'}
+                                                </p>
+                                                <span className="text-[9px] bg-violet-200 text-violet-700 px-1.5 py-0.5 rounded-full font-bold">Whisper</span>
+                                            </div>
+                                            <CopyButton text={transcriptData.spoken_words} />
+                                        </div>
+                                        <p className="text-sm text-violet-900 leading-relaxed whitespace-pre-line">{transcriptData.spoken_words}</p>
+                                    </div>
+                                ) : (
+                                    <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 flex items-center gap-2">
+                                        <span className="text-base">🎙️</span>
+                                        <p className="text-xs text-slate-400">
+                                            {locale === 'es'
+                                                ? 'Audio no disponible — el vídeo CDN no es accesible desde el servidor'
+                                                : 'Audio unavailable — CDN video not accessible from server'}
+                                        </p>
+                                    </div>
+                                )}
+
+                                {/* 3 — Guión estimado */}
+                                {transcriptData.estimated_script && (
+                                    <div className="rounded-xl border border-brand-200 bg-brand-50 p-4 space-y-2">
+                                        <div className="flex items-center justify-between">
+                                            <div className="flex items-center gap-1.5">
+                                                <p className="text-[10px] font-black uppercase text-brand-600">
+                                                    🎬 {locale === 'es' ? 'Guión / Acting' : 'Script / Acting'}
+                                                </p>
+                                                {transcriptData.source === 'ai_estimated' && (
+                                                    <span className="text-[9px] bg-brand-100 text-brand-600 px-1.5 py-0.5 rounded-full font-bold">IA</span>
+                                                )}
+                                            </div>
+                                            <CopyButton text={transcriptData.estimated_script} />
+                                        </div>
+                                        <p className="text-sm text-brand-900 leading-relaxed whitespace-pre-line">{transcriptData.estimated_script}</p>
+                                    </div>
+                                )}
                             </div>
                         )}
 
