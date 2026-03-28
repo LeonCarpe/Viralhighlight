@@ -8,22 +8,18 @@
  */
 
 function buildCookieString() {
-    const parts = []
+    const sessionid  = process.env.INSTAGRAM_SESSION_ID
+    const csrftoken  = process.env.INSTAGRAM_CSRF_TOKEN
 
-    const sessionid = process.env.INSTAGRAM_SESSION_ID
-    const csrftoken = process.env.INSTAGRAM_CSRF_TOKEN
-    const ds_user_id = process.env.INSTAGRAM_DS_USER_ID
-    const mid = process.env.INSTAGRAM_MID
-    const ig_did = process.env.INSTAGRAM_IG_DID
+    // Si no hay cookies configuradas, devolvemos string vacío.
+    // El servicio funciona en modo API pública (publicApi.js) sin cookies.
+    if (!sessionid || !csrftoken) return ''
 
-    if (!sessionid) throw new Error('INSTAGRAM_SESSION_ID no configurado en .env')
-    if (!csrftoken) throw new Error('INSTAGRAM_CSRF_TOKEN no configurado en .env')
-
-    parts.push(`sessionid=${sessionid}`)
-    parts.push(`csrftoken=${csrftoken}`)
-    if (ds_user_id) parts.push(`ds_user_id=${ds_user_id}`)
-    if (mid)        parts.push(`mid=${mid}`)
-    if (ig_did)     parts.push(`ig_did=${ig_did}`)
+    const parts = [`sessionid=${sessionid}`, `csrftoken=${csrftoken}`]
+    const { INSTAGRAM_DS_USER_ID, INSTAGRAM_MID, INSTAGRAM_IG_DID } = process.env
+    if (INSTAGRAM_DS_USER_ID) parts.push(`ds_user_id=${INSTAGRAM_DS_USER_ID}`)
+    if (INSTAGRAM_MID)        parts.push(`mid=${INSTAGRAM_MID}`)
+    if (INSTAGRAM_IG_DID)     parts.push(`ig_did=${INSTAGRAM_IG_DID}`)
 
     return parts.join('; ')
 }

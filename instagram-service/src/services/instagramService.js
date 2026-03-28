@@ -3,14 +3,16 @@
 /**
  * Cliente HTTP de Instagram.
  *
- * Estrategia multi-endpoint:
- *   profile  → search (datos básicos) + API móvil para follower count real
- *   posts    → API móvil https://i.instagram.com/api/v1/feed/user/{id}/
- *   search   → https://www.instagram.com/web/search/topsearch/
+ * Estrategia multi-endpoint (por orden de prioridad):
+ *   0. API pública (publicApi.js) — sin cookies, sin cuenta, sin riesgo de ban
+ *   1. Búsqueda móvil + Reels endpoint (con cookies)
+ *   2. Feed general filtrado a vídeos (con cookies)
+ *   3. Endpoint web clásico (con cookies)
  */
 
 const { enqueue } = require('../rateLimiter/rateLimiter')
 const { getSearchHeaders, getProfileHeaders } = require('../utils/headers')
+const { fetchPublicProfile } = require('./publicApi')
 
 const SEARCH_URL   = 'https://www.instagram.com/web/search/topsearch/'
 const WEB_PROF_URL = 'https://www.instagram.com/api/v1/users/web_profile_info/'
@@ -62,12 +64,9 @@ function getMobileHeaders() {
 }
 
 function buildCookieString() {
-    const parts = []
     const { INSTAGRAM_SESSION_ID, INSTAGRAM_CSRF_TOKEN, INSTAGRAM_DS_USER_ID, INSTAGRAM_MID, INSTAGRAM_IG_DID } = process.env
-    if (!INSTAGRAM_SESSION_ID) throw new Error('INSTAGRAM_SESSION_ID no configurado')
-    if (!INSTAGRAM_CSRF_TOKEN) throw new Error('INSTAGRAM_CSRF_TOKEN no configurado')
-    parts.push(`sessionid=${INSTAGRAM_SESSION_ID}`)
-    parts.push(`csrftoken=${INSTAGRAM_CSRF_TOKEN}`)
+    if (!INSTAGRAM_SESSION_ID || !INSTAGRAM_CSRF_TOKEN) return ''
+    const parts = [`sessionid=${INSTAGRAM_SESSION_ID}`, `csrftoken=${INSTAGRAM_CSRF_TOKEN}`]
     if (INSTAGRAM_DS_USER_ID) parts.push(`ds_user_id=${INSTAGRAM_DS_USER_ID}`)
     if (INSTAGRAM_MID)        parts.push(`mid=${INSTAGRAM_MID}`)
     if (INSTAGRAM_IG_DID)     parts.push(`ig_did=${INSTAGRAM_IG_DID}`)
@@ -301,21 +300,40 @@ async function fetchReelsFeed(userId, username, limit) {
 // ── Perfil completo (multi-endpoint) ──────────────────────────────────────────
 
 /**
- * 1. Busca el usuario por nombre exacto para obtener el ID
+ * 0. API pública sin cookies (publicApi.js) — primera opción, sin riesgo de ban
+ * 1. Busca el usuario por nombre exacto para obtener el ID (con cookies)
  * 2. Obtiene reels vía endpoint de Clips (tab Reels del perfil)
  * 3. Fallback a feed general filtrado a vídeos
  * 4. Fallback final al endpoint web
  */
 async function fetchProfile(username, limit) {
-    // ── Paso 1: buscar el usuario para obtener su ID ──────────────────────────
+    // ── Paso 0: API pública (sin cookies, sin cuenta) ─────────────────────────
+    try {
+        const result = await fetchPublicProfile(username, limit)
+        if (result.posts.length > 0) {
+            console.log(`[instagram] Public API OK: ${result.posts.length} reels para @${username}`)
+            return result
+        }
+        console.warn('[instagram] Public API devolvió 0 reels, probando API móvil')
+    } catch (e) {
+        if (e.statusCode >= 400 && e.statusCode < 500) throw e   // cuenta privada / no existe
+        if (e.docIdInvalid) console.warn('[instagram] ⚠️  doc_id de reels rotado — actualiza INSTAGRAM_REELS_DOC_ID')
+        console.warn(`[instagram] Public API falló: ${e.message}`)
+    }
+
+    // ── Paso 1: buscar el usuario para obtener su ID (API móvil con cookies) ──
     let userId = null
     let searchUser = null
 
-    const searchResults = await searchUsers(username)
-    searchUser = searchResults.find(u => u.username.toLowerCase() === username.toLowerCase())
-    if (searchUser) {
-        userId = searchUser.id
-        console.log(`[instagram] ID de @${username}: ${userId}`)
+    try {
+        const searchResults = await searchUsers(username)
+        searchUser = searchResults.find(u => u.username.toLowerCase() === username.toLowerCase())
+        if (searchUser) {
+            userId = searchUser.id
+            console.log(`[instagram] ID de @${username}: ${userId}`)
+        }
+    } catch (e) {
+        console.warn(`[instagram] Search falló: ${e.message}`)
     }
 
     if (!userId) {
