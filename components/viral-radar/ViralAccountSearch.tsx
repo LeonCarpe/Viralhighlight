@@ -101,6 +101,8 @@ export default function ViralAccountSearch() {
     const [suggestions, setSuggestions] = useState<Suggestion[]>([])
     const [showSuggestions, setShowSuggestions] = useState(false)
     const inputRef = useRef<HTMLInputElement>(null)
+    // In-memory cache: query → results (persists while component is mounted)
+    const suggestionsCache = useRef<Map<string, Suggestion[]>>(new Map())
 
     // Refs — synchronously updated, always accurate regardless of React batching
     const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -117,16 +119,27 @@ export default function ViralAccountSearch() {
         fetch('/api/viral-radar/browse-account/warmup').catch(() => {})
     }, [])
 
-    // Debounced real-time suggestions
+    // Debounced real-time suggestions with in-memory cache
     useEffect(() => {
         const q = username.replace(/^@/, '').trim()
         if (q.length < 2 || platform !== 'instagram') { setSuggestions([]); return }
+
+        // Serve from cache immediately — no debounce needed for cached queries
+        if (suggestionsCache.current.has(q)) {
+            setSuggestions(suggestionsCache.current.get(q)!)
+            return
+        }
+
         const timer = setTimeout(async () => {
             try {
                 const res = await fetch(`/api/viral-radar/browse-account/search?q=${encodeURIComponent(q)}&platform=${platform}`)
-                if (res.ok) setSuggestions(await res.json())
+                if (res.ok) {
+                    const data: Suggestion[] = await res.json()
+                    suggestionsCache.current.set(q, data)
+                    setSuggestions(data)
+                }
             } catch { /* silent */ }
-        }, 300)
+        }, 250)
         return () => clearTimeout(timer)
     }, [username, platform])
 
