@@ -173,24 +173,30 @@ async function fetchProfileFromApi(username) {
                     signal: AbortSignal.timeout(8_000),
                 }
             )
+            // 404 = account genuinely not found
             if (res.status === 404) throw Object.assign(new Error(`Usuario @${username} no encontrado`), { statusCode: 404 })
-            if (res.status === 403) throw Object.assign(new Error(`La cuenta @${username} es privada`), { statusCode: 403 })
-            if (res.status === 401) { console.warn(`[public-api] ${host} devolvió 401`); continue }
+            // 403/401 from a datacenter IP usually means "IP blocked", not "private" —
+            // fall through so getUserInfo can try HTML scraping instead
+            if (res.status === 403 || res.status === 401) {
+                console.warn(`[public-api] ${host} devolvió ${res.status} — posible bloqueo de IP, probando HTML`)
+                continue
+            }
             if (!res.ok) { console.warn(`[public-api] ${host} devolvió ${res.status}`); continue }
 
             const body = await res.json()
             const user = body?.data?.user
             if (!user) { console.warn(`[public-api] ${host} devolvió respuesta vacía`); continue }
+            // Only throw "private" when the API explicitly says so (we have real data)
             if (user.is_private) throw Object.assign(new Error(`La cuenta @${username} es privada`), { statusCode: 403 })
 
             console.log(`[public-api] perfil obtenido via ${host}`)
             return user
         } catch (e) {
-            if (e.statusCode) throw e  // 404 / 403 → propagar directamente
+            if (e.statusCode) throw e  // 404 (not found) or confirmed private → propagate
             console.warn(`[public-api] ${host} error: ${e.message}`)
         }
     }
-    return null
+    return null  // triggers HTML fallback in getUserInfo
 }
 
 /**
