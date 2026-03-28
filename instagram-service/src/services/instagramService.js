@@ -21,8 +21,8 @@ const MOB_FEED_URL = 'https://i.instagram.com/api/v1/feed/user/{id}/'
 const MOB_REELS_URL = 'https://i.instagram.com/api/v1/clips/user/'
 
 const MAX_RETRIES  = 1
-const RETRY_DELAYS = [8_000, 15_000]
-const RATE_LIMIT_WAIT = 30_000
+const RETRY_DELAYS = [2_000, 4_000]
+const RATE_LIMIT_WAIT = 10_000
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -118,29 +118,26 @@ function normalizeSearchUsers(data) {
 const MOB_SEARCH_URL = 'https://i.instagram.com/api/v1/users/search/'
 
 /** Búsqueda sin rate limiter — para el dropdown de autocompletado (rápido).
- *  web/topsearch usa browser headers; mobile /users/search/ usa mobile headers.
- *  No usa fetchWithRetry para no bloquear 30s en 429; devuelve [] en cualquier error. */
+ *  Lanza web + mobile en paralelo y devuelve el primero que tenga resultados.
+ *  El endpoint web está bloqueado en algunas IPs de datacenter, por eso el paralelo. */
 async function searchUsersDirect(query) {
-    const attempts = [
-        { url: `${SEARCH_URL}?query=${encodeURIComponent(query)}&context=blended&rank_token=&include_reel=true`, headers: getSearchHeaders() },
-        { url: `${MOB_SEARCH_URL}?q=${encodeURIComponent(query)}&count=10`, headers: getMobileHeaders() },
-    ]
-    for (const { url, headers } of attempts) {
+    const tryFetch = async (url, headers) => {
         try {
-            const res = await fetch(url, {
-                method:  'GET',
-                headers,
-                signal:  AbortSignal.timeout(5_000),
-            })
-            if (!res.ok) continue
+            const res = await fetch(url, { method: 'GET', headers, signal: AbortSignal.timeout(4_000) })
+            if (!res.ok) return []
             const data = await res.json()
-            const users = normalizeSearchUsers(data)
-            if (users.length > 0) return users
+            return normalizeSearchUsers(data)
         } catch {
-            // try next endpoint
+            return []
         }
     }
-    return []
+
+    const [webUsers, mobUsers] = await Promise.all([
+        tryFetch(`${SEARCH_URL}?query=${encodeURIComponent(query)}&context=blended&rank_token=&include_reel=true`, getSearchHeaders()),
+        tryFetch(`${MOB_SEARCH_URL}?q=${encodeURIComponent(query)}&count=10`, getMobileHeaders()),
+    ])
+
+    return webUsers.length ? webUsers : mobUsers
 }
 
 /** Búsqueda con rate limiter — para el pipeline de análisis de perfil */

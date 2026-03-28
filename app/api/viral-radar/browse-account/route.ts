@@ -188,15 +188,9 @@ export async function POST(req: NextRequest) {
                 })
             } catch (e) {
                 const err = e as Error & { statusCode?: number }
-                // 4xx = client error (private account, not found) — return directly, no fallback
-                if (err.statusCode && err.statusCode >= 400 && err.statusCode < 500) {
-                    const friendly =
-                        err.statusCode === 404
-                            ? `No se encontró la cuenta @${clean} o es privada.`
-                            : err.message
-                    return NextResponse.json({ error: friendly }, { status: err.statusCode })
-                }
-                // Timeout / 5xx → fall through to RapidAPI / Apify
+                // Always fall through to other providers — instagram-service may return
+                // 403/404 when Koyeb IPs are blocked by Instagram (falsely "private").
+                // Other providers can re-check and confirm if the account is truly private.
                 console.warn('[browse-account] instagram-service failed, falling through:', err.message)
             }
         }
