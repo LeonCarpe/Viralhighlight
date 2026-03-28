@@ -103,21 +103,23 @@ async function transcribeWithWhisper(videoUrl: string, locale?: string): Promise
     const MAX_BYTES = 24 * 1024 * 1024   // 24 MB — Groq limit is 25 MB
 
     try {
+        // Always request only the first 24 MB via Range header.
+        // For short reels this downloads the full file; for long/heavy videos
+        // it downloads the first chunk which contains enough audio for Whisper.
         const videoRes = await fetch(videoUrl, {
-            headers: { 'User-Agent': 'Mozilla/5.0' },
-            signal: AbortSignal.timeout(20_000),
+            headers: {
+                'User-Agent': 'Mozilla/5.0',
+                'Range': `bytes=0-${MAX_BYTES - 1}`,
+            },
+            signal: AbortSignal.timeout(25_000),
         })
-        if (!videoRes.ok) return null
-
-        // Check size before downloading everything
-        const contentLength = parseInt(videoRes.headers.get('content-length') ?? '0')
-        if (contentLength > MAX_BYTES) {
-            console.log(`[whisper] Video too large (${(contentLength / 1024 / 1024).toFixed(1)} MB), skipping`)
-            return null
-        }
+        // 200 = full file fits, 206 = partial (Range accepted), both are fine
+        if (!videoRes.ok && videoRes.status !== 206) return null
 
         const buffer = await videoRes.arrayBuffer()
-        if (buffer.byteLength > MAX_BYTES) return null
+        if (videoRes.status === 206) {
+            console.log(`[whisper] Video >24 MB — using first ${(buffer.byteLength / 1024 / 1024).toFixed(1)} MB for transcription`)
+        }
 
         const formData = new FormData()
         formData.append('file', new Blob([buffer], { type: 'video/mp4' }), 'reel.mp4')
