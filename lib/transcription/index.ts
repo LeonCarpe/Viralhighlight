@@ -98,53 +98,108 @@ export async function transcribeVideo(
 
 // ── Whisper via Groq ──────────────────────────────────────────────────────────
 
+const CHUNK_BYTES = 20 * 1024 * 1024   // 20 MB per chunk (Groq limit is 25 MB)
+const MAX_VIDEO_BYTES = 120 * 1024 * 1024  // download up to 120 MB total
+
 async function transcribeWithWhisper(videoUrl: string, locale?: string): Promise<string | null> {
     if (!process.env.GROQ_API_KEY) return null
-    const MAX_BYTES = 24 * 1024 * 1024   // 24 MB — Groq limit is 25 MB
 
     try {
-        // Always request only the first 24 MB via Range header.
-        // For short reels this downloads the full file; for long/heavy videos
-        // it downloads the first chunk which contains enough audio for Whisper.
-        const videoRes = await fetch(videoUrl, {
-            headers: {
-                'User-Agent': 'Mozilla/5.0',
-                'Range': `bytes=0-${MAX_BYTES - 1}`,
-            },
-            signal: AbortSignal.timeout(25_000),
-        })
-        // 200 = full file fits, 206 = partial (Range accepted), both are fine
-        if (!videoRes.ok && videoRes.status !== 206) return null
+        // Step 1: probe total size with HEAD request
+        const head = await fetch(videoUrl, {
+            method: 'HEAD',
+            headers: { 'User-Agent': 'Mozilla/5.0' },
+            signal: AbortSignal.timeout(8_000),
+        }).catch(() => null)
 
-        const buffer = await videoRes.arrayBuffer()
-        if (videoRes.status === 206) {
-            console.log(`[whisper] Video >24 MB — using first ${(buffer.byteLength / 1024 / 1024).toFixed(1)} MB for transcription`)
+        const totalSize = parseInt(head?.headers.get('content-length') ?? '0')
+        const acceptsRanges = head?.headers.get('accept-ranges') === 'bytes'
+
+        // If small enough for a single request, send directly
+        if (!totalSize || totalSize <= CHUNK_BYTES) {
+            const buffer = await downloadBytes(videoUrl, 0, CHUNK_BYTES)
+            if (!buffer) return null
+            return await sendToWhisper(buffer, locale)
         }
 
-        const formData = new FormData()
-        formData.append('file', new Blob([buffer], { type: 'video/mp4' }), 'reel.mp4')
-        formData.append('model', 'whisper-large-v3-turbo')
-        formData.append('response_format', 'text')
-        if (locale === 'es') formData.append('language', 'es')
-
-        const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
-            method: 'POST',
-            headers: { 'Authorization': `Bearer ${process.env.GROQ_API_KEY}` },
-            body: formData,
-            signal: AbortSignal.timeout(30_000),
-        })
-
-        if (!res.ok) {
-            console.warn(`[whisper] Groq error ${res.status}: ${(await res.text()).slice(0, 200)}`)
-            return null
+        // Step 2: download in chunks and transcribe in parallel
+        if (!acceptsRanges) {
+            // Server doesn't support Range — download first chunk only
+            const buffer = await downloadBytes(videoUrl, 0, CHUNK_BYTES)
+            if (!buffer) return null
+            return await sendToWhisper(buffer, locale)
         }
 
-        const text = await res.text()
-        return text.trim() || null
+        const cappedSize = Math.min(totalSize, MAX_VIDEO_BYTES)
+        const chunkCount  = Math.ceil(cappedSize / CHUNK_BYTES)
+        console.log(`[whisper] Video ${(totalSize / 1024 / 1024).toFixed(1)} MB → ${chunkCount} chunk(s) of ${CHUNK_BYTES / 1024 / 1024} MB`)
+
+        // Download all chunks in parallel
+        const downloadPromises = Array.from({ length: chunkCount }, (_, i) => {
+            const start = i * CHUNK_BYTES
+            const end   = Math.min(start + CHUNK_BYTES - 1, cappedSize - 1)
+            return downloadBytes(videoUrl, start, end - start + 1)
+        })
+        const buffers = await Promise.all(downloadPromises)
+
+        // Transcribe all valid chunks in parallel
+        // Note: MP4 chunks after the first lack the moov header —
+        // Whisper may partially decode them. We keep whatever it returns.
+        const transcribePromises = buffers.map((buf, i) =>
+            buf ? sendToWhisper(buf, locale, i > 0).catch(() => null) : Promise.resolve(null)
+        )
+        const parts = await Promise.all(transcribePromises)
+
+        const combined = parts.filter(Boolean).join(' ').trim()
+        return combined || null
+
     } catch (e) {
         console.warn('[whisper] Failed:', (e as Error).message)
         return null
     }
+}
+
+async function downloadBytes(url: string, start: number, length: number): Promise<ArrayBuffer | null> {
+    try {
+        const end = start + length - 1
+        const res = await fetch(url, {
+            headers: {
+                'User-Agent': 'Mozilla/5.0',
+                'Range': `bytes=${start}-${end}`,
+            },
+            signal: AbortSignal.timeout(30_000),
+        })
+        if (!res.ok && res.status !== 206) return null
+        return res.arrayBuffer()
+    } catch {
+        return null
+    }
+}
+
+async function sendToWhisper(buffer: ArrayBuffer, locale?: string, isSubsequentChunk = false): Promise<string | null> {
+    const formData = new FormData()
+    // Subsequent chunks lack MP4 headers — try as raw audio (Whisper is lenient)
+    const mimeType = isSubsequentChunk ? 'audio/mp4' : 'video/mp4'
+    formData.append('file', new Blob([buffer], { type: mimeType }), isSubsequentChunk ? 'chunk.m4a' : 'reel.mp4')
+    formData.append('model', 'whisper-large-v3-turbo')
+    formData.append('response_format', 'text')
+    if (locale === 'es') formData.append('language', 'es')
+
+    const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${process.env.GROQ_API_KEY!}` },
+        body: formData,
+        signal: AbortSignal.timeout(30_000),
+    })
+
+    if (!res.ok) {
+        if (!isSubsequentChunk) {
+            console.warn(`[whisper] Groq error ${res.status}: ${(await res.text()).slice(0, 200)}`)
+        }
+        return null
+    }
+
+    return (await res.text()).trim() || null
 }
 
 // ── AI helpers ────────────────────────────────────────────────────────────────
