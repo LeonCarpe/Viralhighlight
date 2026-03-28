@@ -105,6 +105,15 @@ async function transcribeWithWhisper(videoUrl: string, locale?: string): Promise
     if (!process.env.GROQ_API_KEY) return null
 
     try {
+        // ── Priority: extract audio-only via instagram-service (ffmpeg) ──────────
+        // Audio-only MP3 is ~3-5 MB vs 20-120 MB for the full video.
+        const audioBuffer = await extractAudioViaService(videoUrl)
+        if (audioBuffer) {
+            console.log(`[whisper] audio via instagram-service (${(audioBuffer.byteLength / 1024).toFixed(0)} KB)`)
+            return await sendToWhisper(audioBuffer, locale, false, 'audio/mpeg', 'audio.mp3')
+        }
+
+        // ── Fallback: download video chunks directly ──────────────────────────
         // Step 1: probe total size with HEAD request
         const head = await fetch(videoUrl, {
             method: 'HEAD',
@@ -176,11 +185,18 @@ async function downloadBytes(url: string, start: number, length: number): Promis
     }
 }
 
-async function sendToWhisper(buffer: ArrayBuffer, locale?: string, isSubsequentChunk = false): Promise<string | null> {
+async function sendToWhisper(
+    buffer: ArrayBuffer,
+    locale?: string,
+    isSubsequentChunk = false,
+    mimeOverride?: string,
+    filenameOverride?: string,
+): Promise<string | null> {
     const formData = new FormData()
     // Subsequent chunks lack MP4 headers — try as raw audio (Whisper is lenient)
-    const mimeType = isSubsequentChunk ? 'audio/mp4' : 'video/mp4'
-    formData.append('file', new Blob([buffer], { type: mimeType }), isSubsequentChunk ? 'chunk.m4a' : 'reel.mp4')
+    const mimeType = mimeOverride ?? (isSubsequentChunk ? 'audio/mp4' : 'video/mp4')
+    const filename  = filenameOverride ?? (isSubsequentChunk ? 'chunk.m4a' : 'reel.mp4')
+    formData.append('file', new Blob([buffer], { type: mimeType }), filename)
     formData.append('model', 'whisper-large-v3-turbo')
     formData.append('response_format', 'text')
     if (locale === 'es') formData.append('language', 'es')
@@ -200,6 +216,30 @@ async function sendToWhisper(buffer: ArrayBuffer, locale?: string, isSubsequentC
     }
 
     return (await res.text()).trim() || null
+}
+
+/** Calls instagram-service /extract-audio (ffmpeg) to get MP3-only — much smaller than the full video */
+async function extractAudioViaService(videoUrl: string): Promise<ArrayBuffer | null> {
+    const base   = process.env.INSTAGRAM_SERVICE_URL
+    const secret = process.env.INSTAGRAM_SERVICE_SECRET
+    if (!base) return null
+
+    try {
+        const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+        if (secret) headers['Authorization'] = `Bearer ${secret}`
+
+        const res = await fetch(`${base.replace(/\/$/, '')}/extract-audio`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ videoUrl }),
+            signal: AbortSignal.timeout(60_000),
+        })
+
+        if (!res.ok) return null
+        return res.arrayBuffer()
+    } catch {
+        return null
+    }
 }
 
 // ── AI helpers ────────────────────────────────────────────────────────────────
