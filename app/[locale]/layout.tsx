@@ -9,6 +9,7 @@ import { Toaster } from 'react-hot-toast'
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — @vercel/analytics v2 types not resolved via subpath exports
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import '../globals.css'
 
 const inter = Inter({
@@ -73,6 +74,7 @@ export default async function LocaleLayout({
                     </NextIntlClientProvider>
                 </SessionProvider>
                 <Analytics />
+                <SpeedInsights />
             </body>
         </html>
     )
