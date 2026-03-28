@@ -27,6 +27,13 @@ function isDirectVideoUrl(url: string): boolean {
     return false
 }
 
+/** Returns the public page URL for the post (not the CDN/video URL). */
+function getPostPageUrl(platform: string, videoId: string, videoUrl: string): string {
+    if (platform === 'instagram') return `https://www.instagram.com/reel/${videoId}/`
+    if (platform === 'youtube')   return `https://www.youtube.com/watch?v=${videoId}`
+    return videoUrl // TikTok: video_url is already the page URL
+}
+
 function ViralBadge({ status, score }: { status: string; score: number }) {
     if (score < 30) return null
     const style =
@@ -68,13 +75,15 @@ export default function PostCard({ post, onGetScript }: Props) {
         setMuted(true)
     }
 
+    const pageUrl = getPostPageUrl(post.platform, post.video_id, post.video_url)
+
     // click on the media area: toggle sound if video is playing, else open link
     function handleMediaClick(e: React.MouseEvent) {
         e.stopPropagation()
         if (videoActive && directVideoUrl) {
             setMuted(m => !m)
-        } else if (post.video_url) {
-            window.open(post.video_url, '_blank', 'noopener,noreferrer')
+        } else if (pageUrl) {
+            window.open(pageUrl, '_blank', 'noopener,noreferrer')
         }
     }
 
@@ -143,8 +152,8 @@ export default function PostCard({ post, onGetScript }: Props) {
                         </button>
                     )}
 
-                    {/* Hover hint when no video URL — show external link icon */}
-                    {!directVideoUrl && post.video_url && (
+                    {/* Hover hint when video can't play inline — show external link icon */}
+                    {!directVideoUrl && pageUrl && (
                         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30">
                             <div className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
                                 <ExternalLink className="w-5 h-5 text-slate-900" />

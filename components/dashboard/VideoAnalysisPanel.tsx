@@ -228,7 +228,11 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                 </div>
                             </div>
                             <a
-                                href={post.video_url}
+                                href={
+                                    post.platform === 'instagram' ? `https://www.instagram.com/reel/${post.video_id}/` :
+                                    post.platform === 'youtube'   ? `https://www.youtube.com/watch?v=${post.video_id}` :
+                                    post.video_url
+                                }
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 px-3 py-2 rounded-xl transition-colors"

@@ -56,7 +56,7 @@ function mapServicePosts(data: Record<string, unknown>, username: string): Socia
         comments:         (p.comments as number) ?? 0,
         shares:           0,
         timestamp:        (p.timestamp as string) || new Date().toISOString(),
-        video_url:        (p.url as string)       ?? '',
+        video_url:        (p.video_url as string)  || (p.url as string) || '',
         thumbnail:        (p.thumbnail as string) ?? '',
         hashtags:         extractHashtags((p.caption as string) ?? ''),
         duration_seconds: (p.duration as number)  || undefined,
