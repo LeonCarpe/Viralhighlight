@@ -2,6 +2,34 @@ import type { SocialPost, SocialAccount } from './types'
 
 const YT_BASE = 'https://www.googleapis.com/youtube/v3'
 
+/** Search YouTube channels by query — returns up to `limit` results */
+export async function searchYouTubeChannels(
+    query: string,
+    limit = 6,
+): Promise<{ username: string; full_name: string; profile_pic_url: string; is_verified: boolean; channel_id: string }[]> {
+    const key = process.env.YOUTUBE_API_KEY
+    if (!key || !query.trim()) return []
+
+    try {
+        const res = await fetch(
+            `${YT_BASE}/search?type=channel&part=id,snippet&q=${encodeURIComponent(query)}&maxResults=${limit}&key=${key}`,
+            { next: { revalidate: 300 } },
+        )
+        if (!res.ok) return []
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const data = await res.json() as { items?: any[] }
+        return (data.items ?? []).map(item => ({
+            channel_id:     item.id?.channelId ?? '',
+            username:       item.snippet?.channelTitle ?? '',
+            full_name:      item.snippet?.channelTitle ?? '',
+            profile_pic_url: item.snippet?.thumbnails?.default?.url ?? '',
+            is_verified:    false,
+        })).filter(c => c.channel_id)
+    } catch {
+        return []
+    }
+}
+
 function parseDuration(dur: string): number {
     const m = dur.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/)
     if (!m) return 0
@@ -21,28 +49,60 @@ export async function fetchYouTubeAccount(handle: string): Promise<(SocialAccoun
 
     const clean = handle.replace(/^@/, '')
 
-    // Try forHandle (new-style @handle) first, then forUsername (legacy)
-    for (const param of [`forHandle=${clean}`, `forUsername=${clean}`]) {
-        const res = await fetch(
-            `${YT_BASE}/channels?${param}&part=id,snippet,statistics&key=${key}`,
-            { next: { revalidate: 3600 } }
-        )
-        const data = await res.json()
-        const ch = data.items?.[0]
-        if (!ch) continue
-
+    // Helper to shape a channels.list item into a SocialAccount
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    function toAccount(ch: any, displayHandle: string): SocialAccount & { channel_id: string } {
         return {
-            platform: 'youtube',
-            username: handle,
-            display_name: ch.snippet.title,
-            thumbnail: ch.snippet.thumbnails?.default?.url ?? '',
+            platform:       'youtube',
+            username:       displayHandle,
+            display_name:   ch.snippet.title,
+            thumbnail:      ch.snippet.thumbnails?.default?.url ?? '',
             follower_count: parseInt(ch.statistics?.subscriberCount ?? '0'),
-            video_count: parseInt(ch.statistics?.videoCount ?? '0'),
-            total_views: parseInt(ch.statistics?.viewCount ?? '0'),
-            profile_url: `https://youtube.com/@${clean}`,
-            channel_id: ch.id,
+            video_count:    parseInt(ch.statistics?.videoCount ?? '0'),
+            total_views:    parseInt(ch.statistics?.viewCount ?? '0'),
+            profile_url:    `https://youtube.com/@${displayHandle}`,
+            channel_id:     ch.id,
         }
     }
+
+    // 1. forHandle (new-style @handle) — exact, cheapest (1 quota unit)
+    // 2. forUsername (legacy username) — exact fallback
+    for (const param of [`forHandle=${encodeURIComponent(clean)}`, `forUsername=${encodeURIComponent(clean)}`]) {
+        try {
+            const res = await fetch(
+                `${YT_BASE}/channels?${param}&part=id,snippet,statistics&key=${key}`,
+                { next: { revalidate: 3600 } }
+            )
+            if (!res.ok) continue
+            const data = await res.json()
+            const ch = data.items?.[0]
+            if (ch) return toAccount(ch, clean)
+        } catch { /* try next */ }
+    }
+
+    // 3. search.list fallback (100 quota units) — works for any channel name/title
+    //    Needed when the user types a display name rather than an exact @handle
+    try {
+        const searchRes = await fetch(
+            `${YT_BASE}/search?type=channel&part=id,snippet&q=${encodeURIComponent(clean)}&maxResults=1&key=${key}`,
+            { cache: 'no-store' }
+        )
+        if (searchRes.ok) {
+            const searchData = await searchRes.json()
+            const channelId = searchData.items?.[0]?.id?.channelId as string | undefined
+            if (channelId) {
+                const detailRes = await fetch(
+                    `${YT_BASE}/channels?id=${channelId}&part=id,snippet,statistics&key=${key}`,
+                    { next: { revalidate: 3600 } }
+                )
+                if (detailRes.ok) {
+                    const detailData = await detailRes.json()
+                    const ch = detailData.items?.[0]
+                    if (ch) return toAccount(ch, ch.snippet?.customUrl?.replace(/^@/, '') ?? clean)
+                }
+            }
+        }
+    } catch { /* fall through */ }
 
     return null
 }

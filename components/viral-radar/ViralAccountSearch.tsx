@@ -122,7 +122,7 @@ export default function ViralAccountSearch() {
     // Debounced real-time suggestions with in-memory cache
     useEffect(() => {
         const q = username.replace(/^@/, '').trim()
-        if (q.length < 2 || platform !== 'instagram') { setSuggestions([]); return }
+        if (q.length < 2) { setSuggestions([]); return }
 
         // Serve from cache immediately — no debounce needed for cached queries
         if (suggestionsCache.current.has(q)) {
@@ -331,8 +331,11 @@ export default function ViralAccountSearch() {
                                             : <div className="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0 text-brand-600 font-black text-sm">{s.username[0]?.toUpperCase()}</div>
                                         }
                                         <div className="min-w-0">
-                                            <p className="text-sm font-bold text-slate-900 dark:text-zinc-100 truncate">@{s.username} {s.is_verified && '✓'}</p>
-                                            {s.full_name && <p className="text-xs text-slate-400 dark:text-zinc-500 truncate">{s.full_name}</p>}
+                                            <p className="text-sm font-bold text-slate-900 dark:text-zinc-100 truncate">
+                                                {platform === 'youtube' ? s.full_name || s.username : `@${s.username}`}
+                                                {s.is_verified && ' ✓'}
+                                            </p>
+                                            {s.full_name && platform !== 'youtube' && <p className="text-xs text-slate-400 dark:text-zinc-500 truncate">{s.full_name}</p>}
                                         </div>
                                     </button>
                                 </li>

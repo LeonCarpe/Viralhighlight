@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { searchUsernames } from '@/lib/search/instagram-username-cache'
+import { searchYouTubeChannels } from '@/lib/social/youtube'
 
 export const runtime = 'nodejs'
 
@@ -15,6 +16,17 @@ export async function GET(req: NextRequest) {
     const platform = req.nextUrl.searchParams.get('platform') ?? 'instagram'
 
     if (q.length < 2) return NextResponse.json([])
+
+    // ── YouTube: search via YouTube Data API ──────────────────────────────────
+    if (platform === 'youtube') {
+        const results = await searchYouTubeChannels(q, 6)
+        return NextResponse.json(results.map(c => ({
+            username:        c.username,
+            full_name:       c.full_name,
+            profile_pic_url: c.profile_pic_url,
+            is_verified:     false,
+        })))
+    }
 
     // ── 1. Neon cache (instant) ──────────────────────────────────────────────
     if (process.env.DATABASE_URL) {
