@@ -41,11 +41,18 @@ function getPostPageUrl(platform: string, videoId: string, videoUrl: string): st
 }
 
 /**
- * Extracts the Instagram shortcode from a page URL.
- * e.g. "https://www.instagram.com/reel/ABC123/" → "ABC123"
+ * Returns the Instagram shortcode for a post.
+ * Prefers post.video_id (set to shortcode by mapServicePosts) when it looks
+ * like a real shortcode (contains letters), otherwise falls back to URL parsing.
  */
-function extractShortcode(url: string): string | null {
-    const m = url.match(/instagram\.com\/(?:p|reel|tv)\/([A-Za-z0-9_-]{8,20})/)
+function getInstagramShortcode(post: ScoredPost): string | null {
+    if (post.platform !== 'instagram') return null
+    // video_id is the shortcode when it contains at least one letter (not a numeric ID)
+    if (post.video_id && /[A-Za-z_-]/.test(post.video_id) && post.video_id.length <= 20) {
+        return post.video_id
+    }
+    // Fallback: extract from page URL
+    const m = post.video_url.match(/instagram\.com\/(?:p|reel|tv)\/([A-Za-z0-9_-]{8,20})/)
     return m?.[1] ?? null
 }
 
@@ -91,9 +98,10 @@ export default function PostCard({ post, onGetScript }: Props) {
     // CDN URL resolved on-demand (hover → instagram-service)
     const [resolvedUrl,  setResolvedUrl]  = useState<string | null>(
         // Warm from module cache if we already resolved this shortcode
-        post.platform === 'instagram'
-            ? (resolvedCache.get(extractShortcode(post.video_url) ?? '') ?? null)
-            : null
+        (() => {
+            const sc = getInstagramShortcode(post)
+            return sc ? (resolvedCache.get(sc) ?? null) : null
+        })()
     )
     const [resolving,    setResolving]    = useState(false)
 
@@ -114,7 +122,7 @@ export default function PostCard({ post, onGetScript }: Props) {
 
         // Instagram: try to resolve CDN URL on demand from instagram-service
         if (post.platform === 'instagram' && !resolving) {
-            const shortcode = extractShortcode(post.video_url)
+            const shortcode = getInstagramShortcode(post)
             if (!shortcode) return
 
             hoverTimer.current = setTimeout(async () => {
