@@ -34,10 +34,17 @@ function isDirectVideoUrl(url: string): boolean {
 }
 
 /** Returns the public page URL for the post (not the CDN/video URL). */
-function getPostPageUrl(platform: string, videoId: string, videoUrl: string): string {
-    if (platform === 'instagram') return `https://www.instagram.com/reel/${videoId}/`
-    if (platform === 'youtube')   return `https://www.youtube.com/watch?v=${videoId}`
-    return videoUrl // TikTok: video_url is already the page URL
+function getPostPageUrl(post: ScoredPost): string {
+    if (post.platform === 'instagram') {
+        // Prefer shortcode (alphanumeric) — numeric video_id is NOT a valid reel URL
+        const shortcode = getInstagramShortcode(post)
+        if (shortcode) return `https://www.instagram.com/reel/${shortcode}/`
+        // If video_url is already a page URL, use it directly
+        if (post.video_url.includes('instagram.com/')) return post.video_url
+        return 'https://www.instagram.com/'
+    }
+    if (post.platform === 'youtube') return `https://www.youtube.com/watch?v=${post.video_id}`
+    return post.video_url // TikTok: video_url is already the page URL
 }
 
 /**
@@ -164,7 +171,7 @@ export default function PostCard({ post, onGetScript }: Props) {
         setResolving(false)
     }
 
-    const pageUrl = getPostPageUrl(post.platform, post.video_id, post.video_url)
+    const pageUrl = getPostPageUrl(post)
 
     // click on the media area: toggle sound if video is playing, else open link
     function handleMediaClick(e: React.MouseEvent) {

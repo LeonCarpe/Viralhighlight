@@ -180,6 +180,7 @@ export async function POST(req: NextRequest) {
         }
 
         // ── instagram-service (priority 1 for Instagram) ───────────────────────
+        let instagramServiceFailed = false
         if (platform === 'instagram' && process.env.INSTAGRAM_SERVICE_URL) {
             try {
                 console.log(`[browse-account] instagram-service: fetching @${clean}`)
@@ -205,10 +206,8 @@ export async function POST(req: NextRequest) {
                 })
             } catch (e) {
                 const err = e as Error & { statusCode?: number }
-                // Always fall through to other providers — instagram-service may return
-                // 403/404 when Koyeb IPs are blocked by Instagram (falsely "private").
-                // Other providers can re-check and confirm if the account is truly private.
-                console.warn('[browse-account] instagram-service failed, falling through:', err.message)
+                instagramServiceFailed = true
+                console.warn('[browse-account] instagram-service failed:', err.message)
             }
         }
 
@@ -242,6 +241,15 @@ export async function POST(req: NextRequest) {
         }
 
         // ── Apify async (priority 3, 60-90s) ───────────────────────────────────
+        // When instagram-service is configured and already failed, don't trigger
+        // the slow Apify fallback (30-90s) — return a fast error instead.
+        if (instagramServiceFailed) {
+            return NextResponse.json(
+                { error: `Could not load @${clean}. The instagram-service failed for this account. Try again in a moment.` },
+                { status: 503 }
+            )
+        }
+
         if (!isApifyConfigured()) {
             return NextResponse.json(
                 { error: 'No scraper configured. Add INSTAGRAM_SERVICE_URL or APIFY_API_KEY to your environment variables.' },
