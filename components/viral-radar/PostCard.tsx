@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { Eye, Heart, MessageCircle, FileText, Volume2, VolumeX, ExternalLink } from 'lucide-react'
+import { Eye, Heart, MessageCircle, FileText, Volume2, VolumeX, Play, Loader2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import type { ScoredPost } from '@/lib/viral-analysis'
 
@@ -16,6 +16,12 @@ const PLATFORM_COLORS: Record<string, string> = {
     youtube:   'bg-red-600',
     tiktok:    'bg-slate-900',
     instagram: 'bg-purple-600',
+}
+
+const PLATFORM_WATCH_LABEL: Record<string, string> = {
+    youtube:   'Watch on YouTube',
+    tiktok:    'Watch on TikTok',
+    instagram: 'Watch on Instagram',
 }
 
 function isDirectVideoUrl(url: string): boolean {
@@ -33,6 +39,22 @@ function getPostPageUrl(platform: string, videoId: string, videoUrl: string): st
     if (platform === 'youtube')   return `https://www.youtube.com/watch?v=${videoId}`
     return videoUrl // TikTok: video_url is already the page URL
 }
+
+/**
+ * Extracts the Instagram shortcode from a page URL.
+ * e.g. "https://www.instagram.com/reel/ABC123/" → "ABC123"
+ */
+function extractShortcode(url: string): string | null {
+    const m = url.match(/instagram\.com\/(?:p|reel|tv)\/([A-Za-z0-9_-]{8,20})/)
+    return m?.[1] ?? null
+}
+
+/**
+ * Module-level cache so resolved CDN URLs persist across
+ * re-renders and card hover cycles for the session lifetime.
+ * key: shortcode → value: proxy URL
+ */
+const resolvedCache = new Map<string, string>()
 
 function ViralBadge({ status, score }: { status: string; score: number }) {
     if (score < 30) return null
@@ -55,26 +77,83 @@ interface Props {
 export default function PostCard({ post, onGetScript }: Props) {
     const t = useTranslations('viral_radar')
 
+    // CDN URL known at render time (from the API response)
     const directVideoUrl = isDirectVideoUrl(post.video_url)
         ? `/api/video-proxy?url=${encodeURIComponent(post.video_url)}`
         : null
 
-    const videoRef    = useRef<HTMLVideoElement>(null)
-    const hoverTimer  = useRef<ReturnType<typeof setTimeout> | null>(null)
-    const [videoActive, setVideoActive] = useState(false)
-    const [muted,       setMuted]       = useState(true)
-    const [videoError,  setVideoError]  = useState(false)
+    const videoRef       = useRef<HTMLVideoElement>(null)
+    const hoverTimer     = useRef<ReturnType<typeof setTimeout> | null>(null)
+    const isHovering     = useRef(false)
+    const [videoActive,  setVideoActive]  = useState(false)
+    const [muted,        setMuted]        = useState(true)
+    const [videoError,   setVideoError]   = useState(false)
+    // CDN URL resolved on-demand (hover → instagram-service)
+    const [resolvedUrl,  setResolvedUrl]  = useState<string | null>(
+        // Warm from module cache if we already resolved this shortcode
+        post.platform === 'instagram'
+            ? (resolvedCache.get(extractShortcode(post.video_url) ?? '') ?? null)
+            : null
+    )
+    const [resolving,    setResolving]    = useState(false)
 
-    // ── hover: start preview after 350ms ────────────────────────────────────
+    // The URL to use for playback (direct if available, else resolved)
+    const activeUrl = directVideoUrl ?? resolvedUrl
+
+    // ── hover handlers ────────────────────────────────────────────────────────
+
     function handleMouseEnter() {
-        if (!directVideoUrl || videoError) return
-        hoverTimer.current = setTimeout(() => setVideoActive(true), 350)
+        if (videoError) return
+        isHovering.current = true
+
+        if (activeUrl) {
+            // CDN URL already known — start hover timer
+            hoverTimer.current = setTimeout(() => setVideoActive(true), 350)
+            return
+        }
+
+        // Instagram: try to resolve CDN URL on demand from instagram-service
+        if (post.platform === 'instagram' && !resolving) {
+            const shortcode = extractShortcode(post.video_url)
+            if (!shortcode) return
+
+            hoverTimer.current = setTimeout(async () => {
+                if (!isHovering.current) return
+
+                // Check module cache (might have been resolved by another card instance)
+                const cached = resolvedCache.get(shortcode)
+                if (cached) {
+                    setResolvedUrl(cached)
+                    setVideoActive(true)
+                    return
+                }
+
+                setResolving(true)
+                try {
+                    const res = await fetch(`/api/viral-radar/video-url?shortcode=${shortcode}`, {
+                        signal: AbortSignal.timeout(10_000),
+                    })
+                    if (!res.ok || !isHovering.current) return
+                    const data = await res.json()
+                    if (!data.video_url || !isHovering.current) return
+
+                    const url = `/api/video-proxy?url=${encodeURIComponent(data.video_url)}`
+                    resolvedCache.set(shortcode, url)
+                    setResolvedUrl(url)
+                    setVideoActive(true)
+                } catch { /* silent — overlay stays visible */ } finally {
+                    setResolving(false)
+                }
+            }, 350)
+        }
     }
 
     function handleMouseLeave() {
+        isHovering.current = false
         if (hoverTimer.current) clearTimeout(hoverTimer.current)
         setVideoActive(false)
         setMuted(true)
+        setResolving(false)
     }
 
     const pageUrl = getPostPageUrl(post.platform, post.video_id, post.video_url)
@@ -82,7 +161,7 @@ export default function PostCard({ post, onGetScript }: Props) {
     // click on the media area: toggle sound if video is playing, else open link
     function handleMediaClick(e: React.MouseEvent) {
         e.stopPropagation()
-        if (videoActive && directVideoUrl) {
+        if (videoActive && activeUrl) {
             setMuted(m => !m)
         } else if (pageUrl) {
             window.open(pageUrl, '_blank', 'noopener,noreferrer')
@@ -118,11 +197,11 @@ export default function PostCard({ post, onGetScript }: Props) {
                         </div>
                     )}
 
-                    {/* Inline video — plays on hover, muted by default */}
-                    {videoActive && directVideoUrl && (
+                    {/* Inline video — plays on hover */}
+                    {videoActive && activeUrl && (
                         <video
                             ref={videoRef}
-                            src={directVideoUrl}
+                            src={activeUrl}
                             autoPlay
                             muted={muted}
                             loop
@@ -141,7 +220,7 @@ export default function PostCard({ post, onGetScript }: Props) {
                     <ViralBadge status={post.viral_status} score={post.viral_score} />
 
                     {/* Sound toggle — visible while video is playing */}
-                    {videoActive && directVideoUrl && (
+                    {videoActive && activeUrl && (
                         <button
                             type="button"
                             onClick={e => { e.stopPropagation(); setMuted(m => !m) }}
@@ -154,12 +233,21 @@ export default function PostCard({ post, onGetScript }: Props) {
                         </button>
                     )}
 
-                    {/* Hover hint when video can't play inline — show external link icon */}
-                    {!directVideoUrl && pageUrl && (
-                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30">
-                            <div className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-                                <ExternalLink className="w-5 h-5 text-slate-900" />
-                            </div>
+                    {/* Overlay: resolving (spinner) or watch-on-platform (play button) */}
+                    {!activeUrl && pageUrl && (
+                        <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/50">
+                            {resolving ? (
+                                <Loader2 className="w-8 h-8 text-white animate-spin" />
+                            ) : (
+                                <>
+                                    <div className="w-14 h-14 rounded-full border-2 border-white/70 bg-white/20 flex items-center justify-center shadow-xl mb-2.5 backdrop-blur-sm">
+                                        <Play className="w-6 h-6 text-white fill-white ml-0.5" />
+                                    </div>
+                                    <span className="text-white text-[11px] font-bold bg-black/50 px-3 py-1 rounded-full backdrop-blur-sm">
+                                        {PLATFORM_WATCH_LABEL[post.platform] ?? 'Watch video'}
+                                    </span>
+                                </>
+                            )}
                         </div>
                     )}
                 </div>

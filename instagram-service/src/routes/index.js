@@ -5,6 +5,7 @@ const { search }        = require('../controllers/searchController')
 const { profile }       = require('../controllers/profileController')
 const { analysis }      = require('../controllers/analysisController')
 const { extractAudio }  = require('../controllers/audioController')
+const { videoUrl }      = require('../controllers/videoUrlController')
 const { getStats: getRLStats } = require('../rateLimiter/rateLimiter')
 const { getStats: getCacheStats } = require('../cache/cacheService')
 
@@ -56,6 +57,9 @@ router.get('/profile/:username', profile)
 
 // ── GET /analysis/:username ───────────────────────────────────────────────────
 router.get('/analysis/:username', analysis)
+
+// ── GET /video-url/:shortcode ─────────────────────────────────────────────────
+router.get('/video-url/:shortcode', videoUrl)
 
 // ── POST /extract-audio ───────────────────────────────────────────────────────
 router.post('/extract-audio', extractAudio)
