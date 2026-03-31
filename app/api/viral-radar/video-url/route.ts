@@ -12,30 +12,49 @@ import { NextRequest, NextResponse } from 'next/server'
  * CDN URLs from Instagram are NOT IP-locked — only time-limited (~24h).
  */
 
-/** Extracts the CDN video URL from an Instagram reel's OG meta tags. */
-async function resolveViaOgMeta(shortcode: string): Promise<string | null> {
+/** Try fetching the page with different User-Agents and extract og:video or JSON video_url. */
+async function resolveViaPage(url: string, ua: string): Promise<string | null> {
     try {
-        const url = `https://www.instagram.com/reel/${shortcode}/`
         const res = await fetch(url, {
             headers: {
-                // Facebook's crawler UA — Instagram serves full OG tags to it
-                'User-Agent': 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)',
+                'User-Agent': ua,
                 'Accept': 'text/html,application/xhtml+xml',
                 'Accept-Language': 'en-US,en;q=0.9',
             },
             signal: AbortSignal.timeout(8_000),
         })
         if (!res.ok) return null
-
         const html = await res.text()
 
-        const m =
+        // OG meta tags (bots get these)
+        const ogMatch =
             html.match(/<meta property="og:video:secure_url" content="([^"]+)"/) ??
             html.match(/<meta property="og:video" content="([^"]+)"/)
+        if (ogMatch?.[1]) return ogMatch[1].replace(/&amp;/g, '&')
 
-        if (m?.[1]) return m[1].replace(/&amp;/g, '&')
+        // JSON blob inside embed/page scripts — Instagram embeds contain video_url in JS data
+        const jsonMatch = html.match(/"video_url"\s*:\s*"(https:\/\/[^"]+\.mp4[^"]*)"/)
+        if (jsonMatch?.[1]) return jsonMatch[1].replace(/\\u0026/g, '&').replace(/\\/g, '')
     } catch { /* silent */ }
     return null
+}
+
+/** Extracts the CDN video URL for an Instagram reel. Tries multiple methods. */
+async function resolveViaOgMeta(shortcode: string): Promise<string | null> {
+    const reelUrl  = `https://www.instagram.com/reel/${shortcode}/`
+    const embedUrl = `https://www.instagram.com/reel/${shortcode}/embed/captioned/`
+
+    // Try OG meta with Facebook bot UA on the reel page
+    const ogResult = await resolveViaPage(reelUrl, 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)')
+    if (ogResult) return ogResult
+
+    // Try the embed page — Instagram serves video data to all UAs without requiring login
+    const embedResult = await resolveViaPage(embedUrl, 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)')
+    if (embedResult) return embedResult
+
+    // Last resort: embed page with a regular browser UA (sometimes returns JSON data)
+    const embedResult2 = await resolveViaPage(embedUrl, 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36')
+    return embedResult2
 }
 
 export async function GET(req: NextRequest) {
