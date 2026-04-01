@@ -152,10 +152,21 @@ export async function POST(req: NextRequest) {
                 )
             }
 
-            const account = await fetchYouTubeAccount(clean).catch(() => null)
+            let account: (Awaited<ReturnType<typeof fetchYouTubeAccount>>) = null
+            try {
+                account = await fetchYouTubeAccount(clean)
+            } catch (ytErr) {
+                const e = ytErr as Error & { code?: string }
+                if (e.code === 'QUOTA_EXCEEDED') {
+                    return NextResponse.json({ error: 'Cuota de YouTube API agotada. Vuelve a intentarlo mañana.' }, { status: 429 })
+                }
+                if (e.code === 'API_KEY_ERROR') {
+                    return NextResponse.json({ error: 'Error con la clave de YouTube API. Comprueba YOUTUBE_API_KEY en Vercel.' }, { status: 503 })
+                }
+            }
             if (!account) {
                 return NextResponse.json(
-                    { error: `Canal "@${clean}" no encontrado en YouTube. Comprueba el handle e inténtalo de nuevo.` },
+                    { error: `Canal "@${clean}" no encontrado en YouTube. Prueba con el handle exacto (ej: @MrBeast) o el nombre del canal.` },
                     { status: 404 }
                 )
             }

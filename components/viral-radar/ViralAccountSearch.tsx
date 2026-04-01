@@ -122,7 +122,8 @@ export default function ViralAccountSearch() {
     // Debounced real-time suggestions with in-memory cache
     useEffect(() => {
         const q = username.replace(/^@/, '').trim()
-        if (q.length < 2) { setSuggestions([]); return }
+        // YouTube search.list costs 100 quota units per call — never use for autocomplete
+        if (q.length < 2 || platform !== 'instagram') { setSuggestions([]); return }
 
         // Serve from cache immediately — no debounce needed for cached queries
         if (suggestionsCache.current.has(q)) {

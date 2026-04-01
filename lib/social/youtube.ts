@@ -73,11 +73,24 @@ export async function fetchYouTubeAccount(handle: string): Promise<(SocialAccoun
                 `${YT_BASE}/channels?${param}&part=id,snippet,statistics&key=${key}`,
                 { next: { revalidate: 3600 } }
             )
-            if (!res.ok) continue
+            if (!res.ok) {
+                // Surface quota/auth errors immediately — no point trying more
+                if (res.status === 403) {
+                    const errBody = await res.json().catch(() => ({})) as Record<string, unknown>
+                    const reason = (errBody as Record<string, {errors?: {reason?: string}[]}>).error?.errors?.[0]?.reason
+                    if (reason === 'quotaExceeded') throw Object.assign(new Error('YouTube API quota exceeded. Try again tomorrow.'), { code: 'QUOTA_EXCEEDED' })
+                    throw Object.assign(new Error('YouTube API key error. Check your YOUTUBE_API_KEY in Vercel env vars.'), { code: 'API_KEY_ERROR' })
+                }
+                continue
+            }
             const data = await res.json()
             const ch = data.items?.[0]
             if (ch) return toAccount(ch, clean)
-        } catch { /* try next */ }
+        } catch (e) {
+            const err = e as Error & { code?: string }
+            if (err.code === 'QUOTA_EXCEEDED' || err.code === 'API_KEY_ERROR') throw err
+            /* other errors: try next param */
+        }
     }
 
     // 3. search.list fallback (100 quota units) — works for any channel name/title
@@ -87,22 +100,31 @@ export async function fetchYouTubeAccount(handle: string): Promise<(SocialAccoun
             `${YT_BASE}/search?type=channel&part=id,snippet&q=${encodeURIComponent(clean)}&maxResults=1&key=${key}`,
             { cache: 'no-store' }
         )
-        if (searchRes.ok) {
-            const searchData = await searchRes.json()
-            const channelId = searchData.items?.[0]?.id?.channelId as string | undefined
-            if (channelId) {
-                const detailRes = await fetch(
-                    `${YT_BASE}/channels?id=${channelId}&part=id,snippet,statistics&key=${key}`,
-                    { next: { revalidate: 3600 } }
-                )
-                if (detailRes.ok) {
-                    const detailData = await detailRes.json()
-                    const ch = detailData.items?.[0]
-                    if (ch) return toAccount(ch, ch.snippet?.customUrl?.replace(/^@/, '') ?? clean)
-                }
+        if (!searchRes.ok) {
+            if (searchRes.status === 403) {
+                const errBody = await searchRes.json().catch(() => ({})) as Record<string, unknown>
+                const reason = (errBody as Record<string, {errors?: {reason?: string}[]}>).error?.errors?.[0]?.reason
+                if (reason === 'quotaExceeded') throw Object.assign(new Error('YouTube API quota exceeded. Try again tomorrow.'), { code: 'QUOTA_EXCEEDED' })
+            }
+            return null
+        }
+        const searchData = await searchRes.json()
+        const channelId = searchData.items?.[0]?.id?.channelId as string | undefined
+        if (channelId) {
+            const detailRes = await fetch(
+                `${YT_BASE}/channels?id=${channelId}&part=id,snippet,statistics&key=${key}`,
+                { next: { revalidate: 3600 } }
+            )
+            if (detailRes.ok) {
+                const detailData = await detailRes.json()
+                const ch = detailData.items?.[0]
+                if (ch) return toAccount(ch, ch.snippet?.customUrl?.replace(/^@/, '') ?? clean)
             }
         }
-    } catch { /* fall through */ }
+    } catch (e) {
+        const err = e as Error & { code?: string }
+        if (err.code === 'QUOTA_EXCEEDED') throw err
+    }
 
     return null
 }
