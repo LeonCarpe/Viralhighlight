@@ -189,6 +189,115 @@ export async function sendUpgradeConfirmationEmail(to: string, name: string) {
     }).catch(err => console.error('[Email] Upgrade confirmation email failed:', err))
 }
 
+// ─── Credits Renewed Email ────────────────────────────────────────────────────
+
+const creditsRenewedCopy = {
+    en: {
+        free: {
+            subject: '✨ Your 50 credits have been renewed',
+            title: '✨ Credits Renewed!',
+            body: (name: string) => `Hey ${name}, your <strong>50 free credits</strong> have just been reset. Time to create something viral!`,
+            cta: 'Use your credits →',
+            ctaUrl: 'https://viralhighlight.com/en/tools',
+            upgrade: 'Need more credits? <a href="https://viralhighlight.com/en/pricing" style="color:#6B3FE4;font-weight:700;">Upgrade to Pro</a> for 1,000 credits/month.',
+        },
+        pro: {
+            subject: '✨ Your 1,000 Pro credits have been renewed',
+            title: '✨ Pro Credits Renewed!',
+            body: (name: string) => `Hey ${name}, your <strong>1,000 Pro credits</strong> have just been reset. Keep creating viral content!`,
+            cta: 'Go to Dashboard →',
+            ctaUrl: 'https://viralhighlight.com/en/dashboard',
+            upgrade: '',
+        },
+    },
+    es: {
+        free: {
+            subject: '✨ Tus 50 créditos se han renovado',
+            title: '✨ ¡Créditos renovados!',
+            body: (name: string) => `Hola ${name}, tus <strong>50 créditos gratuitos</strong> acaban de renovarse. ¡Hora de crear algo viral!`,
+            cta: 'Usar mis créditos →',
+            ctaUrl: 'https://viralhighlight.com/es/tools',
+            upgrade: '¿Necesitas más créditos? <a href="https://viralhighlight.com/es/pricing" style="color:#6B3FE4;font-weight:700;">Hazte Pro</a> y consigue 1.000 créditos al mes.',
+        },
+        pro: {
+            subject: '✨ Tus 1.000 créditos Pro se han renovado',
+            title: '✨ ¡Créditos Pro renovados!',
+            body: (name: string) => `Hola ${name}, tus <strong>1.000 créditos Pro</strong> acaban de renovarse. ¡Sigue creando contenido viral!`,
+            cta: 'Ir al Dashboard →',
+            ctaUrl: 'https://viralhighlight.com/es/dashboard',
+            upgrade: '',
+        },
+    },
+}
+
+export async function sendCreditsRenewedEmail(
+    to: string,
+    name: string,
+    plan: 'free' | 'pro',
+    locale = 'en',
+) {
+    const resend = getResend()
+    if (!resend) return
+
+    const firstName = name?.split(' ')[0] || 'there'
+    const lang = (locale === 'es' ? 'es' : 'en') as 'en' | 'es'
+    const copy = creditsRenewedCopy[lang][plan]
+    const credits = plan === 'pro' ? '1,000' : '50'
+    const gradient = plan === 'pro'
+        ? 'linear-gradient(135deg,#6366f1,#8b5cf6)'
+        : 'linear-gradient(135deg,#00C8E8,#6B3FE4)'
+
+    return resend.emails.send({
+        from: FROM,
+        to,
+        subject: copy.subject,
+        html: `<!DOCTYPE html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/></head>
+<body style="margin:0;padding:0;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;padding:40px 20px;">
+    <tr><td align="center">
+      <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+        <tr>
+          <td style="background:${gradient};padding:36px 40px;text-align:center;">
+            <p style="margin:0;color:rgba(255,255,255,0.9);font-size:48px;line-height:1;">✨</p>
+            <h1 style="margin:8px 0 0;color:#ffffff;font-size:24px;font-weight:800;">${copy.title}</h1>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:40px;">
+            <p style="margin:0 0 24px;color:#475569;font-size:15px;line-height:1.7;">
+              ${copy.body(firstName)}
+            </p>
+            <table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:28px;">
+              <tr>
+                <td style="background:#f8fafc;border-radius:12px;padding:20px;text-align:center;">
+                  <p style="margin:0 0 4px;color:#64748b;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Créditos disponibles</p>
+                  <p style="margin:0;font-size:48px;font-weight:800;background:${gradient};-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${credits}</p>
+                </td>
+              </tr>
+            </table>
+            <table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:${copy.upgrade ? '20px' : '0'};">
+              <tr>
+                <td align="center">
+                  <a href="${copy.ctaUrl}" style="display:inline-block;background:${gradient};color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:14px 36px;border-radius:10px;">${copy.cta}</a>
+                </td>
+              </tr>
+            </table>
+            ${copy.upgrade ? `<p style="margin:0;color:#94a3b8;font-size:13px;text-align:center;line-height:1.6;">${copy.upgrade}</p>` : ''}
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:20px 40px;border-top:1px solid #f1f5f9;text-align:center;">
+            <p style="margin:0;color:#94a3b8;font-size:12px;">ViralHighlight · <a href="https://viralhighlight.com" style="color:#94a3b8;">viralhighlight.com</a></p>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`,
+    }).catch(err => console.error('[Email] Credits renewed email failed:', err))
+}
+
 // ─── Viral Alert Email ────────────────────────────────────────────────────────
 
 const alertCopy = {

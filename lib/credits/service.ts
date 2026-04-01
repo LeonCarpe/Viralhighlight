@@ -55,7 +55,15 @@ export async function checkAndDeductCredits(
     return { ok: true, remaining: rows[0].credits_remaining }
 }
 
-export async function resetMonthlyCredits(): Promise<number> {
+export interface ResetUser {
+    id: string
+    email: string
+    name: string
+    plan: 'free' | 'pro'
+    locale: string
+}
+
+export async function resetMonthlyCredits(): Promise<ResetUser[]> {
     // Advance each user's reset date by exactly 30 days from their previous reset,
     // preserving their signup anniversary (not tied to the 1st of the month).
     const result = await sql`
@@ -66,7 +74,7 @@ export async function resetMonthlyCredits(): Promise<number> {
             credits_reset_at  = credits_reset_at + interval '30 days',
             updated_at        = NOW()
         WHERE credits_reset_at <= NOW()
-        RETURNING id
+        RETURNING id, email, name, plan, locale
     `
-    return result.length
+    return result as unknown as ResetUser[]
 }
