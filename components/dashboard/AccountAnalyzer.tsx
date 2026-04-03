@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useTranslations, useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Search, Flame, TrendingUp, Eye, Heart, MessageCircle, AlertCircle, Info } from 'lucide-react'
 import type { ScoredPost } from '@/lib/viral-analysis'
 import VideoAnalysisPanel from './VideoAnalysisPanel'
@@ -45,7 +45,6 @@ function ViralBadge({ status, score }: { status: string; score: number }) {
 
 export default function AccountAnalyzer() {
     const t = useTranslations('viral_radar')
-    const locale = useLocale()
 
     const [platform, setPlatform] = useState<Platform>('youtube')
     const [username, setUsername] = useState('')
@@ -183,7 +182,7 @@ export default function AccountAnalyzer() {
                                     </div>
                                     {result.account.follower_count != null && result.account.follower_count > 0 && (
                                         <p className="text-xs text-slate-500">
-                                            {result.account.follower_count.toLocaleString()} {locale === 'es' ? 'seguidores' : 'followers'}
+                                            {result.account.follower_count.toLocaleString()} {t('browse_followers')}
                                         </p>
                                     )}
                                 </div>
@@ -201,15 +200,15 @@ export default function AccountAnalyzer() {
                         {/* Baseline metrics */}
                         <div className="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-slate-100">
                             <div className="text-center">
-                                <p className="text-xs text-slate-500 font-bold uppercase">{locale === 'es' ? 'Avg Vistas' : 'Avg Views'}</p>
+                                <p className="text-xs text-slate-500 font-bold uppercase">{t('browse_avg_views')}</p>
                                 <p className="text-lg font-extrabold text-slate-900">{Math.round(result.baseline.avgViews).toLocaleString()}</p>
                             </div>
                             <div className="text-center">
-                                <p className="text-xs text-slate-500 font-bold uppercase">{locale === 'es' ? 'Avg ER' : 'Avg ER'}</p>
+                                <p className="text-xs text-slate-500 font-bold uppercase">{t('browse_avg_er')}</p>
                                 <p className="text-lg font-extrabold text-slate-900">{(result.baseline.avgEngagementRate * 100).toFixed(1)}%</p>
                             </div>
                             <div className="text-center">
-                                <p className="text-xs text-slate-500 font-bold uppercase">{locale === 'es' ? 'Posts analizados' : 'Posts analyzed'}</p>
+                                <p className="text-xs text-slate-500 font-bold uppercase">{t('browse_posts_count')}</p>
                                 <p className="text-lg font-extrabold text-slate-900">{result.baseline.postsAnalyzed}</p>
                             </div>
                         </div>

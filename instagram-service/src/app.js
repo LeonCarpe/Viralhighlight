@@ -2,6 +2,9 @@
 
 require('dotenv').config()
 
+// Proxy MUST be set up before any HTTP requests are made
+require('./utils/proxy').setupProxy()
+
 const express = require('express')
 const routes  = require('./routes')
 

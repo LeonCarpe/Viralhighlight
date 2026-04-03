@@ -314,7 +314,7 @@ export default function ViralAccountSearch() {
                         onChange={e => { setUsername(e.target.value); setShowSuggestions(true) }}
                         onFocus={() => setShowSuggestions(true)}
                         onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
-                        placeholder={`@username · ${PLATFORM_LABELS[platform]}`}
+                        placeholder={`${t('browse_username_placeholder')} · ${PLATFORM_LABELS[platform]}`}
                         disabled={status === 'loading' || status === 'polling'}
                         className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder-zinc-500 dark:disabled:bg-zinc-800"
                     />

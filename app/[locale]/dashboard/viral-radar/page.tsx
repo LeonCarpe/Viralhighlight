@@ -6,7 +6,7 @@ import ViralAccountSearch from '@/components/viral-radar/ViralAccountSearch'
 import ViralRadarAlertCard, { type ViralNotifItem } from '@/components/dashboard/ViralRadarAlertCard'
 import { Plus, Shield, Bell, Flame, Zap, X, Trash2, Target, Activity } from 'lucide-react'
 import { useState, useEffect } from 'react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useSession } from 'next-auth/react'
 import Link from 'next/link'
 import type { TrackedAccount } from '@/lib/viral-radar/types'
@@ -30,6 +30,7 @@ function PlatformIcon({ platform }: { platform: string }) {
 
 export default function ViralRadarPage() {
     const locale = useLocale()
+    const t = useTranslations('viral_radar')
     const { data: session } = useSession()
     const isPro = (session?.user as { plan?: string } | null)?.plan === 'pro'
 
@@ -94,7 +95,7 @@ export default function ViralRadarPage() {
                 setShowModal(false)
                 setForm({ platform: 'instagram', handle: '' })
             } else {
-                let errMsg = 'Failed to add tracker'
+                let errMsg = t('error_add_tracker')
                 try {
                     const err = await res.json()
                     if (typeof err.error === 'string') errMsg = err.error
@@ -102,7 +103,7 @@ export default function ViralRadarPage() {
                 setFormError(errMsg)
             }
         } catch {
-            setFormError('Network error')
+            setFormError(t('browse_network_error'))
         } finally {
             setSubmitting(false)
         }
@@ -287,7 +288,7 @@ export default function ViralRadarPage() {
                                     </span>
                                     {unreadAlerts > 0 && (
                                         <span className="text-xs font-black bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">
-                                            {unreadAlerts} new
+                                            {unreadAlerts} {t('browse_new')}
                                         </span>
                                     )}
                                 </div>

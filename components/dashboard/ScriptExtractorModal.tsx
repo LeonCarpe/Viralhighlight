@@ -160,7 +160,7 @@ export default function ScriptExtractorModal({ video, videoData, onClose }: Prop
                                 {effective.fullContent ? (
                                     <div className="rounded-xl border border-brand-200 bg-brand-50 p-4">
                                         <p className="text-[10px] font-black uppercase text-brand-600 mb-1">
-                                            {t('script_hook_label')} — Guión completo
+                                            {t('script_hook_label')} — {t('browse_full_script')}
                                         </p>
                                         <p className="text-sm text-brand-900 leading-relaxed whitespace-pre-line line-clamp-6">
                                             {effective.fullContent}

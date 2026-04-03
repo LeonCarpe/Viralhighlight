@@ -18,11 +18,6 @@ const PLATFORM_COLORS: Record<string, string> = {
     instagram: 'bg-purple-600',
 }
 
-const PLATFORM_WATCH_LABEL: Record<string, string> = {
-    youtube:   'Watch on YouTube',
-    tiktok:    'Watch on TikTok',
-    instagram: 'Watch on Instagram',
-}
 
 function isDirectVideoUrl(url: string): boolean {
     if (!url) return false
@@ -259,7 +254,7 @@ export default function PostCard({ post, onGetScript }: Props) {
                                         <Play className="w-6 h-6 text-white fill-white ml-0.5" />
                                     </div>
                                     <span className="text-white text-[11px] font-bold bg-black/50 px-3 py-1 rounded-full backdrop-blur-sm">
-                                        {PLATFORM_WATCH_LABEL[post.platform] ?? 'Watch video'}
+                                        {t(`browse_watch_${post.platform}` as any) ?? t('browse_watch_video')}
                                     </span>
                                 </>
                             )}

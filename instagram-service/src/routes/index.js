@@ -6,6 +6,7 @@ const { profile }       = require('../controllers/profileController')
 const { analysis }      = require('../controllers/analysisController')
 const { extractAudio }  = require('../controllers/audioController')
 const { videoUrl }      = require('../controllers/videoUrlController')
+const { transcribe }    = require('../controllers/transcribeController')
 const { getStats: getRLStats } = require('../rateLimiter/rateLimiter')
 const { getStats: getCacheStats } = require('../cache/cacheService')
 
@@ -63,5 +64,8 @@ router.get('/video-url/:shortcode', videoUrl)
 
 // ── POST /extract-audio ───────────────────────────────────────────────────────
 router.post('/extract-audio', extractAudio)
+
+// ── GET /transcribe/:shortcode ────────────────────────────────────────────────
+router.get('/transcribe/:shortcode', transcribe)
 
 module.exports = router

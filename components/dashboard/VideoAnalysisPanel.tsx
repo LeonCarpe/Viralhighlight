@@ -359,8 +359,8 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                 className="flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-brand-600 transition-colors disabled:opacity-50"
                             >
                                 {loadingTranscript
-                                    ? <><div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" /> {locale === 'es' ? 'Cargando...' : 'Loading...'}...</>
-                                    : <><TrendingUp className="w-3.5 h-3.5" /> {locale === 'es' ? 'Ver texto, audio y guión' : 'View text, audio & script'}</>}
+                                    ? <><div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" /> {t('browse_loading')}...</>
+                                    : <><TrendingUp className="w-3.5 h-3.5" /> {t('browse_view_text_audio')}</>}
                             </button>
                         )}
 
@@ -373,7 +373,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
                                         <div className="flex items-center justify-between">
                                             <p className="text-[10px] font-black uppercase text-slate-500">
-                                                📄 {locale === 'es' ? 'Texto del post' : 'Post text'}
+                                                📄 {t('browse_post_text')}
                                             </p>
                                             <CopyButton text={transcriptData.caption_text} />
                                         </div>
@@ -387,7 +387,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-1.5">
                                                 <p className="text-[10px] font-black uppercase text-violet-600">
-                                                    🎙️ {locale === 'es' ? 'Palabras del vídeo' : 'Spoken words'}
+                                                    🎙️ {t('browse_spoken_words')}
                                                 </p>
                                                 <span className="text-[9px] bg-violet-200 text-violet-700 px-1.5 py-0.5 rounded-full font-bold">Whisper</span>
                                             </div>
@@ -399,9 +399,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                     <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 flex items-center gap-2">
                                         <span className="text-base">🎙️</span>
                                         <p className="text-xs text-slate-400">
-                                            {locale === 'es'
-                                                ? 'Audio no disponible — el vídeo CDN no es accesible desde el servidor'
-                                                : 'Audio unavailable — CDN video not accessible from server'}
+                                            {t('browse_audio_unavailable')}
                                         </p>
                                     </div>
                                 )}
@@ -412,7 +410,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-1.5">
                                                 <p className="text-[10px] font-black uppercase text-brand-600">
-                                                    🎬 {locale === 'es' ? 'Guión / Acting' : 'Script / Acting'}
+                                                    🎬 {t('browse_script_acting')}
                                                 </p>
                                                 {transcriptData.source === 'ai_estimated' && (
                                                     <span className="text-[9px] bg-brand-100 text-brand-600 px-1.5 py-0.5 rounded-full font-bold">IA</span>

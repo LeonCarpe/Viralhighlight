@@ -39,6 +39,20 @@ export async function transcribeVideo(
     const hashtags = Array.from(new Set(Array.from((caption.match(/#\w+/g) ?? []))))
     const on_screen_text = hashtags.map(h => h.slice(1))
 
+    // ── Instagram: shortcode → CDN → ffmpeg → Whisper via instagram-service ───
+    if (platform === 'instagram' && videoId && /^[A-Za-z0-9_-]{6,30}$/.test(videoId)) {
+        const spoken = await transcribeViaService(videoId, locale)
+        if (spoken) {
+            const estimated_script = await aiExpandScript(spoken, platform, plan, locale)
+            return {
+                caption, spoken_words: spoken, on_screen_text,
+                estimated_script,
+                transcript: spoken,
+                source: 'whisper',
+            }
+        }
+    }
+
     // ── YouTube: description ──────────────────────────────────────────────────
     if (platform === 'youtube') {
         const description = await fetchYouTubeDescription(videoId)
@@ -237,6 +251,32 @@ async function extractAudioViaService(videoUrl: string): Promise<ArrayBuffer | n
 
         if (!res.ok) return null
         return res.arrayBuffer()
+    } catch {
+        return null
+    }
+}
+
+// ── instagram-service transcription ──────────────────────────────────────────
+
+/** Calls instagram-service /transcribe/:shortcode to get a real Whisper transcript */
+async function transcribeViaService(shortcode: string, locale?: string): Promise<string | null> {
+    const base   = process.env.INSTAGRAM_SERVICE_URL
+    const secret = process.env.INSTAGRAM_SERVICE_SECRET
+    if (!base) return null
+
+    try {
+        const headers: Record<string, string> = {}
+        if (secret) headers['Authorization'] = `Bearer ${secret}`
+
+        const qs  = locale ? `?locale=${locale}` : ''
+        const res = await fetch(`${base.replace(/\/$/, '')}/transcribe/${encodeURIComponent(shortcode)}${qs}`, {
+            headers,
+            signal: AbortSignal.timeout(60_000),
+        })
+
+        if (!res.ok) return null
+        const data = await res.json() as { transcript?: string }
+        return data.transcript?.trim() || null
     } catch {
         return null
     }
