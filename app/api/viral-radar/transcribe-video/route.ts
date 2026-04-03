@@ -42,6 +42,12 @@ export async function POST(req: NextRequest) {
             thumbnail ? describeVideoVisually(thumbnail, locale) : Promise.resolve(null),
         ])
 
+        // When audio is poor/absent, use visual acting notes as the estimated script
+        const poorAudio = !result.spoken_words || result.spoken_words.replace(/\s/g, '').length < 30
+        const estimated_script = (visual_description && poorAudio)
+            ? visual_description
+            : result.estimated_script
+
         // Cache transcript if we have a DB record for this video
         const videoRows = await sql`
             SELECT id FROM viral_videos WHERE platform = ${platform} AND video_id = ${videoId} LIMIT 1
@@ -57,7 +63,7 @@ export async function POST(req: NextRequest) {
             `.catch(() => {/* non-critical */})
         }
 
-        return NextResponse.json({ ...result, visual_description })
+        return NextResponse.json({ ...result, estimated_script, visual_description })
     } catch (err) {
         console.error('[transcribe-video]', err)
         return NextResponse.json({ error: 'Transcription failed' }, { status: 500 })

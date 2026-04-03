@@ -384,22 +384,6 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                     </div>
                                 )}
 
-                                {/* 2 — Visual description (Groq vision) */}
-                                {transcriptData.visual_description && (
-                                    <div className="rounded-xl border border-sky-200 bg-sky-50 p-4 space-y-2">
-                                        <div className="flex items-center justify-between">
-                                            <div className="flex items-center gap-1.5">
-                                                <p className="text-[10px] font-black uppercase text-sky-600">
-                                                    👁️ {t('browse_visual_description')}
-                                                </p>
-                                                <span className="text-[9px] bg-sky-200 text-sky-700 px-1.5 py-0.5 rounded-full font-bold">Vision AI</span>
-                                            </div>
-                                            <CopyButton text={transcriptData.visual_description} />
-                                        </div>
-                                        <p className="text-sm text-sky-900 leading-relaxed">{transcriptData.visual_description}</p>
-                                    </div>
-                                )}
-
                                 {/* 3 — Palabras habladas (Whisper) */}
                                 {transcriptData.spoken_words ? (
                                     <div className="rounded-xl border border-violet-200 bg-violet-50 p-4 space-y-2">
@@ -423,7 +407,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                     </div>
                                 )}
 
-                                {/* 3 — Guión estimado */}
+                                {/* 4 — Guión estimado */}
                                 {transcriptData.estimated_script && (
                                     <div className="rounded-xl border border-brand-200 bg-brand-50 p-4 space-y-2">
                                         <div className="flex items-center justify-between">
@@ -431,9 +415,11 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                                 <p className="text-[10px] font-black uppercase text-brand-600">
                                                     🎬 {t('browse_script_acting')}
                                                 </p>
-                                                {transcriptData.source === 'ai_estimated' && (
+                                                {transcriptData.visual_description && !transcriptData.spoken_words ? (
+                                                    <span className="text-[9px] bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full font-bold">👁️ Vision AI</span>
+                                                ) : transcriptData.source === 'ai_estimated' ? (
                                                     <span className="text-[9px] bg-brand-100 text-brand-600 px-1.5 py-0.5 rounded-full font-bold">IA</span>
-                                                )}
+                                                ) : null}
                                             </div>
                                             <CopyButton text={transcriptData.estimated_script} />
                                         </div>

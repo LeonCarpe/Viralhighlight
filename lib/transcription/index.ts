@@ -367,8 +367,8 @@ export async function describeVideoVisually(
 
         const es = locale === 'es'
         const prompt = es
-            ? 'Describe visualmente lo que ocurre en este frame de vídeo. Menciona: personas/personajes, acción principal, escenario y elementos clave visibles. 2-3 frases concisas.'
-            : 'Describe visually what is happening in this video frame. Mention: people/characters, main action, setting, and key visible elements. 2-3 concise sentences.'
+            ? 'Eres coach de contenido viral. Analiza este frame de vídeo y escribe notas de actuación en primera persona para recrearlo: ¿qué está pasando y por qué es impactante?, ¿cuál es la energía o tono emocional del creador?, ¿qué objetos, gestos o textos en pantalla son clave? 2-4 frases como si guiaras a alguien a grabar este vídeo.'
+            : 'You are a viral content coach. Analyze this video frame and write first-person acting notes to recreate it: what is happening and why is it impactful?, what is the creator\'s energy or emotional tone?, what objects, gestures, or on-screen text are key? 2-4 sentences as if coaching someone to film this video.'
 
         const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
         const completion = await groq.chat.completions.create({
