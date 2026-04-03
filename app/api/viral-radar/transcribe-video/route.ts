@@ -44,8 +44,10 @@ export async function POST(req: NextRequest) {
             (thumbnail || instagramShortcode) ? describeVideoVisually(thumbnail ?? '', locale, instagramShortcode) : Promise.resolve(null),
         ])
 
-        // When audio is poor/absent, use visual acting notes as the estimated script
-        const poorAudio = !result.spoken_words || result.spoken_words.replace(/\s/g, '').length < 30
+        // When audio is poor/absent/hallucinated, use visual acting notes as the estimated script
+        const poorAudio = !result.spoken_words ||
+            result.spoken_words.replace(/\s/g, '').length < 30 ||
+            result.estimated_script === null   // aiExpandScript detected hallucination
         const estimated_script = (visual_description && poorAudio)
             ? visual_description
             : result.estimated_script

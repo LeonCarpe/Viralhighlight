@@ -286,10 +286,22 @@ async function transcribeViaService(shortcode: string, locale?: string): Promise
 
 // ── AI helpers ────────────────────────────────────────────────────────────────
 
+/** Returns true if a single word dominates >40% of the text (Whisper hallucination signal) */
+function hasExcessiveRepetition(text: string): boolean {
+    const words = text.toLowerCase().match(/\b\w{3,}\b/g) ?? []
+    if (words.length < 6) return false
+    const counts = new Map<string, number>()
+    for (const w of words) counts.set(w, (counts.get(w) ?? 0) + 1)
+    const maxCount = Math.max(...counts.values())
+    return maxCount / words.length > 0.4
+}
+
 /** Expands an actual audio transcript into a full acting script */
 async function aiExpandScript(spokenWords: string, platform: string, plan?: string, locale?: string): Promise<string | null> {
     // Don't expand very short audio — would generate garbage content
     if (spokenWords.replace(/\s/g, '').length < 50) return spokenWords
+    // Whisper hallucination: single word repeated excessively → skip and signal poor audio
+    if (hasExcessiveRepetition(spokenWords)) return null
     if (!process.env.GROQ_API_KEY) return spokenWords
 
     const es = locale === 'es' || /[áéíóúñ¡¿ü]/i.test(spokenWords)
