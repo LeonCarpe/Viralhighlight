@@ -20,6 +20,8 @@ export interface TranscriptResult {
     transcript: string
     on_screen_text: string[]
     source: 'youtube_description' | 'whisper' | 'caption_text' | 'ai_estimated'
+    /** Visual description of what's happening in the video (from thumbnail via Groq vision) */
+    visual_description?: string | null
 }
 
 /**
@@ -326,6 +328,65 @@ async function aiEstimateScript(caption: string, platform: string, plan?: string
         })
         return completion.choices[0]?.message?.content?.trim() ?? null
     } catch {
+        return null
+    }
+}
+
+// ── Groq vision — visual description ─────────────────────────────────────────
+
+/**
+ * Uses Groq Llama 4 Scout (multimodal) to visually describe what's happening
+ * in a video thumbnail. Falls back gracefully when thumbnail is unavailable.
+ */
+export async function describeVideoVisually(
+    thumbnailUrl: string,
+    locale?: string,
+): Promise<string | null> {
+    if (!process.env.GROQ_API_KEY || !thumbnailUrl) return null
+
+    try {
+        // Determine Referer based on CDN origin
+        let referer = 'https://www.instagram.com/'
+        if (thumbnailUrl.includes('tiktok'))  referer = 'https://www.tiktok.com/'
+        if (thumbnailUrl.includes('ytimg.com') || thumbnailUrl.includes('yt3.ggpht')) referer = 'https://www.youtube.com/'
+
+        const imgRes = await fetch(thumbnailUrl, {
+            headers: {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+                'Referer': referer,
+                'Accept': 'image/webp,image/apng,image/*,*/*;q=0.8',
+            },
+            signal: AbortSignal.timeout(10_000),
+        })
+        if (!imgRes.ok) return null
+
+        const contentType = imgRes.headers.get('content-type') ?? 'image/jpeg'
+        const imgBuffer   = await imgRes.arrayBuffer()
+        const base64      = Buffer.from(imgBuffer).toString('base64')
+        const dataUri     = `data:${contentType.split(';')[0]};base64,${base64}`
+
+        const es = locale === 'es'
+        const prompt = es
+            ? 'Describe visualmente lo que ocurre en este frame de vídeo. Menciona: personas/personajes, acción principal, escenario y elementos clave visibles. 2-3 frases concisas.'
+            : 'Describe visually what is happening in this video frame. Mention: people/characters, main action, setting, and key visible elements. 2-3 concise sentences.'
+
+        const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
+        const completion = await groq.chat.completions.create({
+            model: 'meta-llama/llama-4-scout-17b-16e-instruct',
+            messages: [{
+                role: 'user',
+                content: [
+                    { type: 'image_url', image_url: { url: dataUri } },
+                    { type: 'text', text: prompt },
+                ],
+            }],
+            temperature: 0.3,
+            max_tokens: 200,
+        })
+
+        return completion.choices[0]?.message?.content?.trim() ?? null
+    } catch (e) {
+        console.warn('[vision] describeVideoVisually failed:', (e as Error).message)
         return null
     }
 }

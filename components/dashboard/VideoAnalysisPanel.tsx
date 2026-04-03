@@ -80,6 +80,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
         estimated_script: string | null
         caption_text: string
         source: string
+        visual_description: string | null
     } | null>(null)
     const [transcript, setTranscript] = useState<string | null>(null)
     const [transcriptSource, setTranscriptSource] = useState<string | null>(null)
@@ -140,16 +141,18 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                     platform: post.platform,
                     caption: post.caption,
                     videoUrl: post.video_url,   // CDN URL → enables Whisper
+                    thumbnail: post.thumbnail,  // thumbnail → enables Groq vision description
                     locale,
                 }),
             })
             const data = await res.json()
             if (res.ok) {
                 setTranscriptData({
-                    spoken_words:     data.spoken_words   ?? null,
-                    estimated_script: data.estimated_script ?? data.transcript ?? null,
-                    caption_text:     data.caption || post.caption,
-                    source:           data.source ?? 'ai_estimated',
+                    spoken_words:       data.spoken_words   ?? null,
+                    estimated_script:   data.estimated_script ?? data.transcript ?? null,
+                    caption_text:       data.caption || post.caption,
+                    source:             data.source ?? 'ai_estimated',
+                    visual_description: data.visual_description ?? null,
                 })
                 // backward compat for generateIdeas / openScriptModal
                 setTranscript(data.spoken_words ?? data.estimated_script ?? data.transcript ?? post.caption)
@@ -381,7 +384,23 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                     </div>
                                 )}
 
-                                {/* 2 — Palabras habladas (Whisper) */}
+                                {/* 2 — Visual description (Groq vision) */}
+                                {transcriptData.visual_description && (
+                                    <div className="rounded-xl border border-sky-200 bg-sky-50 p-4 space-y-2">
+                                        <div className="flex items-center justify-between">
+                                            <div className="flex items-center gap-1.5">
+                                                <p className="text-[10px] font-black uppercase text-sky-600">
+                                                    👁️ {t('browse_visual_description')}
+                                                </p>
+                                                <span className="text-[9px] bg-sky-200 text-sky-700 px-1.5 py-0.5 rounded-full font-bold">Vision AI</span>
+                                            </div>
+                                            <CopyButton text={transcriptData.visual_description} />
+                                        </div>
+                                        <p className="text-sm text-sky-900 leading-relaxed">{transcriptData.visual_description}</p>
+                                    </div>
+                                )}
+
+                                {/* 3 — Palabras habladas (Whisper) */}
                                 {transcriptData.spoken_words ? (
                                     <div className="rounded-xl border border-violet-200 bg-violet-50 p-4 space-y-2">
                                         <div className="flex items-center justify-between">

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
-import { transcribeVideo } from '@/lib/transcription'
+import { transcribeVideo, describeVideoVisually } from '@/lib/transcription'
 import { sql } from '@/lib/db'
 
 /**
@@ -27,15 +27,20 @@ export async function POST(req: NextRequest) {
         const userRow = await sql`SELECT plan FROM users WHERE id = ${session.user.id} LIMIT 1`
         const plan = userRow[0]?.plan ?? 'free'
 
-        const { videoId, platform, caption = '', videoUrl, locale } = body as {
+        const { videoId, platform, caption = '', videoUrl, thumbnail, locale } = body as {
             videoId: string
             platform: string
             caption?: string
             videoUrl?: string
+            thumbnail?: string
             locale?: string
         }
 
-        const result = await transcribeVideo(videoId, platform, caption, videoUrl, plan, locale)
+        // Run transcription + visual description in parallel
+        const [result, visual_description] = await Promise.all([
+            transcribeVideo(videoId, platform, caption, videoUrl, plan, locale),
+            thumbnail ? describeVideoVisually(thumbnail, locale) : Promise.resolve(null),
+        ])
 
         // Cache transcript if we have a DB record for this video
         const videoRows = await sql`
@@ -52,7 +57,7 @@ export async function POST(req: NextRequest) {
             `.catch(() => {/* non-critical */})
         }
 
-        return NextResponse.json(result)
+        return NextResponse.json({ ...result, visual_description })
     } catch (err) {
         console.error('[transcribe-video]', err)
         return NextResponse.json({ error: 'Transcription failed' }, { status: 500 })
