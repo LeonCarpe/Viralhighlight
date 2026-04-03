@@ -252,15 +252,6 @@ export async function POST(req: NextRequest) {
         }
 
         // ── Apify async (priority 3, 60-90s) ───────────────────────────────────
-        // When instagram-service is configured and already failed, don't trigger
-        // the slow Apify fallback (30-90s) — return a fast error instead.
-        if (instagramServiceFailed) {
-            return NextResponse.json(
-                { error: `Could not load @${clean}. The instagram-service failed for this account. Try again in a moment.` },
-                { status: 503 }
-            )
-        }
-
         if (!isApifyConfigured()) {
             return NextResponse.json(
                 { error: 'No scraper configured. Add INSTAGRAM_SERVICE_URL or APIFY_API_KEY to your environment variables.' },

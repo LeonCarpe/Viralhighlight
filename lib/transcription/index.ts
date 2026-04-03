@@ -288,12 +288,14 @@ async function transcribeViaService(shortcode: string, locale?: string): Promise
 
 /** Expands an actual audio transcript into a full acting script */
 async function aiExpandScript(spokenWords: string, platform: string, plan?: string, locale?: string): Promise<string | null> {
+    // Don't expand very short audio — would generate garbage content
+    if (spokenWords.replace(/\s/g, '').length < 50) return spokenWords
     if (!process.env.GROQ_API_KEY) return spokenWords
 
     const es = locale === 'es' || /[áéíóúñ¡¿ü]/i.test(spokenWords)
     const prompt = es
-        ? `Este es el guión hablado de un reel de Instagram:\n\n"${spokenWords.slice(0, 800)}"\n\nConviértelo en un guión de actuación completo con:\n- El texto hablado limpio y estructurado por secciones (Gancho / Desarrollo / CTA)\n- Indicaciones de tono o énfasis entre corchetes cuando sea relevante\n- No añadas nada que no esté en el texto original\n- Solo el guión, sin explicaciones`
-        : `This is the spoken script of an Instagram reel:\n\n"${spokenWords.slice(0, 800)}"\n\nConvert it into a full acting script with:\n- Clean spoken text structured by sections (Hook / Body / CTA)\n- Tone or emphasis cues in brackets where relevant\n- Do not add anything not in the original text\n- Script only, no explanations`
+        ? `Este es el guión hablado de un reel:\n\n"${spokenWords.slice(0, 800)}"\n\nConviértelo en un guión de actuación limpio. Escríbelo en texto plano (sin títulos, sin Markdown, sin asteriscos). Conserva las palabras del original y añade indicaciones de tono entre corchetes cuando ayuden, por ejemplo [pausa], [énfasis], [tono directo]. No añadas frases que no estén en el original. Solo el guión.`
+        : `This is the spoken script of a reel:\n\n"${spokenWords.slice(0, 800)}"\n\nConvert it into a clean acting script. Write it as plain text (no headers, no Markdown, no asterisks). Keep the original words and add tone cues in brackets where helpful, e.g. [pause], [emphasis], [direct tone]. Do not add phrases not in the original. Script only.`
 
     try {
         const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
