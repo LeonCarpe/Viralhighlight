@@ -7,6 +7,7 @@ const { analysis }      = require('../controllers/analysisController')
 const { extractAudio }  = require('../controllers/audioController')
 const { videoUrl }      = require('../controllers/videoUrlController')
 const { transcribe }    = require('../controllers/transcribeController')
+const { describe }      = require('../controllers/framesController')
 const { getStats: getRLStats } = require('../rateLimiter/rateLimiter')
 const { getStats: getCacheStats } = require('../cache/cacheService')
 
@@ -67,5 +68,8 @@ router.post('/extract-audio', extractAudio)
 
 // ── GET /transcribe/:shortcode ────────────────────────────────────────────────
 router.get('/transcribe/:shortcode', transcribe)
+
+// ── GET /describe/:shortcode — extract video frames for vision AI ─────────────
+router.get('/describe/:shortcode', describe)
 
 module.exports = router

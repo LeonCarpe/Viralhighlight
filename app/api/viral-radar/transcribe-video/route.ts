@@ -37,9 +37,11 @@ export async function POST(req: NextRequest) {
         }
 
         // Run transcription + visual description in parallel
+        // For Instagram, pass shortcode so instagram-service can extract real video frames
+        const instagramShortcode = platform === 'instagram' ? videoId : undefined
         const [result, visual_description] = await Promise.all([
             transcribeVideo(videoId, platform, caption, videoUrl, plan, locale),
-            thumbnail ? describeVideoVisually(thumbnail, locale) : Promise.resolve(null),
+            (thumbnail || instagramShortcode) ? describeVideoVisually(thumbnail ?? '', locale, instagramShortcode) : Promise.resolve(null),
         ])
 
         // When audio is poor/absent, use visual acting notes as the estimated script

@@ -336,39 +336,48 @@ async function aiEstimateScript(caption: string, platform: string, plan?: string
 
 /**
  * Uses Groq Llama 4 Scout (multimodal) to visually describe what's happening
- * in a video thumbnail. Falls back gracefully when thumbnail is unavailable.
+ * in a video. Priority:
+ *   1. Real video frames from instagram-service /describe/:shortcode (4 frames via ffmpeg)
+ *   2. Thumbnail fallback (single static image)
  */
 export async function describeVideoVisually(
     thumbnailUrl: string,
     locale?: string,
+    shortcode?: string,  // Instagram shortcode → extract real video frames
 ): Promise<string | null> {
-    if (!process.env.GROQ_API_KEY || !thumbnailUrl) return null
+    if (!process.env.GROQ_API_KEY) return null
 
     try {
-        // Determine Referer based on CDN origin
-        let referer = 'https://www.instagram.com/'
-        if (thumbnailUrl.includes('tiktok'))  referer = 'https://www.tiktok.com/'
-        if (thumbnailUrl.includes('ytimg.com') || thumbnailUrl.includes('yt3.ggpht')) referer = 'https://www.youtube.com/'
+        type ImageContent = { type: 'image_url'; image_url: { url: string } }
+        let imageContents: ImageContent[] = []
 
-        const imgRes = await fetch(thumbnailUrl, {
-            headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-                'Referer': referer,
-                'Accept': 'image/webp,image/apng,image/*,*/*;q=0.8',
-            },
-            signal: AbortSignal.timeout(10_000),
-        })
-        if (!imgRes.ok) return null
+        // ── Priority 1: real video frames from instagram-service ─────────────
+        if (shortcode && process.env.INSTAGRAM_SERVICE_URL) {
+            const frames = await fetchVideoFrames(shortcode)
+            if (frames.length > 0) {
+                imageContents = frames.map(url => ({ type: 'image_url', image_url: { url } }))
+                console.log(`[vision] using ${frames.length} real video frames for ${shortcode}`)
+            }
+        }
 
-        const contentType = imgRes.headers.get('content-type') ?? 'image/jpeg'
-        const imgBuffer   = await imgRes.arrayBuffer()
-        const base64      = Buffer.from(imgBuffer).toString('base64')
-        const dataUri     = `data:${contentType.split(';')[0]};base64,${base64}`
+        // ── Priority 2: thumbnail fallback ────────────────────────────────────
+        if (imageContents.length === 0 && thumbnailUrl) {
+            const dataUri = await fetchImageAsBase64(thumbnailUrl)
+            if (dataUri) {
+                imageContents = [{ type: 'image_url', image_url: { url: dataUri } }]
+                console.log(`[vision] using thumbnail fallback`)
+            }
+        }
+
+        if (imageContents.length === 0) return null
 
         const es = locale === 'es'
+        const frameInfo = imageContents.length > 1
+            ? (es ? `Estos son ${imageContents.length} frames extraídos a lo largo del vídeo. ` : `These are ${imageContents.length} frames extracted throughout the video. `)
+            : ''
         const prompt = es
-            ? 'Eres coach de contenido viral. Analiza este frame de vídeo y escribe notas de actuación en primera persona para recrearlo: ¿qué está pasando y por qué es impactante?, ¿cuál es la energía o tono emocional del creador?, ¿qué objetos, gestos o textos en pantalla son clave? 2-4 frases como si guiaras a alguien a grabar este vídeo.'
-            : 'You are a viral content coach. Analyze this video frame and write first-person acting notes to recreate it: what is happening and why is it impactful?, what is the creator\'s energy or emotional tone?, what objects, gestures, or on-screen text are key? 2-4 sentences as if coaching someone to film this video.'
+            ? `${frameInfo}Eres coach de contenido viral. Analiza estos frames y escribe notas de actuación en primera persona para recrear este vídeo: ¿qué está pasando y por qué es impactante?, ¿cuál es la energía o tono emocional?, ¿qué objetos, gestos, animaciones o textos en pantalla son clave? 2-4 frases como si guiaras a alguien a grabarlo.`
+            : `${frameInfo}You are a viral content coach. Analyze these frames and write first-person acting notes to recreate this video: what is happening and why is it impactful?, what is the energy or emotional tone?, what objects, gestures, animations, or on-screen text are key? 2-4 sentences as if coaching someone to film it.`
 
         const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
         const completion = await groq.chat.completions.create({
@@ -376,17 +385,63 @@ export async function describeVideoVisually(
             messages: [{
                 role: 'user',
                 content: [
-                    { type: 'image_url', image_url: { url: dataUri } },
+                    ...imageContents,
                     { type: 'text', text: prompt },
                 ],
             }],
             temperature: 0.3,
-            max_tokens: 200,
+            max_tokens: 250,
         })
 
         return completion.choices[0]?.message?.content?.trim() ?? null
     } catch (e) {
         console.warn('[vision] describeVideoVisually failed:', (e as Error).message)
+        return null
+    }
+}
+
+/** Fetches real video frames from instagram-service /describe/:shortcode */
+async function fetchVideoFrames(shortcode: string): Promise<string[]> {
+    const base   = process.env.INSTAGRAM_SERVICE_URL
+    const secret = process.env.INSTAGRAM_SERVICE_SECRET
+    if (!base) return []
+
+    try {
+        const headers: Record<string, string> = {}
+        if (secret) headers['Authorization'] = `Bearer ${secret}`
+
+        const res = await fetch(`${base.replace(/\/$/, '')}/describe/${encodeURIComponent(shortcode)}`, {
+            headers,
+            signal: AbortSignal.timeout(30_000),  // frame extraction ~10-15s
+        })
+        if (!res.ok) return []
+        const data = await res.json() as { frames?: string[] }
+        return Array.isArray(data.frames) ? data.frames : []
+    } catch {
+        return []
+    }
+}
+
+/** Fetches an image URL and returns a base64 data URI */
+async function fetchImageAsBase64(imageUrl: string): Promise<string | null> {
+    try {
+        let referer = 'https://www.instagram.com/'
+        if (imageUrl.includes('tiktok'))  referer = 'https://www.tiktok.com/'
+        if (imageUrl.includes('ytimg.com') || imageUrl.includes('yt3.ggpht')) referer = 'https://www.youtube.com/'
+
+        const res = await fetch(imageUrl, {
+            headers: {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+                'Referer': referer,
+                'Accept': 'image/webp,image/apng,image/*,*/*;q=0.8',
+            },
+            signal: AbortSignal.timeout(10_000),
+        })
+        if (!res.ok) return null
+        const contentType = res.headers.get('content-type') ?? 'image/jpeg'
+        const buffer      = await res.arrayBuffer()
+        return `data:${contentType.split(';')[0]};base64,${Buffer.from(buffer).toString('base64')}`
+    } catch {
         return null
     }
 }
