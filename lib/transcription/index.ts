@@ -292,7 +292,7 @@ function hasExcessiveRepetition(text: string): boolean {
     if (words.length < 6) return false
     const counts = new Map<string, number>()
     for (const w of words) counts.set(w, (counts.get(w) ?? 0) + 1)
-    const maxCount = Math.max(...counts.values())
+    const maxCount = Math.max(...Array.from(counts.values()))
     return maxCount / words.length > 0.4
 }
 
