@@ -398,14 +398,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                         </div>
                                         <p className="text-sm text-violet-900 leading-relaxed whitespace-pre-line">{transcriptData.spoken_words}</p>
                                     </div>
-                                ) : (
-                                    <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 flex items-center gap-2">
-                                        <span className="text-base">🎙️</span>
-                                        <p className="text-xs text-slate-400">
-                                            {t('browse_audio_unavailable')}
-                                        </p>
-                                    </div>
-                                )}
+                                ) : null}
 
                                 {/* 4 — Guión estimado */}
                                 {transcriptData.estimated_script && (
