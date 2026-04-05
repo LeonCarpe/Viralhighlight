@@ -390,8 +390,8 @@ export async function describeVideoVisually(
             ? (es ? `Estos son ${imageContents.length} frames extraídos a lo largo del vídeo. ` : `These are ${imageContents.length} frames extracted throughout the video. `)
             : ''
         const prompt = es
-            ? `${frameInfo}Eres coach de contenido viral. Analiza estos frames y escribe notas de actuación en primera persona para recrear este vídeo: ¿qué está pasando y por qué es impactante?, ¿cuál es la energía o tono emocional?, ¿qué objetos, gestos, animaciones o textos en pantalla son clave? 2-4 frases como si guiaras a alguien a grabarlo.`
-            : `${frameInfo}You are a viral content coach. Analyze these frames and write first-person acting notes to recreate this video: what is happening and why is it impactful?, what is the energy or emotional tone?, what objects, gestures, animations, or on-screen text are key? 2-4 sentences as if coaching someone to film it.`
+            ? `${frameInfo}Eres coach de contenido viral. Analiza estos frames y escribe 2-4 frases en texto plano (sin Markdown, sin asteriscos, sin títulos, sin listas con guiones) para guiar a alguien a recrear este vídeo: qué ocurre y por qué engancha, qué energía transmite, qué elementos visuales o textos en pantalla son clave.`
+            : `${frameInfo}You are a viral content coach. Analyze these frames and write 2-4 plain text sentences (no Markdown, no asterisks, no headers, no bullet points or dashes) to guide someone to recreate this video: what happens and why it hooks, what energy it conveys, what key visual elements or on-screen text to include.`
 
         const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
         const completion = await groq.chat.completions.create({

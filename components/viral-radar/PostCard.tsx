@@ -97,6 +97,8 @@ export default function PostCard({ post, onGetScript }: Props) {
     const [videoActive,  setVideoActive]  = useState(false)
     const [muted,        setMuted]        = useState(true)
     const [videoError,   setVideoError]   = useState(false)
+    // When the pre-fetched CDN URL expires/fails, skip it and resolve fresh
+    const [skipDirect,   setSkipDirect]   = useState(false)
     // CDN URL resolved on-demand (hover → instagram-service)
     const [resolvedUrl,  setResolvedUrl]  = useState<string | null>(
         // Warm from module cache if we already resolved this shortcode
@@ -107,8 +109,8 @@ export default function PostCard({ post, onGetScript }: Props) {
     )
     const [resolving,    setResolving]    = useState(false)
 
-    // The URL to use for playback (direct if available, else resolved)
-    const activeUrl = directVideoUrl ?? resolvedUrl
+    // The URL to use for playback (direct if available and not expired, else resolved)
+    const activeUrl = (directVideoUrl && !skipDirect) ? directVideoUrl : resolvedUrl
 
     // ── hover handlers ────────────────────────────────────────────────────────
 
@@ -217,7 +219,32 @@ export default function PostCard({ post, onGetScript }: Props) {
                             loop
                             playsInline
                             className="absolute inset-0 w-full h-full object-cover"
-                            onError={() => { setVideoError(true); setVideoActive(false) }}
+                            onError={() => {
+                                setVideoActive(false)
+                                // If the pre-fetched CDN URL expired, resolve a fresh one
+                                if (directVideoUrl && !skipDirect && post.platform === 'instagram') {
+                                    setSkipDirect(true)
+                                    const shortcode = getInstagramShortcode(post)
+                                    if (!shortcode) { setVideoError(true); return }
+                                    const cached = resolvedCache.get(shortcode)
+                                    if (cached) { setResolvedUrl(cached); setVideoActive(true); return }
+                                    setResolving(true)
+                                    fetch(`/api/viral-radar/video-url?shortcode=${shortcode}`, { signal: AbortSignal.timeout(10_000) })
+                                        .then(async r => {
+                                            if (!r.ok) { setVideoError(true); return }
+                                            const data = await r.json()
+                                            if (!data.video_url) { setVideoError(true); return }
+                                            const url = `/api/video-proxy?url=${encodeURIComponent(data.video_url)}`
+                                            resolvedCache.set(shortcode, url)
+                                            setResolvedUrl(url)
+                                            setVideoActive(true)
+                                        })
+                                        .catch(() => setVideoError(true))
+                                        .finally(() => setResolving(false))
+                                } else {
+                                    setVideoError(true)
+                                }
+                            }}
                         />
                     )}
 
