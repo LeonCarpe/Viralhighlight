@@ -25,7 +25,10 @@ function toSocialPost(p: ScrapedInstagramPost, username: string, isDemoOverride?
     return {
         platform: 'instagram',
         username,
-        video_id: p.post_id,
+        // Use shortcode (alphanumeric) as video_id — the transcription and analysis pipeline
+        // expects a shortcode to call instagram-service /transcribe/:shortcode and /video-url/:shortcode.
+        // p.shortcode = p.code || p.shortcode || p.id (see normalize.ts) — prefers the alphanumeric code.
+        video_id: p.shortcode || p.post_id,
         caption: p.caption,
         views: p.views,
         likes: p.likes,

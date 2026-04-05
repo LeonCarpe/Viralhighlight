@@ -42,8 +42,14 @@ export async function transcribeVideo(
     const on_screen_text = hashtags.map(h => h.slice(1))
 
     // ── Instagram: shortcode → CDN → ffmpeg → Whisper via instagram-service ───
-    if (platform === 'instagram' && videoId && /^[A-Za-z0-9_-]{6,30}$/.test(videoId)) {
-        const spoken = await transcribeViaService(videoId, locale)
+    // If videoId is numeric-only (legacy post_id), try to extract the real shortcode from videoUrl
+    let shortcode = videoId
+    if (platform === 'instagram' && videoId && /^\d+$/.test(videoId) && videoUrl) {
+        const m = videoUrl.match(/instagram\.com\/(?:p|reel|tv)\/([A-Za-z0-9_-]{8,20})/)
+        if (m?.[1]) shortcode = m[1]
+    }
+    if (platform === 'instagram' && shortcode && /^[A-Za-z0-9_-]{6,30}$/.test(shortcode)) {
+        const spoken = await transcribeViaService(shortcode, locale)
         if (spoken) {
             const estimated_script = await aiExpandScript(spoken, platform, plan, locale)
             return {
