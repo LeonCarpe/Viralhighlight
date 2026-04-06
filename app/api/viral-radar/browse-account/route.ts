@@ -191,7 +191,6 @@ export async function POST(req: NextRequest) {
         }
 
         // ── instagram-service (priority 1 for Instagram) ───────────────────────
-        let instagramServiceFailed = false
         if (platform === 'instagram' && process.env.INSTAGRAM_SERVICE_URL) {
             try {
                 console.log(`[browse-account] instagram-service: fetching @${clean}`)
@@ -213,17 +212,17 @@ export async function POST(req: NextRequest) {
                     baseline:         analysis.baseline,
                     is_demo:          false,
                     total:            analysis.all_posts.length,
-                    has_all_posts:    hasAll,  // true when fewer reels returned than requested (no more available)
+                    has_all_posts:    hasAll,
                 })
             } catch (e) {
-                const err = e as Error & { statusCode?: number }
-                instagramServiceFailed = true
-                console.warn('[browse-account] instagram-service failed:', err.message)
+                console.warn('[browse-account] instagram-service failed:', (e as Error).message)
+                // Fall through to RapidAPI
             }
         }
 
         // ── RapidAPI / cache fast-path (priority 2) ────────────────────────────
-        const FAST_TIMEOUT_MS = 7_000
+        // 20s gives RapidAPI time to respond even on cold cache for large accounts
+        const FAST_TIMEOUT_MS = 20_000
         const fastPosts = await Promise.race([
             fetchAccountVideos(platform, clean, safeLimit).catch((): SocialPost[] => []),
             new Promise<SocialPost[]>(resolve => setTimeout(() => resolve([]), FAST_TIMEOUT_MS)),
