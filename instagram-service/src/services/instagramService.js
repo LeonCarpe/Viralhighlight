@@ -74,7 +74,9 @@ function buildCookieString() {
 }
 
 async function fetchWithRetry(url, options, attempt = 0) {
-    const res = await fetch(url, options)
+    // Default timeout: 8s per request so the pipeline never hangs when Instagram drops the connection
+    const signal = options.signal ?? AbortSignal.timeout(8_000)
+    const res = await fetch(url, { ...options, signal })
     if (res.status === 429) {
         console.warn(`[instagram] 429. Esperando ${RATE_LIMIT_WAIT / 1000}s...`)
         await sleep(RATE_LIMIT_WAIT)

@@ -101,7 +101,7 @@ async function callInstagramService(username: string, limit: number): Promise<{ 
     // Each page = 20 reels; limit=20 → 1 page (~3s), limit=50 → 3 pages (~15s).
     const res = await fetch(`${base}/analysis/${encodeURIComponent(username)}?limit=${limit}`, {
         headers,
-        signal: AbortSignal.timeout(55_000),
+        signal: AbortSignal.timeout(15_000),
     })
 
     if (!res.ok) {
