@@ -74,14 +74,15 @@ export async function GET(req: NextRequest) {
                     return {
                         platform: 'instagram',
                         username,
-                        video_id: scraped.post_id,
+                        // Use shortcode as video_id so transcription and hover-resolve work correctly
+                        video_id: scraped.shortcode || scraped.post_id,
                         caption: scraped.caption,
                         views: scraped.views,
                         likes: scraped.likes,
                         comments: scraped.comments,
                         shares: 0,
                         timestamp: scraped.timestamp,
-                        video_url: scraped.video_url || `https://instagram.com/p/${scraped.shortcode}/`,
+                        video_url: scraped.video_url || `https://www.instagram.com/reel/${scraped.shortcode}/`,
                         thumbnail: scraped.thumbnail,
                         duration_seconds: scraped.duration_seconds,
                         hashtags: scraped.hashtags,
