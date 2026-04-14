@@ -101,18 +101,6 @@ export default function Navbar() {
                         {t('tools')}
                     </Link>
                     <Link
-                        href={`/${locale}/dashboard/saved-inspiration`}
-                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-                    >
-                        {t('viral_library')}
-                    </Link>
-                    <Link
-                        href={`/${locale}/dashboard/viral-radar`}
-                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-                    >
-                        {t('spy_agent')}
-                    </Link>
-                    <Link
                         href={`/${locale}/pricing`}
                         className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
                     >
@@ -164,16 +152,6 @@ export default function Navbar() {
                                         <LayoutDashboard className="h-4 w-4 text-zinc-400" />
                                         {t('dashboard')}
                                     </Link>
-                                    {!isPro && (
-                                        <Link
-                                            href={`/${locale}/pricing`}
-                                            onClick={() => setUserMenuOpen(false)}
-                                            className="flex items-center gap-2.5 px-4 py-2 text-sm text-brand-600 font-semibold hover:bg-brand-50 transition-colors"
-                                        >
-                                            <Zap className="h-4 w-4" />
-                                            {locale === 'es' ? 'Mejorar a Pro' : 'Upgrade to Pro'}
-                                        </Link>
-                                    )}
                                     <button
                                         onClick={() => { setUserMenuOpen(false); signOut({ callbackUrl: `/${locale}` }) }}
                                         className="flex w-full items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors border-t border-zinc-100 mt-1 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:border-zinc-800"
@@ -230,8 +208,6 @@ export default function Navbar() {
                     <div className="flex flex-col gap-0.5">
                         {[
                             { href: `/${locale}/tools`, label: t('tools') },
-                            { href: `/${locale}/dashboard/saved-inspiration`, label: t('viral_library') },
-                            { href: `/${locale}/dashboard/viral-radar`, label: t('spy_agent') },
                             { href: `/${locale}/pricing`, label: t('pricing') },
                         ].map(link => (
                             <Link

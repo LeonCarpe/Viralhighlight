@@ -11,16 +11,14 @@ export default function Footer() {
             heading: t('platform'),
             links: [
                 { href: `/${locale}/tools`, label: t('tools') },
-                { href: `/${locale}/dashboard/viral-radar`, label: 'Viral Radar' },
-                { href: `/${locale}/dashboard/trend-discovery`, label: 'Trend Discovery' },
+                { href: `/${locale}/dashboard`, label: 'Dashboard' },
             ],
         },
         {
             heading: 'More',
             links: [
-                { href: `/${locale}/viral-library`, label: 'Viral Library' },
-                { href: `/${locale}/dashboard`, label: 'Dashboard' },
                 { href: `/${locale}/pricing`, label: t('pricing') },
+                { href: `/${locale}/blog`, label: t('resources') },
             ],
         },
         {
