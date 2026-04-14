@@ -3,9 +3,9 @@ export const buildPrompt = (input, locale, context) => {
     const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
 
     const platformDistribMechanics = {
-        tiktok: 'TikTok distribution mechanics: (1) View velocity in hour 1 determines FYP push. (2) Completion rate >80% = broad distribution. (3) Comments with high reply count = virality signal. (4) Shares to outside TikTok = algorithm boost. (5) Re-watches = strongest quality signal. (6) "Duet" and "Stitch" usage signals cultural impact.',
-        instagram: 'Instagram Reels distribution mechanics: (1) ER in first 30 minutes determines Explore push. (2) Saves = strongest signal for evergreen content. (3) Shares to Stories = reach amplifier. (4) Watch time completion rate >70% triggers non-follower distribution. (5) Comments with emoji-only responses reduce reach weight.',
-        youtube: 'YouTube distribution mechanics: (1) Click-through rate (CTR) on thumbnail determines initial push. (2) Average view duration (AVD) determines algorithmic ranking. (3) Watch time absolute vs. percentage — 10 min AVD on 12 min video outperforms 8 min AVD on 8 min video. (4) Likes/comments in first 24h determine suggested placement. (5) Subscriber notification open rate signals loyal audience quality.',
+        tiktok: 'TikTok (2026): Algorithm favors "Content Density" and "Loop Cohesion". Key signals: (1) Retention at 10% mark (the "Early Hook"), (2) Shares-to-follows ratio, (3) Keyword density in captions for SEO search, (4) In-app editing signals (using native text/sounds), (5) Re-watch duration vs video length.',
+        instagram: 'Instagram Reels (2026): Prioritizes "Interaction Velocity" and "Interest Graph Alignment". Key signals: (1) Prompted saves (asking to save for later), (2) DM shares (the #1 viral factor), (3) Engagement with "Interactive Stickers" if present, (4) Direct-to-camera eye contact in first 2s.',
+        youtube: 'YouTube (2026): Driven by "CTR-AVD Equilibrium" and "Thumbnail Consistency". Key signals: (1) Retention spikes during "Value Revelations", (2) "Suggested Video" click-through rate, (3) Community post engagement linkage, (4) Keyword relevance in first 200 words of transcript.',
     };
 
     return `${lang} You are a viral content reverse-engineering expert who has dissected 5,000+ viral videos to identify the exact formulas, triggers, and mechanics that cause content to explode. You know the difference between content that goes viral once and content that builds a channel systematically.

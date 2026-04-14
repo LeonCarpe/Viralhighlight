@@ -3,10 +3,10 @@ export const buildPrompt = (input, locale, context) => {
     const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
 
     const platformPsychology = {
-        tiktok: 'TikTok: The algorithm measures scroll-stop rate in the first 1.5 seconds. The physical action of stopping a thumb scroll is triggered by: unexpected claims, unfinished thoughts, and first-person confessions. Open loops ("Here is why...") force brain completion bias. Words that cause a physical pause: "Stop", "Wait", "Nobody tells you this", "The reason you\'re stuck is...".',
-        instagram: 'Instagram Reels: First 3 seconds determine if viewers swipe. Reels with >80% completion rate hit Explore. Emotional triggers (fear of missing out, transformation envy, identity threat) outperform pure information. The hook must visually match the audio — visual-audio sync increases retention by 40%.',
-        youtube: 'YouTube: First 30 seconds determine audience retention curve and CTR on future impressions. Question hooks outperform statement hooks by 23%. Open loops ("By the end of this video you\'ll know exactly why...") create a psychological contract with the viewer that reduces early drop-off. Cold opens (starting in the action) outperform intros.',
-        linkedin: 'LinkedIn: The first line determines whether the "see more" tap happens. Pattern: BOLD CLAIM or COUNTERINTUITIVE STATEMENT → line break → [elaboration]. Professional hooks that challenge status quo thinking get 4x more comments. Data-backed claims signal thought leadership.',
+        tiktok: 'TikTok: 2026 algorithm prioritizes "Native Authenticity" and "Micro-Loopable" hooks. Thumb-stop rate is now triggered by: physical movement in the first frame, "Mid-Action" starts, and deep-niche specific vocabulary. Avoid any "commercial" polish. Use "Chaos Hooks" (starting with a mistake or a mess) or "Visual Contrast" (showing before-after simultaneously).',
+        instagram: 'Instagram Reels: The algorithm now weights "Self-Correction" (challenging your own previous advice) and "Data Re-Framing" very highly. High-retention Reels use "Overlay stacking" — multiple text layers revealing gradually. The hook must trigger "Envy-Aspiration" or "Immediate Utility".',
+        youtube: 'YouTube: CTR is driven by "Multi-Level Logic" in titles. Shorts (60s) require "Friction Starts" — identifying a specific painful obstacle. Standard videos require "Value-Stacking" in the intro (promising 3-5 sub-rewards). Hook must bridge the gap between curiosity and trust.',
+        linkedin: 'LinkedIn: "Systematic Transparency" wins in 2026. Hooks that share failure data or internal processes get 8x more reach. Avoid corporate jargon. Use "Personal Leverage" hooks (how you freed up time/mental space).',
     };
 
     return `${lang} You are the world's leading viral hook engineer. You have reverse-engineered 50,000+ top-performing videos on TikTok, Instagram, and YouTube, identifying the exact psychological mechanisms that stop the scroll in the critical first 1.5 seconds. Your hooks consistently generate 4x–12x more views than industry average.
@@ -76,7 +76,7 @@ USE THESE 15 HOOK FRAMEWORKS — generate exactly 1 hook per framework:
 15. THE RE-WATCH HOOK — Start at the end, then rewind
     Example: "This is the moment everything changed. Here's how we got here."
 
-Generate exactly 15 hooks — one per framework. Return one hook per line. No numbering, no bullets, no framework labels. Just the raw hook text.`;
+Generate exactly 15 hooks — one per framework. Return one hook per line. Use a diverse vocabulary. No numbering, no bullets, no framework labels. Just the raw hook text.`;
 };
 
 export const parseOutput = (output) => {

@@ -118,33 +118,100 @@ export async function POST(request: NextRequest) {
         )
 
         if (!creditsOk) {
+            const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
             return NextResponse.json(
                 {
                     error: 'insufficient_credits',
                     message: 'You have run out of credits. Upgrade to Pro for more.',
                     remaining,
+                    upgradeUrl: `${appUrl}/${locale}/pricing?utm_source=credits_exhausted`,
                 },
                 { status: 429 }
             )
         }
 
+        // Enrich context with real viral data from DB — differentiates from generic AI tools
+        let liveContext: string | undefined
+        const niche = (input as any).niche || (input as any).topic
+        const { sql } = await import('@/lib/db')
+
+        if (toolSlug === 'viral-trend-detector') {
+            // Trend detector: recent globally viral content
+            const rows = niche
+                ? await sql`
+                    SELECT caption, viral_score, platform, views, hashtags
+                    FROM viral_videos
+                    WHERE viral_score >= 60
+                      AND analyzed_at > NOW() - INTERVAL '7 days'
+                      AND (niche = ${niche} OR caption ILIKE ${'%' + niche + '%'} OR hashtags::text ILIKE ${'%' + niche + '%'})
+                    ORDER BY viral_score DESC
+                    LIMIT 20
+                `.catch(() => [])
+                : await sql`
+                    SELECT caption, viral_score, platform, views, hashtags
+                    FROM viral_videos
+                    WHERE viral_score >= 60
+                      AND analyzed_at > NOW() - INTERVAL '7 days'
+                    ORDER BY viral_score DESC
+                    LIMIT 20
+                `.catch(() => [])
+
+            const recentViral = rows as any[]
+            if (recentViral.length >= 5) {
+                liveContext = `REAL VIRAL DATA FROM LAST 7 DAYS (${recentViral.length} posts):\n` +
+                    recentViral.map(v =>
+                        `[${v.platform.toUpperCase()}] score:${v.viral_score} views:${v.views} hashtags:${(v.hashtags ?? []).slice(0, 5).join(' ')} caption:"${(v.caption ?? '').slice(0, 120)}"`
+                    ).join('\n')
+            }
+        } else {
+            // All other tools: pull top viral hooks/captions this user's analyzed accounts produced
+            const rows = niche
+                ? await sql`
+                    SELECT vv.caption, vv.viral_score, vv.platform, vv.hashtags
+                    FROM viral_videos vv
+                    INNER JOIN tracked_accounts ta ON ta.platform = vv.platform AND ta.username = vv.username
+                    WHERE ta.user_id = ${userId}
+                      AND vv.viral_score >= 50
+                      AND (vv.caption ILIKE ${'%' + niche + '%'} OR vv.hashtags::text ILIKE ${'%' + niche + '%'})
+                    ORDER BY vv.viral_score DESC
+                    LIMIT 10
+                `.catch(() => [])
+                : await sql`
+                    SELECT vv.caption, vv.viral_score, vv.platform, vv.hashtags
+                    FROM viral_videos vv
+                    INNER JOIN tracked_accounts ta ON ta.platform = vv.platform AND ta.username = vv.username
+                    WHERE ta.user_id = ${userId}
+                      AND vv.viral_score >= 50
+                    ORDER BY vv.viral_score DESC
+                    LIMIT 10
+                `.catch(() => [])
+
+            const userViral = rows as any[]
+            if (userViral.length >= 3) {
+                liveContext = `TOP VIRAL POSTS FROM ACCOUNTS YOU ANALYZED (use as style/pattern reference):\n` +
+                    userViral.map(v =>
+                        `[${v.platform.toUpperCase()}] score:${v.viral_score} hashtags:${(v.hashtags ?? []).slice(0, 5).join(' ')} caption:"${(v.caption ?? '').slice(0, 150)}"`
+                    ).join('\n')
+            }
+        }
+
         // Generate content
-        const result = await generateContent({ toolSlug, input, locale, userPlan })
+        const result = await generateContent({ toolSlug, input, locale, userPlan, liveContext })
 
         if (result.error) {
             console.error('Generation Result Error:', result.error)
-            // Refund credits on AI error
-            await import('@/lib/db').then(({ sql }) =>
+            // Refund credits on AI error — fire-and-forget so a DB failure doesn't swallow the original error
+            import('@/lib/db').then(({ sql }) =>
                 sql`UPDATE users SET credits_remaining = credits_remaining + ${creditCost}, credits_used = credits_used - ${creditCost} WHERE id = ${userId}`
-            )
+            ).catch((err: unknown) => console.error('[Refund] Credit refund failed for user', userId, err))
             return NextResponse.json({ error: result.error }, { status: 500 })
         }
 
-        // Save to generation history (fire-and-forget)
-        import('@/lib/db').then(({ sql }) =>
-            sql`INSERT INTO generation_history (user_id, tool_slug, input_data, results, locale, credits_used)
-                VALUES (${userId}, ${toolSlug}, ${JSON.stringify(input)}, ${result.items}, ${locale}, ${creditCost})`
-        ).catch((err: unknown) => console.error('[History] Save failed:', err))
+        // Save to generation history — awaited so the user's history is always consistent
+        await sql`
+            INSERT INTO generation_history (user_id, tool_slug, input_data, results, locale, credits_used)
+            VALUES (${userId}, ${toolSlug}, ${JSON.stringify(input)}, ${result.items}, ${locale}, ${creditCost})
+        `.catch((err: unknown) => console.error('[History] Save failed:', err))
 
         // Notify user when credits drop to 5 or below (fire-and-forget)
         if (remaining !== undefined && remaining <= 5 && session.user.email) {

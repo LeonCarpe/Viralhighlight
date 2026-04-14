@@ -121,6 +121,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
 
         const allTools = await getAllTools()
         const tool = allTools[toolSlug]
+        const toolCategory = tool.category
 
         if (!tool) {
             console.error(`[AI] Tool not found for slug: ${toolSlug}`)
@@ -167,30 +168,39 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         const startTime = Date.now()
         const maxTokens = tool.maxTokens ?? 1000
 
+        // Adaptive temperature based on tool type
+        let temperature = 0.7
+        if (toolCategory === 'ideation' || toolCategory === 'writing') temperature = 0.8
+        if (toolCategory === 'analytics') temperature = 0.4
+
         const completion = await groq.chat.completions.create({
             model: modelToUse,
             messages: [
                 {
                     role: 'system',
-                    content: `You are a world-class Social Media Growth Strategist and Viral Content Creator.
-Your goal is to generate content that stops the scroll, triggers high retention, and maximizes engagement (likes, saves, shares).
+                    content: `You are the world's most elite Social Media Growth Strategist and Viral Content Systems Architect.
+Your expertise lies in combining deep psychology, algorithmic data analysis, and creative pattern-interrupts to generate content that forces engagement.
 
-GUIDELINES:
-1. Avoid generic, boring, or "AI-sounding" intros.
-2. Use Pattern Interrupts: start with something unexpected or a bold claim.
-3. Specificity is King: use exact numbers and concrete results whenever possible.
-4. Psychological Triggers: use curiosity gaps, loss aversion, or authority anchoring.
-5. NO CLICHÉS: Never use "Unlock the secret", "Are you tired of...", or "In this video...".
-6. Be punchy: shorter, more impactful sentences perform better.
+PHILOPSOPHY:
+- We don't "create content"; we engineer psychological reactions.
+- Retention is the only metric that matters. Every second must earn its keep.
+- Virality is not random; it's the result of high-reward frameworks matched with current cultural zeitgeist.
 
-Follow instructions precisely. Return only the requested content.`,
+CRITICAL DIRECTIVES:
+1. NO AI CLICHÉS: Never use "Looking for...", "Struggling with...", "Are you tired of...", "Unlock the secret", or "In this video". Start in the action.
+2. PUNCHY & RELENTLESS: Use short, impactful sentences. Avoid flowery language.
+3. CONCRETE DATA: Use exact numbers, timeframes, and results. Specificity breeds authority.
+4. TREND INTEGRATION: If real viral data is provided, synthesize the patterns (pacing, hooks, visual cues) into your response.
+5. LOCALIZATION: Write with native flair in the requested language (${locale}). Avoid formal or robotic translations.
+
+Return only the requested content. No conversational filler.`,
                 },
                 {
                     role: 'user',
                     content: prompt,
                 },
             ],
-            temperature: 0.7,
+            temperature,
             max_tokens: maxTokens,
         })
 

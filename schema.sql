@@ -282,6 +282,7 @@ CREATE TABLE IF NOT EXISTS viral_videos (
     saves               BIGINT DEFAULT 0,
     viral_score         INT DEFAULT 0,
     engagement_rate     NUMERIC(8,4) DEFAULT 0,
+    niche               TEXT,
     posted_at           TIMESTAMPTZ,
     analyzed_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     UNIQUE (platform, video_id)
@@ -289,6 +290,7 @@ CREATE TABLE IF NOT EXISTS viral_videos (
 
 CREATE INDEX IF NOT EXISTS viral_videos_platform_idx ON viral_videos(platform);
 CREATE INDEX IF NOT EXISTS viral_videos_viral_score_idx ON viral_videos(viral_score DESC);
+CREATE INDEX IF NOT EXISTS viral_videos_niche_idx ON viral_videos(niche);
 
 -- ── Análisis completo de video viral ──────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS viral_analysis (

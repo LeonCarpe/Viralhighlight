@@ -2,11 +2,21 @@
   "buildCommand": "npm run build",
   "outputDirectory": ".next",
   "framework": "nextjs",
-  "regions": ["iad1"],
+  "regions": [
+    "iad1"
+  ],
   "crons": [
     {
       "path": "/api/cron/reset-credits",
       "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/instagram-health",
+      "schedule": "0 10 * * *"
+    },
+    {
+      "path": "/api/cron/sync-global-trends",
+      "schedule": "0 3 * * *"
     }
   ],
   "headers": [
