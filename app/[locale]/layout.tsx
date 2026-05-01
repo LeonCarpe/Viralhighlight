@@ -5,7 +5,7 @@ import { getMessages } from 'next-intl/server'
 import { OrganizationJsonLd } from '@/components/JsonLd'
 import { AnalyticsProvider } from '@/components/analytics-provider'
 import SessionProvider from '@/components/SessionProvider'
-import { Toaster } from 'react-hot-toast'
+// import { Toaster } from 'react-hot-toast'
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — @vercel/analytics v2 types not resolved via subpath exports
 import { Analytics } from '@vercel/analytics/next'
@@ -59,17 +59,7 @@ export default async function LocaleLayout({
                     <NextIntlClientProvider messages={messages}>
                         <AnalyticsProvider>
                             {children}
-                            <Toaster
-                                position="top-right"
-                                toastOptions={{
-                                    duration: 4000,
-                                    style: {
-                                        background: '#1e293b',
-                                        color: '#fff',
-                                        border: '1px solid rgba(255,255,255,0.1)',
-                                    },
-                                }}
-                            />
+                            {/* <Toaster removed temporarily to debug appendChild error */}
                         </AnalyticsProvider>
                     </NextIntlClientProvider>
                 </SessionProvider>
