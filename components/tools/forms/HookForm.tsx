@@ -33,16 +33,16 @@ export default function HookForm({ onSubmit, loading }: FormProps) {
                 <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                     {t('keyword_label')} <span className="text-red-500">*</span>
                 </label>
-                <textarea
+                <input
+                    type="text"
                     value={topic}
                     onChange={e => setTopic(e.target.value)}
                     placeholder={t('keyword_placeholder')}
-                    rows={2}
-                    className="input-field resize-none"
+                    className="input-field"
                     required
                 />
             </div>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2">
                 <div className="flex flex-col">
                     <label className="mb-1.5 block text-sm font-semibold text-slate-700 min-h-10">{t('platform_label')}</label>
                     <select value={platform} onChange={e => setPlatform(e.target.value)} className="select-field">
@@ -59,21 +59,21 @@ export default function HookForm({ onSubmit, loading }: FormProps) {
                         ))}
                     </select>
                 </div>
-                <div className="flex flex-col">
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-700 min-h-10">
-                        {t('form.target_label')}
-                    </label>
-                    <input
-                        type="text"
-                        id="target"
-                        name="target"
-                        value={target}
-                        onChange={e => setTarget(e.target.value)}
-                        placeholder={t('form.target_placeholder')}
-                        className="input-field"
-                        disabled={loading}
-                    />
-                </div>
+            </div>
+            <div>
+                <label className="mb-1.5 block text-sm font-semibold text-slate-700 min-h-10">
+                    {t('form.target_label')}
+                </label>
+                <input
+                    type="text"
+                    id="target"
+                    name="target"
+                    value={target}
+                    onChange={e => setTarget(e.target.value)}
+                    placeholder={t('form.target_placeholder')}
+                    className="input-field"
+                    disabled={loading}
+                />
             </div>
             <button type="submit" disabled={loading || !topic.trim()} className="btn-primary w-full justify-center">
                 <Sparkles className="h-4 w-4" />
