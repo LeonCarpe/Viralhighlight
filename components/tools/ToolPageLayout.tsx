@@ -122,7 +122,7 @@ export default function ToolPageLayout({
             }
 
             setResults(data.items || [])
-            toast.success(locale === 'es' ? '¡Generación completada!' : 'Generation successful!')
+            // toast.success(locale === 'es' ? '¡Generación completada!' : 'Generation successful!')
         } catch {
             setError(t('error_generic'))
         } finally {
