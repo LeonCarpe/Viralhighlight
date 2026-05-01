@@ -500,7 +500,7 @@
     "form": {
       "topic_label": "Video topic or idea",
       "topic_placeholder": "e.g. 3 tips to build muscle for beginners...",
-      "target_label": "Target audience",
+      "target_label": "Target audience (Optional)",
       "target_placeholder": "e.g. beginners, moms, founders...",
       "tone_label": "Tone",
       "platform_label": "Platform",
