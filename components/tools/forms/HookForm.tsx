@@ -43,7 +43,7 @@ export default function HookForm({ onSubmit, loading }: FormProps) {
                 />
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
-                <div>
+                <div className="flex flex-col">
                     <label className="mb-1.5 block text-sm font-semibold text-slate-700">{t('platform_label')}</label>
                     <select value={platform} onChange={e => setPlatform(e.target.value)} className="select-field">
                         <option value="tiktok">{tP('tiktok')}</option>
@@ -51,7 +51,7 @@ export default function HookForm({ onSubmit, loading }: FormProps) {
                         <option value="youtube">{tP('youtube')}</option>
                     </select>
                 </div>
-                <div>
+                <div className="flex flex-col">
                     <label className="mb-1.5 block text-sm font-semibold text-slate-700">{t('tone_label')}</label>
                     <select value={tone} onChange={e => setTone(e.target.value)} className="select-field">
                         {['funny', 'serious', 'inspirational', 'educational', 'controversial', 'casual'].map(v => (
@@ -59,23 +59,20 @@ export default function HookForm({ onSubmit, loading }: FormProps) {
                         ))}
                     </select>
                 </div>
-                {/* Target Audience */}
-                <div className="space-y-2">
-                    <label htmlFor="target" className="block text-sm font-semibold text-slate-700">
+                <div className="flex flex-col">
+                    <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                         {t('form.target_label')}
                     </label>
-                    <div className="relative">
-                        <input
-                            type="text"
-                            id="target"
-                            name="target"
-                            value={target}
-                            onChange={e => setTarget(e.target.value)}
-                            placeholder={t('form.target_placeholder')}
-                            className="input-field"
-                            disabled={loading}
-                        />
-                    </div>
+                    <input
+                        type="text"
+                        id="target"
+                        name="target"
+                        value={target}
+                        onChange={e => setTarget(e.target.value)}
+                        placeholder={t('form.target_placeholder')}
+                        className="input-field"
+                        disabled={loading}
+                    />
                 </div>
             </div>
             <button type="submit" disabled={loading || !topic.trim()} className="btn-primary w-full justify-center">
