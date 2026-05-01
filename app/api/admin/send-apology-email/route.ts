@@ -1,7 +1,8 @@
-import { sql } from '@neondatabase/serverless'
+import { neon } from '@neondatabase/serverless'
 import { Resend } from 'resend'
 import { NextResponse } from 'next/server'
 
+const sql = neon(process.env.DATABASE_URL!)
 const resend = new Resend(process.env.RESEND_API_KEY)
 const FROM = 'ViralHighlight <info@viralhighlight.com>'
 
