@@ -27,6 +27,9 @@ export const metadata: Metadata = {
     },
     description: 'Hook generators, hashtag tools, bio builders and more. Free AI-powered tools for TikTok, Instagram and YouTube creators.',
     metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'),
+    other: {
+        'google-adsense-account': 'ca-pub-3265650064843635',
+    },
     icons: {
         icon: [
             { url: '/icon.png', type: 'image/png' },
