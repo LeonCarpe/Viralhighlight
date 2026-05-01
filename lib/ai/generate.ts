@@ -9,6 +9,7 @@ export interface GenerateOptions {
     input: Record<string, string>
     locale: string
     userPlan?: 'free' | 'pro'
+    liveContext?: string
 }
 
 export interface GenerateResult {
