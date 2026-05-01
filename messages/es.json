@@ -500,7 +500,7 @@
     "form": {
       "topic_label": "Tema o idea del vídeo",
       "topic_placeholder": "ej. 3 tips para ganar masa muscular siendo principiante...",
-      "target_label": "Público objetivo (Opcional)",
+      "target_label": "Público objetivo",
       "target_placeholder": "ej. principiantes, madres, emprendedores...",
       "tone_label": "Tono",
       "platform_label": "Plataforma",
