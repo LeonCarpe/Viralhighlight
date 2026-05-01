@@ -44,7 +44,7 @@ export default function HookForm({ onSubmit, loading }: FormProps) {
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
                 <div className="flex flex-col">
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-700">{t('platform_label')}</label>
+                    <label className="mb-1.5 block text-sm font-semibold text-slate-700 h-5">{t('platform_label')}</label>
                     <select value={platform} onChange={e => setPlatform(e.target.value)} className="select-field">
                         <option value="tiktok">{tP('tiktok')}</option>
                         <option value="instagram">{tP('instagram')}</option>
@@ -52,7 +52,7 @@ export default function HookForm({ onSubmit, loading }: FormProps) {
                     </select>
                 </div>
                 <div className="flex flex-col">
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-700">{t('tone_label')}</label>
+                    <label className="mb-1.5 block text-sm font-semibold text-slate-700 h-5">{t('tone_label')}</label>
                     <select value={tone} onChange={e => setTone(e.target.value)} className="select-field">
                         {['funny', 'serious', 'inspirational', 'educational', 'controversial', 'casual'].map(v => (
                             <option key={v} value={v}>{tT(v as any)}</option>
@@ -60,7 +60,7 @@ export default function HookForm({ onSubmit, loading }: FormProps) {
                     </select>
                 </div>
                 <div className="flex flex-col">
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-700">
+                    <label className="mb-1.5 block text-sm font-semibold text-slate-700 h-5">
                         {t('form.target_label')}
                     </label>
                     <input
