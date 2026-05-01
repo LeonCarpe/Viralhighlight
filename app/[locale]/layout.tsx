@@ -10,6 +10,7 @@ import SessionProvider from '@/components/SessionProvider'
 // @ts-ignore — @vercel/analytics v2 types not resolved via subpath exports
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
+import Script from 'next/script'
 import '../globals.css'
 
 const inter = Inter({
@@ -65,6 +66,12 @@ export default async function LocaleLayout({
                 </SessionProvider>
                 <Analytics />
                 <SpeedInsights />
+                <Script
+                    async
+                    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3265650064843635"
+                    crossOrigin="anonymous"
+                    strategy="lazyOnload"
+                />
             </body>
         </html>
     )
