@@ -11,6 +11,7 @@ import SessionProvider from '@/components/SessionProvider'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
+import { Toaster } from 'sonner'
 import '../globals.css'
 
 const inter = Inter({
@@ -60,7 +61,7 @@ export default async function LocaleLayout({
                     <NextIntlClientProvider messages={messages}>
                         <AnalyticsProvider>
                             {children}
-                            {/* <Toaster removed to fix React 18.3.1 appendChild error */}
+                            <Toaster position="top-right" richColors />
                         </AnalyticsProvider>
                     </NextIntlClientProvider>
                 </SessionProvider>

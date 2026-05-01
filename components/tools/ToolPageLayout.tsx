@@ -13,7 +13,7 @@ import { ToolResultsView } from './ToolResultsView'
 import { ToolIcon } from './ToolIcon'
 import { ArrowRight } from 'lucide-react'
 import { useCreditStore } from '@/lib/credits/credit-store'
-import toast from 'react-hot-toast'
+import { toast } from 'sonner'
 import { FAQPageJsonLd, WebApplicationJsonLd } from '@/components/JsonLd'
 import CreditsBadge from '@/components/credits/CreditsBadge'
 
@@ -122,7 +122,7 @@ export default function ToolPageLayout({
             }
 
             setResults(data.items || [])
-            // toast.success(locale === 'es' ? '¡Generación completada!' : 'Generation successful!')
+            toast.success(locale === 'es' ? '¡Generación completada!' : 'Generation successful!')
         } catch {
             setError(t('error_generic'))
         } finally {
