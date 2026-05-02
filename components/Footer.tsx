@@ -64,20 +64,20 @@ export default function Footer() {
                                 aria-hidden="true"
                             />
                         </Link>
-                        <p className="mt-2 text-[11px] text-zinc-400 leading-relaxed">{t('tagline')}</p>
+                        <p className="mt-2 text-[11px] text-zinc-600 leading-relaxed">{t('tagline')}</p>
                     </div>
 
                     {/* 4 link columns */}
                     {cols.map(col => (
                         <div key={col.heading}>
-                            <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-400">{col.heading}</p>
+                            <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-600">{col.heading}</p>
                             <ul className="flex flex-col gap-1.5">
                                 {col.links.map(link => (
                                     <li key={link.href}>
                                         {'external' in link && link.external ? (
-                                            <a href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200">{link.label}</a>
+                                            <a href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-600 dark:hover:text-zinc-200">{link.label}</a>
                                         ) : (
-                                            <Link href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200">{link.label}</Link>
+                                            <Link href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-600 dark:hover:text-zinc-200">{link.label}</Link>
                                         )}
                                     </li>
                                 ))}
@@ -87,7 +87,7 @@ export default function Footer() {
                 </div>
 
                 <div className="mt-6 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-                    <p className="text-center text-[11px] text-zinc-400">&copy; {new Date().getFullYear()} ViralHighlight. {t('rights')}</p>
+                    <p className="text-center text-[11px] text-zinc-600">&copy; {new Date().getFullYear()} ViralHighlight. {t('rights')}</p>
                 </div>
 
             </div>

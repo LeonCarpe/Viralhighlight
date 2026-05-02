@@ -162,7 +162,7 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
                                         )}
                                     </div>
                                 </div>
-                                <p className={`text-xs leading-relaxed line-clamp-2 ${dark ? 'text-white/40' : 'text-zinc-400'}`}>
+                                <p className={`text-xs leading-relaxed line-clamp-2 ${dark ? 'text-white/40' : 'text-zinc-600'}`}>
                                     {tool.description}
                                 </p>
                             </Link>

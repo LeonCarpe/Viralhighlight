@@ -161,7 +161,7 @@ export default function ToolPageLayout({
                         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
                             {toolName}
                         </h1>
-                        <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">
+                        <p className="mt-1 text-sm text-slate-500 dark:text-zinc-600">
                             {toolDescription}
                         </p>
                     </div>
@@ -183,7 +183,7 @@ export default function ToolPageLayout({
                                     <button
                                         type="button"
                                         onClick={() => setAdvancedOpen(v => !v)}
-                                        className="flex w-full items-center justify-between text-xs font-semibold text-slate-500 hover:text-slate-700 transition-colors dark:text-zinc-400 dark:hover:text-zinc-200"
+                                        className="flex w-full items-center justify-between text-xs font-semibold text-slate-500 hover:text-slate-700 transition-colors dark:text-zinc-600 dark:hover:text-zinc-200"
                                     >
                                         <span className="flex items-center gap-1.5">
                                             <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
@@ -195,7 +195,7 @@ export default function ToolPageLayout({
                                     {advancedOpen && (
                                         <div className="mt-3 space-y-3 animate-fade-in">
                                             <div>
-                                                <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-zinc-400">
+                                                <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-zinc-600">
                                                     {t('form.goal_label' as any)}
                                                 </label>
                                                 <select
@@ -214,7 +214,7 @@ export default function ToolPageLayout({
                                                 </select>
                                             </div>
                                             <div>
-                                                <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-zinc-400">
+                                                <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-zinc-600">
                                                     {t('form.extra_label' as any)}
                                                 </label>
                                                 <textarea
@@ -308,7 +308,7 @@ export default function ToolPageLayout({
                                 <h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100">
                                     {tUi('ready_title')}
                                 </h3>
-                                <p className="mt-2 text-sm text-slate-500 max-w-sm mx-auto dark:text-zinc-400">
+                                <p className="mt-2 text-sm text-slate-500 max-w-sm mx-auto dark:text-zinc-600">
                                     {tUi('ready_desc')}
                                 </p>
                             </div>
@@ -326,7 +326,7 @@ export default function ToolPageLayout({
                                     </h2>
                                     <button
                                         onClick={() => setResults([])}
-                                        className="flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors dark:text-zinc-400 dark:hover:text-zinc-100 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                                        className="flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors dark:text-zinc-600 dark:hover:text-zinc-100 dark:bg-zinc-800 dark:hover:bg-zinc-700"
                                     >
                                         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                                         {t('regenerate')}
@@ -384,7 +384,7 @@ export default function ToolPageLayout({
                                                             <path d="M6 9l6 6 6-6" />
                                                         </svg>
                                                     </summary>
-                                                    <p className="mt-2 text-sm text-slate-600 leading-relaxed group-open:animate-fade-in dark:text-zinc-400">
+                                                    <p className="mt-2 text-sm text-slate-600 leading-relaxed group-open:animate-fade-in dark:text-zinc-600">
                                                         {item.a}
                                                     </p>
                                                 </details>
@@ -398,7 +398,7 @@ export default function ToolPageLayout({
                         {/* SEO text */}
                         {seoText && (
                             <div className="mt-8 rounded-2xl bg-brand-50/50 p-8 border border-brand-100 dark:bg-brand-950/20 dark:border-brand-900/50">
-                                <div className="prose prose-slate max-w-none text-sm text-slate-600 leading-relaxed dark:text-zinc-400">
+                                <div className="prose prose-slate max-w-none text-sm text-slate-600 leading-relaxed dark:text-zinc-600">
                                     {seoText}
                                 </div>
                             </div>

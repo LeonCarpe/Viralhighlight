@@ -112,7 +112,7 @@ export default function Navbar() {
                 <div className="hidden items-center gap-2 md:flex">
                     <Link
                         href={otherLocalePath}
-                        className="rounded-md px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400 transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
+                        className="rounded-md px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
                     >
                         {otherLocaleLabel}
                     </Link>
@@ -135,28 +135,28 @@ export default function Navbar() {
                                         Pro
                                     </span>
                                 )}
-                                <ChevronDown className={`h-3.5 w-3.5 text-zinc-400 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} />
+                                <ChevronDown className={`h-3.5 w-3.5 text-zinc-600 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} />
                             </button>
 
                             {userMenuOpen && (
                                 <div className="absolute right-0 top-full mt-1.5 w-48 rounded-2xl border border-zinc-100 bg-white shadow-xl py-1.5 z-50 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-zinc-950/50">
                                     <div className="px-4 py-2 border-b border-zinc-100 mb-1 dark:border-zinc-800">
                                         <p className="text-xs font-bold text-zinc-900 truncate dark:text-zinc-100">{session.user?.name ?? session.user?.email}</p>
-                                        <p className="text-[11px] text-zinc-400 truncate">{session.user?.email}</p>
+                                        <p className="text-[11px] text-zinc-600 truncate">{session.user?.email}</p>
                                     </div>
                                     <Link
                                         href={`/${locale}/dashboard`}
                                         onClick={() => setUserMenuOpen(false)}
                                         className="flex items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors dark:text-zinc-300 dark:hover:bg-zinc-800"
                                     >
-                                        <LayoutDashboard className="h-4 w-4 text-zinc-400" />
+                                        <LayoutDashboard className="h-4 w-4 text-zinc-600" />
                                         {t('dashboard')}
                                     </Link>
                                     <button
                                         onClick={() => { setUserMenuOpen(false); signOut({ callbackUrl: `/${locale}` }) }}
                                         className="flex w-full items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors border-t border-zinc-100 mt-1 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:border-zinc-800"
                                     >
-                                        <LogOut className="h-4 w-4 text-zinc-400" />
+                                        <LogOut className="h-4 w-4 text-zinc-600" />
                                         {locale === 'es' ? 'Cerrar sesión' : 'Sign out'}
                                     </button>
                                 </div>
@@ -230,7 +230,7 @@ export default function Navbar() {
                                     </div>
                                     <div>
                                         <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">{firstName}</p>
-                                        <p className="text-xs text-zinc-400">{isPro ? 'Pro' : 'Free'}</p>
+                                        <p className="text-xs text-zinc-600">{isPro ? 'Pro' : 'Free'}</p>
                                     </div>
                                 </div>
                                 <Link
@@ -242,7 +242,7 @@ export default function Navbar() {
                                 </Link>
                                 <button
                                     onClick={() => { closeMobile(); signOut({ callbackUrl: `/${locale}` }) }}
-                                    className="w-full rounded-xl border border-zinc-200 py-2.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                                    className="w-full rounded-xl border border-zinc-200 py-2.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-600 dark:hover:bg-zinc-800"
                                 >
                                     {locale === 'es' ? 'Cerrar sesión' : 'Sign out'}
                                 </button>
@@ -267,7 +267,7 @@ export default function Navbar() {
                         )}
                         <Link
                             href={otherLocalePath}
-                            className="text-center text-xs font-medium text-zinc-400 transition-colors hover:text-zinc-600"
+                            className="text-center text-xs font-medium text-zinc-600 transition-colors hover:text-zinc-600"
                             onClick={closeMobile}
                         >
                             {t('switch_to')} {otherLocaleLabel}
