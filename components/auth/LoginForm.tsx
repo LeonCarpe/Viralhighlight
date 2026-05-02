@@ -5,7 +5,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useParams, useSearchParams } from 'next/navigation'
 import { signIn } from 'next-auth/react'
-import toast from 'react-hot-toast'
+import { toast } from 'sonner'
 
 export function LoginForm() {
     const t = useTranslations('auth')

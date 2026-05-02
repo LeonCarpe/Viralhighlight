@@ -8,6 +8,7 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  swcMinify: true,
   images: {
     remotePatterns: [
       // User avatars from Google OAuth
