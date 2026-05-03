@@ -71,7 +71,7 @@ export const coreToolRegistry: Record<string, ToolConfig> = {
         nameKey: 'tools.profile_analyzer.name',
         descriptionKey: 'tools.profile_analyzer.description',
         category: 'analytics',
-        isPremium: true,
+        isPremium: false,
         icon: 'Search',
         color: 'from-purple-500 to-pink-500'
     },
@@ -144,7 +144,7 @@ export const coreToolRegistry: Record<string, ToolConfig> = {
         nameKey: 'tools.viral_video_analyzer.name',
         descriptionKey: 'tools.viral_video_analyzer.description',
         category: 'analytics',
-        isPremium: true,
+        isPremium: false,
         icon: 'Video',
         color: 'from-indigo-600 to-blue-700'
     },
@@ -153,7 +153,7 @@ export const coreToolRegistry: Record<string, ToolConfig> = {
         nameKey: 'tools.competitor_analyzer.name',
         descriptionKey: 'tools.competitor_analyzer.description',
         category: 'analytics',
-        isPremium: true,
+        isPremium: false,
         icon: 'Users',
         color: 'from-slate-700 to-slate-900'
     },
@@ -162,7 +162,7 @@ export const coreToolRegistry: Record<string, ToolConfig> = {
         nameKey: 'tools.video_predictor.name',
         descriptionKey: 'tools.video_predictor.description',
         category: 'analytics',
-        isPremium: true,
+        isPremium: false,
         icon: 'Zap',
         color: 'from-amber-400 to-yellow-500'
     },
@@ -171,7 +171,7 @@ export const coreToolRegistry: Record<string, ToolConfig> = {
         nameKey: 'tools.content_gap_analyzer.name',
         descriptionKey: 'tools.content_gap_analyzer.description',
         category: 'analytics',
-        isPremium: true,
+        isPremium: false,
         icon: 'Puzzle',
         color: 'from-blue-500 to-indigo-500'
     },
