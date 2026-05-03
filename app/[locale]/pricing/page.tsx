@@ -81,7 +81,7 @@ export default function PricingPage() {
 
                                 <div className="mt-4 flex items-baseline gap-1">
                                     <span className="text-4xl font-black tracking-tight text-zinc-900">0€</span>
-                                    <span className="text-sm font-medium text-zinc-400">
+                                    <span className="text-sm font-medium text-zinc-600">
                                         {locale === 'es' ? 'para siempre' : 'forever'}
                                     </span>
                                 </div>
@@ -99,7 +99,7 @@ export default function PricingPage() {
                                         locale === 'es' ? 'Soporte estándar' : 'Standard support',
                                     ].map((feature) => (
                                         <li key={feature} className="flex items-start gap-3">
-                                            <Check className="h-5 w-5 flex-shrink-0 text-zinc-400" />
+                                            <Check className="h-5 w-5 flex-shrink-0 text-zinc-600" />
                                             <span className="text-sm text-zinc-600">{feature}</span>
                                         </li>
                                     ))}
@@ -133,7 +133,7 @@ export default function PricingPage() {
 
                                 <div className="mt-4 flex items-baseline gap-1">
                                     <span className="text-4xl font-black tracking-tight text-zinc-900">2,99€</span>
-                                    <span className="text-sm font-medium text-zinc-400">
+                                    <span className="text-sm font-medium text-zinc-600">
                                         {locale === 'es' ? 'pago único' : 'one-time'}
                                     </span>
                                 </div>
@@ -174,7 +174,7 @@ export default function PricingPage() {
                                 )}
                             </button>
 
-                            <p className="mt-4 text-center text-[10px] text-zinc-400">
+                            <p className="mt-4 text-center text-[10px] text-zinc-600">
                                 {locale === 'es'
                                     ? 'Pago seguro procesado por Stripe'
                                     : 'Secure payment processed by Stripe'}

@@ -363,7 +363,7 @@ export default function ViralAccountSearch() {
             </form>
 
             {status === 'idle' && (
-                <p className="text-sm text-slate-500 flex items-center gap-1.5 dark:text-zinc-400">
+                <p className="text-sm text-slate-500 flex items-center gap-1.5 dark:text-zinc-600">
                     <Info className="w-3.5 h-3.5 flex-shrink-0 text-slate-400 dark:text-zinc-500" />
                     {platform === 'youtube'
                         ? t('browse_yt_hint')
@@ -422,12 +422,12 @@ export default function ViralAccountSearch() {
                                         <p className="font-extrabold text-slate-900 text-base dark:text-zinc-100">
                                             {result.account.display_name}
                                         </p>
-                                        <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400">
+                                        <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-600">
                                             {platform}
                                         </span>
                                     </div>
                                     {result.account.follower_count != null && result.account.follower_count > 0 && (
-                                        <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1 dark:text-zinc-400">
+                                        <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1 dark:text-zinc-600">
                                             <Users className="w-3 h-3" />
                                             {fmt(result.account.follower_count)} {t('browse_followers')}
                                         </p>
@@ -486,14 +486,14 @@ export default function ViralAccountSearch() {
                         <div className="ml-auto flex items-center gap-1 bg-slate-100 rounded-lg p-1 dark:bg-zinc-800">
                             <button
                                 onClick={() => setSortBy('views')}
-                                className={`px-3 py-1 rounded-md text-xs font-bold transition-colors ${sortBy === 'views' ? 'bg-white text-slate-900 shadow-sm dark:bg-zinc-700 dark:text-zinc-100' : 'text-slate-500 dark:text-zinc-400'}`}
+                                className={`px-3 py-1 rounded-md text-xs font-bold transition-colors ${sortBy === 'views' ? 'bg-white text-slate-900 shadow-sm dark:bg-zinc-700 dark:text-zinc-100' : 'text-slate-500 dark:text-zinc-600'}`}
                             >
                                 <Eye className="w-3 h-3 inline mr-1" />
                                 {t('browse_avg_views')}
                             </button>
                             <button
                                 onClick={() => setSortBy('recent')}
-                                className={`px-3 py-1 rounded-md text-xs font-bold transition-colors ${sortBy === 'recent' ? 'bg-white text-slate-900 shadow-sm dark:bg-zinc-700 dark:text-zinc-100' : 'text-slate-500 dark:text-zinc-400'}`}
+                                className={`px-3 py-1 rounded-md text-xs font-bold transition-colors ${sortBy === 'recent' ? 'bg-white text-slate-900 shadow-sm dark:bg-zinc-700 dark:text-zinc-100' : 'text-slate-500 dark:text-zinc-600'}`}
                             >
                                 🕐 {t('browse_sort_recent')}
                             </button>

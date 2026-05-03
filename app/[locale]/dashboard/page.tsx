@@ -47,7 +47,7 @@ export default async function DashboardPage({ params }: { params: { locale: stri
                             <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl">
                                 {t('welcome')} <span className="text-brand-600">{session?.user?.name || t('welcome_creator')}</span>
                             </h1>
-                            <p className="mt-2 text-lg text-zinc-500 dark:text-zinc-400">
+                            <p className="mt-2 text-lg text-zinc-500 dark:text-zinc-600">
                                 {t('subtitle')}
                             </p>
                         </div>
@@ -99,7 +99,7 @@ export default async function DashboardPage({ params }: { params: { locale: stri
                                     <h3 className="font-bold text-zinc-900 dark:text-zinc-50 group-hover:text-brand-600 transition-colors">
                                         <ToolHeader translationKey={translationKey} locale={locale} />
                                     </h3>
-                                    <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">
+                                    <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-600 line-clamp-2 leading-relaxed">
                                         <ToolDescription translationKey={translationKey} locale={locale} />
                                     </p>
                                     <div className="mt-4 flex items-center gap-1 text-sm font-bold text-brand-600 opacity-0 group-hover:opacity-100 transition-opacity">

@@ -9,7 +9,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { ToolIcon } from '@/components/tools/ToolIcon'
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     const t = await getTranslations({ locale, namespace: 'tools_page' })
@@ -22,6 +22,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
             languages: {
                 en: `${BASE_URL}/en/tools`,
                 es: `${BASE_URL}/es/tools`,
+                'x-default': `${BASE_URL}/en/tools`,
             },
         },
     }

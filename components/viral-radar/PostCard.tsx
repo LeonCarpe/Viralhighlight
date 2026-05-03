@@ -292,7 +292,7 @@ export default function PostCard({ post, onGetScript }: Props) {
 
             {/* Metrics + CTA */}
             <div className="p-3">
-                <p className="text-xs text-slate-600 dark:text-zinc-400 line-clamp-2 leading-snug mb-2 min-h-[2.5rem]">
+                <p className="text-xs text-slate-600 dark:text-zinc-600 line-clamp-2 leading-snug mb-2 min-h-[2.5rem]">
                     {post.caption?.split('\n')[0]?.slice(0, 80) || '—'}
                 </p>
                 <div className="flex items-center gap-3 text-[11px] text-slate-400 dark:text-zinc-500 mb-3">

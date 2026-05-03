@@ -20,13 +20,15 @@ const inter = Inter({
     variable: '--font-inter',
 })
 
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
+
 export const metadata: Metadata = {
     title: {
         default: 'ViralHighlight — AI Tools for Social Media Creators',
         template: '%s | ViralHighlight',
     },
     description: 'Hook generators, hashtag tools, bio builders and more. Free AI-powered tools for TikTok, Instagram and YouTube creators.',
-    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'),
+    metadataBase: new URL(BASE_URL),
     other: {
         'google-adsense-account': 'ca-pub-3265650064843635',
     },

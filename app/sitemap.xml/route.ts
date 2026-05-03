@@ -18,28 +18,26 @@ function getAllToolSlugs(): string[] {
 }
 
 /**
- * Builds a <url> entry with hreflang alternate links.
- * Google uses xhtml:link alternates to understand locale variants
- * and avoid indexing them as duplicates.
+ * Builds a list of <url> entries for a specific path across all locales.
  */
-function urlEntry(pagePath: string, changefreq: string, priority: number): string {
-    const alternates = LOCALES.map(
-        loc => `    <xhtml:link rel="alternate" hreflang="${loc}" href="${BASE_URL}/${loc}${pagePath}"/>`
-    ).join('\n')
-    // x-default points to the English version
-    const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${pagePath}"/>`
+function urlEntries(pagePath: string, changefreq: string, priority: number): string {
+    return LOCALES.map(currentLoc => {
+        const alternates = LOCALES.map(
+            loc => `    <xhtml:link rel="alternate" hreflang="${loc}" href="${BASE_URL}/${loc}${pagePath}"/>`
+        ).join('\n')
+        const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${pagePath}"/>`
 
-    // Use English as the canonical <loc>
-    return [
-        '  <url>',
-        `    <loc>${BASE_URL}/en${pagePath}</loc>`,
-        `    <lastmod>${NOW}</lastmod>`,
-        `    <changefreq>${changefreq}</changefreq>`,
-        `    <priority>${priority}</priority>`,
-        alternates,
-        xDefault,
-        '  </url>',
-    ].join('\n')
+        return [
+            '  <url>',
+            `    <loc>${BASE_URL}/${currentLoc}${pagePath}</loc>`,
+            `    <lastmod>${NOW}</lastmod>`,
+            `    <changefreq>${changefreq}</changefreq>`,
+            `    <priority>${priority}</priority>`,
+            alternates,
+            xDefault,
+            '  </url>',
+        ].join('\n')
+    }).join('\n')
 }
 
 export async function GET() {
@@ -58,12 +56,12 @@ export async function GET() {
     const entries: string[] = []
 
     for (const { path: p, changefreq, priority } of staticPages) {
-        entries.push(urlEntry(p, changefreq, priority))
+        entries.push(urlEntries(p, changefreq, priority))
     }
 
     for (const slug of toolSlugs) {
         const priority = coreToolRegistry[slug] ? 0.8 : 0.7
-        entries.push(urlEntry(`/tools/${slug}`, 'monthly', priority))
+        entries.push(urlEntries(`/tools/${slug}`, 'monthly', priority))
     }
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
