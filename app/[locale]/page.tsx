@@ -78,7 +78,7 @@ export default function HomePage() {
     const t = useTranslations()
     const locale = useLocale()
 
-    const tools = Object.values(coreToolRegistry)
+    const tools = Object.values(coreToolRegistry).filter(tool => !tool.isPremium)
 
     const carouselTools: CarouselTool[] = tools.map(tool => {
         const nameKey = tool.nameKey.replace('tools.', '').replace('.name', '')
