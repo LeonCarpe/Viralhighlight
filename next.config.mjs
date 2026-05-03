@@ -29,12 +29,12 @@ const nextConfig = {
   async headers() {
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' *.vercel-scripts.com va.vercel-scripts.com pagead2.googlesyndication.com",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' *.vercel-scripts.com va.vercel-scripts.com pagead2.googlesyndication.com fundingchoicesmessages.google.com",
       "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
       "font-src 'self' fonts.gstatic.com",
       "img-src 'self' data: blob: *.cdninstagram.com *.fbcdn.net *.tiktokcdn.com i.ytimg.com pbs.twimg.com lh3.googleusercontent.com placehold.co",
       // Sentry tunnel goes through /monitoring (self), BetterStack logs to in.logs.betterstack.com
-      "connect-src 'self' *.huggingface.co *.neon.tech *.supabase.co api.stripe.com *.vercel-insights.com va.vercel-scripts.com in.logs.betterstack.com",
+      "connect-src 'self' *.huggingface.co *.neon.tech *.supabase.co api.stripe.com *.vercel-insights.com va.vercel-scripts.com in.logs.betterstack.com fundingchoicesmessages.google.com",
       "frame-src 'self' js.stripe.com hooks.stripe.com",
       "object-src 'none'",
       "base-uri 'self'",
