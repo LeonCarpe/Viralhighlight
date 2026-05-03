@@ -24,14 +24,7 @@ function isAuthPage(pathname: string): boolean {
 }
 
 export async function middleware(request: NextRequest) {
-    const { hostname, pathname } = request.nextUrl
-
-    // Redirect www to non-www
-    if (hostname === 'www.viralhighlight.com') {
-        const url = request.nextUrl.clone()
-        url.hostname = 'viralhighlight.com'
-        return NextResponse.redirect(url, 301)
-    }
+    const { pathname } = request.nextUrl
 
     // Permanent redirect for root URL — ensures Google treats it as 308 (permanent)
     // instead of next-intl's default 307 (temporary), which would prevent consolidation.
