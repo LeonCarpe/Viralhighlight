@@ -1,6 +1,7 @@
 import { readdirSync } from 'fs'
 import path from 'path'
 import { coreToolRegistry } from '@/lib/tools/registry'
+import { seoToolRegistry } from '@/lib/tools/seo_registry'
 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 const LOCALES = ['en', 'es'] as const
@@ -8,13 +9,23 @@ const NOW = new Date().toISOString()
 
 function getAllToolSlugs(): string[] {
     const toolsDir = path.join(process.cwd(), 'app/[locale]/tools')
+    let fsSlugs: string[] = []
     try {
-        return readdirSync(toolsDir, { withFileTypes: true })
+        fsSlugs = readdirSync(toolsDir, { withFileTypes: true })
             .filter(e => e.isDirectory() && !e.name.startsWith('[') && !e.name.startsWith('('))
             .map(e => e.name)
     } catch {
-        return Object.keys(coreToolRegistry)
+        // Fallback if directory read fails
     }
+
+    // Merge filesystem slugs with registry slugs to ensure all tools are included
+    const allSlugs = Array.from(new Set([
+        ...fsSlugs,
+        ...Object.keys(coreToolRegistry),
+        ...Object.keys(seoToolRegistry),
+    ]))
+
+    return allSlugs
 }
 
 /**

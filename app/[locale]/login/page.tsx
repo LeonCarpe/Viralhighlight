@@ -1,7 +1,12 @@
+import type { Metadata } from 'next'
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { LoginForm } from '@/components/auth/LoginForm'
+
+export const metadata: Metadata = {
+    robots: { index: false, follow: false },
+}
 
 export default function LoginPage() {
     const t = useTranslations('auth')

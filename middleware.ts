@@ -18,6 +18,11 @@ function requiresLogin(pathname: string): boolean {
     return LOGIN_REQUIRED_PREFIXES.some((prefix) => p.startsWith(prefix))
 }
 
+function isAuthPage(pathname: string): boolean {
+    const p = pathname.replace(/^\/(en|es)/, '')
+    return p.startsWith('/login') || p.startsWith('/signup') || p.startsWith('/dashboard')
+}
+
 export async function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl
 
@@ -30,7 +35,12 @@ export async function middleware(request: NextRequest) {
     }
 
     if (!requiresLogin(pathname)) {
-        return intlMiddleware(request)
+        const response = intlMiddleware(request)
+        // Add noindex header to auth pages to prevent indexing by search engines
+        if (isAuthPage(pathname)) {
+            response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+        }
+        return response
     }
 
     const token = await getToken({
@@ -45,7 +55,12 @@ export async function middleware(request: NextRequest) {
         return NextResponse.redirect(loginUrl)
     }
 
-    return intlMiddleware(request)
+    const response = intlMiddleware(request)
+    // Add noindex header to protected pages
+    if (isAuthPage(pathname)) {
+        response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+    }
+    return response
 }
 
 export const config = {

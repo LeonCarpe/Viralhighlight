@@ -19,6 +19,14 @@
       "schedule": "0 3 * * *"
     }
   ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.viralhighlight.com" }],
+      "destination": "https://viralhighlight.com/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/api/stripe/webhook",
