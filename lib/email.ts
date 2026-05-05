@@ -419,3 +419,93 @@ export async function sendViralAlertEmail({
 </html>`,
     })
 }
+
+// ─── Survey Notification Email ────────────────────────────────────────────────
+
+export async function sendSurveyNotificationEmail({
+    userEmail,
+    userName,
+    stars,
+    opinion,
+    improvements,
+}: {
+    userEmail: string
+    userName: string
+    stars: number
+    opinion: string
+    improvements: string
+}) {
+    const resend = getResend()
+    if (!resend) return
+
+    const starsDisplay = '⭐'.repeat(stars)
+
+    return resend.emails.send({
+        from: FROM,
+        to: 'mgantelo@gmail.com',
+        subject: `Nueva encuesta: ${starsDisplay} de ${userName}`,
+        html: `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body style="margin:0;padding:0;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;padding:40px 20px;">
+    <tr>
+      <td align="center">
+        <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+          <tr>
+            <td style="background:linear-gradient(135deg,#00C8E8,#6B3FE4);padding:40px 40px 32px;text-align:center;">
+              <h1 style="margin:0;color:#ffffff;font-size:28px;font-weight:800;">
+                📊 Nueva Encuesta
+              </h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:40px;">
+              <h2 style="margin:0 0 24px;color:#0f172a;font-size:20px;font-weight:700;">
+                Calificación: ${starsDisplay}
+              </h2>
+
+              <div style="margin:0 0 28px;padding:16px;background:#f1f5f9;border-left:4px solid #00C8E8;border-radius:8px;">
+                <p style="margin:0;color:#475569;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Usuario</p>
+                <p style="margin:8px 0 0;color:#0f172a;font-size:15px;font-weight:600;">${userName}</p>
+                <p style="margin:4px 0 0;color:#64748b;font-size:14px;">${userEmail}</p>
+              </div>
+
+              ${opinion ? `
+              <div style="margin:0 0 28px;">
+                <p style="margin:0 0 8px;color:#0f172a;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Opinión sobre la app</p>
+                <p style="margin:0;color:#475569;font-size:15px;line-height:1.6;padding:12px;background:#f8fafc;border-radius:8px;border-left:4px solid #6B3FE4;">
+                  ${opinion.replace(/\n/g, '<br />')}
+                </p>
+              </div>
+              ` : ''}
+
+              ${improvements ? `
+              <div style="margin:0 0 20px;">
+                <p style="margin:0 0 8px;color:#0f172a;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Mejoras solicitadas</p>
+                <p style="margin:0;color:#475569;font-size:15px;line-height:1.6;padding:12px;background:#f8fafc;border-radius:8px;border-left:4px solid #10B981;">
+                  ${improvements.replace(/\n/g, '<br />')}
+                </p>
+              </div>
+              ` : ''}
+
+              <p style="margin:20px 0 0;color:#94a3b8;font-size:12px;">Encuesta recibida el ${new Date().toLocaleString('es-ES')}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:20px 40px;border-top:1px solid #f1f5f9;text-align:center;">
+              <p style="margin:0;color:#94a3b8;font-size:12px;">ViralHighlight Survey System</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`,
+    })
+}

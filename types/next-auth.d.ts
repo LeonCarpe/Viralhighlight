@@ -10,6 +10,7 @@ declare module 'next-auth' {
             image: string | null
             plan: 'free' | 'pro'
             stripeCustomerId: string | null
+            needsSurvey: boolean
         }
     }
 

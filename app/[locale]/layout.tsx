@@ -5,6 +5,7 @@ import { getMessages } from 'next-intl/server'
 import { OrganizationJsonLd } from '@/components/JsonLd'
 import { AnalyticsProvider } from '@/components/analytics-provider'
 import SessionProvider from '@/components/SessionProvider'
+import SurveyModal from '@/components/SurveyModal'
 // import { Toaster } from 'react-hot-toast'
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — @vercel/analytics v2 types not resolved via subpath exports
@@ -63,6 +64,7 @@ export default async function LocaleLayout({
             <body className={inter.className}>
                 <OrganizationJsonLd />
                 <SessionProvider>
+                    <SurveyModal />
                     <NextIntlClientProvider messages={messages}>
                         <AnalyticsProvider>
                             {children}

@@ -55,24 +55,31 @@ export const authOptions: NextAuthOptions = {
                 if (existing.length === 0) {
                     // New user — create with defaults
                     const created = await sql`
-                        INSERT INTO users (email, name, avatar_url, plan)
-                        VALUES (${user.email}, ${user.name}, ${user.image}, 'free')
+                        INSERT INTO users (email, name, avatar_url, plan, login_count)
+                        VALUES (${user.email}, ${user.name}, ${user.image}, 'free', 1)
                         RETURNING id, plan, stripe_customer_id
                     `
                     user.id = created[0].id as string
                     ;(user as any).plan = created[0].plan ?? 'free'
                     ;(user as any).stripeCustomerId = created[0].stripe_customer_id ?? null
                 } else {
-                    // Existing user — load current plan and stripe from DB
+                    // Existing user — load current plan and stripe from DB, increment login count
                     user.id = existing[0].id as string
                     ;(user as any).plan = existing[0].plan ?? 'free'
                     ;(user as any).stripeCustomerId = existing[0].stripe_customer_id ?? null
                     await sql`
                         UPDATE users
-                        SET name = ${user.name}, avatar_url = ${user.image}, updated_at = now()
+                        SET name = ${user.name}, avatar_url = ${user.image}, login_count = login_count + 1, updated_at = now()
                         WHERE id = ${user.id}
                     `
                 }
+            } else {
+                // Credentials provider — also increment login count
+                await sql`
+                    UPDATE users
+                    SET login_count = login_count + 1, updated_at = now()
+                    WHERE id = ${user.id}
+                `
             }
             return true
         },
@@ -83,14 +90,27 @@ export const authOptions: NextAuthOptions = {
                 token.plan = (user as any).plan ?? 'free'
                 token.stripeCustomerId = (user as any).stripeCustomerId ?? null
             }
-            // Refresh plan from DB on explicit session update (e.g. after Stripe webhook)
+            // Refresh plan and survey status from DB on explicit session update (e.g. after survey completion)
             if (trigger === 'update' && token.id) {
                 const rows = await sql`
-                    SELECT plan, stripe_customer_id FROM users WHERE id = ${token.id as string} LIMIT 1
+                    SELECT plan, stripe_customer_id, login_count, survey_completed_at FROM users WHERE id = ${token.id as string} LIMIT 1
                 `
                 if (rows[0]) {
                     token.plan = rows[0].plan
                     token.stripeCustomerId = rows[0].stripe_customer_id
+                    token.loginCount = rows[0].login_count
+                    token.surveyCompletedAt = rows[0].survey_completed_at
+                }
+            }
+            // Calculate needsSurvey on initial sign-in
+            if (user && token.id) {
+                const rows = await sql`
+                    SELECT login_count, survey_completed_at FROM users WHERE id = ${token.id as string} LIMIT 1
+                `
+                if (rows[0]) {
+                    token.loginCount = rows[0].login_count
+                    token.surveyCompletedAt = rows[0].survey_completed_at
+                    token.needsSurvey = (rows[0].login_count as number) >= 2 && !rows[0].survey_completed_at
                 }
             }
             return token
@@ -98,9 +118,10 @@ export const authOptions: NextAuthOptions = {
 
         async session({ session, token }) {
             if (session.user) {
-                session.user.id = token.id
-                session.user.plan = token.plan
-                session.user.stripeCustomerId = token.stripeCustomerId
+                session.user.id = token.id as string
+                session.user.plan = (token.plan as string) as 'free' | 'pro'
+                session.user.stripeCustomerId = (token.stripeCustomerId as string | null) ?? null
+                session.user.needsSurvey = (token.needsSurvey as boolean | undefined) ?? false
             }
             return session
         },
