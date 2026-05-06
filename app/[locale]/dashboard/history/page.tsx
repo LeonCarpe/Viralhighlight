@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { redirect } from 'next/navigation'
+import { unstable_cache } from 'next/cache'
 import { sql } from '@/lib/db'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -37,19 +38,28 @@ function timeAgo(dateStr: string): string {
     return `${Math.floor(hours / 24)}d ago`
 }
 
+const getHistory = unstable_cache(
+    async (userId: string) => {
+        const rows = await sql`
+            SELECT id, tool_slug, input_data, results, locale, credits_used, created_at
+            FROM generation_history
+            WHERE user_id = ${userId}
+            ORDER BY created_at DESC
+            LIMIT 50
+        `
+        return rows as unknown as HistoryEntry[]
+    },
+    ['generation-history'],
+    { revalidate: 60, tags: ['history'] }
+)
+
 export default async function HistoryPage({ params: { locale } }: { params: { locale: string } }) {
     const session = await getServerSession(authOptions)
     if (!session?.user?.id) redirect(`/${locale}/login`)
 
     let history: HistoryEntry[] = []
     try {
-        history = await sql`
-            SELECT id, tool_slug, input_data, results, locale, credits_used, created_at
-            FROM generation_history
-            WHERE user_id = ${session.user.id}
-            ORDER BY created_at DESC
-            LIMIT 50
-        ` as HistoryEntry[]
+        history = await getHistory(session.user.id)
     } catch {
         // Table may not exist yet — show empty state
     }

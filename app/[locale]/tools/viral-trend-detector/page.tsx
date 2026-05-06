@@ -1,3 +1,5 @@
+export const revalidate = 3600
+
 import { getToolMetadata } from '@/lib/seo'
 import { Metadata } from 'next'
 import { useLocale } from 'next-intl'

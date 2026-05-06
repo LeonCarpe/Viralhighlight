@@ -14,7 +14,8 @@ import { ToolIcon } from '@/components/tools/ToolIcon'
 import ToolsCarousel, { type CarouselTool } from '@/components/ToolsCarousel'
 import DiagonalLines from '@/components/DiagonalLines'
 
-const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
+export const revalidate = false
+const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     const t = await getTranslations({ locale, namespace: 'hero' })
@@ -27,11 +28,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
         description,
         alternates: {
             canonical: `${BASE_URL}/${locale}`,
-            languages: { 
-                en: `${BASE_URL}/en`, 
-                es: `${BASE_URL}/es`,
-                'x-default': `${BASE_URL}/en`
-            },
+            languages: { en: `${BASE_URL}/en`, es: `${BASE_URL}/es` },
         },
         openGraph: {
             title,
@@ -193,19 +190,19 @@ export default function HomePage() {
                         <div className="grid grid-cols-2 divide-x divide-zinc-100 sm:grid-cols-4">
                             <div className="py-8 text-center px-4">
                                 <div className="text-2xl font-extrabold tracking-tight text-zinc-950">20+</div>
-                                <div className="mt-1 text-sm text-zinc-600">{t('stats_bar.ai_tools')}</div>
+                                <div className="mt-1 text-sm text-zinc-400">{t('stats_bar.ai_tools')}</div>
                             </div>
                             <div className="py-8 text-center px-4">
                                 <div className="text-2xl font-extrabold tracking-tight text-zinc-950">&lt;3s</div>
-                                <div className="mt-1 text-sm text-zinc-600">{t('stats_bar.gen_time')}</div>
+                                <div className="mt-1 text-sm text-zinc-400">{t('stats_bar.gen_time')}</div>
                             </div>
                             <div className="py-8 text-center px-4">
                                 <div className="text-2xl font-extrabold tracking-tight text-zinc-950">10</div>
-                                <div className="mt-1 text-sm text-zinc-600">{t('stats_bar.platforms')}</div>
+                                <div className="mt-1 text-sm text-zinc-400">{t('stats_bar.platforms')}</div>
                             </div>
                             <div className="py-8 text-center px-4">
                                 <div className="text-2xl font-extrabold tracking-tight text-zinc-950">100%</div>
-                                <div className="mt-1 text-sm text-zinc-600">{t('stats_bar.free')}</div>
+                                <div className="mt-1 text-sm text-zinc-400">{t('stats_bar.free')}</div>
                             </div>
                         </div>
                     </div>
@@ -315,7 +312,7 @@ export default function HomePage() {
                                     <span className="mockup-dot bg-red-400" />
                                     <span className="mockup-dot bg-yellow-400" />
                                     <span className="mockup-dot bg-green-400" />
-                                    <span className="ml-3 text-xs text-zinc-600 font-medium">{t('viral_radar.mockup_title')}</span>
+                                    <span className="ml-3 text-xs text-zinc-400 font-medium">{t('viral_radar.mockup_title')}</span>
                                 </div>
                                 <div className="p-5 space-y-3 bg-white">
                                     {/* Account rows */}
@@ -330,7 +327,7 @@ export default function HomePage() {
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-sm font-semibold text-zinc-900 truncate">@{acc.name}</p>
-                                                <p className="text-xs text-zinc-600">{acc.platform} · {acc.followers}</p>
+                                                <p className="text-xs text-zinc-400">{acc.platform} · {acc.followers}</p>
                                             </div>
                                             <div className="flex items-center gap-2 shrink-0">
                                                 <div className="h-1.5 w-16 overflow-hidden rounded-full bg-zinc-100">
@@ -391,7 +388,7 @@ export default function HomePage() {
                                             <h3 className="text-sm font-semibold text-zinc-900 group-hover:text-brand-700 transition-colors">
                                                 {t(`tools.${nameKey}.name` as any)}
                                             </h3>
-                                            <p className="mt-1 text-xs text-zinc-600 leading-relaxed line-clamp-2">
+                                            <p className="mt-1 text-xs text-zinc-400 leading-relaxed line-clamp-2">
                                                 {t(`tools.${descKey}.description` as any)}
                                             </p>
                                         </div>
@@ -425,12 +422,12 @@ export default function HomePage() {
                                     <span className="mockup-dot bg-red-400" />
                                     <span className="mockup-dot bg-yellow-400" />
                                     <span className="mockup-dot bg-green-400" />
-                                    <span className="ml-3 text-xs text-zinc-600 font-medium">{t('trend_discovery_home.mockup_title')}</span>
+                                    <span className="ml-3 text-xs text-zinc-400 font-medium">{t('trend_discovery_home.mockup_title')}</span>
                                 </div>
                                 <div className="p-5 space-y-3 bg-white">
                                     {/* Trend score header */}
                                     <div className="flex items-center justify-between mb-1">
-                                        <p className="text-xs font-semibold uppercase tracking-wider text-zinc-600">{t('trend_discovery_home.trending_now')}</p>
+                                        <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">{t('trend_discovery_home.trending_now')}</p>
                                         <span className="badge-success text-[10px]">{t('trend_discovery_home.live_status')}</span>
                                     </div>
                                     {/* Trend cards */}
@@ -446,11 +443,11 @@ export default function HomePage() {
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-sm font-semibold text-zinc-900 truncate">{trend.topic}</p>
-                                                <p className="text-xs text-zinc-600">{trend.category}</p>
+                                                <p className="text-xs text-zinc-400">{trend.category}</p>
                                             </div>
                                             <div className="text-right shrink-0">
                                                 <p className="text-xs font-bold text-emerald-600">{trend.growth}</p>
-                                                <p className="text-xs text-zinc-600">score {trend.score}</p>
+                                                <p className="text-xs text-zinc-400">score {trend.score}</p>
                                             </div>
                                         </div>
                                     ))}
@@ -542,7 +539,7 @@ export default function HomePage() {
                                     <span className="mockup-dot bg-red-400" />
                                     <span className="mockup-dot bg-yellow-400" />
                                     <span className="mockup-dot bg-green-400" />
-                                    <span className="ml-3 text-xs text-zinc-600 font-medium">{t('saved_inspiration_home.mockup_title')}</span>
+                                    <span className="ml-3 text-xs text-zinc-400 font-medium">{t('saved_inspiration_home.mockup_title')}</span>
                                 </div>
                                 <div className="p-5 bg-white">
                                     {/* Filter chips */}
@@ -563,10 +560,10 @@ export default function HomePage() {
                                             <div key={item.preview} className="rounded-xl border border-zinc-100 bg-zinc-50 p-3">
                                                 <div className="flex items-center justify-between mb-2">
                                                     <span className="badge-default text-[10px]">{item.type}</span>
-                                                    <span className="text-[10px] text-zinc-600">{item.saved}</span>
+                                                    <span className="text-[10px] text-zinc-400">{item.saved}</span>
                                                 </div>
                                                 <p className="text-xs text-zinc-700 leading-relaxed line-clamp-2">{item.preview}</p>
-                                                <p className="text-[10px] text-zinc-600 mt-1.5">{item.platform}</p>
+                                                <p className="text-[10px] text-zinc-400 mt-1.5">{item.platform}</p>
                                             </div>
                                         ))}
                                     </div>
@@ -635,14 +632,14 @@ export default function HomePage() {
                             {/* Free */}
                             <div className="card-p flex flex-col">
                                 <div className="mb-6">
-                                    <p className="text-sm font-semibold uppercase tracking-widest text-zinc-600">{t('pricing.free_name')}</p>
+                                    <p className="text-sm font-semibold uppercase tracking-widest text-zinc-400">{t('pricing.free_name')}</p>
                                     <p className="mt-2 text-4xl font-extrabold tracking-tight text-zinc-950">{t('pricing.free_price')}</p>
-                                    <p className="mt-1 text-sm text-zinc-600">{t('pricing_home.forever')}</p>
+                                    <p className="mt-1 text-sm text-zinc-400">{t('pricing_home.forever')}</p>
                                 </div>
                                 <ul className="flex flex-col gap-2.5 flex-1">
                                     {(t.raw('pricing_home.features_free') as string[]).map(f => (
                                         <li key={f} className="flex items-start gap-2.5 text-sm text-zinc-600">
-                                            <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-zinc-600" />
+                                            <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
                                             {f}
                                         </li>
                                     ))}
@@ -681,7 +678,7 @@ export default function HomePage() {
                             </div>
                         </div>
 
-                        <p className="mt-6 text-center text-sm text-zinc-600">
+                        <p className="mt-6 text-center text-sm text-zinc-400">
                             {t('pricing_home.annual_benefit')}{' '}
                             <Link href={`/${locale}/pricing`} className="font-medium text-brand-600 hover:underline">
                                 {t('pricing_home.view_all_plans')}
