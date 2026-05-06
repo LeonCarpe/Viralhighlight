@@ -26,6 +26,7 @@ interface ToolResultsViewProps {
     onCopy: (text: string, index: number) => void
     copyLabel: string
     copiedLabel: string
+    generationId?: number | null
 }
 
 export function ToolResultsView({
@@ -36,6 +37,7 @@ export function ToolResultsView({
     onCopy,
     copyLabel,
     copiedLabel,
+    generationId,
 }: ToolResultsViewProps) {
     const SpecializedView = RESULT_VIEWS[slug]
 
@@ -52,13 +54,15 @@ export function ToolResultsView({
         onCopy={onCopy}
         copyLabel={copyLabel}
         copiedLabel={copiedLabel}
+        generationId={generationId}
     />
 }
 
 // Lazy import icons only when needed
-import { Copy, Check } from 'lucide-react'
+import { Copy, Check, ThumbsUp, ThumbsDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
+import { useState } from 'react'
 
 function DefaultResultCards({
     slug,
@@ -68,8 +72,32 @@ function DefaultResultCards({
     onCopy,
     copyLabel,
     copiedLabel,
+    generationId,
 }: Omit<ToolResultsViewProps, 'slug'> & { slug: string }) {
     const t = useTranslations('tool_ui')
+    const [ratings, setRatings] = useState<Record<number, 1 | -1>>({})
+    const [ratingLoading, setRatingLoading] = useState(false)
+
+    const handleRate = async (rating: 1 | -1) => {
+        if (!generationId) return
+
+        setRatingLoading(true)
+        try {
+            const res = await fetch('/api/tools/rate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ generationId, rating }),
+            })
+
+            if (res.ok) {
+                setRatings(r => ({ ...r, [generationId]: rating }))
+            }
+        } catch (err) {
+            console.error('Rating failed:', err)
+        } finally {
+            setRatingLoading(false)
+        }
+    }
 
     return (
         <div className="space-y-4">
@@ -130,9 +158,41 @@ function DefaultResultCards({
                         </div>
 
                         <div className="mt-4 border-t border-slate-100 pt-3 flex items-center justify-between">
-                            <p className="text-xs text-slate-500">
-                                {t('retention_tip')}
-                            </p>
+                            <div className="flex items-center gap-2">
+                                <p className="text-xs text-slate-500">
+                                    {t('retention_tip')}
+                                </p>
+                                {generationId && (
+                                    <div className="flex gap-1">
+                                        <button
+                                            onClick={() => handleRate(1)}
+                                            disabled={ratingLoading}
+                                            className={cn(
+                                                'flex items-center gap-1 p-1.5 rounded transition-colors',
+                                                ratings[generationId] === 1
+                                                    ? 'text-green-600 bg-green-50'
+                                                    : 'text-slate-400 hover:text-green-600 hover:bg-green-50'
+                                            )}
+                                            title="Liked"
+                                        >
+                                            <ThumbsUp size={14} />
+                                        </button>
+                                        <button
+                                            onClick={() => handleRate(-1)}
+                                            disabled={ratingLoading}
+                                            className={cn(
+                                                'flex items-center gap-1 p-1.5 rounded transition-colors',
+                                                ratings[generationId] === -1
+                                                    ? 'text-red-600 bg-red-50'
+                                                    : 'text-slate-400 hover:text-red-600 hover:bg-red-50'
+                                            )}
+                                            title="Disliked"
+                                        >
+                                            <ThumbsDown size={14} />
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
 
                             <button
                                 onClick={() => onCopy(item, i)}

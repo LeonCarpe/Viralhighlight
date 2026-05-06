@@ -10,6 +10,7 @@ export interface GenerateOptions {
     locale: string
     userPlan?: 'free' | 'pro'
     liveContext?: string
+    userId?: string
 }
 
 export interface GenerateResult {
@@ -103,8 +104,36 @@ export function getModelForPlan(plan?: string): string {
     return 'llama-3.3-70b-versatile'
 }
 
+async function loadTopRatedExamples(userId: string, toolSlug: string): Promise<string> {
+    try {
+        const { sql } = await import('@/lib/db')
+        const rows = await sql`
+            SELECT results FROM generation_history
+            WHERE user_id = ${userId}
+              AND tool_slug = ${toolSlug}
+              AND rating = 1
+            ORDER BY created_at DESC
+            LIMIT 3
+        `.catch(() => [])
+
+        if (!rows.length) return ''
+
+        const examples = rows
+            .flatMap((row: any) => row.results || [])
+            .slice(0, 10)
+            .join('\n- ')
+
+        if (!examples) return ''
+
+        return `[PREVIOUS EXAMPLES THAT THIS USER LIKED]\n- ${examples}\n\n`
+    } catch (err) {
+        console.error('[AI] Failed to load top-rated examples:', err)
+        return ''
+    }
+}
+
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
-    const { toolSlug, input, locale, userPlan = 'free' } = options
+    const { toolSlug, input, locale, userPlan = 'free', userId } = options
     console.log(`[AI] Starting generation for ${toolSlug}...`)
 
     try {
@@ -147,9 +176,17 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
 
         const contextBase = input.niche || input.topic || ''
         const context = await loadDatasetContext(toolSlug, input.niche, input.topic)
-        console.log(`[AI] Dataset context loaded (${context.length} chars)`)
 
-        const basePrompt = processor.buildPrompt(input, locale, context)
+        // Inject top-rated user examples if available (few-shot learning)
+        let userExamples = ''
+        if (userId) {
+            userExamples = await loadTopRatedExamples(userId, toolSlug)
+        }
+
+        const fullContext = userExamples + (options.liveContext || '') + context
+        console.log(`[AI] Dataset context loaded (${context.length} chars)${userExamples ? ` + user examples (${userExamples.length} chars)` : ''}`)
+
+        const basePrompt = processor.buildPrompt(input, locale, fullContext)
         if (!basePrompt) {
             console.error('[AI] Prompt builder returned empty string')
             return { items: [], error: 'Failed to build prompt' }
