@@ -19,6 +19,11 @@ import CreditsBadge from '@/components/credits/CreditsBadge'
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
+type SessionHistoryItem = {
+    niche: string | undefined
+    result: string
+}
+
 const RELATED_MAPPING: Record<string, string[]> = {
     'hook-generator': ['script-generator', 'caption-generator', 'hashtag-generator'],
     'script-generator': ['video-ideas', 'hook-generator', 'caption-generator'],
@@ -61,6 +66,7 @@ export default function ToolPageLayout({
     const [goal, setGoal] = useState('')
     const [extraContext, setExtraContext] = useState('')
     const [generationId, setGenerationId] = useState<number | null>(null)
+    const [sessionHistory, setSessionHistory] = useState<SessionHistoryItem[]>([])
 
     const slug = pathname.split('/').pop() ?? ''
     const resolvedTool: ToolConfig = tool ?? {
@@ -90,7 +96,7 @@ export default function ToolPageLayout({
             const res = await fetch('/api/tools/generate', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ toolSlug: resolvedTool.slug, input, locale }),
+                body: JSON.stringify({ toolSlug: resolvedTool.slug, input, locale, sessionHistory }),
             })
 
             const data = await res.json()
@@ -124,6 +130,12 @@ export default function ToolPageLayout({
 
             setResults(data.items || [])
             setGenerationId(data.generationId || null)
+
+            // Add to session history for context in next requests
+            if (data.items?.[0]) {
+                const niche = (input as any).niche || (input as any).topic
+                setSessionHistory(prev => [...prev, { niche, result: data.items[0] }])
+            }
             // toast.success(locale === 'es' ? '¡Generación completada!' : 'Generation successful!')
         } catch {
             setError(t('error_generic'))

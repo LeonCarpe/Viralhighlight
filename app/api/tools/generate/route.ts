@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Request body too large' }, { status: 413 })
         }
 
-        const { toolSlug, input, locale = 'en' } = body
+        const { toolSlug, input, locale = 'en', sessionHistory } = body
         console.log(`Generating content for tool: ${toolSlug}, userId: ${userId}, plan: ${userPlan}`)
 
         if (!toolSlug || !input) {
@@ -195,8 +195,63 @@ export async function POST(request: NextRequest) {
             }
         }
 
+        // (a) User profile context — read their own accounts
+        const profileRows = await sql`
+            SELECT platform, niche, avg_views, avg_engagement_rate
+            FROM user_own_accounts
+            WHERE user_id = ${userId}
+            ORDER BY avg_views DESC
+            LIMIT 3
+        `.catch(() => [])
+
+        let userProfileCtx = ''
+        if ((profileRows as any[]).length) {
+            const platformSet = new Set<string>()
+            const nicheSet = new Set<string>()
+            ;(profileRows as any[]).forEach(r => {
+                if (r.platform) platformSet.add(r.platform)
+                if (r.niche) nicheSet.add(r.niche)
+            })
+            const platforms = Array.from(platformSet).join(', ')
+            const niches = Array.from(nicheSet).join(', ')
+            const avgViews = (profileRows as any[])[0]?.avg_views ?? 'unknown'
+            userProfileCtx = `[USER PROFILE: Platforms=${platforms}, Niches=${niches}, Avg Views=${avgViews}]\n\n`
+        }
+
+        // (b) Session history context
+        let sessionCtx = ''
+        if (Array.isArray(sessionHistory) && sessionHistory.length > 0) {
+            sessionCtx = `[SESSION HISTORY - Recent generations]\n` +
+                sessionHistory.slice(-3).map((h: any) =>
+                    `- Input: "${h.niche || h.topic || 'general'}" → "${(h.result || '').slice(0, 80)}..."`
+                ).join('\n') + '\n\n'
+        }
+
+        // (d) Global trends for this niche
+        let trendsCtx = ''
+        if (niche) {
+            const trendRows = await sql`
+                SELECT name, signal_score, related_hooks, momentum
+                FROM trends
+                WHERE niche ILIKE ${'%' + niche + '%'}
+                  AND created_at > NOW() - INTERVAL '7 days'
+                ORDER BY signal_score DESC
+                LIMIT 5
+            `.catch(() => [])
+
+            if ((trendRows as any[]).length) {
+                trendsCtx = `[TRENDING NOW IN YOUR NICHE]\n` +
+                    (trendRows as any[]).map(t =>
+                        `- ${t.name} (momentum: ${t.momentum}): ${((t.related_hooks || []) as string[]).slice(0, 3).join(' | ')}`
+                    ).join('\n') + '\n\n'
+            }
+        }
+
+        // Combine all contexts
+        liveContext = (sessionCtx + userProfileCtx + trendsCtx + (liveContext || '')).trim() || undefined
+
         // Generate content
-        const result = await generateContent({ toolSlug, input, locale, userPlan, liveContext, userId })
+        const result = await generateContent({ toolSlug, input, locale, userPlan, liveContext, userId, sessionHistory })
 
         if (result.error) {
             console.error('Generation Result Error:', result.error)

@@ -11,6 +11,7 @@ export interface GenerateOptions {
     userPlan?: 'free' | 'pro'
     liveContext?: string
     userId?: string
+    sessionHistory?: Array<{niche?: string; topic?: string; result: string}>
 }
 
 export interface GenerateResult {
@@ -80,9 +81,20 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
 
         // Enhance with Viral Library Database Context (Real World Analysis)
         const searchTerms = [niche, topic].filter(Boolean).map(t => t!.toLowerCase())
-        const viralDBMatches = viralLibraryDB.filter(v =>
+        let viralDBMatches = viralLibraryDB.filter(v =>
             searchTerms.some(term => v.niche.toLowerCase().includes(term) || v.caption.toLowerCase().includes(term))
         )
+
+        // (c) Input enrichment: if niche is too short, also search by implicit audience context
+        const nicheWordCount = (niche?.split(/\s+/).length || 0)
+        if (nicheWordCount <= 2 && viralDBMatches.length < 5) {
+            // Add examples that match by format or retention drivers if available
+            const additionalMatches = viralLibraryDB.filter(v =>
+                !viralDBMatches.includes(v) &&
+                searchTerms.some(term => v.format?.toLowerCase().includes(term))
+            )
+            viralDBMatches = [...viralDBMatches, ...additionalMatches.slice(0, 3)]
+        }
 
         if (viralDBMatches.length > 0) {
             const examples = viralDBMatches.sort(() => 0.5 - Math.random()).slice(0, 3).map(v =>
@@ -133,7 +145,7 @@ async function loadTopRatedExamples(userId: string, toolSlug: string): Promise<s
 }
 
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
-    const { toolSlug, input, locale, userPlan = 'free', userId } = options
+    const { toolSlug, input, locale, userPlan = 'free', userId, sessionHistory } = options
     console.log(`[AI] Starting generation for ${toolSlug}...`)
 
     try {
