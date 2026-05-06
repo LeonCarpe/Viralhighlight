@@ -4,12 +4,14 @@ import HookForm from '@/components/tools/forms/HookForm'
 import { toolRegistry } from '@/lib/tools/registry'
 import { getToolMetadata } from '@/lib/seo'
 import { Metadata } from 'next'
+import { unstable_setRequestLocale } from 'next-intl/server';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return getToolMetadata('hook-generator', locale)
 }
 
-export default function HookGeneratorPage() {
+export default function HookGeneratorPage({ params: { locale } }: { params: { locale: string } }) {
+    unstable_setRequestLocale(locale);
     const t = useTranslations('tool_pages.hook_generator')
     //...
     // Omit non-serializable fields for the Client Component

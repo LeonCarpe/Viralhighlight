@@ -4,14 +4,15 @@ import { useLocale } from 'next-intl'
 import ToolPageLayout from '@/components/tools/ToolPageLayout'
 import BioGeneratorForm from '@/components/tools/forms/BioGeneratorForm'
 import { toolRegistry } from '@/lib/tools/registry'
+import { unstable_setRequestLocale } from 'next-intl/server';
 
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return getToolMetadata('bio-generator', locale)
 }
 
-export default function BioGeneratorPage() {
-    const locale = useLocale()
+export default function BioGeneratorPage({ params: { locale } }: { params: { locale: string } }) {
+    unstable_setRequestLocale(locale);
     // Omit non-serializable fields for the Client Component
     const serializableTool = toolRegistry['bio-generator']
 

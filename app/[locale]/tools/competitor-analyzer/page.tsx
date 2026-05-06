@@ -4,14 +4,15 @@ import { useLocale } from 'next-intl'
 import ToolPageLayout from '@/components/tools/ToolPageLayout'
 import CompetitorAnalyzerForm from '@/components/tools/forms/CompetitorAnalyzerForm'
 import { toolRegistry } from '@/lib/tools/registry'
+import { unstable_setRequestLocale } from 'next-intl/server';
 
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return getToolMetadata('competitor-analyzer', locale)
 }
 
-export default function CompetitorAnalyzerPage() {
-    const locale = useLocale()
+export default function CompetitorAnalyzerPage({ params: { locale } }: { params: { locale: string } }) {
+    unstable_setRequestLocale(locale);
     // Omit non-serializable fields for the Client Component
     const serializableTool = toolRegistry['competitor-analyzer']
 

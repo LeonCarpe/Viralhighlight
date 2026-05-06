@@ -3,12 +3,14 @@ import { Metadata } from 'next'
 import { EngagementCalculator } from '@/components/tools/EngagementCalculator'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { unstable_setRequestLocale } from 'next-intl/server';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return getToolMetadata('engagement-calculator', locale)
 }
 
-export default function EngagementCalculatorPage() {
+export default function EngagementCalculatorPage({ params: { locale } }: { params: { locale: string } }) {
+    unstable_setRequestLocale(locale);
     return (
         <div className="min-h-screen bg-slate-50">
             <Navbar />

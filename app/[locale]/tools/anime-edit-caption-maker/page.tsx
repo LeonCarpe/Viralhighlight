@@ -4,14 +4,15 @@ import { useLocale } from 'next-intl'
 import ToolPageLayout from '@/components/tools/ToolPageLayout'
 import CaptionGeneratorForm from '@/components/tools/forms/CaptionGeneratorForm'
 import { toolRegistry } from '@/lib/tools/registry'
+import { unstable_setRequestLocale } from 'next-intl/server';
 
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return getToolMetadata('anime-edit-caption-maker', locale)
 }
 
-export default function GeneratedToolPage() {
-    const locale = useLocale()
+export default function GeneratedToolPage({ params: { locale } }: { params: { locale: string } }) {
+    unstable_setRequestLocale(locale);
     const tool = toolRegistry['anime-edit-caption-maker']
 
     const examples = ['"Secret to viral videos..."', '"3 mistakes you are making..."']

@@ -6,14 +6,15 @@ import { useLocale } from 'next-intl'
 import ToolPageLayout from '@/components/tools/ToolPageLayout'
 import { ViralTrendDetectorForm } from '@/components/tools/forms/ViralTrendDetectorForm'
 import { toolRegistry } from '@/lib/tools/registry'
+import { unstable_setRequestLocale } from 'next-intl/server';
 
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return getToolMetadata('viral-trend-detector', locale)
 }
 
-export default function ViralTrendDetectorPage() {
-    const locale = useLocale()
+export default function ViralTrendDetectorPage({ params: { locale } }: { params: { locale: string } }) {
+    unstable_setRequestLocale(locale);
     const tool = toolRegistry['viral-trend-detector']
 
     const examples = locale === 'es' ? [

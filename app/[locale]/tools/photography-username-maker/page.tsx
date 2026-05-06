@@ -4,14 +4,15 @@ import { useLocale } from 'next-intl'
 import ToolPageLayout from '@/components/tools/ToolPageLayout'
 import UsernameGeneratorForm from '@/components/tools/forms/UsernameGeneratorForm'
 import { toolRegistry } from '@/lib/tools/registry'
+import { unstable_setRequestLocale } from 'next-intl/server';
 
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return getToolMetadata('photography-username-maker', locale)
 }
 
-export default function GeneratedToolPage() {
-    const locale = useLocale()
+export default function GeneratedToolPage({ params: { locale } }: { params: { locale: string } }) {
+    unstable_setRequestLocale(locale);
     const tool = toolRegistry['photography-username-maker']
 
     const examples = ['"Secret to viral videos..."', '"3 mistakes you are making..."']

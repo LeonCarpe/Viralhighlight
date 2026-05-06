@@ -1,5 +1,5 @@
 import { useTranslations, useLocale } from 'next-intl'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { getToolUrl } from '@/lib/utils'
@@ -71,9 +71,9 @@ const featurePillars = [
     },
 ]
 
-export default function HomePage() {
+export default function HomePage({ params: { locale } }: { params: { locale: string } }) {
+    unstable_setRequestLocale(locale)
     const t = useTranslations()
-    const locale = useLocale()
 
     const tools = Object.values(coreToolRegistry)
 
