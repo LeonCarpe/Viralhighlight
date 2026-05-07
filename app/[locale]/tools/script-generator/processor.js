@@ -33,7 +33,7 @@ Platform: ${platform.toUpperCase()}
 Tone: ${tone}
 Target Audience: ${target}
 
-${context ? `VIRAL CONTENT REFERENCE (study the structure and language patterns):\n${context}\n\n` : ''}PLATFORM RETENTION INTELLIGENCE:
+${context ? `VIRAL FORMAT ARCHITECTURE (build your script around these proven structures):\n${context}\n\nFORMAT INTEGRATION RULES:\n- If context shows HIGHEST VIRAL POTENTIAL FORMATS with Structure arrays, follow that structure exactly (e.g., if structure is ["Hook", "Problem", "Solution", "Twist", "CTA"], map your sections to that)\n- If context shows WHY IT WORKS explanations, weave the psychological reasoning into script pacing\n- If context shows RISING VIRAL PATTERNS, adopt the hook framework and example hooks patterns into your opening\n- If context shows real hook text from viral_analysis or viral_triggers, extract the psychological mechanism and embed it into your script psychology\n\n` : ''}PLATFORM RETENTION INTELLIGENCE:
 ${platformScriptNotes[platform] || platformScriptNotes.tiktok}
 
 SCRIPTWRITING LAWS:

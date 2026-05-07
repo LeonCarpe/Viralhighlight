@@ -18,7 +18,7 @@ Platform: ${platform.toUpperCase()}
 Tone: ${tone}
 Target Audience: ${target}
 
-${context ? `VIRAL REFERENCE PATTERNS (draw from these — do not copy):\n${context}\n\n` : ''}PLATFORM PSYCHOLOGY:
+${context ? `CONTEXT — YOUR SECRET ARSENAL (leverage these ruthlessly):\n${context}\n\nFRAMEWORK GUIDANCE:\n- If context shows PSYCHOLOGICAL TRIGGERS, extract the exact trigger name (e.g., "scarcity", "social proof", "curiosity gap") and embed it into the hook\n- If context shows REAL HIGH-PERFORMING HOOKS, use their structure and psychology as a template but rewrite with the user's niche vocabulary\n- If context shows PREVIOUSLY APPROVED HOOKS, match that quality level and tone\n\n` : ''}PLATFORM PSYCHOLOGY:
 ${platformPsychology[platform] || platformPsychology.tiktok}
 
 NON-NEGOTIABLE HOOK RULES:

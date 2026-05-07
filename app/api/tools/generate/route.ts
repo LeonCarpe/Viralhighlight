@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Request body too large' }, { status: 413 })
         }
 
-        const { toolSlug, input, locale = 'en' } = body
+        const { toolSlug, input, locale = 'en', sessionHistory } = body
         console.log(`Generating content for tool: ${toolSlug}, userId: ${userId}, plan: ${userPlan}`)
 
         if (!toolSlug || !input) {
@@ -249,7 +249,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Generate content
-        const result = await generateContent({ toolSlug, input, locale, userPlan, liveContext })
+        const result = await generateContent({ toolSlug, input, locale, userPlan, liveContext, userId, sessionHistory })
 
         if (result.error) {
             console.error('Generation Result Error:', result.error)

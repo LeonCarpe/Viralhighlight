@@ -40,7 +40,7 @@ Platform: ${platform.toUpperCase()}
 Tone: ${tone}
 Character Limit: ${bioConfig.limit} characters
 
-PLATFORM-SPECIFIC PSYCHOLOGY:
+${context ? `CONTEXT — PROVEN HOOKS & CREDIBILITY PATTERNS (weave these into the bios):\n${context}\n\nCONTEXT INTEGRATION:\n- Extract credibility signals from context (author names, viewership milestones, transformation data) and work them into bio formulas\n- If context shows high-performing hooks, use their psychological structures to frame the BIO hook (first line)\n- If context shows previously approved bios, match their specificity and quantifiable results\n\n` : ''}PLATFORM-SPECIFIC PSYCHOLOGY:
 ${bioConfig.rules}
 
 CREDIBILITY SIGNAL LIBRARY for ${platform.toUpperCase()} (pick the most relevant for this niche):

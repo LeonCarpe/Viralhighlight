@@ -10,6 +10,8 @@ export interface GenerateOptions {
     locale: string
     userPlan?: 'free' | 'pro'
     liveContext?: string
+    userId?: string
+    sessionHistory?: Array<{niche?: string; topic?: string; result: string}>
 }
 
 export interface GenerateResult {
@@ -182,8 +184,37 @@ export function getModelForPlan(plan?: string): string {
     return 'llama-3.3-70b-versatile'
 }
 
+async function loadTopRatedExamples(userId: string, toolSlug: string, niche?: string): Promise<string> {
+    try {
+        const { sql } = await import('@/lib/db')
+        const rows = await sql`
+            SELECT input_data, results, rated_item_index
+            FROM generation_history
+            WHERE user_id = ${userId}
+              AND tool_slug = ${toolSlug}
+              AND rating = 1
+              AND rated_item_index IS NOT NULL
+              AND created_at > NOW() - INTERVAL '60 days'
+            ORDER BY rated_at DESC
+            LIMIT 5
+        `.catch(() => [])
+        const rated = rows as any[]
+        if (rated.length === 0) return ''
+        const examples = rated.map(r => {
+            const item = (r.results as string[])?.[r.rated_item_index]
+            const inputNiche = r.input_data?.niche || r.input_data?.topic || ''
+            return item ? `• [Rated highly by you for "${inputNiche}"]: "${item.slice(0, 120)}"` : null
+        }).filter(Boolean)
+        if (examples.length === 0) return ''
+        return `PREVIOUSLY APPROVED BY YOU (match this quality level):\n${examples.join('\n')}\n\n`
+    } catch (err) {
+        console.error('[AI] Failed to load top-rated examples:', err)
+        return ''
+    }
+}
+
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
-    const { toolSlug, input, locale, userPlan = 'free', liveContext } = options
+    const { toolSlug, input, locale, userPlan = 'free', liveContext, userId } = options
     console.log(`[AI] Starting generation for ${toolSlug}...`)
 
     try {
@@ -228,7 +259,12 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         const context = await loadDatasetContext(toolSlug, input.niche, input.topic)
         console.log(`[AI] Dataset context loaded (${context.length} chars)${liveContext ? ` + live context (${liveContext.length} chars)` : ''}`)
 
-        const fullContext = liveContext ? `${context}\n${liveContext}` : context
+        let userExamples = ''
+        if (userId) {
+            userExamples = await loadTopRatedExamples(userId, toolSlug, input.niche || input.topic)
+        }
+
+        const fullContext = [context, userExamples, liveContext].filter(Boolean).join('\n')
         const basePrompt = processor.buildPrompt(input, locale, fullContext)
         if (!basePrompt) {
             console.error('[AI] Prompt builder returned empty string')

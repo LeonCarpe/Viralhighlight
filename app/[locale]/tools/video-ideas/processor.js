@@ -17,7 +17,7 @@ Platform: ${platform.toUpperCase()}
 Tone: ${tone}
 Target Audience: ${target}
 
-${context ? `VIRAL REFERENCE DATA (use as inspiration — never copy titles, hooks, or angles directly):\n${context}\n\n` : ''}PLATFORM REQUIREMENTS:
+${context ? `CONTEXT — LIVE VIRAL INTELLIGENCE (MUST leverage these):\n${context}\n\nFORMAT & ANGLE STRATEGY:\n- If context shows HIGHEST VIRAL POTENTIAL FORMATS, prioritize ideas using those formats first\n- If context shows RISING VIRAL PATTERNS, build ideas around those patterns even if they weren't in your default list\n- If context shows HIGH-ENGAGEMENT CONTENT ANGLES, ensure 3–4 ideas explicitly target those angles\n- If context shows PREVIOUS APPROVED IDEAS, match their specificity, emotional intensity, and niche vocabulary\n\n` : ''}PLATFORM REQUIREMENTS:
 ${platformIdeaRules[platform] || platformIdeaRules.tiktok}
 
 IDEA QUALITY FILTER — compare every idea against this standard:

@@ -60,6 +60,7 @@ export default function ToolPageLayout({
     const [advancedOpen, setAdvancedOpen] = useState(false)
     const [goal, setGoal] = useState('')
     const [extraContext, setExtraContext] = useState('')
+    const [generationId, setGenerationId] = useState<number | null>(null)
 
     const slug = pathname.split('/').pop() ?? ''
     const resolvedTool: ToolConfig = tool ?? {
@@ -122,6 +123,7 @@ export default function ToolPageLayout({
             }
 
             setResults(data.items || [])
+            setGenerationId(data.generationId || null)
             toast.success(locale === 'es' ? '¡Generación completada!' : 'Generation successful!')
         } catch {
             setError(t('error_generic'))
@@ -341,6 +343,7 @@ export default function ToolPageLayout({
                                     onCopy={handleCopy}
                                     copyLabel={t('copy')}
                                     copiedLabel={t('copied')}
+                                    generationId={generationId}
                                 />
                             </div>
                         )}
