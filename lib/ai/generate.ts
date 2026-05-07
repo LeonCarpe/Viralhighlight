@@ -20,22 +20,28 @@ export interface GenerateResult {
 
 // Map tool characteristics to dataset files
 const DATASET_MAP: Record<string, string> = {
-    'hook-generator': 'viral_hooks_dataset.json',
+    'hook-generator': 'hooks.json',
     'hashtag-generator': 'viral_hashtags_dataset.json',
     'video-ideas': 'viral_video_ideas_dataset.json',
     'script-generator': 'viral_video_structures_dataset.json',
-    'tiktok-hook-generator': 'viral_hooks_dataset.json',
+    'tiktok-hook-generator': 'hooks.json',
     'instagram-hashtag-generator': 'viral_hashtags_dataset.json',
-    'youtube-shorts-hook-generator': 'viral_hooks_dataset.json',
+    'youtube-shorts-hook-generator': 'hooks.json',
     'youtube-shorts-video-ideas': 'viral_video_ideas_dataset.json',
     'tiktok-video-ideas': 'viral_video_ideas_dataset.json',
     'instagram-video-ideas': 'viral_video_ideas_dataset.json',
     'facebook-hashtag-generator': 'viral_hashtags_dataset.json',
     'linkedin-hashtag-generator': 'viral_hashtags_dataset.json',
+    'bio-generator': 'hooks.json',
 }
 
 // Module-level cache for dataset files
 const datasetCache = new Map<string, any>()
+
+// Tool sets for selective dataset loading
+const TRIGGER_TOOLS = new Set(['hook-generator', 'tiktok-hook-generator', 'youtube-shorts-hook-generator', 'caption-generator', 'title-generator'])
+const FORMAT_TOOLS = new Set(['video-ideas', 'script-generator', 'tiktok-video-ideas', 'instagram-video-ideas', 'youtube-shorts-video-ideas'])
+const ANGLE_TOOLS = new Set(['video-ideas', 'content-gap-analyzer', 'viral-trend-detector', 'tiktok-video-ideas'])
 
 async function loadDataset(fileName: string): Promise<any | null> {
     if (datasetCache.has(fileName)) return datasetCache.get(fileName)
@@ -62,7 +68,8 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
                 const nicheMatch = data.filter((item: any) =>
                     item.category?.toLowerCase() === niche?.toLowerCase() ||
                     item.niche?.toLowerCase() === niche?.toLowerCase() ||
-                    item.category?.toLowerCase() === topic?.toLowerCase()
+                    item.category?.toLowerCase() === topic?.toLowerCase() ||
+                    item.niche?.toLowerCase() === topic?.toLowerCase()
                 )
 
                 if (nicheMatch.length > 0) {
@@ -84,10 +91,82 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
         )
 
         if (viralDBMatches.length > 0) {
-            const examples = viralDBMatches.sort(() => 0.5 - Math.random()).slice(0, 3).map(v =>
-                `- Format: ${v.format}\n  Hook Framework: ${v.hookType}\n  Proven Hook: "${v.hookText}"\n  Why it worked: ${v.whyItWorked}\n  Retention Drivers: ${v.retentionDrivers.join(', ')}`
+            const examples = viralDBMatches.sort((a, b) => (b.viralityScore ?? 0) - (a.viralityScore ?? 0)).slice(0, 2).map(v =>
+                `- Virality Score: ${v.viralityScore ?? 'N/A'}/100 | Format: ${v.format} | Platform: ${v.platform ?? 'unknown'}\n` +
+                `  Hook (${v.hookType}): "${v.hookText}"\n` +
+                `  Hook Psychology: ${v.hookBreakdown ?? 'N/A'}\n` +
+                `  Content Structure: ${v.contentStructure ?? 'N/A'}\n` +
+                `  Pattern Tags: ${(v.patternTags ?? []).join(', ') || 'N/A'}\n` +
+                `  Why it worked: ${v.whyItWorked}\n` +
+                `  Retention Drivers: ${v.retentionDrivers.join(', ')}`
             ).join('\n\n')
             contextString += `RECENT VIRAL DATA & RETENTION ANALYSIS:\n${examples}\n`
+        }
+
+        // Viral Triggers — for hook and caption tools
+        if (TRIGGER_TOOLS.has(slug)) {
+            const triggers = await loadDataset('viral_triggers.json')
+            if (Array.isArray(triggers)) {
+                const top = triggers
+                    .filter((t: any) => !niche || (t.niches && t.niches.includes(niche?.toLowerCase())) || t.category === 'cognitive')
+                    .sort((a: any, b: any) => (b.powerLevel ?? 0) - (a.powerLevel ?? 0))
+                    .slice(0, 3)
+                if (top.length > 0) {
+                    contextString += `PSYCHOLOGICAL TRIGGER ARSENAL (highest power level for this niche):\n`
+                    top.forEach((t: any) => {
+                        contextString += `• ${t.trigger} (power:${t.powerLevel ?? 0}) — ${t.psychologyBehind}\n`
+                        if (t.copyFormulas && t.copyFormulas.length > 0) {
+                            contextString += `  Copy formulas: ${t.copyFormulas.slice(0, 2).join(' | ')}\n`
+                        }
+                    })
+                    contextString += '\n'
+                }
+            }
+        }
+
+        // Viral Formats — for ideation and script tools
+        if (FORMAT_TOOLS.has(slug)) {
+            const formats = await loadDataset('viral_formats.json')
+            if (Array.isArray(formats)) {
+                const top = formats
+                    .filter((f: any) => !niche || (f.bestNiches && f.bestNiches.includes(niche?.toLowerCase())))
+                    .sort((a: any, b: any) => (b.viralPotential ?? 0) - (a.viralPotential ?? 0))
+                    .slice(0, 3)
+                if (top.length > 0) {
+                    contextString += `HIGHEST VIRAL POTENTIAL FORMATS FOR THIS NICHE:\n`
+                    top.forEach((f: any) => {
+                        contextString += `• ${f.name} (viral:${f.viralPotential ?? 0}) — ${f.whyItWorks}\n`
+                        if (f.structure && f.structure.length > 0) {
+                            contextString += `  Structure: ${f.structure.join(' → ')}\n`
+                        }
+                    })
+                    contextString += '\n'
+                }
+            }
+        }
+
+        // Content Angles — for ideation tools
+        if (ANGLE_TOOLS.has(slug)) {
+            const angles = await loadDataset('content_angles.json')
+            if (Array.isArray(angles)) {
+                const top = angles
+                    .filter((a: any) => !niche || (a.niches && a.niches.includes(niche?.toLowerCase())))
+                    .sort(() => 0.5 - Math.random())
+                    .slice(0, 2)
+                if (top.length > 0) {
+                    contextString += `HIGH-ENGAGEMENT CONTENT ANGLES:\n`
+                    top.forEach((a: any) => {
+                        contextString += `• ${a.angle} — ${a.description}\n`
+                        if (a.hook) {
+                            contextString += `  Hook template: "${a.hook}"\n`
+                        }
+                        if (a.engagementDrivers && a.engagementDrivers.length > 0) {
+                            contextString += `  Engagement drivers: ${a.engagementDrivers.join(', ')}\n`
+                        }
+                    })
+                    contextString += '\n'
+                }
+            }
         }
 
         return contextString
@@ -104,7 +183,7 @@ export function getModelForPlan(plan?: string): string {
 }
 
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
-    const { toolSlug, input, locale, userPlan = 'free' } = options
+    const { toolSlug, input, locale, userPlan = 'free', liveContext } = options
     console.log(`[AI] Starting generation for ${toolSlug}...`)
 
     try {
@@ -147,9 +226,10 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
 
         const contextBase = input.niche || input.topic || ''
         const context = await loadDatasetContext(toolSlug, input.niche, input.topic)
-        console.log(`[AI] Dataset context loaded (${context.length} chars)`)
+        console.log(`[AI] Dataset context loaded (${context.length} chars)${liveContext ? ` + live context (${liveContext.length} chars)` : ''}`)
 
-        const basePrompt = processor.buildPrompt(input, locale, context)
+        const fullContext = liveContext ? `${context}\n${liveContext}` : context
+        const basePrompt = processor.buildPrompt(input, locale, fullContext)
         if (!basePrompt) {
             console.error('[AI] Prompt builder returned empty string')
             return { items: [], error: 'Failed to build prompt' }

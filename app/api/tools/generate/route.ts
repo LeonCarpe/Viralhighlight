@@ -167,9 +167,11 @@ export async function POST(request: NextRequest) {
             // All other tools: pull top viral hooks/captions this user's analyzed accounts produced
             const rows = niche
                 ? await sql`
-                    SELECT vv.caption, vv.viral_score, vv.platform, vv.hashtags
+                    SELECT vv.caption, vv.viral_score, vv.platform, vv.hashtags,
+                           va.hook_text, va.hook_type, va.hook_strength_score, va.viral_elements, va.replication_steps
                     FROM viral_videos vv
                     INNER JOIN tracked_accounts ta ON ta.platform = vv.platform AND ta.username = vv.username
+                    LEFT JOIN viral_analysis va ON va.video_id = vv.id
                     WHERE ta.user_id = ${userId}
                       AND vv.viral_score >= 50
                       AND (vv.caption ILIKE ${'%' + niche + '%'} OR vv.hashtags::text ILIKE ${'%' + niche + '%'})
@@ -177,9 +179,11 @@ export async function POST(request: NextRequest) {
                     LIMIT 10
                 `.catch(() => [])
                 : await sql`
-                    SELECT vv.caption, vv.viral_score, vv.platform, vv.hashtags
+                    SELECT vv.caption, vv.viral_score, vv.platform, vv.hashtags,
+                           va.hook_text, va.hook_type, va.hook_strength_score, va.viral_elements, va.replication_steps
                     FROM viral_videos vv
                     INNER JOIN tracked_accounts ta ON ta.platform = vv.platform AND ta.username = vv.username
+                    LEFT JOIN viral_analysis va ON va.video_id = vv.id
                     WHERE ta.user_id = ${userId}
                       AND vv.viral_score >= 50
                     ORDER BY vv.viral_score DESC
@@ -188,10 +192,59 @@ export async function POST(request: NextRequest) {
 
             const userViral = rows as any[]
             if (userViral.length >= 3) {
-                liveContext = `TOP VIRAL POSTS FROM ACCOUNTS YOU ANALYZED (use as style/pattern reference):\n` +
-                    userViral.map(v =>
-                        `[${v.platform.toUpperCase()}] score:${v.viral_score} hashtags:${(v.hashtags ?? []).slice(0, 5).join(' ')} caption:"${(v.caption ?? '').slice(0, 150)}"`
-                    ).join('\n')
+                liveContext = `TOP VIRAL POSTS FROM ACCOUNTS YOU ANALYZED:\n` +
+                    userViral.map(v => {
+                        let line = `[${v.platform?.toUpperCase() ?? 'UNKNOWN'}] score:${v.viral_score} "${(v.caption ?? '').slice(0, 100)}"`
+                        if (v.hook_text) line += `\n  Hook: "${v.hook_text}" (${v.hook_type}, strength:${v.hook_strength_score})`
+                        if (v.viral_elements && Array.isArray(v.viral_elements) && v.viral_elements.length > 0) {
+                            line += `\n  Viral elements: ${v.viral_elements.slice(0, 3).join(', ')}`
+                        }
+                        return line
+                    }).join('\n\n')
+            }
+        }
+
+        // Hook tools: pull high-strength viral hooks from DB
+        const HOOK_TOOLS = new Set(['hook-generator', 'tiktok-hook-generator', 'youtube-shorts-hook-generator'])
+        if (HOOK_TOOLS.has(toolSlug) && niche) {
+            const platform = (input as any).platform ?? 'tiktok'
+            const hookRows = await sql`
+                SELECT hook_text, hook_type, strength_score, views_when_detected
+                FROM viral_hooks
+                WHERE strength_score >= 70
+                  AND (niche ILIKE ${niche} OR niche IS NULL)
+                  AND (platform = ${platform} OR platform IS NULL)
+                ORDER BY strength_score DESC
+                LIMIT 5
+            `.catch(() => [])
+            const dbHooks = hookRows as any[]
+            if (dbHooks.length >= 2) {
+                const hookSection = `\nREAL HIGH-PERFORMING HOOKS FROM OUR DATABASE:\n` +
+                    dbHooks.map(h => `• [${h.hook_type}] strength:${h.strength_score} views:${h.views_when_detected ? h.views_when_detected.toLocaleString() : 'N/A'} — "${h.hook_text}"`).join('\n')
+                liveContext = (liveContext ?? '') + hookSection
+            }
+        }
+
+        // Content tools: pull rising viral patterns from DB
+        const CONTENT_TOOLS = new Set(['hook-generator', 'video-ideas', 'script-generator', 'viral-trend-detector', 'caption-generator'])
+        if (CONTENT_TOOLS.has(toolSlug)) {
+            const patternRows = await sql`
+                SELECT name, hook_framework, why_it_works, example_hooks, avg_engagement_rate, trend_direction
+                FROM viral_patterns
+                WHERE trend_direction IN ('rising', 'stable')
+                  AND sample_count >= 3
+                ORDER BY avg_engagement_rate DESC
+                LIMIT 3
+            `.catch(() => [])
+            const patterns = patternRows as any[]
+            if (patterns.length >= 1) {
+                const patternSection = `\nRISING VIRAL PATTERNS IN YOUR NICHE:\n` +
+                    patterns.map(p =>
+                        `• ${p.name} (${p.trend_direction}) — Framework: ${p.hook_framework}\n` +
+                        `  Why it works: ${p.why_it_works}\n` +
+                        `  Example hooks: ${(p.example_hooks ?? []).slice(0, 2).join(' | ')}`
+                    ).join('\n\n')
+                liveContext = (liveContext ?? '') + patternSection
             }
         }
 

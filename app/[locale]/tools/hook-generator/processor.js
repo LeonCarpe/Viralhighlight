@@ -82,7 +82,7 @@ Generate exactly 15 hooks — one per framework. Return one hook per line. Use a
 export const parseOutput = (output) => {
     return output.split('\n')
         .map(line => line.trim())
-        .filter(line => line.length > 10 && !line.match(/^(HOOK|Framework|Rule|Note|Platform|Generate|Use |CONTENT|VIRAL|NON-NEG|Counter|Specific|Pattern|Forbidden|Before|Relatable|Brutal|Countdown|Authority|Identity|Embarrass|Prediction|Insider|Myth|Re-watch|Example|The |This is the)/i))
+        .filter(line => line.length > 10 && !line.match(/^(HOOK [A-Z]|Framework [0-9]|Rule [0-9]|Note:|Platform:|Generate exactly|Use THESE|CONTENT BRIEF|VIRAL REFERENCE|NON-NEGOTIABLE|USE THESE|Return one|Example:|Generate exactly)/i))
         .map(line => line.replace(/^[\d.\-*•→»]\s*/, '').trim())
         .filter(line => line.length > 10)
         .slice(0, 15);
