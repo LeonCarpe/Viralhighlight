@@ -28,19 +28,33 @@ function getAllToolSlugs(): string[] {
     return allSlugs
 }
 
+function escapeXml(unsafe: string): string {
+    return unsafe.replace(/[<>&'"]/g, (c) => {
+        switch (c) {
+            case '<': return '&lt;';
+            case '>': return '&gt;';
+            case '&': return '&amp;';
+            case '\'': return '&apos;';
+            case '"': return '&quot;';
+        }
+        return c;
+    });
+}
+
 /**
  * Builds a list of <url> entries for a specific path across all locales.
  */
 function urlEntries(pagePath: string, changefreq: string, priority: number): string {
+    const escapedPath = escapeXml(pagePath)
     return LOCALES.map(currentLoc => {
         const alternates = LOCALES.map(
-            loc => `    <xhtml:link rel="alternate" hreflang="${loc}" href="${BASE_URL}/${loc}${pagePath}"/>`
+            loc => `    <xhtml:link rel="alternate" hreflang="${loc}" href="${BASE_URL}/${loc}${escapedPath}"/>`
         ).join('\n')
-        const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${pagePath}"/>`
+        const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${escapedPath}"/>`
 
         return [
             '  <url>',
-            `    <loc>${BASE_URL}/${currentLoc}${pagePath}</loc>`,
+            `    <loc>${BASE_URL}/${currentLoc}${escapedPath}</loc>`,
             `    <lastmod>${NOW}</lastmod>`,
             `    <changefreq>${changefreq}</changefreq>`,
             `    <priority>${priority}</priority>`,
