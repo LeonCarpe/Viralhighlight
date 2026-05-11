@@ -13,8 +13,6 @@ const LOGIN_REQUIRED_PREFIXES = ['/dashboard', '/viral-library']
 
 function requiresLogin(pathname: string): boolean {
     const p = pathname.replace(/^\/(en|es)/, '')
-    // /tools/[slug] requires login; /tools listing page is public
-    if (p.startsWith('/tools/')) return true
     return LOGIN_REQUIRED_PREFIXES.some((prefix) => p.startsWith(prefix))
 }
 
@@ -25,8 +23,16 @@ function isAuthPage(pathname: string): boolean {
 
 export async function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl
+    const host = request.headers.get('host')
 
-    // Permanent redirect for root URL — ensures Google treats it as 308 (permanent)
+    // 1. Non-WWW to WWW redirect (Domain Unification) — modern standard for SEO
+    if (host && !host.startsWith('www.') && !host.includes('localhost') && !host.startsWith('127.0.0.1')) {
+        const newUrl = new URL(request.nextUrl.toString())
+        newUrl.host = `www.${host}`
+        return NextResponse.redirect(newUrl, 308)
+    }
+
+    // 2. Permanent redirect for root URL — ensures Google treats it as 308 (permanent)
     // instead of next-intl's default 307 (temporary), which would prevent consolidation.
     if (pathname === '/') {
         const url = request.nextUrl.clone()

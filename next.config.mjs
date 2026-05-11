@@ -26,17 +26,6 @@ const nextConfig = {
   experimental: {
     serverComponentsExternalPackages: ['openai', '@neondatabase/serverless'],
   },
-  async redirects() {
-    return [
-      // Redirect non-www to www for SEO consolidation
-      {
-        source: '/:path((?!api).*)',
-        has: [{ type: 'host', value: 'viralhighlight.com' }],
-        destination: 'https://www.viralhighlight.com/:path',
-        permanent: true,
-      },
-    ]
-  },
   async headers() {
     const csp = [
       "default-src 'self'",
