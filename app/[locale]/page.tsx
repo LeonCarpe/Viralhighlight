@@ -14,7 +14,7 @@ import { ToolIcon } from '@/components/tools/ToolIcon'
 import ToolsCarousel, { type CarouselTool } from '@/components/ToolsCarousel'
 import DiagonalLines from '@/components/DiagonalLines'
 
-export const revalidate = false
+export const revalidate = 3600 // ISR: regenerate every 1 hour
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
