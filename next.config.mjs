@@ -55,15 +55,33 @@ const nextConfig = {
         ],
       },
       {
+        source: "/static/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/_next/static/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/:path*.(png|jpg|jpeg|gif|webp|svg|ico)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
+      {
         source: "/(en|es)/(tools|blog)/:path*",
         headers: [
-          { key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" },
+          { key: "Cache-Control", value: "public, s-maxage=7200, stale-while-revalidate=86400" },
         ],
       },
       {
         source: "/(en|es)",
         headers: [
-          { key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" },
+          { key: "Cache-Control", value: "public, s-maxage=7200, stale-while-revalidate=86400" },
         ],
       },
     ]
