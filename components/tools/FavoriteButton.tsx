@@ -33,8 +33,8 @@ export function FavoriteButton({ slug }: { slug: string }) {
             aria-label={isFav ? 'Remove from favorites' : 'Add to favorites'}
             className={`absolute top-3 right-3 z-10 rounded-full p-1.5 transition-all ${
                 isFav
-                    ? 'text-rose-500 opacity-100'
-                    : 'text-zinc-300 opacity-0 group-hover:opacity-100 hover:text-rose-400'
+                    ? 'text-rose-500'
+                    : 'text-zinc-300 hover:text-rose-400 dark:text-zinc-600 dark:hover:text-rose-400'
             }`}
         >
             <Heart className={`h-4 w-4 ${isFav ? 'fill-current' : ''}`} />

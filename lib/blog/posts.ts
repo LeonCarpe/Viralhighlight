@@ -1,7 +1,10 @@
 export interface BlogPost {
     slug: string
     title: string
+    titleEs?: string
     excerpt: string
+    excerptEs?: string
+    categoryEs?: string
     category: string
     readTime: number
     publishedAt: string
@@ -9,12 +12,24 @@ export interface BlogPost {
     content: string
 }
 
+export function getLocalizedPost(post: BlogPost, locale: string) {
+    return {
+        ...post,
+        title: locale === 'es' && post.titleEs ? post.titleEs : post.title,
+        excerpt: locale === 'es' && post.excerptEs ? post.excerptEs : post.excerpt,
+        category: locale === 'es' && post.categoryEs ? post.categoryEs : post.category,
+    }
+}
+
 export const blogPosts: BlogPost[] = [
     {
         slug: 'how-to-write-viral-tiktok-hook',
         title: 'How to Write a Viral TikTok Hook (10 Templates That Work in 2026)',
+        titleEs: 'Cómo Escribir un Hook Viral en TikTok (10 plantillas que funcionan en 2026)',
         excerpt: 'The first 1.5 seconds decide everything on TikTok. Learn the 10 hook frameworks used by the top 1% of creators and get plug-and-play templates you can use today.',
+        excerptEs: 'Los primeros 1.5 segundos lo deciden todo en TikTok. Aprende los 10 frameworks de hook del top 1% de creadores y obtén plantillas listas para usar hoy.',
         category: 'TikTok Growth',
+        categoryEs: 'Crecimiento TikTok',
         readTime: 7,
         publishedAt: '2026-03-10',
         coverGradient: 'from-pink-500 to-rose-600',
@@ -142,8 +157,11 @@ Use our [Hook Generator](/en/tools/hook-generator) to generate 10 scroll-stoppin
     {
         slug: 'best-posting-times-instagram-tiktok-2026',
         title: 'Best Posting Times for Instagram & TikTok in 2026 (By Niche)',
+        titleEs: 'Mejores Horarios para Publicar en Instagram y TikTok en 2026 (por nicho)',
         excerpt: 'Posting at the wrong time can cut your reach in half. Here are the exact posting windows that drive the most engagement — broken down by platform and niche.',
+        excerptEs: 'Publicar en el momento equivocado puede reducir tu alcance a la mitad. Descubre las ventanas horarias exactas que generan más engagement, desglosadas por plataforma y nicho.',
         category: 'Strategy',
+        categoryEs: 'Estrategia',
         readTime: 6,
         publishedAt: '2026-03-05',
         coverGradient: 'from-blue-500 to-indigo-600',
@@ -211,8 +229,11 @@ Use our [Best Posting Time tool](/en/tools/best-posting-time) to get AI-powered 
     {
         slug: 'instagram-hashtag-strategy-2026',
         title: 'Instagram Hashtag Strategy 2026: The Only Guide You Need',
+        titleEs: 'Estrategia de Hashtags en Instagram 2026: La Guía Definitiva',
         excerpt: 'The "30 hashtags" strategy is dead. Here\'s what actually drives reach in 2026, how many hashtags to use, and how to find the ones that work for your niche.',
+        excerptEs: 'La estrategia de "30 hashtags" ha muerto. Descubre qué impulsa realmente el alcance en 2026, cuántos hashtags usar y cómo encontrar los que funcionan para tu nicho.',
         category: 'Instagram Growth',
+        categoryEs: 'Crecimiento Instagram',
         readTime: 8,
         publishedAt: '2026-02-28',
         coverGradient: 'from-purple-500 to-pink-600',
@@ -276,8 +297,11 @@ Use our [Hashtag Generator](/en/tools/hashtag-generator) to get a tiered mix of 
     {
         slug: 'caption-writing-guide-get-more-saves-shares',
         title: 'How to Write Instagram & TikTok Captions That Get Saves and Shares',
+        titleEs: 'Cómo Escribir Captions para Instagram y TikTok que Generen Guardados y Compartidos',
         excerpt: 'Saves are the #1 engagement signal on Instagram. Shares are the #1 growth driver on TikTok. Here\'s how to write captions that trigger both — with proven templates.',
+        excerptEs: 'Los guardados son la señal de engagement #1 en Instagram. Los compartidos son el motor de crecimiento #1 en TikTok. Aprende a escribir captions que activen ambos, con plantillas probadas.',
         category: 'Content Writing',
+        categoryEs: 'Copywriting',
         readTime: 6,
         publishedAt: '2026-02-20',
         coverGradient: 'from-green-500 to-teal-600',
@@ -342,8 +366,11 @@ Use our [Caption Generator](/en/tools/caption-generator) to write captions optim
     {
         slug: 'analyze-competitors-tiktok-instagram',
         title: 'How to Analyze Your Competitors on TikTok & Instagram (Free Method)',
+        titleEs: 'Cómo Analizar a tu Competencia en TikTok e Instagram (Método Gratuito)',
         excerpt: 'Your competitors are running experiments for you. Here\'s how to reverse-engineer what\'s working in your niche — without spending a cent on tools.',
+        excerptEs: 'Tu competencia está haciendo experimentos por ti. Aquí cómo hacer ingeniería inversa de lo que funciona en tu nicho, sin gastar un euro en herramientas.',
         category: 'Strategy',
+        categoryEs: 'Estrategia',
         readTime: 7,
         publishedAt: '2026-02-12',
         coverGradient: 'from-amber-500 to-orange-600',
@@ -409,8 +436,11 @@ The manual method above is free and teaches you to think like an algorithm. Use 
     {
         slug: 'youtube-shorts-algorithm-explained-2026',
         title: 'YouTube Shorts Algorithm Explained: How to Get More Views in 2026',
+        titleEs: 'Algoritmo de YouTube Shorts Explicado: Cómo Conseguir Más Vistas en 2026',
         excerpt: 'YouTube Shorts passed 100 billion daily views. Here\'s exactly how the algorithm decides what to push — and the 5 changes you can make today to get more reach.',
+        excerptEs: 'YouTube Shorts superó los 100 mil millones de vistas diarias. Así decide el algoritmo qué impulsar, y los 5 cambios que puedes hacer hoy para conseguir más alcance.',
         category: 'YouTube Growth',
+        categoryEs: 'Crecimiento YouTube',
         readTime: 8,
         publishedAt: '2026-01-30',
         coverGradient: 'from-red-500 to-rose-600',
@@ -483,8 +513,11 @@ Use our [YouTube Shorts Video Ideas generator](/en/tools/youtube-shorts-video-id
     {
         slug: 'content-calendar-how-to-plan-social-media',
         title: 'How to Build a 30-Day Social Media Content Calendar (Free Template)',
+        titleEs: 'Cómo Crear un Calendario de Contenido de 30 Días para Redes Sociales (Plantilla Gratis)',
         excerpt: 'Consistent posting is the single most reliable growth strategy. Here\'s a proven system to plan 30 days of content in under 2 hours — so you never run out of ideas.',
+        excerptEs: 'La publicación constante es la estrategia de crecimiento más fiable. Aquí un sistema probado para planificar 30 días de contenido en menos de 2 horas.',
         category: 'Planning',
+        categoryEs: 'Planificación',
         readTime: 7,
         publishedAt: '2026-01-20',
         coverGradient: 'from-cyan-500 to-blue-600',
@@ -563,8 +596,11 @@ Use our [Video Ideas Generator](/en/tools/video-ideas) to fill your calendar wit
     {
         slug: 'social-media-bio-tips-get-more-followers',
         title: 'How to Write a Social Media Bio That Converts Visitors Into Followers',
+        titleEs: 'Cómo Escribir una Bio en Redes Sociales que Convierta Visitas en Seguidores',
         excerpt: 'Your bio has 5 seconds to convert a profile visitor into a follower. Most bios fail this test. Here\'s the formula used by accounts with 100K+ followers.',
+        excerptEs: 'Tu bio tiene 5 segundos para convertir una visita en seguidor. La mayoría fallan. Aquí la fórmula usada por cuentas con más de 100K seguidores.',
         category: 'Profile Optimization',
+        categoryEs: 'Optimización de perfil',
         readTime: 5,
         publishedAt: '2026-01-10',
         coverGradient: 'from-violet-500 to-purple-600',

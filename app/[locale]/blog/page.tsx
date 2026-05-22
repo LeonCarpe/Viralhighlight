@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { blogPosts } from '@/lib/blog/posts'
+import { blogPosts, getLocalizedPost } from '@/lib/blog/posts'
 import { Clock, ArrowRight } from 'lucide-react'
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
@@ -18,8 +18,9 @@ export async function generateMetadata({ params: { locale } }: { params: { local
 }
 
 export default function BlogPage({ params: { locale } }: { params: { locale: string } }) {
-    const featured = blogPosts[0]
-    const rest = blogPosts.slice(1)
+    const isEs = locale === 'es'
+    const featured = getLocalizedPost(blogPosts[0], locale)
+    const rest = blogPosts.slice(1).map(p => getLocalizedPost(p, locale))
 
     return (
         <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
@@ -31,10 +32,12 @@ export default function BlogPage({ params: { locale } }: { params: { locale: str
                         <div className="max-w-2xl">
                             <p className="text-sm font-bold uppercase tracking-widest text-brand-600 mb-3">Blog</p>
                             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-                                Grow faster on social media
+                                {isEs ? 'Crece más rápido en redes sociales' : 'Grow faster on social media'}
                             </h1>
                             <p className="mt-4 text-xl text-slate-600 dark:text-slate-400">
-                                Proven strategies for TikTok, Instagram, and YouTube creators.
+                                {isEs
+                                    ? 'Estrategias probadas para creadores de TikTok, Instagram y YouTube.'
+                                    : 'Proven strategies for TikTok, Instagram, and YouTube creators.'}
                             </p>
                         </div>
                     </div>
@@ -58,11 +61,11 @@ export default function BlogPage({ params: { locale } }: { params: { locale: str
                             </h2>
                             <p className="mt-3 text-slate-500 dark:text-slate-400 line-clamp-3">{featured.excerpt}</p>
                             <div className="mt-6 flex items-center gap-4 text-sm text-slate-400">
-                                <span className="flex items-center gap-1.5"><Clock size={14} /> {featured.readTime} min read</span>
-                                <span>{new Date(featured.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                                <span className="flex items-center gap-1.5"><Clock size={14} /> {featured.readTime} {isEs ? 'min de lectura' : 'min read'}</span>
+                                <span>{new Date(featured.publishedAt).toLocaleDateString(isEs ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                             </div>
                             <div className="mt-4 flex items-center gap-1 text-brand-600 font-semibold text-sm">
-                                Read article <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform ml-1" />
+                                {isEs ? 'Leer artículo' : 'Read article'} <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform ml-1" />
                             </div>
                         </div>
                     </Link>
@@ -86,7 +89,7 @@ export default function BlogPage({ params: { locale } }: { params: { locale: str
                                     <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2 flex-1">{post.excerpt}</p>
                                     <div className="mt-4 flex items-center gap-3 text-xs text-slate-400">
                                         <span className="flex items-center gap-1"><Clock size={12} /> {post.readTime} min</span>
-                                        <span>{new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+                                        <span>{new Date(post.publishedAt).toLocaleDateString(isEs ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric' })}</span>
                                     </div>
                                 </div>
                             </Link>

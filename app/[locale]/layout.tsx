@@ -6,6 +6,7 @@ import { OrganizationJsonLd } from '@/components/JsonLd'
 import { AnalyticsProvider } from '@/components/analytics-provider'
 import SessionProvider from '@/components/SessionProvider'
 import SurveyModal from '@/components/SurveyModal'
+import ThemeProvider from '@/components/ThemeProvider'
 // import { Toaster } from 'react-hot-toast'
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — @vercel/analytics v2 types not resolved via subpath exports
@@ -67,6 +68,7 @@ export default async function LocaleLayout({
     return (
         <html lang={locale} className={inter.variable} suppressHydrationWarning>
             <body className={inter.className}>
+                <ThemeProvider>
                 <OrganizationJsonLd />
                 <SessionProvider>
                     <SurveyModal />
@@ -77,6 +79,7 @@ export default async function LocaleLayout({
                         </AnalyticsProvider>
                     </NextIntlClientProvider>
                 </SessionProvider>
+                </ThemeProvider>
                 <Analytics />
                 <SpeedInsights />
                 <Script

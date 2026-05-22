@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { getBlogPost, blogPosts } from '@/lib/blog/posts'
+import { getBlogPost, blogPosts, getLocalizedPost } from '@/lib/blog/posts'
 import { Clock, ArrowLeft, ArrowRight } from 'lucide-react'
 
 interface Props {
@@ -18,8 +18,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params: { locale, slug } }: Props): Promise<Metadata> {
-    const post = getBlogPost(slug)
-    if (!post) return {}
+    const raw = getBlogPost(slug)
+    if (!raw) return {}
+    const post = getLocalizedPost(raw, locale)
     const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
     return {
         title: `${post.title} | ViralHighlight Blog`,
@@ -83,12 +84,14 @@ function renderMarkdown(md: string): string {
 }
 
 export default function BlogPostPage({ params: { locale, slug } }: Props) {
-    const post = getBlogPost(slug)
-    if (!post) notFound()
+    const rawPost = getBlogPost(slug)
+    if (!rawPost) notFound()
+    const post = getLocalizedPost(rawPost, locale)
+    const isEs = locale === 'es'
 
     const postIndex = blogPosts.findIndex(p => p.slug === slug)
-    const prev = postIndex > 0 ? blogPosts[postIndex - 1] : null
-    const next = postIndex < blogPosts.length - 1 ? blogPosts[postIndex + 1] : null
+    const prev = postIndex > 0 ? getLocalizedPost(blogPosts[postIndex - 1], locale) : null
+    const next = postIndex < blogPosts.length - 1 ? getLocalizedPost(blogPosts[postIndex + 1], locale) : null
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -109,15 +112,15 @@ export default function BlogPostPage({ params: { locale, slug } }: Props) {
                 <div className={`bg-gradient-to-br ${post.coverGradient} py-20`}>
                     <div className="mx-auto max-w-3xl px-4 sm:px-6">
                         <Link href={`/${locale}/blog`} className="inline-flex items-center gap-1.5 text-white/70 hover:text-white text-sm mb-8 transition-colors">
-                            <ArrowLeft size={14} /> Back to Blog
+                            <ArrowLeft size={14} /> {isEs ? 'Volver al Blog' : 'Back to Blog'}
                         </Link>
                         <span className="inline-block text-xs font-bold uppercase tracking-widest text-white/80 bg-white/10 px-3 py-1 rounded-full mb-4">
                             {post.category}
                         </span>
                         <h1 className="text-3xl font-extrabold text-white sm:text-4xl leading-tight">{post.title}</h1>
                         <div className="mt-6 flex items-center gap-4 text-white/70 text-sm">
-                            <span className="flex items-center gap-1.5"><Clock size={14} /> {post.readTime} min read</span>
-                            <span>{new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                            <span className="flex items-center gap-1.5"><Clock size={14} /> {post.readTime} {isEs ? 'min de lectura' : 'min read'}</span>
+                            <span>{new Date(post.publishedAt).toLocaleDateString(isEs ? 'es-ES' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
                         </div>
                     </div>
                 </div>
@@ -133,13 +136,13 @@ export default function BlogPostPage({ params: { locale, slug } }: Props) {
                     <div className="mt-16 grid gap-4 border-t border-slate-200 dark:border-slate-700 pt-12 sm:grid-cols-2">
                         {prev && (
                             <Link href={`/${locale}/blog/${prev.slug}`} className="group flex flex-col gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 hover:border-brand-300 transition-colors">
-                                <span className="text-xs text-slate-400 flex items-center gap-1"><ArrowLeft size={12} /> Previous</span>
+                                <span className="text-xs text-slate-400 flex items-center gap-1"><ArrowLeft size={12} /> {isEs ? 'Anterior' : 'Previous'}</span>
                                 <span className="font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 transition-colors line-clamp-2 text-sm">{prev.title}</span>
                             </Link>
                         )}
                         {next && (
                             <Link href={`/${locale}/blog/${next.slug}`} className="group flex flex-col gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 hover:border-brand-300 transition-colors sm:text-right sm:items-end">
-                                <span className="text-xs text-slate-400 flex items-center gap-1">Next <ArrowRight size={12} /></span>
+                                <span className="text-xs text-slate-400 flex items-center gap-1">{isEs ? 'Siguiente' : 'Next'} <ArrowRight size={12} /></span>
                                 <span className="font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 transition-colors line-clamp-2 text-sm">{next.title}</span>
                             </Link>
                         )}
