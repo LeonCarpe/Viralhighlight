@@ -15,7 +15,7 @@ import { ArrowRight } from 'lucide-react'
 import { useCreditStore } from '@/lib/credits/credit-store'
 import { getCreditCost } from '@/lib/credits/config'
 import { toast } from 'sonner'
-import { FAQPageJsonLd, WebApplicationJsonLd } from '@/components/JsonLd'
+import { FAQPageJsonLd, WebApplicationJsonLd, BreadcrumbListJsonLd, HowToJsonLd } from '@/components/JsonLd'
 import CreditsBadge from '@/components/credits/CreditsBadge'
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
@@ -150,6 +150,12 @@ export default function ToolPageLayout({
                 description={toolDescription}
                 url={`${BASE_URL}/${locale}/tools/${resolvedTool.slug}`}
             />
+            <BreadcrumbListJsonLd items={[
+                { name: locale === 'es' ? 'Inicio' : 'Home', url: `${BASE_URL}/${locale}` },
+                { name: locale === 'es' ? 'Herramientas' : 'Tools', url: `${BASE_URL}/${locale}/tools` },
+                { name: toolName, url: `${BASE_URL}/${locale}/tools/${resolvedTool.slug}` },
+            ]} />
+            <HowToJsonLd toolName={toolName} toolDescription={toolDescription} locale={locale} />
             <Navbar />
 
             {/* ── Header ── */}

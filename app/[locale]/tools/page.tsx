@@ -11,6 +11,7 @@ import { ToolIcon } from '@/components/tools/ToolIcon'
 import { getCreditCost } from '@/lib/credits/config'
 import { FavoriteButton } from '@/components/tools/FavoriteButton'
 import { ToolFavoritesSection } from '@/components/tools/ToolFavoritesSection'
+import { BreadcrumbListJsonLd } from '@/components/JsonLd'
 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
@@ -37,8 +38,14 @@ export default function ToolsPage({ params: { locale } }: { params: { locale: st
     const tPage = useTranslations('tools_page')
     const tCommon = useTranslations('common')
 
+    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
+
     return (
         <div className="min-h-screen bg-white">
+            <BreadcrumbListJsonLd items={[
+                { name: locale === 'es' ? 'Inicio' : 'Home', url: `${BASE_URL}/${locale}` },
+                { name: locale === 'es' ? 'Herramientas' : 'Tools', url: `${BASE_URL}/${locale}/tools` },
+            ]} />
             <Navbar />
             <section className="border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white px-4 py-12 text-center sm:px-6">
                 <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">

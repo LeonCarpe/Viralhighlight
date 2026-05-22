@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { blogPosts, getLocalizedPost } from '@/lib/blog/posts'
+import { BreadcrumbListJsonLd } from '@/components/JsonLd'
 import { Clock, ArrowRight } from 'lucide-react'
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
@@ -22,8 +23,14 @@ export default function BlogPage({ params: { locale } }: { params: { locale: str
     const featured = getLocalizedPost(blogPosts[0], locale)
     const rest = blogPosts.slice(1).map(p => getLocalizedPost(p, locale))
 
+    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
+
     return (
         <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
+            <BreadcrumbListJsonLd items={[
+                { name: isEs ? 'Inicio' : 'Home', url: `${BASE_URL}/${locale}` },
+                { name: 'Blog', url: `${BASE_URL}/${locale}/blog` },
+            ]} />
             <Navbar />
             <main className="flex-grow">
                 {/* Header */}

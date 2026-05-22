@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { getBlogPost, blogPosts, getLocalizedPost } from '@/lib/blog/posts'
 import { Clock, ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArticleJsonLd, BreadcrumbListJsonLd } from '@/components/JsonLd'
 
 interface Props {
     params: { locale: string; slug: string }
@@ -93,19 +94,22 @@ export default function BlogPostPage({ params: { locale, slug } }: Props) {
     const prev = postIndex > 0 ? getLocalizedPost(blogPosts[postIndex - 1], locale) : null
     const next = postIndex < blogPosts.length - 1 ? getLocalizedPost(blogPosts[postIndex + 1], locale) : null
 
-    const jsonLd = {
-        '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: post.title,
-        description: post.excerpt,
-        datePublished: post.publishedAt,
-        author: { '@type': 'Organization', name: 'ViralHighlight' },
-        publisher: { '@type': 'Organization', name: 'ViralHighlight' },
-    }
+    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
 
     return (
         <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+            <ArticleJsonLd
+                title={post.title}
+                description={post.excerpt}
+                publishedAt={post.publishedAt}
+                url={`${BASE_URL}/${locale}/blog/${slug}`}
+                locale={locale}
+            />
+            <BreadcrumbListJsonLd items={[
+                { name: isEs ? 'Inicio' : 'Home', url: `${BASE_URL}/${locale}` },
+                { name: 'Blog', url: `${BASE_URL}/${locale}/blog` },
+                { name: post.title, url: `${BASE_URL}/${locale}/blog/${slug}` },
+            ]} />
             <Navbar />
             <main className="flex-grow">
                 {/* Cover */}

@@ -11,6 +11,7 @@ import {
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { ToolIcon } from '@/components/tools/ToolIcon'
+import { SoftwareApplicationJsonLd } from '@/components/JsonLd'
 import ToolsCarousel, { type CarouselTool } from '@/components/ToolsCarousel'
 import DiagonalLines from '@/components/DiagonalLines'
 
@@ -93,6 +94,7 @@ export default function HomePage({ params: { locale } }: { params: { locale: str
 
     return (
         <div className="min-h-screen bg-white">
+            <SoftwareApplicationJsonLd />
             <Navbar />
 
             <main id="main-content">
