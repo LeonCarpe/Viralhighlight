@@ -5,8 +5,9 @@ import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { Menu, X, ChevronDown, LogOut, LayoutDashboard, Zap } from 'lucide-react'
+import { Menu, X, ChevronDown, LogOut, LayoutDashboard, History, BookOpen } from 'lucide-react'
 import { useSession, signOut } from 'next-auth/react'
+import ThemeToggle from '@/components/ThemeToggle'
 
 export default function Navbar() {
     const t = useTranslations('nav')
@@ -101,6 +102,12 @@ export default function Navbar() {
                         {t('tools')}
                     </Link>
                     <Link
+                        href={`/${locale}/blog`}
+                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                    >
+                        Blog
+                    </Link>
+                    <Link
                         href={`/${locale}/pricing`}
                         className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
                     >
@@ -110,6 +117,7 @@ export default function Navbar() {
 
                 {/* Right side */}
                 <div className="hidden items-center gap-2 md:flex">
+                    <ThemeToggle />
                     <Link
                         href={otherLocalePath}
                         className="rounded-md px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
@@ -149,14 +157,30 @@ export default function Navbar() {
                                         onClick={() => setUserMenuOpen(false)}
                                         className="flex items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors dark:text-zinc-300 dark:hover:bg-zinc-800"
                                     >
-                                        <LayoutDashboard className="h-4 w-4 text-zinc-600" />
+                                        <LayoutDashboard className="h-4 w-4 text-zinc-500" />
                                         {t('dashboard')}
+                                    </Link>
+                                    <Link
+                                        href={`/${locale}/dashboard/history`}
+                                        onClick={() => setUserMenuOpen(false)}
+                                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors dark:text-zinc-300 dark:hover:bg-zinc-800"
+                                    >
+                                        <History className="h-4 w-4 text-zinc-500" />
+                                        {locale === 'es' ? 'Historial' : 'History'}
+                                    </Link>
+                                    <Link
+                                        href={`/${locale}/blog`}
+                                        onClick={() => setUserMenuOpen(false)}
+                                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors dark:text-zinc-300 dark:hover:bg-zinc-800"
+                                    >
+                                        <BookOpen className="h-4 w-4 text-zinc-500" />
+                                        Blog
                                     </Link>
                                     <button
                                         onClick={() => { setUserMenuOpen(false); signOut({ callbackUrl: `/${locale}` }) }}
                                         className="flex w-full items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors border-t border-zinc-100 mt-1 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:border-zinc-800"
                                     >
-                                        <LogOut className="h-4 w-4 text-zinc-600" />
+                                        <LogOut className="h-4 w-4 text-zinc-500" />
                                         {locale === 'es' ? 'Cerrar sesión' : 'Sign out'}
                                     </button>
                                 </div>

@@ -13,6 +13,7 @@ import { ToolResultsView } from './ToolResultsView'
 import { ToolIcon } from './ToolIcon'
 import { ArrowRight } from 'lucide-react'
 import { useCreditStore } from '@/lib/credits/credit-store'
+import { getCreditCost } from '@/lib/credits/config'
 import { toast } from 'sonner'
 import { FAQPageJsonLd, WebApplicationJsonLd } from '@/components/JsonLd'
 import CreditsBadge from '@/components/credits/CreditsBadge'
@@ -230,6 +231,16 @@ export default function ToolPageLayout({
                                     )}
                                 </div>
                             </div>
+
+                            {/* Credit cost for this tool */}
+                            {tool?.slug && (
+                                <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-500 px-1">
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 border border-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-brand-950 dark:border-brand-900 dark:text-brand-400">
+                                        ⚡ {getCreditCost(tool.slug)} {getCreditCost(tool.slug) === 1 ? 'credit' : 'credits'}
+                                    </span>
+                                    {locale === 'es' ? 'por generación' : 'per generation'}
+                                </p>
+                            )}
 
                             {/* Credits badge */}
                             <CreditsBadge />
