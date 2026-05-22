@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const runtime = 'edge'
+// Node.js runtime — ImageResponse works here and keeps Satori (~400KB) out of the edge bundle
 
 export async function GET(request: Request) {
     const { searchParams } = new URL(request.url)

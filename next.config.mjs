@@ -108,6 +108,10 @@ const sentryOptions = {
   silent: true,
   // Disable Sentry telemetry
   disableLogger: true,
+  webpack: {
+    // Don't instrument middleware — removes ~148KB from edge bundle (cold start)
+    autoInstrumentMiddleware: false,
+  },
 }
 
 export default withSentryConfig(
