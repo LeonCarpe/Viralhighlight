@@ -72,13 +72,7 @@ export function SoftwareApplicationJsonLd() {
                 name: 'Pro Plan',
                 price: '2.99',
                 priceCurrency: 'EUR',
-                priceSpecification: {
-                    '@type': 'UnitPriceSpecification',
-                    price: '2.99',
-                    priceCurrency: 'EUR',
-                    unitCode: 'MON',
-                },
-                description: '1,000 AI credits per month, priority generation, full history',
+                description: '1,000 AI credits per month, priority generation, full history — billed monthly',
             },
         ],
         publisher: {
@@ -133,12 +127,7 @@ export function WebApplicationJsonLd({ name, description, url, featureList }: {
                 name: 'Pro',
                 price: '2.99',
                 priceCurrency: 'EUR',
-                priceSpecification: {
-                    '@type': 'UnitPriceSpecification',
-                    price: '2.99',
-                    priceCurrency: 'EUR',
-                    unitCode: 'MON',
-                },
+                description: '1,000 AI credits per month',
             },
         ],
         publisher: {

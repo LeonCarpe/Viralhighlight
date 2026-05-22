@@ -32,14 +32,6 @@ export async function middleware(request: NextRequest) {
         return NextResponse.redirect(newUrl, 308)
     }
 
-    // 2. Permanent redirect for root URL — ensures Google treats it as 308 (permanent)
-    // instead of next-intl's default 307 (temporary), which would prevent consolidation.
-    if (pathname === '/') {
-        const url = request.nextUrl.clone()
-        url.pathname = '/en'
-        return NextResponse.redirect(url, 308)
-    }
-
     if (!requiresLogin(pathname)) {
         const response = intlMiddleware(request)
         // Add noindex header to auth pages to prevent indexing by search engines

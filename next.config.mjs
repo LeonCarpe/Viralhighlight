@@ -1,7 +1,9 @@
 import createNextIntlPlugin from 'next-intl/plugin'
 import { withSentryConfig } from '@sentry/nextjs'
+import bundleAnalyzer from '@next/bundle-analyzer'
 
 const withNextIntl = createNextIntlPlugin('./i18n.ts')
+const withBundleAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === 'true' })
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -25,6 +27,12 @@ const nextConfig = {
   },
   experimental: {
     serverComponentsExternalPackages: ['openai', '@neondatabase/serverless'],
+  },
+  async redirects() {
+    return [
+      // Handled at Vercel routing layer (no Edge Function cold start)
+      { source: '/', destination: '/en', permanent: true },
+    ]
   },
   async headers() {
     const csp = [
@@ -103,6 +111,6 @@ const sentryOptions = {
 }
 
 export default withSentryConfig(
-  withNextIntl(nextConfig),
+  withBundleAnalyzer(withNextIntl(nextConfig)),
   sentryOptions
 )
