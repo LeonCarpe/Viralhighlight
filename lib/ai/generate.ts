@@ -20,19 +20,39 @@ export interface GenerateResult {
 
 // Map tool characteristics to dataset files
 const DATASET_MAP: Record<string, string> = {
-    'hook-generator': 'viral_hooks_dataset.json',
+    // hooks.json is richer (framework + template + example + engagementScore)
+    'hook-generator': 'hooks.json',
+    'tiktok-hook-generator': 'hooks.json',
+    'youtube-shorts-hook-generator': 'hooks.json',
     'hashtag-generator': 'viral_hashtags_dataset.json',
     'video-ideas': 'viral_video_ideas_dataset.json',
     'script-generator': 'viral_video_structures_dataset.json',
-    'tiktok-hook-generator': 'viral_hooks_dataset.json',
     'instagram-hashtag-generator': 'viral_hashtags_dataset.json',
-    'youtube-shorts-hook-generator': 'viral_hooks_dataset.json',
     'youtube-shorts-video-ideas': 'viral_video_ideas_dataset.json',
     'tiktok-video-ideas': 'viral_video_ideas_dataset.json',
     'instagram-video-ideas': 'viral_video_ideas_dataset.json',
     'facebook-hashtag-generator': 'viral_hashtags_dataset.json',
     'linkedin-hashtag-generator': 'viral_hashtags_dataset.json',
 }
+
+// Tools that benefit from psychological trigger data
+const TRIGGER_TOOLS = new Set([
+    'hook-generator', 'tiktok-hook-generator', 'youtube-shorts-hook-generator',
+    'caption-generator', 'title-generator', 'tiktok-caption-generator',
+    'instagram-caption-generator', 'youtube-title-generator',
+])
+
+// Tools that benefit from content format data
+const FORMAT_TOOLS = new Set([
+    'video-ideas', 'script-generator', 'tiktok-video-ideas', 'youtube-shorts-video-ideas',
+    'instagram-video-ideas', 'youtube-video-ideas',
+])
+
+// Tools that benefit from content angle data
+const ANGLE_TOOLS = new Set([
+    'video-ideas', 'viral-trend-detector', 'content-gap-analyzer', 'tiktok-video-ideas',
+    'youtube-shorts-video-ideas',
+])
 
 // Module-level cache for dataset files
 const datasetCache = new Map<string, any>()
@@ -53,41 +73,78 @@ async function loadDataset(fileName: string): Promise<any | null> {
 async function loadDatasetContext(slug: string, niche?: string, topic?: string): Promise<string> {
     let contextString = ''
     try {
-        const fileName = DATASET_MAP[slug] || (slug.includes('hook') ? 'viral_hooks_dataset.json' : slug.includes('hashtag') ? 'viral_hashtags_dataset.json' : null)
+        const nicheLC = niche?.toLowerCase()
+        const topicLC = topic?.toLowerCase()
 
+        // --- Primary dataset (hooks / hashtags / video structures) ---
+        const fileName = DATASET_MAP[slug] || (slug.includes('hook') ? 'hooks.json' : slug.includes('hashtag') ? 'viral_hashtags_dataset.json' : null)
         if (fileName) {
             const data = await loadDataset(fileName)
             if (Array.isArray(data)) {
-                // Find niche-specific examples first
                 const nicheMatch = data.filter((item: any) =>
-                    item.category?.toLowerCase() === niche?.toLowerCase() ||
-                    item.niche?.toLowerCase() === niche?.toLowerCase() ||
-                    item.category?.toLowerCase() === topic?.toLowerCase()
+                    item.category?.toLowerCase() === nicheLC ||
+                    item.niche?.toLowerCase() === nicheLC ||
+                    item.category?.toLowerCase() === topicLC ||
+                    item.niche?.toLowerCase() === topicLC
                 )
-
-                if (nicheMatch.length > 0) {
-                    // Use a random sample from the niche to improve variety
-                    const sample = nicheMatch.sort(() => 0.5 - Math.random()).slice(0, 3)
-                    contextString += `PROVEN HIGH-PERFORMANCE PATTERNS FOR THIS NICHE:\n${JSON.stringify(sample, null, 2)}\n\n`
-                } else {
-                    // Fallback to general high-performers
-                    const generalSample = data.sort(() => 0.5 - Math.random()).slice(0, 3)
-                    contextString += `GENERAL VIRAL PATTERNS FOR REFERENCE:\n${JSON.stringify(generalSample, null, 2)}\n\n`
-                }
+                const sample = (nicheMatch.length > 0 ? nicheMatch : data)
+                    .sort(() => 0.5 - Math.random()).slice(0, 3)
+                const label = nicheMatch.length > 0 ? 'PROVEN HIGH-PERFORMANCE PATTERNS FOR THIS NICHE' : 'GENERAL VIRAL PATTERNS FOR REFERENCE'
+                contextString += `${label}:\n${JSON.stringify(sample, null, 2)}\n\n`
             }
         }
 
-        // Enhance with Viral Library Database Context (Real World Analysis)
+        // --- Viral Library DB (real-world retention analysis) ---
         const searchTerms = [niche, topic].filter(Boolean).map(t => t!.toLowerCase())
         const viralDBMatches = viralLibraryDB.filter(v =>
             searchTerms.some(term => v.niche.toLowerCase().includes(term) || v.caption.toLowerCase().includes(term))
         )
-
         if (viralDBMatches.length > 0) {
-            const examples = viralDBMatches.sort(() => 0.5 - Math.random()).slice(0, 3).map(v =>
+            const examples = viralDBMatches.sort(() => 0.5 - Math.random()).slice(0, 2).map(v =>
                 `- Format: ${v.format}\n  Hook Framework: ${v.hookType}\n  Proven Hook: "${v.hookText}"\n  Why it worked: ${v.whyItWorked}\n  Retention Drivers: ${v.retentionDrivers.join(', ')}`
             ).join('\n\n')
-            contextString += `RECENT VIRAL DATA & RETENTION ANALYSIS:\n${examples}\n`
+            contextString += `REAL-WORLD VIRAL EXAMPLES:\n${examples}\n\n`
+        }
+
+        // --- Psychological triggers (hook / caption / title tools) ---
+        if (TRIGGER_TOOLS.has(slug)) {
+            const triggers = await loadDataset('viral_triggers.json')
+            if (Array.isArray(triggers)) {
+                const top = triggers
+                    .sort((a: any, b: any) => b.powerLevel - a.powerLevel)
+                    .slice(0, 3)
+                    .map((t: any) => `- ${t.trigger} (powerLevel: ${t.powerLevel})\n  Psychology: ${t.psychologyBehind}\n  Copy formulas: ${t.copyFormulas.slice(0, 2).join(' | ')}`)
+                    .join('\n')
+                contextString += `PSYCHOLOGICAL TRIGGERS — USE THESE TO ENGINEER ENGAGEMENT:\n${top}\n\n`
+            }
+        }
+
+        // --- Content formats (video-ideas / script tools) ---
+        if (FORMAT_TOOLS.has(slug)) {
+            const formats = await loadDataset('viral_formats.json')
+            if (Array.isArray(formats)) {
+                const top = formats
+                    .sort((a: any, b: any) => b.viralPotential - a.viralPotential)
+                    .slice(0, 3)
+                    .map((f: any) => `- ${f.name}: ${f.description}\n  Structure: ${f.structure.slice(0, 3).join(' → ')}\n  Why it works: ${f.whyItWorks}\n  Tips: ${f.tips.slice(0, 2).join(' | ')}`)
+                    .join('\n')
+                contextString += `HIGH-VIRAL CONTENT FORMATS — PRIORITIZE THESE:\n${top}\n\n`
+            }
+        }
+
+        // --- Content angles (video-ideas / trend / gap tools) ---
+        if (ANGLE_TOOLS.has(slug)) {
+            const angles = await loadDataset('content_angles.json')
+            if (Array.isArray(angles)) {
+                const nicheAngles = angles.filter((a: any) =>
+                    a.niches?.some((n: string) => n.toLowerCase().includes(nicheLC ?? '') || (nicheLC ?? '').includes(n.toLowerCase()))
+                )
+                const sample = (nicheAngles.length >= 2 ? nicheAngles : angles)
+                    .sort(() => 0.5 - Math.random()).slice(0, 2)
+                    .map((a: any) => `- ${a.angle}: ${a.description}\n  Hook template: "${a.hook}"\n  Engagement drivers: ${a.engagementDrivers.slice(0, 3).join(', ')}\n  Example topics: ${a.exampleTopics.slice(0, 2).join(' | ')}`)
+                    .join('\n')
+                contextString += `PROVEN CONTENT ANGLES FOR THIS NICHE:\n${sample}\n\n`
+            }
         }
 
         return contextString
@@ -104,7 +161,7 @@ export function getModelForPlan(plan?: string): string {
 }
 
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
-    const { toolSlug, input, locale, userPlan = 'free' } = options
+    const { toolSlug, input, locale, userPlan = 'free', liveContext } = options
     console.log(`[AI] Starting generation for ${toolSlug}...`)
 
     try {
@@ -147,9 +204,10 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
 
         const contextBase = input.niche || input.topic || ''
         const context = await loadDatasetContext(toolSlug, input.niche, input.topic)
-        console.log(`[AI] Dataset context loaded (${context.length} chars)`)
+        const fullContext = [context, liveContext].filter(Boolean).join('\n')
+        console.log(`[AI] Context: dataset=${context.length}c liveContext=${liveContext?.length ?? 0}c total=${fullContext.length}c`)
 
-        const basePrompt = processor.buildPrompt(input, locale, context)
+        const basePrompt = processor.buildPrompt(input, locale, fullContext)
         if (!basePrompt) {
             console.error('[AI] Prompt builder returned empty string')
             return { items: [], error: 'Failed to build prompt' }

@@ -82,7 +82,8 @@ Generate exactly 15 hooks — one per framework. Return one hook per line. Use a
 export const parseOutput = (output) => {
     return output.split('\n')
         .map(line => line.trim())
-        .filter(line => line.length > 10 && !line.match(/^(HOOK|Framework|Rule|Note|Platform|Generate|Use |CONTENT|VIRAL|NON-NEG|Counter|Specific|Pattern|Forbidden|Before|Relatable|Brutal|Countdown|Authority|Identity|Embarrass|Prediction|Insider|Myth|Re-watch|Example|The |This is the)/i))
+        // Only filter explicit structural metadata, not hook content
+        .filter(line => line.length > 10 && !line.match(/^(HOOK [A-Z]|Framework \d|Rule \d|Note:|Generate exactly|Use these|CONTENT BRIEF|VIRAL REF|NON-NEGOTIABLE|PLATFORM PSYCH|Example:|#{1,3}\s|\d+\.\s+[A-Z ]{5,}:)/i))
         .map(line => line.replace(/^[\d.\-*•→»]\s*/, '').trim())
         .filter(line => line.length > 10)
         .slice(0, 15);

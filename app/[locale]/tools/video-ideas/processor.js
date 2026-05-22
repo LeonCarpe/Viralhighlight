@@ -57,8 +57,11 @@ Who It's For: [The exact person this video reaches — their situation, frustrat
 };
 
 export const parseOutput = (output) => {
-    const ideas = output.split(/\n\s*\n/).filter(block => block.trim().length > 20);
-    return ideas.slice(0, 8).map(block => block.trim());
+    // Primary: split by IDEA markers (robust against missing blank lines)
+    const byMarker = output.split(/\n(?=IDEA\s*\[?\d+\]?:)/i).map(b => b.trim()).filter(b => b.length > 20)
+    if (byMarker.length >= 2) return byMarker.slice(0, 8)
+    // Fallback: blank line separation
+    return output.split(/\n\s*\n/).map(b => b.trim()).filter(b => b.length > 20).slice(0, 8)
 };
 
 export default { buildPrompt, parseOutput };
