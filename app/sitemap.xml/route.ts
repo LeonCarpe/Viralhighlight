@@ -3,9 +3,15 @@ import path from 'path'
 import { coreToolRegistry } from '@/lib/tools/registry'
 import { seoToolRegistry } from '@/lib/tools/seo_registry'
 
-const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
+// Static generation — sitemap is rebuilt at deploy time, not on every request
+export const dynamic = 'force-static'
+
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com').replace(/\/$/, '')
 const LOCALES = ['en', 'es'] as const
-const NOW = new Date().toISOString()
+// Reflects when we last updated the site structure (canonical + www consolidation)
+const CORE_LASTMOD = '2026-05-22'
+// SEO variant tools have stable content — lower crawl priority
+const SEO_TOOL_LASTMOD = '2026-01-15'
 
 function getAllToolSlugs(): string[] {
     const toolsDir = path.join(process.cwd(), 'app/[locale]/tools')
@@ -41,10 +47,7 @@ function escapeXml(unsafe: string): string {
     });
 }
 
-/**
- * Builds a list of <url> entries for a specific path across all locales.
- */
-function urlEntries(pagePath: string, changefreq: string, priority: number): string {
+function urlEntries(pagePath: string, changefreq: string, priority: number, lastmod: string): string {
     const escapedPath = escapeXml(pagePath)
     return LOCALES.map(currentLoc => {
         const alternates = LOCALES.map(
@@ -55,7 +58,7 @@ function urlEntries(pagePath: string, changefreq: string, priority: number): str
         return [
             '  <url>',
             `    <loc>${BASE_URL}/${currentLoc}${escapedPath}</loc>`,
-            `    <lastmod>${NOW}</lastmod>`,
+            `    <lastmod>${lastmod}</lastmod>`,
             `    <changefreq>${changefreq}</changefreq>`,
             `    <priority>${priority}</priority>`,
             alternates,
@@ -81,12 +84,14 @@ export async function GET() {
     const entries: string[] = []
 
     for (const { path: p, changefreq, priority } of staticPages) {
-        entries.push(urlEntries(p, changefreq, priority))
+        entries.push(urlEntries(p, changefreq, priority, CORE_LASTMOD))
     }
 
     for (const slug of toolSlugs) {
-        const priority = coreToolRegistry[slug] ? 0.8 : 0.7
-        entries.push(urlEntries(`/tools/${slug}`, 'monthly', priority))
+        const isCore = !!coreToolRegistry[slug]
+        const priority = isCore ? 0.8 : 0.5
+        const lastmod = isCore ? CORE_LASTMOD : SEO_TOOL_LASTMOD
+        entries.push(urlEntries(`/tools/${slug}`, 'monthly', priority, lastmod))
     }
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>

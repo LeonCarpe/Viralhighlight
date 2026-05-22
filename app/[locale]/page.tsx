@@ -16,7 +16,7 @@ import ToolsCarousel, { type CarouselTool } from '@/components/ToolsCarousel'
 import DiagonalLines from '@/components/DiagonalLines'
 
 export const revalidate = 86400 // ISR: regenerate every 24 hours (cached at edge, on-demand refresh available)
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     const t = await getTranslations({ locale, namespace: 'hero' })

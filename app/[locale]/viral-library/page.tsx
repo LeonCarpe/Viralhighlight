@@ -8,11 +8,21 @@ import { ArrowRight, Library, Magnet, Video, Hash, FileText, Calendar, Lock, Zap
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 
-export async function generateMetadata(): Promise<Metadata> {
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com').replace(/\/$/, '')
+
+export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     const t = await getTranslations('nav')
     return {
         title: `${t('viral_library')} — ViralHighlight`,
         description: 'Explore the world\'s best viral social media posts. Search by niche, platform, hook type, and content format. Copy hooks and generate ideas for your own content.',
+        alternates: {
+            canonical: `${BASE_URL}/${locale}/viral-library`,
+            languages: {
+                en: `${BASE_URL}/en/viral-library`,
+                es: `${BASE_URL}/es/viral-library`,
+                'x-default': `${BASE_URL}/en/viral-library`,
+            },
+        },
     }
 }
 

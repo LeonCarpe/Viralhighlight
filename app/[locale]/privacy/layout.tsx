@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 
-const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com').replace(/\/$/, '')
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     const title = locale === 'es' ? 'Política de Privacidad | ViralHighlight' : 'Privacy Policy | ViralHighlight'

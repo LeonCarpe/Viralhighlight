@@ -39,7 +39,7 @@ export async function sendWelcomeEmail(to: string, name: string) {
       </ul>
 
       <div style="text-align: center; margin: 32px 0;">
-        <a href="${process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'}/en/tools"
+        <a href="${process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'}/en/tools"
            style="display: inline-block; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 700; font-size: 15px;">
           Start Creating Now →
         </a>
@@ -59,7 +59,7 @@ export async function sendCreditsLowEmail(to: string, name: string, remaining: n
     if (!process.env.RESEND_API_KEY) return
 
     const firstName = name?.split(' ')[0] || 'there'
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
 
     await resend.emails.send({
         from: FROM,
@@ -102,7 +102,7 @@ export async function sendUpgradeConfirmationEmail(to: string, name: string) {
     if (!process.env.RESEND_API_KEY) return
 
     const firstName = name?.split(' ')[0] || 'there'
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
 
     await resend.emails.send({
         from: FROM,

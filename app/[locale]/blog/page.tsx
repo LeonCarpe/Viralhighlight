@@ -7,7 +7,7 @@ import { BreadcrumbListJsonLd } from '@/components/JsonLd'
 import { Clock, ArrowRight } from 'lucide-react'
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
-    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
     return {
         title: 'Blog — Social Media Growth Strategies & Tips | ViralHighlight',
         description: 'Guides, strategies, and tips for growing on TikTok, Instagram, and YouTube. Hook writing, hashtag strategy, content planning, and more.',

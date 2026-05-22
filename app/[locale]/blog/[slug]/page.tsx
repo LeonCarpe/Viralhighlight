@@ -22,7 +22,7 @@ export async function generateMetadata({ params: { locale, slug } }: Props): Pro
     const raw = getBlogPost(slug)
     if (!raw) return {}
     const post = getLocalizedPost(raw, locale)
-    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
     return {
         title: `${post.title} | ViralHighlight Blog`,
         description: post.excerpt,

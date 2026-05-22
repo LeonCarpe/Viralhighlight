@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
         const allowedOrigins = [
             process.env.NEXT_PUBLIC_APP_URL,
             'http://localhost:3000',
-            'https://viralhighlight.com',
+            'https://www.viralhighlight.com',
             'https://www.viralhighlight.com',
         ].filter(Boolean)
 
@@ -118,7 +118,7 @@ export async function POST(request: NextRequest) {
         )
 
         if (!creditsOk) {
-            const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+            const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
             return NextResponse.json(
                 {
                     error: 'insufficient_credits',
