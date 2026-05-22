@@ -18,7 +18,7 @@ export default function Footer() {
             heading: 'More',
             links: [
                 { href: `/${locale}/pricing`, label: t('pricing') },
-                { href: `/${locale}/blog`, label: t('resources') },
+                { href: `/${locale}/tools`, label: t('tools') },
             ],
         },
         {

@@ -10,6 +10,7 @@ import { getCredits } from '@/lib/credits/service'
 import { ToolIcon } from '@/components/tools/ToolIcon'
 import { getToolUrl } from '@/lib/utils'
 import { ArrowRight, Zap, Coins, ChevronRight } from 'lucide-react'
+import OnboardingModal from '@/components/OnboardingModal'
 
 export const metadata: Metadata = {
     title: 'Dashboard — ViralHighlight',
@@ -99,7 +100,7 @@ export default async function DashboardPage({ params }: { params: { locale: stri
                                     <h3 className="font-bold text-zinc-900 dark:text-zinc-50 group-hover:text-brand-600 transition-colors">
                                         <ToolHeader translationKey={translationKey} locale={locale} />
                                     </h3>
-                                    <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-600 line-clamp-2 leading-relaxed">
+                                    <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-600 line-clamp-3 leading-relaxed">
                                         <ToolDescription translationKey={translationKey} locale={locale} />
                                     </p>
                                     <div className="mt-4 flex items-center gap-1 text-sm font-bold text-brand-600 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -113,6 +114,7 @@ export default async function DashboardPage({ params }: { params: { locale: stri
                 </div>
             </main>
             <Footer />
+            <OnboardingModal locale={locale} />
         </div>
     )
 }

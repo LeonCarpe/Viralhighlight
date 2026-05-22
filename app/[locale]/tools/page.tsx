@@ -8,6 +8,9 @@ import { ArrowRight } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { ToolIcon } from '@/components/tools/ToolIcon'
+import { getCreditCost } from '@/lib/credits/config'
+import { FavoriteButton } from '@/components/tools/FavoriteButton'
+import { ToolFavoritesSection } from '@/components/tools/ToolFavoritesSection'
 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
@@ -45,30 +48,39 @@ export default function ToolsPage({ params: { locale } }: { params: { locale: st
                     {tPage('subtitle')}
                 </p>
             </section>
+            <ToolFavoritesSection tools={toolList} locale={locale} />
             <section className="px-4 py-16 sm:px-6">
                 <div className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
                     {toolList.map((tool, i) => {
                         const translationKey = tool.nameKey.replace('tools.', '').replace('.name', '')
+                        const creditCost = getCreditCost(tool.slug)
                         return (
-                            <Link
-                                key={`${tool.slug}-${i}`}
-                                href={getToolUrl(locale, tool.slug)}
-                                className="card-hover group border border-slate-50 p-6 rounded-2xl"
-                            >
-                                <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${tool.color || 'from-indigo-500 to-cyan-500'} text-white shadow-sm group-hover:scale-105 transition-transform`}>
-                                    <ToolIcon iconRef={tool.icon} size={24} className="opacity-90" />
-                                </div>
-                                <h2 className="font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
-                                    {t(`${translationKey}.name` as any)}
-                                </h2>
-                                <p className="mt-1.5 text-sm text-slate-500 line-clamp-2">
-                                    {t(`${translationKey}.description` as any)}
-                                </p>
-                                <div className="mt-4 flex items-center gap-1 text-sm font-semibold text-brand-600">
-                                    {tCommon('use_free')}
-                                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                                </div>
-                            </Link>
+                            <div key={`${tool.slug}-${i}`} className="relative group">
+                                <Link
+                                    href={getToolUrl(locale, tool.slug)}
+                                    className="card-hover flex flex-col border border-slate-50 p-6 rounded-2xl"
+                                >
+                                    <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${tool.color || 'from-indigo-500 to-cyan-500'} text-white shadow-sm group-hover:scale-105 transition-transform`}>
+                                        <ToolIcon iconRef={tool.icon} size={24} className="opacity-90" />
+                                    </div>
+                                    <h2 className="font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
+                                        {t(`${translationKey}.name` as any)}
+                                    </h2>
+                                    <p className="mt-1.5 text-sm text-slate-500 line-clamp-3">
+                                        {t(`${translationKey}.description` as any)}
+                                    </p>
+                                    <div className="mt-4 flex items-center justify-between">
+                                        <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 border border-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
+                                            ⚡ {creditCost} {creditCost === 1 ? 'credit' : 'credits'}
+                                        </span>
+                                        <div className="flex items-center gap-1 text-sm font-semibold text-brand-600">
+                                            {tCommon('use_free')}
+                                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                        </div>
+                                    </div>
+                                </Link>
+                                <FavoriteButton slug={tool.slug} />
+                            </div>
                         )
                     })}
                 </div>

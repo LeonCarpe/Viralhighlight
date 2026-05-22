@@ -34,8 +34,8 @@ export default function ViralTrendDetectorPage({ params: { locale } }: { params:
     ]
 
     const seoText = locale === 'es'
-        ? 'El 80% del alcance viral no viene de la suerte sino de publicar el tipo de contenido correcto en el momento exacto. Usa el Detector de Tendencias semanalmente para mantenerte siempre un paso por delante del algoritmo.'
-        : '80% of viral reach doesn\'t come from luck but from publishing the right type of content at the exactly right moment. Use the Trend Detector weekly to stay one step ahead of the algorithm.'
+        ? 'El 80% del alcance viral no viene de la suerte sino de publicar el tipo de contenido correcto en el momento exacto. Usa el Detector de Tendencias semanalmente para mantenerte siempre un paso por delante del algoritmo. Los resultados son insights generados por IA basados en análisis de patrones virales: úsalos como señales direccionales, no como datos en tiempo real.'
+        : '80% of viral reach doesn\'t come from luck but from publishing the right type of content at the exactly right moment. Use the Trend Detector weekly to stay one step ahead of the algorithm. Results are AI-powered insights based on viral pattern analysis — treat them as directional signals, not real-time data.'
 
     return (
         <ToolPageLayout
