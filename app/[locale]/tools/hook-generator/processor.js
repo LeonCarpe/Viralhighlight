@@ -18,7 +18,7 @@ Platform: ${platform.toUpperCase()}
 Tone: ${tone}
 Target Audience: ${target}
 
-${context ? `VIRAL REFERENCE PATTERNS (draw from these — do not copy):\n${context}\n\n` : ''}PLATFORM PSYCHOLOGY:
+${context ? `VIRAL REFERENCE DATA:\n${context}\nHOW TO USE THE CONTEXT ABOVE:\n- PSYCHOLOGICAL TRIGGERS: apply each trigger's copy formulas and psychology to the relevant framework — if Curiosity Gap is listed, use its formulas for frameworks 1, 14 and 15\n- HIGH-PERFORMANCE PATTERNS: extract the niche-specific language, specificity level (exact numbers, timeframes), and tone — match them\n- VIRAL EXAMPLES: study the hook structure (what cognitive mechanism, what word order) — never copy words, recreate the pattern fresh\n\n` : ''}PLATFORM PSYCHOLOGY:
 ${platformPsychology[platform] || platformPsychology.tiktok}
 
 NON-NEGOTIABLE HOOK RULES:

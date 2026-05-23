@@ -25,6 +25,8 @@ const DATASET_MAP: Record<string, string> = {
     'hook-generator': 'hooks.json',
     'tiktok-hook-generator': 'hooks.json',
     'youtube-shorts-hook-generator': 'hooks.json',
+    // bio-generator benefits from hook psychology as conversion proxy
+    'bio-generator': 'hooks.json',
     'hashtag-generator': 'viral_hashtags_dataset.json',
     'video-ideas': 'viral_video_ideas_dataset.json',
     'script-generator': 'viral_video_structures_dataset.json',
@@ -41,6 +43,7 @@ const TRIGGER_TOOLS = new Set([
     'hook-generator', 'tiktok-hook-generator', 'youtube-shorts-hook-generator',
     'caption-generator', 'title-generator', 'tiktok-caption-generator',
     'instagram-caption-generator', 'youtube-title-generator',
+    'bio-generator',
 ])
 
 // Tools that benefit from content format data

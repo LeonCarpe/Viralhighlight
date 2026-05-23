@@ -17,7 +17,7 @@ Platform: ${platform.toUpperCase()}
 Tone: ${tone}
 Target Audience: ${target}
 
-${context ? `VIRAL REFERENCE DATA (use as inspiration — never copy titles, hooks, or angles directly):\n${context}\n\n` : ''}PLATFORM REQUIREMENTS:
+${context ? `VIRAL REFERENCE DATA:\n${context}\nHOW TO USE THE CONTEXT ABOVE:\n- HIGH-VIRAL CONTENT FORMATS: these are your priority — use the listed formats as the backbone for your 8 ideas; the structure[] steps define how each idea unfolds\n- PROVEN CONTENT ANGLES: apply the engagement drivers and example topics to create niche-specific hooks; match the audienceType to your target\n- VIRAL EXAMPLES: extract the format + hook type pattern only — never copy the specific topic or angle\n\n` : ''}PLATFORM REQUIREMENTS:
 ${platformIdeaRules[platform] || platformIdeaRules.tiktok}
 
 IDEA QUALITY FILTER — compare every idea against this standard:

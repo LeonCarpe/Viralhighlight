@@ -33,7 +33,7 @@ Platform: ${platform.toUpperCase()}
 Tone: ${tone}
 Target Audience: ${target}
 
-${context ? `VIRAL CONTENT REFERENCE (study the structure and language patterns):\n${context}\n\n` : ''}PLATFORM RETENTION INTELLIGENCE:
+${context ? `VIRAL CONTENT REFERENCE:\n${context}\nHOW TO USE THE CONTEXT ABOVE:\n- HIGH-VIRAL CONTENT FORMATS: use the structure[] steps as the backbone of your script sections — map each step to the emoji-labeled sections below\n- REAL-WORLD VIRAL EXAMPLES: study the hook type and retention timing, not the specific words\n- VIRAL VIDEO STRUCTURES: match pacing and section density to the proven patterns listed\n\n` : ''}PLATFORM RETENTION INTELLIGENCE:
 ${platformScriptNotes[platform] || platformScriptNotes.tiktok}
 
 SCRIPTWRITING LAWS:

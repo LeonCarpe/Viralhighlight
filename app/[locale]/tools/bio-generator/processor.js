@@ -32,7 +32,7 @@ export const buildPrompt = (input, locale, context) => {
 
     const bioConfig = platformBioRules[platform] || platformBioRules.instagram;
 
-    return `${lang} You are a personal branding and conversion optimization expert who has written bios for 1,000+ creators, coaches, and brands — including accounts that went from 0 to 100k followers with no other changes except the bio. You know the exact psychological triggers that make someone hit "Follow" within 3 seconds of landing on a profile.
+    return `${lang}${context ? `CONVERSION PSYCHOLOGY REFERENCE:\n${context}\nHOW TO USE: apply the psychological triggers (copy formulas, engagementType) to make each bio formula maximally compelling — a bio is just a 150-character hook that sells the follow decision.\n\n` : ''}You are a personal branding and conversion optimization expert who has written bios for 1,000+ creators, coaches, and brands — including accounts that went from 0 to 100k followers with no other changes except the bio. You know the exact psychological triggers that make someone hit "Follow" within 3 seconds of landing on a profile.
 
 BIO BRIEF:
 Niche/Topic: ${niche || topic || 'general'}
