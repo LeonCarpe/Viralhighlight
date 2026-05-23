@@ -259,7 +259,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Generate content
-        const result = await generateContent({ toolSlug, input, locale, userPlan, liveContext })
+        const result = await generateContent({ toolSlug, input, locale, userPlan, liveContext, userId })
 
         if (result.error) {
             console.error('Generation Result Error:', result.error)
@@ -270,11 +270,13 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: result.error }, { status: 500 })
         }
 
-        // Save to generation history — awaited so the user's history is always consistent
-        await sql`
+        // Save to generation history and capture id for feedback tracking
+        const inserted = await sql`
             INSERT INTO generation_history (user_id, tool_slug, input_data, results, locale, credits_used)
             VALUES (${userId}, ${toolSlug}, ${JSON.stringify(input)}, ${result.items}, ${locale}, ${creditCost})
-        `.catch((err: unknown) => console.error('[History] Save failed:', err))
+            RETURNING id
+        `.catch((err: unknown) => { console.error('[History] Save failed:', err); return [] })
+        const generationId = (inserted as any[])[0]?.id?.toString() ?? null
 
         // Notify user when credits drop to 5 or below (fire-and-forget)
         if (remaining !== undefined && remaining <= 5 && session.user.email) {
@@ -283,7 +285,7 @@ export async function POST(request: NextRequest) {
         }
 
         return NextResponse.json(
-            { items: result.items, remaining },
+            { items: result.items, remaining, generationId },
             { headers: { 'X-Credits-Remaining': String(remaining) } }
         )
     } catch (error: any) {

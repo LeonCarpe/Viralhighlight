@@ -26,6 +26,8 @@ interface ToolResultsViewProps {
     onCopy: (text: string, index: number) => void
     copyLabel: string
     copiedLabel: string
+    generationId?: string
+    onFeedback?: (rating: 1 | -1, index: number) => void
 }
 
 export function ToolResultsView({
@@ -36,6 +38,8 @@ export function ToolResultsView({
     onCopy,
     copyLabel,
     copiedLabel,
+    generationId,
+    onFeedback,
 }: ToolResultsViewProps) {
     const SpecializedView = RESULT_VIEWS[slug]
 
@@ -43,7 +47,6 @@ export function ToolResultsView({
         return <SpecializedView results={results} locale={locale} />
     }
 
-    // Default result card rendering
     return <DefaultResultCards
         slug={slug}
         results={results}
@@ -52,13 +55,16 @@ export function ToolResultsView({
         onCopy={onCopy}
         copyLabel={copyLabel}
         copiedLabel={copiedLabel}
+        generationId={generationId}
+        onFeedback={onFeedback}
     />
 }
 
 // Lazy import icons only when needed
-import { Copy, Check } from 'lucide-react'
+import { Copy, Check, ThumbsUp, ThumbsDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
+import { useState } from 'react'
 
 function DefaultResultCards({
     slug,
@@ -68,8 +74,11 @@ function DefaultResultCards({
     onCopy,
     copyLabel,
     copiedLabel,
+    generationId,
+    onFeedback,
 }: Omit<ToolResultsViewProps, 'slug'> & { slug: string }) {
     const t = useTranslations('tool_ui')
+    const [ratings, setRatings] = useState<Record<number, 1 | -1>>({})
 
     return (
         <div className="space-y-4">
@@ -133,6 +142,33 @@ function DefaultResultCards({
                             <p className="text-xs text-slate-500">
                                 {t('retention_tip')}
                             </p>
+
+                            <div className="flex items-center gap-1.5">
+                                {generationId && onFeedback && (
+                                    <>
+                                        <button
+                                            onClick={() => { setRatings(r => ({ ...r, [i]: 1 })); onFeedback(1, i) }}
+                                            className={cn(
+                                                'p-1.5 rounded-lg transition-colors',
+                                                ratings[i] === 1 ? 'text-emerald-500' : 'text-slate-300 hover:text-emerald-400'
+                                            )}
+                                            aria-label="Good result"
+                                        >
+                                            <ThumbsUp className="h-4 w-4" />
+                                        </button>
+                                        <button
+                                            onClick={() => { setRatings(r => ({ ...r, [i]: -1 })); onFeedback(-1, i) }}
+                                            className={cn(
+                                                'p-1.5 rounded-lg transition-colors',
+                                                ratings[i] === -1 ? 'text-rose-500' : 'text-slate-300 hover:text-rose-400'
+                                            )}
+                                            aria-label="Bad result"
+                                        >
+                                            <ThumbsDown className="h-4 w-4" />
+                                        </button>
+                                    </>
+                                )}
+                            </div>
 
                             <button
                                 onClick={() => onCopy(item, i)}

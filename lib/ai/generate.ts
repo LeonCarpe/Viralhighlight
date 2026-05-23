@@ -10,6 +10,7 @@ export interface GenerateOptions {
     locale: string
     userPlan?: 'free' | 'pro'
     liveContext?: string
+    userId?: string
 }
 
 export interface GenerateResult {
@@ -154,6 +155,29 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
     }
 }
 
+async function loadTopRatedExamples(toolSlug: string, userId: string): Promise<string> {
+    try {
+        const { sql } = await import('@/lib/db')
+        const rows = await sql`
+            SELECT results[rated_item_index + 1] AS example
+            FROM generation_history
+            WHERE user_id = ${userId}
+              AND tool_slug = ${toolSlug}
+              AND rating = 1
+              AND rated_item_index IS NOT NULL
+              AND created_at > NOW() - INTERVAL '60 days'
+            ORDER BY rated_at DESC
+            LIMIT 5
+        `.catch(() => [])
+        const examples = (rows as any[]).map((r: any) => r.example).filter(Boolean)
+        if (examples.length === 0) return ''
+        console.log(`[AI] user examples loaded: ${examples.length}`)
+        return `PREVIOUSLY APPROVED BY YOU — MATCH THIS QUALITY LEVEL:\n${examples.map((e: string, i: number) => `${i + 1}. ${e}`).join('\n')}\n`
+    } catch {
+        return ''
+    }
+}
+
 export function getModelForPlan(plan?: string): string {
     // Groq: 70B for pro, 70B for free (both free on Groq's tier)
     void plan
@@ -161,7 +185,7 @@ export function getModelForPlan(plan?: string): string {
 }
 
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
-    const { toolSlug, input, locale, userPlan = 'free', liveContext } = options
+    const { toolSlug, input, locale, userPlan = 'free', liveContext, userId } = options
     console.log(`[AI] Starting generation for ${toolSlug}...`)
 
     try {
@@ -203,9 +227,12 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         }
 
         const contextBase = input.niche || input.topic || ''
-        const context = await loadDatasetContext(toolSlug, input.niche, input.topic)
-        const fullContext = [context, liveContext].filter(Boolean).join('\n')
-        console.log(`[AI] Context: dataset=${context.length}c liveContext=${liveContext?.length ?? 0}c total=${fullContext.length}c`)
+        const [context, userExamples] = await Promise.all([
+            loadDatasetContext(toolSlug, input.niche, input.topic),
+            userId ? loadTopRatedExamples(toolSlug, userId) : Promise.resolve(''),
+        ])
+        const fullContext = [userExamples, context, liveContext].filter(Boolean).join('\n')
+        console.log(`[AI] Context: userExamples=${userExamples.length}c dataset=${context.length}c liveContext=${liveContext?.length ?? 0}c total=${fullContext.length}c`)
 
         const basePrompt = processor.buildPrompt(input, locale, fullContext)
         if (!basePrompt) {

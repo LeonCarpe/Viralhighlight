@@ -58,6 +58,7 @@ export default function ToolPageLayout({
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
+    const [generationId, setGenerationId] = useState<string | null>(null)
     const [advancedOpen, setAdvancedOpen] = useState(false)
     const [goal, setGoal] = useState('')
     const [extraContext, setExtraContext] = useState('')
@@ -123,6 +124,7 @@ export default function ToolPageLayout({
             }
 
             setResults(data.items || [])
+            setGenerationId(data.generationId ?? null)
             toast.success(locale === 'es' ? '¡Generación completada!' : 'Generation successful!')
         } catch {
             setError(t('error_generic'))
@@ -135,6 +137,15 @@ export default function ToolPageLayout({
         await navigator.clipboard.writeText(text)
         setCopiedIndex(index)
         setTimeout(() => setCopiedIndex(null), 2000)
+    }
+
+    const handleFeedback = async (rating: 1 | -1, itemIndex: number) => {
+        if (!generationId) return
+        await fetch('/api/tools/rate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ generationId, itemIndex, rating }),
+        }).catch(() => {})
     }
 
     const relatedSlugs = RELATED_MAPPING[resolvedTool.slug] || []
@@ -358,6 +369,8 @@ export default function ToolPageLayout({
                                     onCopy={handleCopy}
                                     copyLabel={t('copy')}
                                     copiedLabel={t('copied')}
+                                    generationId={generationId ?? undefined}
+                                    onFeedback={handleFeedback}
                                 />
                             </div>
                         )}
