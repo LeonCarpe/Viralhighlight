@@ -6,6 +6,8 @@ import BioGeneratorForm from '@/components/tools/forms/BioGeneratorForm'
 import { toolRegistry } from '@/lib/tools/registry'
 import { unstable_setRequestLocale } from 'next-intl/server';
 
+export const dynamic = 'force-static'
+
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return getToolMetadata('pet-influencer-bio-generator', locale)

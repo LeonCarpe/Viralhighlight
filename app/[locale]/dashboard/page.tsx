@@ -6,11 +6,11 @@ import { getTranslations } from 'next-intl/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { toolList } from '@/lib/tools/registry'
-import { getCredits } from '@/lib/credits/service'
 import { ToolIcon } from '@/components/tools/ToolIcon'
 import { getToolUrl } from '@/lib/utils'
-import { ArrowRight, Zap, Coins, ChevronRight } from 'lucide-react'
+import { ArrowRight, Zap } from 'lucide-react'
 import OnboardingModal from '@/components/OnboardingModal'
+import { CreditsCard } from '@/components/dashboard/CreditsCard'
 
 export const metadata: Metadata = {
     title: 'Dashboard — ViralHighlight',
@@ -19,22 +19,11 @@ export const metadata: Metadata = {
 
 export default async function DashboardPage({ params }: { params: { locale: string } }) {
     const { locale } = params
-    const [t, session] = await Promise.all([
+    const [t, session, tTools] = await Promise.all([
         getTranslations('dashboard'),
         getServerSession(authOptions),
+        getTranslations({ locale, namespace: 'tools' }),
     ])
-
-    const userId = session?.user?.id
-    let creditInfo = { remaining: 0 }
-
-    if (userId) {
-        try {
-            const info = await getCredits(userId)
-            creditInfo = { remaining: info.remaining }
-        } catch (e) {
-            console.error('Failed to fetch credits', e)
-        }
-    }
 
     return (
         <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-zinc-950">
@@ -53,27 +42,14 @@ export default async function DashboardPage({ params }: { params: { locale: stri
                             </p>
                         </div>
 
-                        {/* Credits Card */}
-                        <div className="relative group overflow-hidden rounded-3xl bg-white dark:bg-zinc-900 p-6 shadow-sm border border-zinc-200 dark:border-zinc-800 transition-all hover:shadow-md md:w-64">
-                            <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-brand-500/5 blur-2xl group-hover:bg-brand-500/10 transition-colors" />
-                            <div className="relative z-10">
-                                <div className="flex items-center gap-2 text-brand-600 mb-3">
-                                    <Coins className="h-5 w-5" />
-                                    <span className="text-xs font-bold uppercase tracking-wider">{t('remaining_credits')}</span>
-                                </div>
-                                <div className="flex items-baseline gap-1">
-                                    <span className="text-4xl font-black text-zinc-900 dark:text-zinc-50">
-                                        {creditInfo.remaining.toLocaleString()}
-                                    </span>
-                                </div>
-                                <Link
-                                    href={`/${locale}/pricing`}
-                                    className="mt-4 flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700 transition-colors"
-                                >
-                                    {t('buy_more')} <ChevronRight className="h-3 w-3" />
-                                </Link>
-                            </div>
-                        </div>
+                        {/* Credits Card — loaded client-side to keep TTFB fast */}
+                        {session?.user && (
+                            <CreditsCard
+                                locale={locale}
+                                labelCredits={t('remaining_credits')}
+                                labelBuyMore={t('buy_more')}
+                            />
+                        )}
                     </div>
 
                     {/* Tools Grid */}
@@ -85,12 +61,11 @@ export default async function DashboardPage({ params }: { params: { locale: stri
                     </div>
 
                     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                        {toolList.map((tool, i) => {
-                            const translationKey = tool.nameKey.replace('tools.', '').replace('.name', '')
-                            const tTools = t
+                        {toolList.map((tool) => {
+                            const key = tool.nameKey.replace('tools.', '').replace('.name', '')
                             return (
                                 <Link
-                                    key={`${tool.slug}-${i}`}
+                                    key={tool.slug}
                                     href={getToolUrl(locale, tool.slug)}
                                     className="group relative flex flex-col rounded-2xl bg-white dark:bg-zinc-900 p-6 shadow-sm border border-zinc-100 dark:border-zinc-800 hover:border-brand-200 dark:hover:border-brand-900 transition-all hover:shadow-md"
                                 >
@@ -98,10 +73,10 @@ export default async function DashboardPage({ params }: { params: { locale: stri
                                         <ToolIcon iconRef={tool.icon} size={24} className="opacity-90" />
                                     </div>
                                     <h3 className="font-bold text-zinc-900 dark:text-zinc-50 group-hover:text-brand-600 transition-colors">
-                                        <ToolHeader translationKey={translationKey} locale={locale} />
+                                        {tTools(`${key}.name` as any)}
                                     </h3>
                                     <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-600 line-clamp-3 leading-relaxed">
-                                        <ToolDescription translationKey={translationKey} locale={locale} />
+                                        {tTools(`${key}.description` as any)}
                                     </p>
                                     <div className="mt-4 flex items-center gap-1 text-sm font-bold text-brand-600 opacity-0 group-hover:opacity-100 transition-opacity">
                                         {locale === 'es' ? 'Usar ahora' : 'Use Now'}
@@ -119,17 +94,3 @@ export default async function DashboardPage({ params }: { params: { locale: stri
     )
 }
 
-/**
- * Since getServerSession and getTranslations are server-side, 
- * we use simple components to handle the dynamic translation keys 
- * which avoid TS errors in the main render.
- */
-async function ToolHeader({ translationKey, locale }: { translationKey: string, locale: string }) {
-    const t = await getTranslations({ locale, namespace: 'tools' })
-    return <>{t(`${translationKey}.name` as any)}</>
-}
-
-async function ToolDescription({ translationKey, locale }: { translationKey: string, locale: string }) {
-    const t = await getTranslations({ locale, namespace: 'tools' })
-    return <>{t(`${translationKey}.description` as any)}</>
-}

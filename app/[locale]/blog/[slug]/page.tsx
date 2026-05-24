@@ -11,6 +11,15 @@ interface Props {
     params: { locale: string; slug: string }
 }
 
+export const dynamic = 'force-static'
+
+// Module-level cache: avoids re-processing markdown on each re-render during ISR
+const markdownCache = new Map<string, string>()
+function getRenderedContent(slug: string, content: string): string {
+    if (!markdownCache.has(slug)) markdownCache.set(slug, renderMarkdown(content))
+    return markdownCache.get(slug)!
+}
+
 export function generateStaticParams() {
     const locales = ['en', 'es']
     return locales.flatMap(locale =>
@@ -133,7 +142,7 @@ export default function BlogPostPage({ params: { locale, slug } }: Props) {
                 <div className="mx-auto max-w-3xl px-4 sm:px-6 py-16">
                     <div
                         className="prose-custom"
-                        dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }}
+                        dangerouslySetInnerHTML={{ __html: getRenderedContent(slug, post.content) }}
                     />
 
                     {/* Navigation */}

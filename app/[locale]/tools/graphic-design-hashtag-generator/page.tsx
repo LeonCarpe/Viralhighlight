@@ -6,6 +6,8 @@ import HashtagForm from '@/components/tools/forms/HashtagForm'
 import { toolRegistry } from '@/lib/tools/registry'
 import { unstable_setRequestLocale } from 'next-intl/server';
 
+export const dynamic = 'force-static'
+
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return getToolMetadata('graphic-design-hashtag-generator', locale)

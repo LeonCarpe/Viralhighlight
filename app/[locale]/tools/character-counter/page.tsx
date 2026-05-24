@@ -5,6 +5,8 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { unstable_setRequestLocale } from 'next-intl/server';
 
+export const dynamic = 'force-static'
+
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return getToolMetadata('character-counter', locale)
 }

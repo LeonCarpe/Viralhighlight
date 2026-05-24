@@ -6,6 +6,8 @@ import { getToolMetadata } from '@/lib/seo'
 import { Metadata } from 'next'
 import { unstable_setRequestLocale } from 'next-intl/server';
 
+export const dynamic = 'force-static'
+
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return getToolMetadata('hook-generator', locale)
 }

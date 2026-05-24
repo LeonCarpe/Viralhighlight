@@ -8,6 +8,8 @@ import Link from 'next/link'
 import { ArrowRight, Sparkles, Zap, Magnet, Hash } from 'lucide-react'
 import { unstable_setRequestLocale } from 'next-intl/server';
 
+export const dynamic = 'force-static'
+
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     return getToolMetadata(toolConfig.slug, locale)
 }
