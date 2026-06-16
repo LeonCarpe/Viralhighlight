@@ -69,7 +69,7 @@ export async function resetMonthlyCredits(): Promise<ResetUser[]> {
     const result = await sql`
         UPDATE users
         SET
-            credits_remaining = CASE WHEN plan = 'pro' THEN ${PRO_MONTHLY_CREDITS} ELSE ${FREE_MONTHLY_CREDITS} END,
+            credits_remaining = CASE WHEN plan = 'pro' THEN ${PRO_MONTHLY_CREDITS}::integer ELSE ${FREE_MONTHLY_CREDITS}::integer END,
             credits_used      = 0,
             credits_reset_at  = credits_reset_at + interval '30 days',
             updated_at        = NOW()
