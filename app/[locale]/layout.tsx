@@ -34,14 +34,6 @@ export const metadata: Metadata = {
     other: {
         'google-adsense-account': 'ca-pub-3265650064843635',
     },
-    icons: {
-        icon: [
-            { url: '/icon.png', type: 'image/png' },
-            { url: '/favicon.svg', type: 'image/svg+xml' },
-        ],
-        shortcut: '/favicon.svg',
-        apple: '/icon.png',
-    },
     openGraph: {
         type: 'website',
         siteName: 'ViralHighlight',
