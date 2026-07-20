@@ -2,8 +2,7 @@ import { neon } from '@neondatabase/serverless'
 import { Resend } from 'resend'
 import { NextResponse } from 'next/server'
 
-const sql = neon(process.env.DATABASE_URL!)
-const resend = new Resend(process.env.RESEND_API_KEY)
+
 const FROM = 'ViralHighlight <info@viralhighlight.com>'
 
 const emailCopy = {
@@ -38,6 +37,9 @@ export async function POST(req: Request) {
   if (authHeader !== `Bearer ${process.env.ADMIN_SECRET}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+
+  const sql = neon(process.env.DATABASE_URL!)
+  const resend = new Resend(process.env.RESEND_API_KEY)
 
   try {
     // Get all users
