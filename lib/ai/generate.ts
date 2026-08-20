@@ -98,9 +98,9 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
 }
 
 export function getModelForPlan(plan?: string): string {
-    // Available model in 2026 Groq API
+    // Available model in 2026 Groq API with generous rate limits
     void plan
-    return 'openai/gpt-oss-120b'
+    return 'qwen/qwen3.6-27b'
 }
 
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
