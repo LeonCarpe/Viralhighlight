@@ -574,24 +574,45 @@
     },
     "hashtag_generator": {
       "examples": [
-        "#fitness #gym #workout #fitlife #exercise #health #wellness #motivation #bodybuilding #crossfit #strength #cardio #nutrition #lifestyle #fitnessmotivation",
-        "#cooking #easyrecipes #food #homecooking #recipes #foodie #gastronomy #healthy #vegetarian #vegan #mealprep #quickrecipes #foodphotography"
+        "#fitness #gym #workout #fitlife #exercise #health #wellness #motivation #bodybuilding #crossfit — generated for a functional training account targeting adults aged 25-35",
+        "#cooking #easyrecipes #food #homecooking #recipes #foodie #gastronomy #healthy #vegetarian #vegan #mealprep #quickrecipes — for a Mediterranean recipe blog",
+        "#entrepreneurship #business #digitalmarketing #money #success #entrepreneur #finance #startups #investing #financialfreedom — for personal finance and investment content"
       ],
       "faq": [
         {
-          "q": "How many hashtags should I use on TikTok?",
-          "a": "TikTok recommends 3-5 relevant hashtags. More isn't always better; relevance is key."
+          "q": "How many hashtags should I use on Instagram in 2026?",
+          "a": "In 2026, Instagram recommends using 3 to 5 highly relevant hashtags rather than filling your post with 30. Meta's own research indicates that overusing hashtags does not improve reach and can actually dilute the relevance signal for the algorithm. The most effective strategy is to combine 1-2 broad hashtags (over 1M posts), 2-3 mid-niche ones (100K-1M), and 1-2 highly specific community hashtags (under 100K)."
         },
         {
-          "q": "What about Instagram?",
-          "a": "Instagram allows up to 30 hashtags. The sweet spot is usually 10-20, mixing large and niche tags."
+          "q": "How many hashtags work best on TikTok?",
+          "a": "For TikTok, 3 to 5 hashtags is the consensus among high-performing creators. The key is to include at least one trending hashtag that is active (#fyp, #foryou, or one from your niche that is surging that week) and the rest should be specific to your topic. More than 7-8 hashtags on TikTok rarely provides additional benefit."
         },
         {
-          "q": "Does it generate in Spanish?",
-          "a": "Yes. We generate a mix of Spanish and English hashtags to maximize reach globally."
+          "q": "Hashtags vs keywords: what does the algorithm prioritize?",
+          "a": "Both matter, but they serve different purposes. Hashtags categorize your content for the discovery algorithm. Keywords in the caption, on-screen text, and the video audio feed TikTok's and Instagram's semantic search engine. In 2026, optimizing keywords in your caption is at least as important as hashtags, especially on TikTok where the search function has become central to how Gen Z discovers content."
+        },
+        {
+          "q": "How to find niche hashtags for my account?",
+          "a": "The most effective method has three steps: first, find your top 5-10 competitors and analyze which hashtags they use in their highest-engagement posts. Second, type your topic into the Instagram or TikTok search bar and pay attention to the autocomplete suggestions — those are hashtags with real demand. Third, use our hashtag generator to automatically get a calibrated combination for your specific niche, saving hours of manual research."
+        },
+        {
+          "q": "Hashtags in the caption or in the comments?",
+          "a": "On Instagram, there is no significant difference in algorithmic reach between placing them in the caption or in the first comment. It is purely aesthetic. If you prefer a clean, professional caption, you can move hashtags to the first comment. On TikTok, hashtags must always go in the video description for the algorithm to process them correctly."
+        },
+        {
+          "q": "Does using #fyp or #viral actually work?",
+          "a": "Since 2023, generic hashtags like #fyp, #foryou, #viral, or #trending have minimal impact on real reach. They are so saturated that competition is overwhelming and the algorithm largely ignores them as a niche signal. Use them if you want, but not at the expense of more specific and relevant hashtags for your community."
+        },
+        {
+          "q": "Should I change my hashtags in every post?",
+          "a": "Yes. Using the exact same block of hashtags in every single post can be flagged as spam behavior by the algorithm, especially on Instagram. The ideal approach is to have 3-4 thematic hashtag groups and rotate them. Our generator helps you create different combinations for each type of content you produce."
+        },
+        {
+          "q": "Do hashtags work the same on Reels as on photo posts?",
+          "a": "Reels have significantly greater organic reach than static photos, so hashtags are less critical for Reels (the video content itself is the strongest signal). On static photos and carousels, hashtags remain more relevant for discovery. Either way, a quality hashtag selection never hurts."
         }
       ],
-      "seo_text": "The right hashtags can multiply your content reach by 10x. Our hashtag generator analyzes your niche and topic to suggest the perfect mix of large, medium, and niche hashtags. More reach, more followers, more growth."
+      "seo_text": "The right hashtags can multiply your content reach by 10x. Our AI-powered hashtag generator analyzes your niche, platform, and goal to suggest the perfect mix of large, medium, and niche hashtags. Instead of spending hours on manual research, get a calibrated selection in seconds that the Instagram and TikTok algorithm actually rewards. More organic reach, higher-quality followers, more sustainable growth."
     },
     "niche_finder": {
       "examples": [

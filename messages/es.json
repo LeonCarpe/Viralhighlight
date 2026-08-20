@@ -574,24 +574,45 @@
     },
     "hashtag_generator": {
       "examples": [
-        "#fitness #gym #entrenamiento #vidafit #ejercicio #salud #bienestar #motivacion #bodybuilding #crossfit #fuerza #cardio #nutricion #lifestyle #fitnessmotivation",
-        "#cocina #recetasfaciles #food #comidacasera #recetas #foodie #gastronomia #saludable #vegetariano #vegano #recetasespañolas #cocinafacil #recetasrapidas"
+        "#fitness #gym #entrenamiento #vidafit #ejercicio #salud #bienestar #motivacion #bodybuilding #crossfit — generado para una cuenta de entrenamiento funcional dirigida a adultos de 25-35 años",
+        "#cocina #recetasfaciles #food #comidacasera #recetas #foodie #gastronomia #saludable #vegetariano #vegano #cocinafacil #recetasrapidas — para un blog de recetas mediterráneas",
+        "#emprendimiento #negocios #marketingdigital #dinero #exito #emprendedor #finanzas #startups #inversion #libertadfinanciera — para contenido de finanzas personales e inversión"
       ],
       "faq": [
         {
-          "q": "¿Cuántos hashtags debo usar en TikTok?",
-          "a": "TikTok recomienda entre 3-5 hashtags relevantes. Más no siempre es mejor; la relevancia es clave."
+          "q": "¿Cuántos hashtags debo usar en Instagram en 2026?",
+          "a": "En 2026, Instagram recomienda entre 3 y 5 hashtags muy relevantes en lugar de llenar el post con 30. Los propios estudios de Meta indican que la sobreutilización de hashtags no mejora el alcance y puede diluir la señal de relevancia para el algoritmo. Lo más efectivo es combinar 1-2 hashtags amplios (más de 1M de publicaciones), 2-3 de nicho medio (100K-1M) y 1-2 muy específicos de comunidad (menos de 100K)."
         },
         {
-          "q": "¿Y en Instagram?",
-          "a": "Instagram permite hasta 30 hashtags. Lo óptimo suele ser entre 10-20, mezclando grandes y pequeños."
+          "q": "¿Cuántos hashtags funcionan mejor en TikTok?",
+          "a": "Para TikTok, entre 3 y 5 hashtags es el consenso entre creadores con buen rendimiento. Lo clave es que al menos uno sea un hashtag de tendencia activo (#fyp, #parati, o uno de tu nicho que esté en auge esa semana) y el resto sean específicos de tu tema. Más de 7-8 hashtags en TikTok raramente aporta beneficio adicional."
         },
         {
-          "q": "¿Los genera en español?",
-          "a": "Sí. Generamos una mezcla de hashtags en español e inglés para maximizar el alcance."
+          "q": "¿Hashtags o palabras clave? ¿Qué prioriza el algoritmo?",
+          "a": "Ambos son importantes, pero cumplen funciones distintas. Los hashtags categorizan tu contenido para el algoritmo de descubrimiento. Las palabras clave en el caption, el texto en pantalla y la voz del vídeo alimentan el motor de búsqueda semántica de TikTok e Instagram. En 2026, optimizar las palabras clave del caption es al menos tan importante como los hashtags, especialmente en TikTok, donde la función de búsqueda se ha vuelto clave para Gen Z."
+        },
+        {
+          "q": "¿Cómo encontrar hashtags de nicho para mi cuenta?",
+          "a": "El método más efectivo tiene tres pasos: primero, busca a tus 5-10 competidores principales y analiza qué hashtags usan en sus publicaciones con más engagement. Segundo, escribe en el buscador de Instagram o TikTok tu temática y fíjate en las sugerencias automáticas: esos son hashtags con demanda real. Tercero, usa nuestro generador de hashtags para obtener automáticamente una combinación calibrada para tu nicho específico, ahorrando horas de investigación manual."
+        },
+        {
+          "q": "¿Los hashtags en el caption o en los comentarios?",
+          "a": "En Instagram, no hay diferencia significativa en el alcance algorítmico entre ponerlos en el caption o en el primer comentario. Es una cuestión estética. Si tu caption es limpio y profesional, puedes moverlos al primer comentario. En TikTok, los hashtags deben ir siempre en la descripción del vídeo para que el algoritmo los procese correctamente."
+        },
+        {
+          "q": "¿Sirve de algo usar #fyp o #viral?",
+          "a": "Desde 2023, hashtags genéricos como #fyp, #parati, #viral o #foryou tienen un impacto mínimo en el alcance real. Están tan saturados que la competencia es brutal y el algoritmo los ignora como señal de nicho. Úsalos si quieres, pero no en detrimento de hashtags más específicos y relevantes para tu comunidad."
+        },
+        {
+          "q": "¿Debo cambiar los hashtags en cada publicación?",
+          "a": "Sí. Usar exactamente el mismo bloque de hashtags en todas tus publicaciones puede ser interpretado como spam por el algoritmo, especialmente en Instagram. Lo ideal es tener 3-4 grupos temáticos de hashtags y rotarlos. Nuestro generador te ayuda a crear diferentes combinaciones para cada tipo de contenido que produces."
+        },
+        {
+          "q": "¿Los hashtags funcionan igual en Reels que en publicaciones de foto?",
+          "a": "Los Reels tienen un alcance orgánico mucho mayor que las fotos estáticas, por lo que los hashtags son menos críticos en Reels (el contenido del vídeo en sí es la señal más fuerte). En fotos estáticas y carruseles, los hashtags siguen siendo más relevantes para el descubrimiento. En cualquier caso, una selección de hashtags de calidad nunca perjudica."
         }
       ],
-      "seo_text": "Los hashtags correctos pueden multiplicar por 10 el alcance de tu contenido. Nuestro generador de hashtags analiza tu nicho y tema para sugerirte la combinación perfecta de hashtags grandes, medianos y pequeños. Más alcance, más seguidores, más crecimiento."
+      "seo_text": "Los hashtags correctos pueden multiplicar por 10 el alcance de tu contenido. Nuestro generador de hashtags con inteligencia artificial analiza tu nicho, plataforma y objetivo para sugerirte la combinación perfecta de hashtags grandes, medianos y de nicho. En lugar de perder horas investigando manualmente, obtén en segundos una selección calibrada que el algoritmo de Instagram y TikTok realmente premia. Más alcance orgánico, más seguidores de calidad, más crecimiento sostenible."
     },
     "niche_finder": {
       "examples": [
