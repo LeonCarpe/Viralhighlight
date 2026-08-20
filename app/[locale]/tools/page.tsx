@@ -78,7 +78,9 @@ export default function ToolsPage({ params: { locale } }: { params: { locale: st
                                     </p>
                                     <div className="mt-4 flex items-center justify-between">
                                         <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 border border-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
-                                            ⚡ {creditCost} {creditCost === 1 ? 'credit' : 'credits'}
+                                            ⚡ {creditCost} {creditCost === 1
+                                                ? (locale === 'es' ? 'crédito' : 'credit')
+                                                : (locale === 'es' ? 'créditos' : 'credits')}
                                         </span>
                                         <div className="flex items-center gap-1 text-sm font-semibold text-brand-600">
                                             {tCommon('use_free')}

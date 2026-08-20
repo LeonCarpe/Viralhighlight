@@ -100,7 +100,7 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
 export function getModelForPlan(plan?: string): string {
     // Groq: 70B for pro, 70B for free (both free on Groq's tier)
     void plan
-    return 'llama-3.3-70b-versatile'
+    return 'llama-3.1-70b-versatile'
 }
 
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
