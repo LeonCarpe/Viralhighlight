@@ -226,6 +226,7 @@ Return only the requested content. No conversational filler.`,
         return { items, modelUsed: modelToUse }
     } catch (error: any) {
         console.error('[AI] Exception in generateContent:', error)
-        return { items: [], error: `Generation failed: ${error.message || String(error)}` }
+        // Return a generic error to the client so we don't expose model names or internal provider errors
+        return { items: [], error: 'El servicio de IA está experimentando problemas o está sobrecargado. Por favor, inténtalo de nuevo en unos momentos.' }
     }
 }
