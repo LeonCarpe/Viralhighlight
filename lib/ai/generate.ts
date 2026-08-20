@@ -98,9 +98,9 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
 }
 
 export function getModelForPlan(plan?: string): string {
-    // Groq: 70B for pro, 70B for free (both free on Groq's tier)
+    // Available model in 2026 Groq API
     void plan
-    return 'llama3-70b-8192'
+    return 'openai/gpt-oss-120b'
 }
 
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
