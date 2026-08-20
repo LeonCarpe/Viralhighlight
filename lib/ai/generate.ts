@@ -208,7 +208,11 @@ Return only the requested content. No conversational filler.`,
         const duration = Date.now() - startTime
         console.log(`[AI] Groq response received in ${duration}ms`)
 
-        const rawOutput = completion.choices[0]?.message?.content || ''
+        let rawOutput = completion.choices[0]?.message?.content || ''
+        
+        // Strip reasoning blocks if the model is a reasoning variant (like DeepSeek-R1 or Qwen-R)
+        rawOutput = rawOutput.replace(/<think>[\s\S]*?<\/think>/g, '').trim()
+
         if (!rawOutput) {
             console.error('[AI] Empty output from model')
             return { items: [], error: 'AI returned empty result' }
