@@ -31,6 +31,31 @@ function checkRateLimit(userId: string): { allowed: boolean; retryAfter?: number
     return { allowed: true }
 }
 
+// ── Guest (unauthenticated) usage ─────────────────────────────────────────────
+// Tools costing 4 credits get 2 free uses per day per IP, no login required.
+// Tracked in-memory; resets at midnight UTC (soft gate, server-restart resets).
+const GUEST_DAILY_LIMIT = 2
+const GUEST_TOOL_MAX_COST = 4
+
+const guestUsageMap = new Map<string, { count: number }>()
+
+function checkGuestLimit(ip: string): { allowed: boolean; remaining: number } {
+    // Key includes the UTC day so it auto-resets each day
+    const dayKey = Math.floor(Date.now() / 86_400_000)
+    const key = `${ip}:${dayKey}`
+    const entry = guestUsageMap.get(key)
+    if (!entry) {
+        guestUsageMap.set(key, { count: 1 })
+        return { allowed: true, remaining: GUEST_DAILY_LIMIT - 1 }
+    }
+    if (entry.count >= GUEST_DAILY_LIMIT) {
+        return { allowed: false, remaining: 0 }
+    }
+    entry.count++
+    return { allowed: true, remaining: GUEST_DAILY_LIMIT - entry.count }
+}
+// ─────────────────────────────────────────────────────────────────────────────
+
 export async function POST(request: NextRequest) {
     try {
         // CSRF protection - Ensure production and localhost are allowed
@@ -47,15 +72,92 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
         }
 
-        // Auth check
+        // Parse body early (needed to inspect toolSlug before auth decision)
+        const rawBody = await request.text()
+        if (rawBody.length > MAX_BODY_SIZE) {
+            return NextResponse.json({ error: 'Request body too large' }, { status: 413 })
+        }
+        let body: any
+        try { body = JSON.parse(rawBody) } catch {
+            return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
+        }
+
+        const { toolSlug, input, locale = 'en' } = body
+
+        // Input validation (shared between guest and authenticated paths)
+        if (!toolSlug || !input) {
+            return NextResponse.json({ error: 'Missing toolSlug or input' }, { status: 400 })
+        }
+        if (!VALID_LOCALES.includes(locale)) {
+            return NextResponse.json({ error: 'Invalid locale' }, { status: 400 })
+        }
+        if (!/^[a-z0-9-]+$/.test(toolSlug)) {
+            return NextResponse.json({ error: 'Invalid tool slug' }, { status: 400 })
+        }
+        if (typeof input === 'object' && input !== null) {
+            for (const [key, value] of Object.entries(input)) {
+                if (typeof value === 'string' && value.length > MAX_FIELD_LENGTH) {
+                    return NextResponse.json(
+                        { error: `Field '${key}' exceeds maximum length of ${MAX_FIELD_LENGTH} characters` },
+                        { status: 400 }
+                    )
+                }
+            }
+        }
+
+        // Auth check — guests allowed only for cheap (≤4-credit) tools
         const session = await getServerSession(authOptions)
+        const creditCost = getCreditCost(toolSlug)
+        const isGuestAllowedTool = creditCost <= GUEST_TOOL_MAX_COST
+
         if (!session?.user?.id) {
+            if (!isGuestAllowedTool) {
+                return NextResponse.json(
+                    { error: 'auth_required', message: 'Please sign in to use this tool.' },
+                    { status: 401 }
+                )
+            }
+
+            // Guest path: check daily IP limit
+            const ip =
+                request.headers.get('x-forwarded-for')?.split(',')[0].trim() ??
+                request.headers.get('x-real-ip') ??
+                'unknown'
+
+            const guestCheck = checkGuestLimit(ip)
+            if (!guestCheck.allowed) {
+                return NextResponse.json(
+                    {
+                        error: 'guest_limit_reached',
+                        message: locale === 'es'
+                            ? 'Has alcanzado el límite de 2 usos gratuitos al día. Regístrate gratis para obtener 50 créditos mensuales.'
+                            : 'You have reached the 2 free daily uses limit. Sign up for free to get 50 monthly credits.',
+                        remaining: 0,
+                    },
+                    { status: 429 }
+                )
+            }
+
+            // Guest: generate without credit deduction
+            const allTools = await getAllTools()
+            if (!allTools[toolSlug]) {
+                return NextResponse.json({ error: 'Tool not found' }, { status: 404 })
+            }
+
+            const guestResult = await generateContent({ toolSlug, input, locale, userPlan: 'free' })
+            if (guestResult.error) {
+                console.error('Guest Generation Error:', guestResult.error)
+                return NextResponse.json({ error: guestResult.error }, { status: 500 })
+            }
+
+            console.log(`[Guest] tool=${toolSlug} ip=${ip} remaining=${guestCheck.remaining}`)
             return NextResponse.json(
-                { error: 'auth_required', message: 'Please sign in to use this tool.' },
-                { status: 401 }
+                { items: guestResult.items, remaining: guestCheck.remaining, guest: true },
+                { headers: { 'X-Guest-Uses-Remaining': String(guestCheck.remaining) } }
             )
         }
 
+        // ── Authenticated path ────────────────────────────────────────────────
         const userId = session.user.id
         const userPlan = (session.user.plan ?? 'free') as 'free' | 'pro'
 
@@ -68,38 +170,7 @@ export async function POST(request: NextRequest) {
             )
         }
 
-        const body = await request.json()
-        const bodyStr = JSON.stringify(body)
-        if (bodyStr.length > MAX_BODY_SIZE) {
-            return NextResponse.json({ error: 'Request body too large' }, { status: 413 })
-        }
-
-        const { toolSlug, input, locale = 'en' } = body
         console.log(`Generating content for tool: ${toolSlug}, userId: ${userId}, plan: ${userPlan}`)
-
-        if (!toolSlug || !input) {
-            console.warn('Missing toolSlug or input in request')
-            return NextResponse.json({ error: 'Missing toolSlug or input' }, { status: 400 })
-        }
-
-        if (!VALID_LOCALES.includes(locale)) {
-            return NextResponse.json({ error: 'Invalid locale' }, { status: 400 })
-        }
-
-        if (!/^[a-z0-9-]+$/.test(toolSlug)) {
-            return NextResponse.json({ error: 'Invalid tool slug' }, { status: 400 })
-        }
-
-        if (typeof input === 'object' && input !== null) {
-            for (const [key, value] of Object.entries(input)) {
-                if (typeof value === 'string' && value.length > MAX_FIELD_LENGTH) {
-                    return NextResponse.json(
-                        { error: `Field '${key}' exceeds maximum length of ${MAX_FIELD_LENGTH} characters` },
-                        { status: 400 }
-                    )
-                }
-            }
-        }
 
         const allTools = await getAllTools()
         if (!allTools[toolSlug]) {
@@ -107,7 +178,6 @@ export async function POST(request: NextRequest) {
         }
 
         // Credit check & deduct (atomic)
-        const creditCost = getCreditCost(toolSlug)
         const modelToUse = getModelForPlan(userPlan)
 
         const { ok: creditsOk, remaining } = await checkAndDeductCredits(

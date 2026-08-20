@@ -10,6 +10,7 @@ export interface BlogPost {
     publishedAt: string
     coverGradient: string
     content: string
+    contentEs?: string
 }
 
 export function getLocalizedPost(post: BlogPost, locale: string) {
@@ -18,6 +19,7 @@ export function getLocalizedPost(post: BlogPost, locale: string) {
         title: locale === 'es' && post.titleEs ? post.titleEs : post.title,
         excerpt: locale === 'es' && post.excerptEs ? post.excerptEs : post.excerpt,
         category: locale === 'es' && post.categoryEs ? post.categoryEs : post.category,
+        content: locale === 'es' && post.contentEs ? post.contentEs : post.content,
     }
 }
 
@@ -1036,6 +1038,59 @@ By treating a carousel as a storyboard rather than a photo album, you can drasti
         publishedAt: '2026-07-01',
         coverGradient: 'from-pink-500 to-rose-500',
         content: `
+## The question every creator asks
+
+"How many hashtags should I use?" is probably the most repeated question in creator communities. And the reason it still lacks a clear answer is that it has changed several times over the last few years.
+
+In 2020, the consensus was clear: use all 30 that Instagram allows. In 2022, Instagram's own engineers said that could penalize you. In 2024 they updated their position again. In 2026, we finally have enough data to give an honest, actionable answer.
+
+---
+
+## What Instagram officially recommends in 2026
+
+The official position from Meta, communicated by Adam Mosseri (head of Instagram) and confirmed by the help center:
+
+**Use between 3 and 5 highly relevant hashtags for your content.**
+
+Not 30. Not 15. Between 3 and 5.
+
+If you use 30 hashtags from different categories, the algorithm struggles to determine exactly what your content is about. If you use 4 very specific, coherent hashtags, the signal is much clearer.
+
+---
+
+## Does using more hurt you?
+
+Not exactly. Using more hashtags does not directly penalize you. But **using irrelevant hashtags or always repeating the same block of hashtags can negatively affect you**.
+
+A practical example: if you post a pasta recipe and use #fitness because it has high volume, the algorithm detects the inconsistency and ignores that hashtag as a useful signal.
+
+---
+
+## The layered hashtag strategy (the one that actually works)
+
+**Layer 1 — Broad hashtags (1M+ posts):** 1-2 maximum. High visibility, massive competition.
+
+**Layer 2 — Mid-niche hashtags (100K–1M posts):** 2-3 hashtags. Perfect balance between reach and competition.
+
+**Layer 3 — Community hashtags (under 100K posts):** 1-3 very specific hashtags where your content can rank at the top.
+
+With 5-8 hashtags using this structure, you maximize the chances of appearing in the top results of the most specific categories — the ones that convert best into quality followers.
+
+---
+
+## What a hashtag generator is actually for
+
+Manually identifying which mid-niche hashtags have the most traction in your specific category can take hours. Our [AI hashtag generator](/en/tools/hashtag-generator) automates exactly that: it analyzes your niche, target platform, and content type, and generates in seconds a calibrated combination of hashtags to maximize your reach without losing relevance.
+
+---
+
+## The short answer
+
+- **Official recommendation:** 3-5 very relevant hashtags.
+- **Maximum coverage:** 7-10 hashtags with the layered strategy.
+- **What to avoid:** always using the same block of 30 generic hashtags in every single post.
+`,
+        contentEs: `
 ## La pregunta que todo creador se hace
 
 "¿Cuántos hashtags debo usar?" es probablemente la pregunta más repetida en comunidades de creadores de contenido. Y la razón por la que sigue sin tener una respuesta clara es que ha cambiado varias veces en los últimos años.
@@ -1046,35 +1101,31 @@ En 2020, el consenso era claro: usa los 30 que te permite Instagram. En 2022, lo
 
 ## Lo que Instagram recomienda oficialmente en 2026
 
-La posición oficial de Meta, comunicada a través de Adam Mosseri (jefe de Instagram) y confirmada por el propio centro de ayuda, es la siguiente:
+La posición oficial de Meta, comunicada a través de Adam Mosseri (jefe de Instagram):
 
 **Usa entre 3 y 5 hashtags muy relevantes para tu contenido.**
 
 No 30. No 15. Entre 3 y 5.
 
-El argumento de Instagram es que los hashtags funcionan como una señal de categorización para el algoritmo. Si usas 30 hashtags de categorías distintas, el algoritmo tiene dificultades para determinar exactamente de qué trata tu contenido. Si usas 4 hashtags muy específicos y coherentes entre sí, la señal es mucho más clara.
+Si usas 30 hashtags de categorías distintas, el algoritmo tiene dificultades para determinar exactamente de qué trata tu contenido. Si usas 4 hashtags muy específicos y coherentes entre sí, la señal es mucho más clara.
 
 ---
 
 ## ¿Significa esto que usar más está mal?
 
-No exactamente. Usar más hashtags no te penaliza directamente. Pero **usar hashtags irrelevantes o repetir siempre el mismo bloque de hashtags sí puede afectarte negativamente**.
+No exactamente. Usar más hashtags no te penaliza directamente. Pero **usar hashtags irrelevantes o repetir siempre el mismo bloque sí puede afectarte negativamente**.
 
-El algoritmo de Instagram en 2026 es mucho más sofisticado en cuanto a análisis semántico. Puede "leer" el contenido de tu imagen, tu vídeo y tu caption. Si tus hashtags no son coherentes con ese contenido, la señal se debilita.
-
-Un ejemplo práctico: si publicas una receta de pasta y usas el hashtag #fitness porque tiene mucho volumen, el algoritmo detecta la incoherencia y ignora ese hashtag como señal útil.
+Ejemplo práctico: si publicas una receta de pasta y usas #fitness porque tiene mucho volumen, el algoritmo detecta la incoherencia y lo ignora como señal útil.
 
 ---
 
 ## La estrategia de hashtags por capas (la que realmente funciona)
 
-Si decides usar más de 5, la estrategia más efectiva documentada por creadores con cuentas de más de 100.000 seguidores es la "estrategia por capas":
+**Capa 1 — Hashtags amplios (1M+ publicaciones):** 1-2 máximo.
 
-**Capa 1 — Hashtags amplios (1M+ publicaciones):** 1-2 máximo. Aportan visibilidad pero la competencia es enorme. Ejemplos: #fitness, #recetas, #viajes.
+**Capa 2 — Hashtags de nicho medio (100K–1M publicaciones):** 2-3 hashtags. El equilibrio perfecto.
 
-**Capa 2 — Hashtags de nicho medio (100K–1M publicaciones):** 2-3 hashtags. El equilibrio perfecto entre alcance y competencia. Ejemplos: #entrenamiento30minutos, #recetasmexicanas, #viajesouropa.
-
-**Capa 3 — Hashtags de comunidad (menos de 100K publicaciones):** 1-3 hashtags muy específicos donde tu contenido puede destacar. Ejemplos: #fitnessmadrid, #recetasquetodoconoces, #slowtraveleurope.
+**Capa 3 — Hashtags de comunidad (menos de 100K publicaciones):** 1-3 hashtags muy específicos donde tu contenido puede destacar.
 
 Con esta estructura de 5-8 hashtags, maximizas las probabilidades de aparecer en los primeros resultados de las categorías más específicas, que son las que convierten mejor en seguidores de calidad.
 
@@ -1082,19 +1133,15 @@ Con esta estructura de 5-8 hashtags, maximizas las probabilidades de aparecer en
 
 ## Para qué sirve realmente un generador de hashtags
 
-Identificar manualmente cuáles son los hashtags de nicho medio con más tracción en tu categoría específica puede llevar horas de investigación. Nuestro [generador de hashtags con IA](/es/tools/hashtag-generator) automatiza exactamente ese proceso: analiza tu nicho, tu plataforma objetivo y tu tipo de contenido, y te genera en segundos una combinación de hashtags calibrada para maximizar tu alcance sin perder relevancia.
-
-Es especialmente útil si publicas en múltiples categorías o si tu contenido tiene temas secundarios: el generador encuentra la intersección correcta de hashtags para cada pieza de contenido.
+Identificar manualmente los hashtags de nicho medio con más tracción puede llevar horas. Nuestro [generador de hashtags con IA](/es/tools/hashtag-generator) automatiza exactamente ese proceso en segundos.
 
 ---
 
 ## La respuesta corta
 
-- **Si sigues la recomendación oficial:** 3-5 hashtags muy relevantes.
-- **Si quieres maximizar cobertura:** 7-10 hashtags con la estrategia por capas.
-- **Lo que hay que evitar:** usar siempre el mismo bloque de 30 hashtags genéricos en todas tus publicaciones.
-
-La calidad y relevancia de tus hashtags importa más que la cantidad. Elige bien, varía en cada publicación, y el algoritmo te recompensará con más alcance orgánico.
+- **Recomendación oficial:** 3-5 hashtags muy relevantes.
+- **Cobertura máxima:** 7-10 hashtags con la estrategia por capas.
+- **Lo que hay que evitar:** usar siempre el mismo bloque de 30 hashtags genéricos.
 `,
     },
     {
@@ -1109,17 +1156,70 @@ La calidad y relevancia de tus hashtags importa más que la cantidad. Elige bien
         publishedAt: '2026-07-10',
         coverGradient: 'from-violet-500 to-indigo-600',
         content: `
+## The confusion nobody resolves properly
+
+In most social media guides, hashtags and keywords are treated as if they were the same thing, or as if one is clearly superior to the other. The reality in 2026 is more nuanced: **they are different tools that feed different parts of the algorithm**, and understanding that difference can completely change your growth strategy.
+
+---
+
+## What are hashtags, technically?
+
+Hashtags are a tagging system that tells the algorithm which categories your content belongs to. When you use #veganrecipes, you are telling Instagram or TikTok: "classify this content under the vegan recipes category."
+
+**Hashtags operate primarily in the distribution system.**
+
+---
+
+## What are keywords in the context of social media?
+
+Keywords in social media are words that appear in: the caption, text shown on screen in the video, the spoken audio (both platforms have voice transcription engines), and the bio.
+
+**Keywords operate primarily in the platform's search engine.**
+
+TikTok has invested massively in becoming a search engine since 2023. Google has admitted that TikTok and Instagram are direct competitors in local and informational searches.
+
+---
+
+## Which matters more in 2026?
+
+**For massive viral reach (distribution):** Hashtags are still more important — they are the most direct categorization signal.
+
+**For qualified search traffic (intent):** Keywords in the caption matter more. Someone searching "how to start an online business" has specific intent.
+
+**The winning strategy: optimize both simultaneously.**
+
+---
+
+## How to integrate both without sounding artificial
+
+1. **Write the caption naturally** for your human audience.
+2. **Review that main keywords appear organically** — rewrite a sentence if needed.
+3. **Add hashtags at the end** using the layered strategy.
+
+Use our [hashtag generator](/en/tools/hashtag-generator) to get the right hashtags once your caption is ready, ensuring coherence between keywords and tags.
+
+---
+
+## A practical example
+
+**Post:** Video about homemade hummus in 5 minutes.
+
+**Caption:** "The easiest hummus you will ever make 👇 Only 4 ingredients and a processor."
+
+**Hashtags:** #hummus #easyrecipes #healthyfood #plantbased
+
+The keywords feed the search engine; the hashtags categorize the content for distribution. Both work in parallel.
+`,
+        contentEs: `
 ## La confusión que nadie resuelve bien
 
-En la mayoría de guías de redes sociales, los hashtags y las palabras clave se tratan como si fueran la misma cosa, o como si uno fuera claramente superior al otro. La realidad en 2026 es más matizada: **son herramientas distintas que alimentan partes distintas del algoritmo**, y entender esa diferencia puede cambiar completamente tu estrategia de crecimiento.
+En la mayoría de guías de redes sociales, los hashtags y las palabras clave se tratan como si fueran la misma cosa, o como si uno fuera claramente superior al otro. La realidad en 2026 es más matizada: **son herramientas distintas que alimentan partes distintas del algoritmo**.
 
 ---
 
 ## ¿Qué son los hashtags, técnicamente?
 
-Los hashtags son un sistema de etiquetado que le indica al algoritmo a qué categorías pertenece tu contenido. Cuando usas #recetasveganas, estás diciéndole a Instagram o TikTok: "clasifica este contenido bajo la categoría de recetas veganas".
-
-El algoritmo usa esa etiqueta para decidir a qué audiencias podría ser relevante mostrárselo: personas que siguen ese hashtag, personas que han interactuado con contenido similar, y personas en el feed de exploración o en la página "For You".
+Los hashtags son un sistema de etiquetado que le indica al algoritmo a qué categorías pertenece tu contenido.
 
 **Los hashtags operan principalmente en el sistema de distribución.**
 
@@ -1127,62 +1227,41 @@ El algoritmo usa esa etiqueta para decidir a qué audiencias podría ser relevan
 
 ## ¿Qué son las keywords en el contexto de redes sociales?
 
-Las keywords (palabras clave) en redes sociales son las palabras que aparecen en:
-- El caption o descripción del post
-- El texto que aparece en pantalla dentro del vídeo
-- El audio hablado del vídeo (ambas plataformas tienen motores de transcripción de voz)
-- El nombre de usuario y la bio
+Las keywords son las palabras que aparecen en: el caption, el texto en pantalla del vídeo, el audio hablado (ambas plataformas tienen transcripción de voz) y la bio.
 
 **Las keywords operan principalmente en el motor de búsqueda de la plataforma.**
 
-TikTok, en particular, ha invertido masivamente en convertirse en un motor de búsqueda desde 2023. Hoy en día, millones de búsquedas diarias se realizan directamente en TikTok, y Google ha admitido que TikTok e Instagram son competidores directos en búsquedas locales e informacionales.
+TikTok ha invertido masivamente en convertirse en un motor de búsqueda desde 2023. Google ha admitido que TikTok e Instagram son competidores directos en búsquedas locales e informacionales.
 
 ---
 
 ## ¿Cuál importa más en 2026?
 
-Depende de tu objetivo:
+**Para alcance masivo y viral:** Los hashtags siguen siendo más importantes.
 
-**Si tu objetivo es el alcance masivo y viral (distribución):**
-Los hashtags siguen siendo más importantes. El sistema de distribución de TikTok e Instagram depende en gran medida de cómo categorizan tu contenido, y los hashtags son la señal más directa que puedes darle.
-
-**Si tu objetivo es el tráfico de búsqueda cualificado (intención):**
-Las keywords en el caption son más importantes. Una persona que busca activamente "cómo montar un negocio online" tiene una intención muy específica. Si tu caption incluye esa frase de forma natural, tu vídeo puede aparecer en ese resultado.
+**Para tráfico de búsqueda cualificado:** Las keywords en el caption importan más.
 
 **La estrategia ganadora: optimizar ambos simultáneamente.**
 
 ---
 
-## Cómo integrar hashtags y keywords sin que suene artificial
+## Cómo integrarlos sin que suene artificial
 
-El error más común es tratar el caption como un lugar donde "meter keywords" de forma forzada. El algoritmo semántico de 2026 detecta texto generado para motores y lo pena.
+1. **Escribe el caption de forma natural** dirigido a tu audiencia.
+2. **Revisa que las keywords principales aparecen de forma orgánica.**
+3. **Añade los hashtags al final** con la estrategia por capas.
 
-El approach correcto:
-1. **Escribe el caption de forma natural** dirigido a tu audiencia humana. Explica de qué va el vídeo, añade contexto, cuenta una historia breve o plantea una pregunta.
-2. **Revisa el caption y asegúrate de que las palabras clave principales aparecen de forma orgánica**. Si no están, reescribe alguna frase para incluirlas sin que suene artificial.
-3. **Añade los hashtags al final** (o en el primer comentario en Instagram), seleccionados específicamente para ese contenido con la estrategia por capas.
-
-Puedes usar nuestro [generador de hashtags para Instagram y TikTok](/es/tools/hashtag-generator) para obtener los hashtags correctos una vez tengas listo tu caption, garantizando coherencia entre keywords y etiquetas.
+Usa nuestro [generador de hashtags](/es/tools/hashtag-generator) para obtener las etiquetas correctas una vez tengas listo tu caption.
 
 ---
 
 ## Un ejemplo práctico
 
-**Post:** Vídeo sobre cómo preparar hummus casero en 5 minutos.
+**Caption:** "El hummus más fácil que vas a hacer en tu vida 👇 Solo 4 ingredientes y un procesador."
 
-**Caption optimizado para keywords:**
-"El hummus más fácil que vas a hacer en tu vida 👇 Solo necesitas 4 ingredientes y un procesador. Sin conservantes, sin complicaciones. Receta completa en el vídeo."
+**Hashtags:** #hummus #recetasfaciles #comidasaludable #plantbased
 
-**Hashtags optimizados:**
-#hummus #recetasfaciles #comidasaludable #cocinafacil #recetasmedio oriente #plantbased
-
-Aquí, las keywords naturales del caption ("hummus", "receta", "ingredientes", "procesador", "saludable") alimentan el motor de búsqueda, y los hashtags categorizan el contenido para el sistema de distribución. Ambos sistemas trabajan en paralelo.
-
----
-
-## Conclusión
-
-No hay guerra entre hashtags y keywords. En 2026, los creadores más inteligentes los usan como una estrategia integrada: keywords en el caption para capturar tráfico de búsqueda intencional, hashtags para maximizar la distribución algorítmica. Si hasta ahora has descuidado uno de los dos, este es el momento de equilibrar tu estrategia.
+Las keywords del caption alimentan el motor de búsqueda; los hashtags categorizan el contenido para la distribución. Ambos sistemas trabajan en paralelo. Esta es la estrategia integrada que usan los mejores creadores en 2026.
 `,
     },
     {
@@ -1197,13 +1276,62 @@ No hay guerra entre hashtags y keywords. En 2026, los creadores más inteligente
         publishedAt: '2026-07-20',
         coverGradient: 'from-teal-500 to-emerald-600',
         content: `
+## Why generic hashtags don't work
+
+When you open Instagram and search for #fitness, you'll find over 500 million posts. What are the chances your post appears in the top results? Practically zero, unless you already have tens of thousands of active followers.
+
+Generic mass hashtags have two fundamental problems: overwhelming competition, and a non-homogeneous audience. Your content cannot be relevant to all of them at once.
+
+**Niche hashtags** have less volume but more intent and coherence. Someone who follows #30minuteworkout knows exactly what they want. If your content fits, engagement will be much higher and the algorithm will amplify you.
+
+---
+
+## The 4-step process to find niche hashtags
+
+### Step 1: Define your current niche level
+
+- **New account (0-1,000 followers):** Focus on small hashtags (under 100K posts). That is where you can appear in the top results.
+- **Growing account (1,000-50,000 followers):** Combine small and medium hashtags.
+- **Established account (over 50,000 followers):** You can compete in large hashtags. Use all layers.
+
+### Step 2: Research your closest competitors
+
+Choose 5-10 accounts in your niche with 2x-10x your followers. Review their last 10-15 highest-engagement posts and note which hashtags appear repeatedly. Those are the hashtags the community validates.
+
+### Step 3: Use the platforms' own search
+
+Type your topic in the Instagram or TikTok search bar (without #) and observe the autocomplete suggestions. Those are hashtags with real search demand. Those with 10,000–500,000 posts are your sweet spot.
+
+### Step 4: Automate with AI
+
+Doing steps 2 and 3 manually for every post is exhausting. Our [AI hashtag finder](/en/tools/hashtag-generator) does it automatically: enter your niche, topic, and platform, and get a calibrated combination of large, medium, and small hashtags in seconds.
+
+---
+
+## How to validate a hashtag before using it
+
+**1. Recent activity:** Are the most recent posts from minutes or hours ago? A hashtag with posts from weeks ago is dead.
+
+**2. Content quality:** Is the content on that hashtag similar to yours in quality and topic?
+
+**3. Post engagement:** Do posts have real comments and likes, or zero interaction?
+
+---
+
+## The rotation system: avoid the spam effect
+
+Organize your validated hashtags into 3-4 thematic groups and rotate them in each post instead of always using the same block. This avoids the repetitive behavior penalty and lets you identify which combinations generate the most reach.
+
+Well-researched niche hashtags are one of the few free organic growth channels that still work consistently in 2026.
+`,
+        contentEs: `
 ## Por qué los hashtags genéricos no funcionan
 
-Cuando abres Instagram y buscas el hashtag #fitness, encontrarás más de 500 millones de publicaciones. ¿Qué probabilidad tienes de que tu post aparezca en los primeros resultados? Prácticamente cero, a menos que tengas ya una cuenta con decenas de miles de seguidores activos.
+Cuando abres Instagram y buscas #fitness, encontrarás más de 500 millones de publicaciones. ¿Qué probabilidad tienes de aparecer en los primeros resultados? Prácticamente cero.
 
-Los hashtags genéricos masivos tienen dos problemas fundamentales: la competencia es aplastante y la audiencia que los sigue no es homogénea (alguien que sigue #fitness puede ser un corredor de maratón, un fisicoculturista o alguien que empezó a caminar hace dos semanas). Tu contenido no puede ser relevante para todos ellos a la vez.
+Los hashtags genéricos masivos tienen dos problemas fundamentales: la competencia es aplastante y la audiencia que los sigue no es homogénea. Tu contenido no puede ser relevante para todos a la vez.
 
-Los **hashtags de nicho**, en cambio, tienen menos volumen pero más intención y coherencia. Una persona que sigue #entrenamiento30minutos sabe exactamente lo que quiere. Si tu contenido encaja, el engagement será mucho mayor y el algoritmo te impulsará.
+Los **hashtags de nicho**, en cambio, tienen menos volumen pero más intención y coherencia. Una persona que sigue #entrenamiento30minutos sabe exactamente lo que quiere.
 
 ---
 
@@ -1211,54 +1339,43 @@ Los **hashtags de nicho**, en cambio, tienen menos volumen pero más intención 
 
 ### Paso 1: Define tu nivel de nicho actual
 
-Antes de buscar hashtags, necesitas ser honesto sobre dónde estás:
-
-- **Cuenta nueva (0-1.000 seguidores):** Enfócate en hashtags pequeños (menos de 100K publicaciones). Es donde puedes aparecer en los primeros resultados.
-- **Cuenta en crecimiento (1.000-50.000 seguidores):** Combina hashtags pequeños (para ganar) y medianos (para escalar).
-- **Cuenta consolidada (más de 50.000 seguidores):** Ya puedes competir en hashtags grandes. Úsalos todos en combinación.
+- **Cuenta nueva (0-1.000 seguidores):** Hashtags pequeños (menos de 100K publicaciones).
+- **Cuenta en crecimiento (1.000-50.000 seguidores):** Combina pequeños y medianos.
+- **Cuenta consolidada (más de 50.000 seguidores):** Puedes competir en grandes. Usa todas las capas.
 
 ### Paso 2: Investiga a tus competidores más cercanos
 
-Elige 5-10 cuentas de tu nicho que tengan entre 2x y 10x tus seguidores y que publiquen contenido similar al tuyo. Revisa sus últimas 10-15 publicaciones con más engagement y anota todos los hashtags que usan.
-
-No copies el bloque completo. Analiza: ¿cuáles aparecen repetidamente? Esos son los hashtags que esa comunidad valida. Guárdalos en una lista.
+Elige 5-10 cuentas con 2x-10x tus seguidores. Revisa sus últimas 10-15 publicaciones con más engagement y anota qué hashtags aparecen repetidamente.
 
 ### Paso 3: Usa la búsqueda de las propias plataformas
 
-Este es el paso que más pasa por alto la gente. Escribe tu temática en la barra de búsqueda de Instagram o TikTok (sin el símbolo #) y observa las sugerencias automáticas.
-
-Esas sugerencias son hashtags con demanda real de búsqueda. Anota todos los que sean relevantes para tu contenido y revisa cuántas publicaciones tienen. Los que tienen entre 10.000 y 500.000 publicaciones son tu zona de oro.
+Escribe tu temática en la barra de búsqueda de Instagram o TikTok (sin el #) y observa las sugerencias automáticas. Los que tienen entre 10.000 y 500.000 publicaciones son tu zona de oro.
 
 ### Paso 4: Automatiza el proceso con IA
 
-Hacer los pasos 2 y 3 manualmente para cada publicación es agotador. Es exactamente para eso que existe nuestro [buscador de hashtags con IA](/es/tools/hashtag-generator): introduces tu nicho, el tema específico de tu publicación y la plataforma, y el sistema te genera automáticamente una combinación calibrada de hashtags grandes, medianos y pequeños.
-
-La diferencia clave frente a buscarlo manualmente es que el generador también tiene en cuenta la coherencia semántica entre los hashtags, lo que fortalece la señal que le das al algoritmo sobre de qué trata exactamente tu contenido.
+Nuestro [buscador de hashtags con IA](/es/tools/hashtag-generator) hace todo esto automáticamente: introduces tu nicho, el tema de tu publicación y la plataforma, y obtienes en segundos una combinación calibrada de hashtags grandes, medianos y pequeños.
 
 ---
 
 ## Cómo validar un hashtag antes de usarlo
 
-No todos los hashtags que parecen perfectos lo son. Antes de comprometerte con uno, revisa estos tres factores:
+**1. Actividad reciente:** ¿Las últimas publicaciones son de hace minutos u horas? Si son de semanas, ese hashtag está muerto.
 
-**1. Actividad reciente:** Busca ese hashtag y mira si las publicaciones más recientes son de hace minutos, horas o días. Un hashtag con las últimas publicaciones de hace semanas está muerto.
+**2. Calidad del contenido:** ¿Es similar al tuyo en calidad y tema? Si domina el spam, es mala señal.
 
-**2. Calidad del contenido:** ¿El contenido de ese hashtag es similar al tuyo en calidad y tema? Si ves spam o contenido irrelevante dominando los resultados, es una mala señal.
-
-**3. Engagement de los posts:** ¿Los posts en ese hashtag tienen comentarios y me gustas reales, o cero interacción? El engagement de los posts existentes te da pistas sobre la actividad de la audiencia que lo sigue.
+**3. Engagement de los posts:** ¿Tienen comentarios y likes reales?
 
 ---
 
 ## El sistema de rotación: evita el efecto spam
 
-Una vez tengas tu lista de hashtags de nicho validados, organízalos en 3-4 grupos temáticos. Rota esos grupos en cada publicación en lugar de usar siempre el mismo bloque.
+Organiza tus hashtags validados en 3-4 grupos temáticos y rótalos en cada publicación. Esto evita penalizaciones por comportamiento repetitivo y te permite identificar qué combinaciones funcionan mejor con tu audiencia.
 
-Esto evita la penalización por comportamiento repetitivo y además te permite probar qué combinaciones generan más alcance con tu audiencia específica. Con el tiempo, identificarás cuáles son tus hashtags de mejor rendimiento y podrás refinar aún más tu estrategia.
-
-Los hashtags de nicho bien investigados son uno de los pocos canales de crecimiento orgánico gratuito que todavía funcionan de forma consistente en 2026. Merece la pena invertir el tiempo, o usar las herramientas adecuadas para hacerlo en segundos.
+Los hashtags de nicho bien investigados son uno de los pocos canales de crecimiento orgánico gratuito que todavía funcionan de forma consistente en 2026.
 `,
     },
 ]
+
 
 export function getBlogPost(slug: string): BlogPost | undefined {
     return blogPosts.find(p => p.slug === slug)

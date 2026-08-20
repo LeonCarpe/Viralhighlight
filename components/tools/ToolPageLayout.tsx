@@ -102,6 +102,13 @@ export default function ToolPageLayout({
                 return
             }
 
+            if (data.error === 'guest_limit_reached') {
+                setError(locale === 'es'
+                    ? 'Has alcanzado el límite de 2 usos gratuitos al día. Regístrate gratis para obtener 50 créditos mensuales.'
+                    : 'You have reached the 2 free daily uses limit. Sign up for free to get 50 monthly credits.')
+                return
+            }
+
             if (res.status === 429 || data.error === 'insufficient_credits') {
                 setError(locale === 'es'
                     ? 'Sin créditos disponibles. Mejora tu plan para continuar generando.'
@@ -242,7 +249,9 @@ export default function ToolPageLayout({
                             {tool?.slug && (
                                 <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-500 px-1">
                                     <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 border border-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-brand-950 dark:border-brand-900 dark:text-brand-400">
-                                        ⚡ {getCreditCost(tool.slug)} {getCreditCost(tool.slug) === 1 ? 'credit' : 'credits'}
+                                        ⚡ {getCreditCost(tool.slug)} {getCreditCost(tool.slug) === 1
+                                            ? (locale === 'es' ? 'crédito' : 'credit')
+                                            : (locale === 'es' ? 'créditos' : 'credits')}
                                     </span>
                                     {locale === 'es' ? 'por generación' : 'per generation'}
                                 </p>
