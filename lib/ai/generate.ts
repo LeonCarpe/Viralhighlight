@@ -100,7 +100,7 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
 export function getModelForPlan(plan?: string): string {
     // Groq: 70B for pro, 70B for free (both free on Groq's tier)
     void plan
-    return 'llama-3.1-70b-versatile'
+    return 'llama3-70b-8192'
 }
 
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
@@ -227,6 +227,9 @@ Return only the requested content. No conversational filler.`,
     } catch (error: any) {
         console.error('[AI] Exception in generateContent:', error)
         // Return a generic error to the client so we don't expose model names or internal provider errors
-        return { items: [], error: 'El servicio de IA está experimentando problemas o está sobrecargado. Por favor, inténtalo de nuevo en unos momentos.' }
+        const errorMsg = locale === 'es'
+            ? 'El servicio de IA está experimentando problemas o está sobrecargado. Por favor, inténtalo de nuevo en unos momentos.'
+            : 'The AI service is currently experiencing issues or is overloaded. Please try again in a few moments.'
+        return { items: [], error: errorMsg }
     }
 }
