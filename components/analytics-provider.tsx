@@ -23,12 +23,11 @@ export function trackEvent(
 
 export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
     useEffect(() => {
+        if (typeof window === 'undefined' || !window.gtag) return
         const consent = localStorage.getItem('cookie-consent')
-        if (typeof window !== 'undefined' && window.gtag) {
-            window.gtag('consent', 'update', {
-                analytics_storage: consent === 'accepted' ? 'granted' : 'denied',
-            })
-        }
+        window.gtag('consent', 'update', {
+            analytics_storage: consent === 'accepted' ? 'granted' : 'denied',
+        })
     }, [])
 
     return (
@@ -44,8 +43,8 @@ export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
                             window.dataLayer = window.dataLayer || [];
                             function gtag(){dataLayer.push(arguments);}
                             gtag('js', new Date());
+                            gtag('consent', 'default', { 'analytics_storage': 'granted' });
                             gtag('config', '${GA_ID}', { page_path: window.location.pathname });
-                            gtag('consent', 'default', { 'analytics_storage': 'denied' });
                         `}
                     </Script>
                 </>
