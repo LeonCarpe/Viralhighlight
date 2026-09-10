@@ -651,19 +651,19 @@ export default function HomePage({ params: { locale } }: { params: { locale: str
                                 </Link>
                             </div>
 
-                            {/* Pro */}
+                            {/* Credits pack */}
                             <div className="relative flex flex-col rounded-xl border border-brand-200 bg-brand-600 p-7 text-white shadow-brand-lg overflow-hidden">
                                 <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 rounded-full bg-accent-500/20 blur-3xl translate-x-1/3 -translate-y-1/3" />
                                 <div className="relative mb-6">
                                     <div className="flex items-center gap-2">
-                                        <p className="text-sm font-semibold uppercase tracking-widest text-brand-200">Pro</p>
+                                        <p className="text-sm font-semibold uppercase tracking-widest text-brand-200">{t('pricing_home.credits_label')}</p>
                                         <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold text-white">{t('pricing_home.most_popular')}</span>
                                     </div>
-                                    <p className="mt-2 text-4xl font-extrabold tracking-tight">{t('pricing.pro_price_monthly')}</p>
-                                    <p className="mt-1 text-sm text-brand-200">{t('pricing_home.per_month')}</p>
+                                    <p className="mt-2 text-4xl font-extrabold tracking-tight">{t('pricing_home.credits_price')}</p>
+                                    <p className="mt-1 text-sm text-brand-200">{t('pricing_home.credits_per_pack')}</p>
                                 </div>
                                 <ul className="relative flex flex-col gap-2.5 flex-1">
-                                    {(t.raw('pricing_home.features_pro') as string[]).map(f => (
+                                    {(t.raw('pricing_home.features_credits') as string[]).map(f => (
                                         <li key={f} className="flex items-start gap-2.5 text-sm text-brand-100">
                                             <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />
                                             {f}
@@ -674,14 +674,13 @@ export default function HomePage({ params: { locale } }: { params: { locale: str
                                     href={`/${locale}/pricing`}
                                     className="relative mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-base font-bold text-brand-700 shadow-medium transition-all hover:bg-brand-50 hover:-translate-y-px"
                                 >
-                                    {t('pricing_home.cta_pro_trial')}
+                                    {t('pricing_home.cta_credits')}
                                     <ArrowRight className="h-4 w-4" />
                                 </Link>
                             </div>
                         </div>
 
                         <p className="mt-6 text-center text-sm text-zinc-400">
-                            {t('pricing_home.annual_benefit')}{' '}
                             <Link href={`/${locale}/pricing`} className="font-medium text-brand-600 hover:underline">
                                 {t('pricing_home.view_all_plans')}
                             </Link>

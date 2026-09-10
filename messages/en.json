@@ -495,7 +495,7 @@
     "name_placeholder": "e.g. Sarah, FitWithMaria...",
     "style_label": "Style",
     "error_generic": "Something went wrong. Please try again.",
-    "limit_anonymous": "Sign in to use this tool and access your 50 free monthly credits.",
+    "limit_anonymous": "You've used your 2 free daily generations for this tool. Sign up free to get 50 credits/month and unlock all tools.",
     "limit_free": "You've used all your daily generations. Upgrade to Pro for more.",
     "form": {
       "topic_label": "Video topic or idea",
@@ -1100,13 +1100,16 @@
   },
   "pricing_home": {
     "label": "Simple pricing",
-    "title": "Start free. Upgrade when you're ready.",
-    "description": "No credit card required to start. Unlock the full platform when you're ready to scale.",
+    "title": "Start free. Buy credits when you need more.",
+    "description": "No subscription needed. Get 50 free credits every month, or top up with a credits pack whenever you want.",
     "forever": "forever",
     "most_popular": "Most popular",
     "per_month": "per month",
+    "credits_label": "Credits pack",
+    "credits_price": "€2.99",
+    "credits_per_pack": "per pack · no subscription",
+    "cta_credits": "Get more credits",
     "cta_pro_trial": "Upgrade to Pro",
-    "annual_benefit": "Annual plans available with 2 months free.",
     "view_all_plans": "View all plans →",
     "view_pricing": "View pricing",
     "features_free": [
@@ -1115,6 +1118,13 @@
       "Video ideas & title generator",
       "Character counter & bio generator",
       "English & Spanish support"
+    ],
+    "features_credits": [
+      "200 extra AI credits",
+      "Use on any tool, any time",
+      "Never expires",
+      "No monthly commitment",
+      "Stacks with your free credits"
     ],
     "features_pro": [
       "All 20 AI tools · 1,500 credits/month",

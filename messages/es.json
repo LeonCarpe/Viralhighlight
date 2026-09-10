@@ -495,7 +495,7 @@
     "name_placeholder": "ej. Sara, FitConMaria...",
     "style_label": "Estilo",
     "error_generic": "Algo salió mal. Por favor, inténtalo de nuevo.",
-    "limit_anonymous": "Inicia sesión para usar esta herramienta y acceder a tus 50 créditos mensuales gratuitos.",
+    "limit_anonymous": "Has usado tus 2 generaciones gratuitas del día para esta herramienta. Regístrate gratis para obtener 50 créditos/mes y acceder a todas las herramientas.",
     "limit_free": "Has usado todas tus generaciones del día. Actualiza a Pro para conseguir más.",
     "form": {
       "topic_label": "Tema o idea del vídeo",
@@ -1105,13 +1105,16 @@
   },
   "pricing_home": {
     "label": "Precios simples",
-    "title": "Empieza gratis. Actualiza cuando estés listo.",
-    "description": "Sin tarjeta de crédito para empezar. Desbloquea toda la plataforma cuando estés listo para escalar.",
+    "title": "Empieza gratis. Compra créditos cuando los necesites.",
+    "description": "Sin suscripción necesaria. Obtén 50 créditos gratis cada mes o recarga con un pack de créditos cuando quieras.",
     "forever": "para siempre",
     "most_popular": "Más popular",
     "per_month": "por mes",
+    "credits_label": "Pack de créditos",
+    "credits_price": "€2,99",
+    "credits_per_pack": "por pack · sin suscripción",
+    "cta_credits": "Conseguir más créditos",
     "cta_pro_trial": "Pasarse a Pro",
-    "annual_benefit": "Planes anuales disponibles con 2 meses gratis.",
     "view_all_plans": "Ver todos los planes →",
     "view_pricing": "Ver precios",
     "features_free": [
@@ -1120,6 +1123,13 @@
       "Generador de ideas de vídeo y títulos",
       "Contador de caracteres y generador de bio",
       "Soporte en inglés y español"
+    ],
+    "features_credits": [
+      "200 créditos de IA extra",
+      "Úsalos en cualquier herramienta y cuando quieras",
+      "No caducan nunca",
+      "Sin compromiso mensual",
+      "Se suman a tus créditos gratuitos"
     ],
     "features_pro": [
       "Las 20 herramientas de IA · 1.500 créditos/mes",
