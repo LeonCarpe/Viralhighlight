@@ -102,6 +102,12 @@ export default function Navbar() {
                         {t('tools')}
                     </Link>
                     <Link
+                        href={`/${locale}/viral-radar`}
+                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                    >
+                        {t('spy_agent')}
+                    </Link>
+                    <Link
                         href={`/${locale}/blog`}
                         className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
                     >
@@ -232,6 +238,8 @@ export default function Navbar() {
                     <div className="flex flex-col gap-0.5">
                         {[
                             { href: `/${locale}/tools`, label: t('tools') },
+                            { href: `/${locale}/viral-radar`, label: t('spy_agent') },
+                            { href: `/${locale}/blog`, label: 'Blog' },
                             { href: `/${locale}/pricing`, label: t('pricing') },
                         ].map(link => (
                             <Link

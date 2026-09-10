@@ -11,6 +11,7 @@ export default function Footer() {
             heading: t('platform'),
             links: [
                 { href: `/${locale}/tools`, label: t('tools') },
+                { href: `/${locale}/viral-radar`, label: 'Viral Radar' },
                 { href: `/${locale}/dashboard`, label: 'Dashboard' },
             ],
         },
