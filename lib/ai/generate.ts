@@ -97,10 +97,16 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
     }
 }
 
+// Ordered list of fallback models — first available wins on each call
+const GROQ_MODELS = [
+    'openai/gpt-oss-20b',
+    'openai/gpt-oss-120b',
+    'qwen/qwen3.6-27b',
+]
+
 export function getModelForPlan(plan?: string): string {
-    // Available model in 2026 Groq API with generous rate limits
     void plan
-    return 'openai/gpt-oss-20b'
+    return GROQ_MODELS[0]
 }
 
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
@@ -165,7 +171,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
 
         console.log(`[AI] Prompt built (${prompt.length} chars)${extras.length ? ` + ${extras.length} advanced field(s)` : ''}`)
 
-        console.log(`[AI] Calling Groq API with model: ${modelToUse}`)
+        console.log(`[AI] Calling Groq API, trying models in order...`)
         const startTime = Date.now()
         const maxTokens = tool.maxTokens ?? 1000
 
@@ -174,36 +180,50 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         if (toolCategory === 'ideation' || toolCategory === 'writing') temperature = 0.8
         if (toolCategory === 'analytics') temperature = 0.4
 
-        const completion = await groq.chat.completions.create({
-            model: modelToUse,
-            messages: [
-                {
-                    role: 'system',
-                    content: `You are the world's most elite Social Media Growth Strategist and Viral Content Systems Architect.
+        // Try each model in the fallback list
+        let completion: Awaited<ReturnType<typeof groq.chat.completions.create>> | null = null
+        let modelUsed = modelToUse
+        for (const model of [modelToUse, ...GROQ_MODELS.filter(m => m !== modelToUse)]) {
+            try {
+                console.log(`[AI] Trying model: ${model}`)
+                completion = await groq.chat.completions.create({
+                    model,
+                    messages: [
+                        {
+                            role: 'system',
+                            content: `You are the world's most elite Social Media Growth Strategist and Viral Content Systems Architect.
 Your expertise lies in combining deep psychology, algorithmic data analysis, and creative pattern-interrupts to generate content that forces engagement.
-
-PHILOPSOPHY:
-- We don't "create content"; we engineer psychological reactions.
-- Retention is the only metric that matters. Every second must earn its keep.
-- Virality is not random; it's the result of high-reward frameworks matched with current cultural zeitgeist.
 
 CRITICAL DIRECTIVES:
 1. NO AI CLICHÉS: Never use "Looking for...", "Struggling with...", "Are you tired of...", "Unlock the secret", or "In this video". Start in the action.
 2. PUNCHY & RELENTLESS: Use short, impactful sentences. Avoid flowery language.
 3. CONCRETE DATA: Use exact numbers, timeframes, and results. Specificity breeds authority.
-4. TREND INTEGRATION: If real viral data is provided, synthesize the patterns (pacing, hooks, visual cues) into your response.
+4. AVOID REASONING BLOCKS: Do not output any <think> or reasoning blocks. Output only the requested content.
 5. LOCALIZATION: Write with native flair in the requested language (${locale}). Avoid formal or robotic translations.
 
 Return only the requested content. No conversational filler.`,
-                },
-                {
-                    role: 'user',
-                    content: prompt,
-                },
-            ],
-            temperature,
-            max_tokens: maxTokens,
-        })
+                        },
+                        {
+                            role: 'user',
+                            content: prompt,
+                        },
+                    ],
+                    temperature,
+                    max_tokens: maxTokens,
+                })
+                modelUsed = model
+                break
+            } catch (modelErr: any) {
+                console.warn(`[AI] Model ${model} failed: ${modelErr?.message ?? modelErr}. Trying next...`)
+            }
+        }
+
+        if (!completion) {
+            return { items: [], error: locale === 'es'
+                ? 'El servicio de IA está experimentando problemas. Por favor, inténtalo de nuevo en unos momentos.'
+                : 'The AI service is currently experiencing issues. Please try again in a few moments.'
+            }
+        }
 
         const duration = Date.now() - startTime
         console.log(`[AI] Groq response received in ${duration}ms`)
