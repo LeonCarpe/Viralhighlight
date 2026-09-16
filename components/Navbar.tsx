@@ -84,12 +84,11 @@ export default function Navbar() {
                     </span>
                     <Image
                         src="/img/Logo.png"
-                        alt=""
+                        alt="ViralHighlight Logo"
                         width={56}
                         height={56}
                         className="h-14 w-14 object-contain"
                         priority
-                        aria-hidden="true"
                     />
                 </Link>
 

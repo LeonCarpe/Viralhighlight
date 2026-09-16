@@ -13,11 +13,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
     return {
         title: es
-            ? 'Viral Radar — Descubre los Vídeos Virales que Están Arrasando Ahora | ViralHighlight'
-            : 'Viral Radar — Discover What\'s Going Viral Right Now | ViralHighlight',
+            ? 'Viral Radar — Vídeos Virales de TikTok y Reels'
+            : 'Viral Radar — Trending TikTok & Reels Database',
         description: es
-            ? 'Analiza los vídeos virales más potentes de TikTok, Instagram y YouTube. Entiende por qué se viralizaron y adapta sus estrategias a tu contenido.'
-            : 'Browse the most powerful viral videos on TikTok, Instagram, and YouTube. Understand why they went viral and adapt their strategies to your content.',
+            ? 'Descubre y analiza los vídeos virales de TikTok, Instagram y YouTube. Entiende por qué se viralizaron y adapta sus hooks a tu contenido con IA.'
+            : 'Discover and analyze trending viral videos on TikTok, Instagram, and YouTube. Understand why they went viral and adapt their hooks with AI.',
         alternates: {
             canonical: `${BASE_URL}/${locale}/viral-radar`,
             languages: {

@@ -58,11 +58,10 @@ export default function Footer() {
                             </span>
                             <Image
                                 src="/img/Logo.png"
-                                alt=""
+                                alt="ViralHighlight Logo"
                                 width={24}
                                 height={24}
                                 className="h-6 w-6 object-contain"
-                                aria-hidden="true"
                             />
                         </Link>
                         <p className="mt-2 text-[11px] text-zinc-600 leading-relaxed">{t('tagline')}</p>
