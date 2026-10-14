@@ -724,7 +724,8 @@
     "terms": "Terms of Service",
     "contact": "Contact",
     "pricing": "Pricing",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "made_by": "Made by <link>Leon Carpe Studios</link>"
   },
   "seo": {
     "site_name": "ViralHighlight",
