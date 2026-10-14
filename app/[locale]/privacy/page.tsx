@@ -49,7 +49,7 @@ export default function PrivacyPage({ params: { locale } }: { params: { locale: 
                             </p>
                             <p className="mt-2">
                                 <strong>ViralHighlight</strong><br />
-                                <a href="mailto:legal@viralhighlight.com" className="text-brand-600 hover:underline">legal@viralhighlight.com</a>
+                                <a href="mailto:info@viralhighlight.com" className="text-brand-600 hover:underline">info@viralhighlight.com</a>
                             </p>
                         </section>
 
@@ -225,7 +225,7 @@ export default function PrivacyPage({ params: { locale } }: { params: { locale: 
                                 {es
                                     ? 'Para ejercer cualquiera de estos derechos, contacta con nosotros en '
                                     : 'To exercise any of these rights, contact us at '}
-                                <a href="mailto:legal@viralhighlight.com" className="text-brand-600 hover:underline">legal@viralhighlight.com</a>.
+                                <a href="mailto:info@viralhighlight.com" className="text-brand-600 hover:underline">info@viralhighlight.com</a>.
                                 {' '}{es ? 'Responderemos en un plazo máximo de 30 días.' : 'We will respond within a maximum of 30 days.'}
                             </p>
                             <p className="mt-3">
@@ -255,7 +255,7 @@ export default function PrivacyPage({ params: { locale } }: { params: { locale: 
                                 {es
                                     ? 'ViralHighlight no vende datos personales; por lo tanto, el derecho de opt-out de venta no aplica. Para ejercer tus derechos, contacta: '
                                     : 'ViralHighlight does not sell personal data; therefore, the right to opt-out of sale does not apply. To exercise your rights, contact: '}
-                                <a href="mailto:legal@viralhighlight.com" className="text-brand-600 hover:underline">legal@viralhighlight.com</a>.
+                                <a href="mailto:info@viralhighlight.com" className="text-brand-600 hover:underline">info@viralhighlight.com</a>.
                             </p>
                         </section>
 
@@ -334,8 +334,8 @@ export default function PrivacyPage({ params: { locale } }: { params: { locale: 
                             </h2>
                             <p>
                                 {es
-                                    ? 'El Servicio no está dirigido a menores de 16 años. No recopilamos intencionalmente datos personales de menores de 16 años. Si tienes conocimiento de que un menor ha creado una cuenta o proporcionado datos personales, contacta con nosotros en legal@viralhighlight.com y eliminaremos esa información de forma inmediata.'
-                                    : 'The Service is not directed at persons under 16 years of age. We do not intentionally collect personal data from persons under 16. If you become aware that a minor has created an account or provided personal data, contact us at legal@viralhighlight.com and we will delete that information immediately.'}
+                                    ? 'El Servicio no está dirigido a menores de 16 años. No recopilamos intencionalmente datos personales de menores de 16 años. Si tienes conocimiento de que un menor ha creado una cuenta o proporcionado datos personales, contacta con nosotros en info@viralhighlight.com y eliminaremos esa información de forma inmediata.'
+                                    : 'The Service is not directed at persons under 16 years of age. We do not intentionally collect personal data from persons under 16. If you become aware that a minor has created an account or provided personal data, contact us at info@viralhighlight.com and we will delete that information immediately.'}
                             </p>
                         </section>
 
@@ -364,7 +364,7 @@ export default function PrivacyPage({ params: { locale } }: { params: { locale: 
                             <p className="mt-3">
                                 <strong>ViralHighlight</strong><br />
                                 {es ? 'Responsable del tratamiento' : 'Data Controller'}<br />
-                                <a href="mailto:legal@viralhighlight.com" className="text-brand-600 hover:underline">legal@viralhighlight.com</a>
+                                <a href="mailto:info@viralhighlight.com" className="text-brand-600 hover:underline">info@viralhighlight.com</a>
                             </p>
                             <p className="mt-3">
                                 {es

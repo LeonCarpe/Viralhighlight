@@ -121,14 +121,14 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
                             </h2>
                             <p>
                                 {es
-                                    ? 'Puedes cancelar tu suscripción en cualquier momento desde la configuración de tu cuenta o contactando a legal@viralhighlight.com. La cancelación surte efecto al final del período de facturación en curso; seguirás teniendo acceso Pro hasta esa fecha.'
-                                    : 'You may cancel your subscription at any time from your account settings or by contacting legal@viralhighlight.com. Cancellation takes effect at the end of the current billing period; you will retain Pro access until that date.'}
+                                    ? 'Puedes cancelar tu suscripción en cualquier momento desde la configuración de tu cuenta o contactando a info@viralhighlight.com. La cancelación surte efecto al final del período de facturación en curso; seguirás teniendo acceso Pro hasta esa fecha.'
+                                    : 'You may cancel your subscription at any time from your account settings or by contacting info@viralhighlight.com. Cancellation takes effect at the end of the current billing period; you will retain Pro access until that date.'}
                             </p>
                             <p className="mt-3">
                                 <strong>{es ? 'Política de reembolso:' : 'Refund policy:'}</strong>{' '}
                                 {es
-                                    ? 'Ofrecemos reembolso completo dentro de los 14 días naturales siguientes a la primera suscripción o a una renovación, siempre que no hayas consumido más del 10% de los créditos asignados en ese período. Las solicitudes fuera de este plazo no serán elegibles para reembolso. Para solicitar un reembolso, contacta a legal@viralhighlight.com indicando tu email de registro y el motivo.'
-                                    : 'We offer a full refund within 14 calendar days of the first subscription or a renewal, provided you have not consumed more than 10% of the credits allocated in that period. Requests outside this window are not eligible for a refund. To request a refund, contact legal@viralhighlight.com with your registration email and reason.'}
+                                    ? 'Ofrecemos reembolso completo dentro de los 14 días naturales siguientes a la primera suscripción o a una renovación, siempre que no hayas consumido más del 10% de los créditos asignados en ese período. Las solicitudes fuera de este plazo no serán elegibles para reembolso. Para solicitar un reembolso, contacta a info@viralhighlight.com indicando tu email de registro y el motivo.'
+                                    : 'We offer a full refund within 14 calendar days of the first subscription or a renewal, provided you have not consumed more than 10% of the credits allocated in that period. Requests outside this window are not eligible for a refund. To request a refund, contact info@viralhighlight.com with your registration email and reason.'}
                             </p>
                             <p className="mt-3">
                                 {es
@@ -254,8 +254,8 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
                             </h2>
                             <p>
                                 {es
-                                    ? 'Podemos suspender o terminar tu acceso al Servicio de forma inmediata, sin previo aviso, si violas estos Términos o por cualquier otra razón justificada. El usuario puede cerrar su cuenta en cualquier momento desde la configuración de su perfil o contactando a legal@viralhighlight.com. Tras la terminación, los datos se conservan y eliminan conforme a nuestra Política de Privacidad. Las disposiciones que por su naturaleza deban sobrevivir a la terminación (limitación de responsabilidad, indemnización, ley aplicable) seguirán en vigor.'
-                                    : 'We may suspend or terminate your access to the Service immediately, without prior notice, if you violate these Terms or for any other justified reason. Users may close their account at any time from their profile settings or by contacting legal@viralhighlight.com. After termination, data is retained and deleted in accordance with our Privacy Policy. Provisions that by their nature should survive termination (limitation of liability, indemnification, governing law) shall remain in force.'}
+                                    ? 'Podemos suspender o terminar tu acceso al Servicio de forma inmediata, sin previo aviso, si violas estos Términos o por cualquier otra razón justificada. El usuario puede cerrar su cuenta en cualquier momento desde la configuración de su perfil o contactando a info@viralhighlight.com. Tras la terminación, los datos se conservan y eliminan conforme a nuestra Política de Privacidad. Las disposiciones que por su naturaleza deban sobrevivir a la terminación (limitación de responsabilidad, indemnización, ley aplicable) seguirán en vigor.'
+                                    : 'We may suspend or terminate your access to the Service immediately, without prior notice, if you violate these Terms or for any other justified reason. Users may close their account at any time from their profile settings or by contacting info@viralhighlight.com. After termination, data is retained and deleted in accordance with our Privacy Policy. Provisions that by their nature should survive termination (limitation of liability, indemnification, governing law) shall remain in force.'}
                             </p>
                         </section>
 
@@ -303,7 +303,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
                             </p>
                             <p className="mt-2">
                                 <strong>ViralHighlight</strong><br />
-                                <a href="mailto:legal@viralhighlight.com" className="text-brand-600 hover:underline">legal@viralhighlight.com</a>
+                                <a href="mailto:info@viralhighlight.com" className="text-brand-600 hover:underline">info@viralhighlight.com</a>
                             </p>
                         </section>
 

@@ -88,6 +88,20 @@ export default function Footer() {
 
                 <div className="mt-6 border-t border-zinc-200 pt-4 dark:border-zinc-800">
                     <p className="text-center text-[11px] text-zinc-600">&copy; {new Date().getFullYear()} ViralHighlight. {t('rights')}</p>
+                    <p className="mt-1 text-center text-[11px] text-zinc-500 dark:text-zinc-500">
+                        {t.rich('made_by', {
+                            link: (chunks) => (
+                                <a
+                                    href="https://leoncarpe.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-medium text-zinc-700 underline decoration-zinc-400 underline-offset-2 transition-colors hover:text-brand-600 dark:text-zinc-400 dark:hover:text-brand-400"
+                                >
+                                    {chunks}
+                                </a>
+                            ),
+                        })}
+                    </p>
                 </div>
 
             </div>
