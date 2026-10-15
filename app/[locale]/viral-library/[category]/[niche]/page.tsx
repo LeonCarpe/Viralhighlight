@@ -45,11 +45,19 @@ const CATEGORIES: Record<string, CategoryConfig> = {
     }
 };
 
-export default async function NichePage({
-    params: { locale, category, niche }
-}: {
-    params: { locale: string, category: string, niche: string }
-}) {
+export default async function NichePage(
+    props: {
+        params: Promise<{ locale: string, category: string, niche: string }>
+    }
+) {
+    const params = await props.params;
+
+    const {
+        locale,
+        category,
+        niche
+    } = params;
+
     const config = CATEGORIES[category];
     if (!config) notFound();
 

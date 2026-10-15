@@ -3,16 +3,28 @@ import { Metadata } from 'next'
 import { CharacterCounterClient } from '@/components/tools/CharacterCounterClient'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { unstable_setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 
 export const dynamic = 'force-static'
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
     return getToolMetadata('character-counter', locale)
 }
 
-export default function CharacterCounterPage({ params: { locale } }: { params: { locale: string } }) {
-    unstable_setRequestLocale(locale);
+export default async function CharacterCounterPage(props: { params: Promise<{ locale: string }> }) {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
+    setRequestLocale(locale);
     return (
         <div className="min-h-screen bg-slate-50">
             <Navbar />

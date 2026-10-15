@@ -208,7 +208,7 @@ export const toolList = Object.values(coreToolRegistry)
 export const toolRegistry = coreToolRegistry
 
 // Module-level cache — avoids re-importing processors on every generation request
-const processorCache = new Map<string, { buildPrompt: Function; parseOutput?: Function } | null>()
+const processorCache = new Map<string, { buildPrompt: (...args: unknown[]) => unknown; parseOutput?: (...args: unknown[]) => unknown } | null>()
 
 /**
  * Gets the actual processing logic for a tool.
@@ -217,10 +217,10 @@ const processorCache = new Map<string, { buildPrompt: Function; parseOutput?: Fu
 export async function getToolProcessor(slug: string) {
     if (processorCache.has(slug)) return processorCache.get(slug) ?? null
     try {
-        const module = await import(`../../app/[locale]/tools/${slug}/processor.js`);
+        const processorModule = await import(`../../app/[locale]/tools/${slug}/processor.js`);
         const processor = {
-            buildPrompt: module.buildPrompt || (module.default && module.default.buildPrompt) || module.default,
-            parseOutput: module.parseOutput || (module.default && module.default.parseOutput)
+            buildPrompt: processorModule.buildPrompt || (processorModule.default && processorModule.default.buildPrompt) || processorModule.default,
+            parseOutput: processorModule.parseOutput || (processorModule.default && processorModule.default.parseOutput)
         };
         processorCache.set(slug, processor)
         return processor;

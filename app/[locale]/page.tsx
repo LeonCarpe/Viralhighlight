@@ -1,5 +1,6 @@
+import { use } from "react";
 import { useTranslations, useLocale } from 'next-intl'
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { getToolUrl } from '@/lib/utils'
@@ -18,7 +19,13 @@ import DiagonalLines from '@/components/DiagonalLines'
 export const revalidate = 86400 // ISR: regenerate every 24 hours (cached at edge, on-demand refresh available)
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
     const t = await getTranslations({ locale, namespace: 'hero' })
 
     const title = `ViralHighlight — AI Tools for Social Media Creators`
@@ -72,8 +79,14 @@ const featurePillars = [
     },
 ]
 
-export default function HomePage({ params: { locale } }: { params: { locale: string } }) {
-    unstable_setRequestLocale(locale)
+export default function HomePage(props: { params: Promise<{ locale: string }> }) {
+    const params = use(props.params);
+
+    const {
+        locale
+    } = params;
+
+    setRequestLocale(locale)
     const t = useTranslations()
 
     const tools = Object.values(coreToolRegistry)

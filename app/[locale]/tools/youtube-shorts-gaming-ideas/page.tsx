@@ -6,16 +6,28 @@ import HookForm from '@/components/tools/forms/HookForm'
 import toolConfig from './config.json'
 import Link from 'next/link'
 import { ArrowRight, Sparkles, Zap, Magnet, Hash } from 'lucide-react'
-import { unstable_setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 
 export const dynamic = 'force-static'
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
     return getToolMetadata(toolConfig.slug, locale)
 }
 
-export default async function SeoToolPage({ params: { locale } }: { params: { locale: string } }) {
-    unstable_setRequestLocale(locale);
+export default async function SeoToolPage(props: { params: Promise<{ locale: string }> }) {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
+    setRequestLocale(locale);
     const tool = toolConfig as import('@/lib/tools/registry').ToolConfig
 
     // Standard SEO Page Content
@@ -78,5 +90,5 @@ export default async function SeoToolPage({ params: { locale } }: { params: { lo
                 </div>
             </section>
         </div>
-    )
+    );
 }

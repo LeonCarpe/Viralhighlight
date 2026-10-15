@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages, unstable_setRequestLocale } from 'next-intl/server'
+import { getMessages, setRequestLocale } from 'next-intl/server'
 import { OrganizationJsonLd } from '@/components/JsonLd'
 import { AnalyticsProvider } from '@/components/analytics-provider'
 import SessionProvider from '@/components/SessionProvider'
@@ -47,14 +47,23 @@ export function generateStaticParams() {
     return [{ locale: 'en' }, { locale: 'es' }]
 }
 
-export default async function LocaleLayout({
-    children,
-    params: { locale },
-}: {
-    children: React.ReactNode
-    params: { locale: string }
-}) {
-    unstable_setRequestLocale(locale)
+export default async function LocaleLayout(
+    props: {
+        children: React.ReactNode
+        params: Promise<{ locale: string }>
+    }
+) {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
+    const {
+        children
+    } = props;
+
+    setRequestLocale(locale)
     const messages = await getMessages()
 
     return (
@@ -63,8 +72,8 @@ export default async function LocaleLayout({
                 <ThemeProvider>
                 <OrganizationJsonLd />
                 <SessionProvider>
-                    <SurveyModal />
                     <NextIntlClientProvider messages={messages}>
+                        <SurveyModal />
                         <AnalyticsProvider>
                             {children}
                             <Toaster position="top-right" richColors />

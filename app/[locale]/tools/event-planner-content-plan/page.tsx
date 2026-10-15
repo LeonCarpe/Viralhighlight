@@ -4,17 +4,29 @@ import { useLocale } from 'next-intl'
 import ToolPageLayout from '@/components/tools/ToolPageLayout'
 import HookForm from '@/components/tools/forms/HookForm'
 import { toolRegistry } from '@/lib/tools/registry'
-import { unstable_setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 
 export const dynamic = 'force-static'
 
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
     return getToolMetadata('event-planner-content-plan', locale)
 }
 
-export default function GeneratedToolPage({ params: { locale } }: { params: { locale: string } }) {
-    unstable_setRequestLocale(locale);
+export default async function GeneratedToolPage(props: { params: Promise<{ locale: string }> }) {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
+    setRequestLocale(locale);
     const tool = toolRegistry['event-planner-content-plan']
 
     const examples = ['"Secret to viral videos..."', '"3 mistakes you are making..."']

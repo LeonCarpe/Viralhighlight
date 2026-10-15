@@ -53,7 +53,13 @@ const getHistory = unstable_cache(
     { revalidate: 60, tags: ['history'] }
 )
 
-export default async function HistoryPage({ params: { locale } }: { params: { locale: string } }) {
+export default async function HistoryPage(props: { params: Promise<{ locale: string }> }) {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
     const session = await getServerSession(authOptions)
     if (!session?.user?.id) redirect(`/${locale}/login`)
 

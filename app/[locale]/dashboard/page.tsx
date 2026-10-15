@@ -17,7 +17,8 @@ export const metadata: Metadata = {
     description: 'Your AI generator dashboard.',
 }
 
-export default async function DashboardPage({ params }: { params: { locale: string } }) {
+export default async function DashboardPage(props: { params: Promise<{ locale: string }> }) {
+    const params = await props.params;
     const { locale } = params
     const [t, session, tTools] = await Promise.all([
         getTranslations('dashboard'),

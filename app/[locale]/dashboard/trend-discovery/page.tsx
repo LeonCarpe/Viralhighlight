@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import TrendDiscoveryClient from '@/components/trend-engine/TrendDiscoveryClient'
 import { getTrendReport } from '@/lib/trend-engine/demo-data'
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { TrendingUp } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -13,9 +13,10 @@ export const metadata: Metadata = {
     description: 'Detect emerging social media trends before they go viral. Analyze hook patterns, content formats, and trending topics across platforms.',
 }
 
-export default async function TrendDiscoveryPage({ params }: { params: { locale: string } }) {
+export default async function TrendDiscoveryPage(props: { params: Promise<{ locale: string }> }) {
+    const params = await props.params;
     const { locale } = params
-    unstable_setRequestLocale(locale)
+    setRequestLocale(locale)
     const report = getTrendReport(locale as 'en' | 'es')
     const t = await getTranslations('trend_discovery')
 

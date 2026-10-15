@@ -6,7 +6,13 @@ import { blogPosts, getLocalizedPost } from '@/lib/blog/posts'
 import { BreadcrumbListJsonLd } from '@/components/JsonLd'
 import { Clock, ArrowRight } from 'lucide-react'
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
     const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
     return {
         title: 'Blog — Social Media Growth Strategies & Tips | ViralHighlight',
@@ -18,7 +24,13 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     }
 }
 
-export default function BlogPage({ params: { locale } }: { params: { locale: string } }) {
+export default async function BlogPage(props: { params: Promise<{ locale: string }> }) {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
     const isEs = locale === 'es'
     const featured = getLocalizedPost(blogPosts[0], locale)
     const rest = blogPosts.slice(1).map(p => getLocalizedPost(p, locale))

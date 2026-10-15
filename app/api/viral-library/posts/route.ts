@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
     const limit = Math.min(Number(searchParams.get('limit') ?? 20), 50)
     const offset = Number(searchParams.get('offset') ?? 0)
 
-    let results = viralLibraryDB.filter(v => {
+    const results = viralLibraryDB.filter(v => {
         if (platform !== 'all' && v.platform !== platform) return false
         if (niche !== 'all' && v.niche !== niche) return false
         if (category !== 'all' && v.contentCategory !== category) return false

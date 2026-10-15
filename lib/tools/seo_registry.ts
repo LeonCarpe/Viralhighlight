@@ -4,6 +4,7 @@ import { ToolConfig } from './registry'
 // Helper to get SEO tool config from distributed folder
 const getSeoTool = (slug: string, schema: any): ToolConfig => {
     try {
+        // eslint-disable-next-line @typescript-eslint/no-require-imports -- dynamic per-tool JSON path
         const config = require(`../../app/[locale]/tools/${slug}/config.json`);
         return {
             ...config,

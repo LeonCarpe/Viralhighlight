@@ -39,11 +39,18 @@ const CATEGORIES: Record<string, CategoryConfig> = {
     }
 };
 
-export default async function CategoryPage({
-    params: { locale, category }
-}: {
-    params: { locale: string, category: string }
-}) {
+export default async function CategoryPage(
+    props: {
+        params: Promise<{ locale: string, category: string }>
+    }
+) {
+    const params = await props.params;
+
+    const {
+        locale,
+        category
+    } = params;
+
     const config = CATEGORIES[category];
     if (!config) notFound();
 

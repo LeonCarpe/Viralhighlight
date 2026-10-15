@@ -21,7 +21,7 @@ function isAuthPage(pathname: string): boolean {
     return p.startsWith('/login') || p.startsWith('/signup') || p.startsWith('/dashboard')
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl
     const host = request.headers.get('host')
 

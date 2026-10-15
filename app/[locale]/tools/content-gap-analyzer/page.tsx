@@ -4,16 +4,28 @@ import { useLocale } from 'next-intl'
 import ToolPageLayout from '@/components/tools/ToolPageLayout'
 import ContentGapAnalyzerForm from '@/components/tools/forms/ContentGapAnalyzerForm'
 import { toolRegistry } from '@/lib/tools/registry'
-import { unstable_setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 
 export const dynamic = 'force-static'
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
     return getToolMetadata('content-gap-analyzer', locale)
 }
 
-export default function ContentGapAnalyzerPage({ params: { locale } }: { params: { locale: string } }) {
-    unstable_setRequestLocale(locale);
+export default async function ContentGapAnalyzerPage(props: { params: Promise<{ locale: string }> }) {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
+    setRequestLocale(locale);
     // Omit non-serializable fields (functions, Zod schema) for the Client Component
     const serializableTool = toolRegistry['content-gap-analyzer']
 

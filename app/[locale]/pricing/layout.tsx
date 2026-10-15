@@ -3,7 +3,13 @@ import { getTranslations } from 'next-intl/server'
 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com').replace(/\/$/, '')
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
     const t = await getTranslations({ locale, namespace: 'pricing' })
 
     const title = locale === 'es' ? 'Precios | ViralHighlight' : 'Pricing | ViralHighlight'

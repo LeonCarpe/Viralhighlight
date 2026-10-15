@@ -8,7 +8,7 @@ import { Clock, ArrowLeft, ArrowRight } from 'lucide-react'
 import { ArticleJsonLd, BreadcrumbListJsonLd } from '@/components/JsonLd'
 
 interface Props {
-    params: { locale: string; slug: string }
+    params: Promise<{ locale: string; slug: string }>
 }
 
 export const dynamic = 'force-static'
@@ -27,7 +27,14 @@ export function generateStaticParams() {
     )
 }
 
-export async function generateMetadata({ params: { locale, slug } }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
+
+    const {
+        locale,
+        slug
+    } = params;
+
     const raw = getBlogPost(slug)
     if (!raw) return {}
     const post = getLocalizedPost(raw, locale)
@@ -90,10 +97,17 @@ function renderMarkdown(md: string): string {
         // paragraphs (lines not starting with HTML tags)
         .replace(/^(?!<)(.+)$/gm, '<p class="text-slate-600 dark:text-slate-400 leading-relaxed">$1</p>')
         // clean double newlines between block elements
-        .replace(/\n{3,}/g, '\n\n')
+        .replace(/\n{3,}/g, '\n\n');
 }
 
-export default function BlogPostPage({ params: { locale, slug } }: Props) {
+export default async function BlogPostPage(props: Props) {
+    const params = await props.params;
+
+    const {
+        locale,
+        slug
+    } = params;
+
     const rawPost = getBlogPost(slug)
     if (!rawPost) notFound()
     const post = getLocalizedPost(rawPost, locale)

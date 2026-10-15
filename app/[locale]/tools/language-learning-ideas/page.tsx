@@ -4,17 +4,29 @@ import { useLocale } from 'next-intl'
 import ToolPageLayout from '@/components/tools/ToolPageLayout'
 import VideoIdeasForm from '@/components/tools/forms/VideoIdeasForm'
 import { toolRegistry } from '@/lib/tools/registry'
-import { unstable_setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 
 export const dynamic = 'force-static'
 
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
     return getToolMetadata('language-learning-ideas', locale)
 }
 
-export default function GeneratedToolPage({ params: { locale } }: { params: { locale: string } }) {
-    unstable_setRequestLocale(locale);
+export default async function GeneratedToolPage(props: { params: Promise<{ locale: string }> }) {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
+    setRequestLocale(locale);
     const tool = toolRegistry['language-learning-ideas']
 
     const examples = ['"Secret to viral videos..."', '"3 mistakes you are making..."']

@@ -1,6 +1,7 @@
+import { use } from "react";
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Metadata } from 'next'
 import { toolList } from '@/lib/tools/registry'
 import { getToolUrl } from '@/lib/utils'
@@ -15,7 +16,13 @@ import { BreadcrumbListJsonLd } from '@/components/JsonLd'
 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com').replace(/\/$/, '')
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const params = await props.params;
+
+    const {
+        locale
+    } = params;
+
     const t = await getTranslations({ locale, namespace: 'tools_page' })
 
     return {
@@ -32,8 +39,14 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     }
 }
 
-export default function ToolsPage({ params: { locale } }: { params: { locale: string } }) {
-    unstable_setRequestLocale(locale);
+export default function ToolsPage(props: { params: Promise<{ locale: string }> }) {
+    const params = use(props.params);
+
+    const {
+        locale
+    } = params;
+
+    setRequestLocale(locale);
     const t = useTranslations('tools')
     const tPage = useTranslations('tools_page')
     const tCommon = useTranslations('common')
