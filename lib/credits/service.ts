@@ -10,12 +10,12 @@ export interface CreditInfo {
 
 export async function getCredits(userId: string): Promise<CreditInfo> {
     const rows = await sql`
-        SELECT credits_remaining, credits_used, credits_reset_at, plan
+        SELECT credits_remaining, pack_credits, credits_used, credits_reset_at, plan
         FROM users WHERE id = ${userId}
     `
     if (!rows[0]) throw new Error('User not found')
     return {
-        remaining: rows[0].credits_remaining,
+        remaining: rows[0].credits_remaining + rows[0].pack_credits,
         used: rows[0].credits_used,
         resetAt: new Date(rows[0].credits_reset_at),
         plan: rows[0].plan,
@@ -29,21 +29,24 @@ export async function checkAndDeductCredits(
     modelUsed: string
 ): Promise<{ ok: boolean; remaining: number }> {
     // Atomic check + deduct in a single query to avoid race conditions
+    // Monthly credits are spent first, then the pack balance
     const rows = await sql`
         UPDATE users
         SET
-            credits_remaining = credits_remaining - ${cost},
+            credits_remaining = CASE WHEN credits_remaining >= ${cost} THEN credits_remaining - ${cost} ELSE 0 END,
+            pack_credits      = CASE WHEN credits_remaining >= ${cost} THEN pack_credits
+                                     ELSE pack_credits - (${cost} - credits_remaining) END,
             credits_used      = credits_used + ${cost},
             updated_at        = NOW()
         WHERE id = ${userId}
-          AND credits_remaining >= ${cost}
-        RETURNING credits_remaining
+          AND credits_remaining + pack_credits >= ${cost}
+        RETURNING credits_remaining + pack_credits AS remaining
     `
 
     if (rows.length === 0) {
         // Not enough credits
-        const current = await sql`SELECT credits_remaining FROM users WHERE id = ${userId}`
-        return { ok: false, remaining: current[0]?.credits_remaining ?? 0 }
+        const current = await sql`SELECT credits_remaining + pack_credits AS remaining FROM users WHERE id = ${userId}`
+        return { ok: false, remaining: current[0]?.remaining ?? 0 }
     }
 
     // Log the usage
@@ -52,7 +55,25 @@ export async function checkAndDeductCredits(
         VALUES (${userId}, 'generate', ${tool}, ${cost}, ${modelUsed})
     `
 
-    return { ok: true, remaining: rows[0].credits_remaining }
+    return { ok: true, remaining: rows[0].remaining }
+}
+
+// Single statement: the purchase row and the balance change succeed or fail together.
+// ON CONFLICT makes a retried webhook for the same Checkout session a no-op.
+export async function grantCreditPack(stripeSessionId: string, userId: string, credits: number): Promise<boolean> {
+    const rows = await sql`
+        WITH inserted AS (
+            INSERT INTO credit_pack_purchases (stripe_session_id, user_id, credits)
+            VALUES (${stripeSessionId}, ${userId}, ${credits})
+            ON CONFLICT (stripe_session_id) DO NOTHING
+            RETURNING user_id
+        )
+        UPDATE users
+        SET pack_credits = pack_credits + ${credits}, updated_at = NOW()
+        WHERE id IN (SELECT user_id FROM inserted)
+        RETURNING id
+    `
+    return rows.length > 0
 }
 
 export interface ResetUser {
@@ -66,6 +87,7 @@ export interface ResetUser {
 export async function resetMonthlyCredits(): Promise<ResetUser[]> {
     // Advance each user's reset date by exactly 30 days from their previous reset,
     // preserving their signup anniversary (not tied to the 1st of the month).
+    // Users with a pack balance are skipped: no monthly allowance until the pack is spent.
     const result = await sql`
         UPDATE users
         SET
@@ -74,6 +96,7 @@ export async function resetMonthlyCredits(): Promise<ResetUser[]> {
             credits_reset_at  = credits_reset_at + interval '30 days',
             updated_at        = NOW()
         WHERE credits_reset_at <= NOW()
+          AND pack_credits = 0
         RETURNING id, email, name, plan, locale
     `
     return result as unknown as ResetUser[]

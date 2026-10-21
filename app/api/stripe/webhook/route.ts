@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe'
 import { sql } from '@/lib/db'
+import { CREDIT_PACK_AMOUNT } from '@/lib/credits/config'
+import { grantCreditPack } from '@/lib/credits/service'
 import type Stripe from 'stripe'
 
 export async function POST(request: NextRequest) {
@@ -27,6 +29,14 @@ export async function POST(request: NextRequest) {
     switch (event.type) {
         case 'checkout.session.completed': {
             const session = event.data.object as Stripe.Checkout.Session
+
+            if (session.mode === 'payment' && session.metadata?.kind === 'credit_pack') {
+                if (session.payment_status === 'paid' && session.metadata.userId) {
+                    await grantCreditPack(session.id, session.metadata.userId, CREDIT_PACK_AMOUNT)
+                }
+                break
+            }
+
             const userId = ((session as unknown as { subscription_data?: { metadata?: { userId?: string } } }).subscription_data)?.metadata?.userId
             const subscriptionId = session.subscription as string
 

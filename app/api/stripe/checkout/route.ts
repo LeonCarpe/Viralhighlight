@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { stripe } from '@/lib/stripe'
 import { sql } from '@/lib/db'
+import { CREDIT_PACK_PRICE_ID } from '@/lib/credits/config'
 
 export async function POST(request: NextRequest) {
     const session = await getServerSession(authOptions)
@@ -28,15 +29,16 @@ export async function POST(request: NextRequest) {
         `
     }
 
+    const isCreditPack = priceId === CREDIT_PACK_PRICE_ID
+    const metadata = { userId: session.user.id, ...(isCreditPack && { kind: 'credit_pack' }) }
+
     const checkoutSession = await stripe.checkout.sessions.create({
         customer: customerId,
         line_items: [{ price: priceId, quantity: 1 }],
-        mode: 'subscription',
-        success_url: `${appUrl}/${locale}/dashboard/viral-radar?checkout=success`,
+        mode: isCreditPack ? 'payment' : 'subscription',
+        success_url: `${appUrl}/${locale}/dashboard?checkout=success`,
         cancel_url: `${appUrl}/${locale}/pricing?checkout=cancelled`,
-        subscription_data: {
-            metadata: { userId: session.user.id },
-        },
+        ...(isCreditPack ? { metadata } : { subscription_data: { metadata } }),
     })
 
     return NextResponse.json({ url: checkoutSession.url })

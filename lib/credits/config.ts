@@ -38,6 +38,11 @@ export const DEFAULT_CREDIT_COST = 4
 export const FREE_MONTHLY_CREDITS = 50
 export const PRO_MONTHLY_CREDITS = 1000
 
+// One-time credit pack (Stripe one-time price). Credits never expire and
+// are spent only after the monthly allowance; the monthly reset is paused while a pack balance exists.
+export const CREDIT_PACK_PRICE_ID = 'price_1T9UC00W42iTwDzWOmMcGDp0'
+export const CREDIT_PACK_AMOUNT = 1000
+
 export function getCreditCost(toolSlug: string): number {
     return TOOL_CREDIT_COST[toolSlug] ?? DEFAULT_CREDIT_COST
 }

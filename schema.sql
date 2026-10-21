@@ -355,3 +355,14 @@ CREATE TABLE IF NOT EXISTS viral_accounts (
 
 CREATE INDEX IF NOT EXISTS viral_accounts_platform_username_idx ON viral_accounts(platform, username);
 CREATE INDEX IF NOT EXISTS viral_accounts_fetched_at_idx ON viral_accounts(fetched_at DESC);
+
+-- Migration 001: credit packs
+ALTER TABLE users ADD COLUMN IF NOT EXISTS pack_credits INT NOT NULL DEFAULT 0 CHECK (pack_credits >= 0);
+
+-- One row per paid Checkout session, so a retried webhook never grants credits twice.
+CREATE TABLE IF NOT EXISTS credit_pack_purchases (
+    stripe_session_id TEXT PRIMARY KEY,
+    user_id           UUID NOT NULL REFERENCES users(id),
+    credits           INT NOT NULL,
+    created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
