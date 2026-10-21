@@ -1,5 +1,6 @@
 export const buildPrompt = (input, locale, context) => {
-    const { topic, niche, platform = 'tiktok' } = input;
+    const { title, description, hashtags, topic, niche, platform = 'tiktok' } = input;
+    const concept = [title || topic || niche, description, hashtags && `Hashtags: ${hashtags}`].filter(Boolean).join(' | ');
     const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
 
     const platformBenchmarks = {
@@ -11,7 +12,7 @@ export const buildPrompt = (input, locale, context) => {
     return `${lang} You are a viral content prediction analyst who uses pattern recognition across 100,000+ data points to forecast whether content will succeed before it is posted.
 
 PREDICTION REQUEST:
-Content Topic/Concept: "${topic || niche}"
+Content Topic/Concept: "${concept}"
 Platform: ${platform.toUpperCase()}
 Niche: ${niche || 'general'}
 
@@ -24,7 +25,7 @@ SCORING METHODOLOGY (5 weighted variables):
 - Algorithm Fit (0-20): Does this content type/format get organic push from ${platform.toUpperCase()} right now?
 - Novelty Factor (0-15): Fresh angle or oversaturated territory?
 
-Analyze the content concept "${topic || niche}" for the ${niche || 'general'} niche on ${platform.toUpperCase()}.
+Analyze the content concept "${concept}" for the ${niche || 'general'} niche on ${platform.toUpperCase()}.
 
 Return your analysis using EXACTLY this format and nothing else:
 

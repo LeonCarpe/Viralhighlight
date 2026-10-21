@@ -81,6 +81,11 @@ export default function CtaGeneratorForm({
                     </>
                 ) : locale === 'es' ? 'Generar CTA ✨' : 'Generate CTAs ✨'}
             </button>
+            {!canSubmit && (
+                <p className="text-xs text-slate-500">
+                    {locale === 'es' ? 'Completa el nicho y el objetivo para generar.' : 'Fill in the niche and goal to generate.'}
+                </p>
+            )}
         </form>
     )
 }
