@@ -11,7 +11,12 @@ import { GLOBAL_SEED_ACCOUNTS } from '@/lib/ai/seeds'
  * Triggers every 24 hours.
  */
 export async function GET(req: NextRequest) {
-    const cronSecret = req.headers.get('x-cron-secret') ?? req.nextUrl.searchParams.get('secret') ?? ''
+    // Vercel Cron sends "Authorization: Bearer <CRON_SECRET>"; manual calls may use the other two
+    const cronSecret =
+        req.headers.get('x-cron-secret') ??
+        req.headers.get('authorization')?.replace(/^Bearer /, '') ??
+        req.nextUrl.searchParams.get('secret') ??
+        ''
     const expected = process.env.CRON_SECRET ?? ''
 
     // Auth check
@@ -20,6 +25,7 @@ export async function GET(req: NextRequest) {
             cronSecret.length === expected.length &&
             timingSafeEqual(Buffer.from(cronSecret), Buffer.from(expected))
         if (!valid) {
+            console.warn('[Cron/GlobalSync] Rejected request: bad or missing cron secret')
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
     }
