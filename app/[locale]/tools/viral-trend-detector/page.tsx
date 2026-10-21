@@ -48,8 +48,8 @@ export default async function ViralTrendDetectorPage(props: { params: Promise<{ 
     ]
 
     const seoText = locale === 'es'
-        ? 'El 80% del alcance viral no viene de la suerte sino de publicar el tipo de contenido correcto en el momento exacto. Usa el Detector de Tendencias semanalmente para mantenerte siempre un paso por delante del algoritmo. Los resultados son insights generados por IA basados en análisis de patrones virales: úsalos como señales direccionales, no como datos en tiempo real.'
-        : '80% of viral reach doesn\'t come from luck but from publishing the right type of content at the exactly right moment. Use the Trend Detector weekly to stay one step ahead of the algorithm. Results are AI-powered insights based on viral pattern analysis — treat them as directional signals, not real-time data.'
+        ? 'Los resultados son ideas generadas por IA a partir de posts virales recientes de nuestra base de datos. No son un feed de tendencias en directo: úsalos como punto de partida y compruébalos en tu nicho.'
+        : 'Results are AI-generated ideas built from recent viral posts in our database. They are not a live trend feed: use them as a starting point and check them against your niche.'
 
     return (
         <ToolPageLayout

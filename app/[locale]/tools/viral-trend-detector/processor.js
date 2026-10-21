@@ -1,31 +1,32 @@
+// Ideas are built only from recent viral posts supplied in the context (the route refuses to run without them).
+// No live trend data, lifecycle stages or scores are produced, because nothing in the input measures them.
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'tiktok' } = input;
-    const analysisMonth = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date());
     const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
 
-    return `${lang} You are a viral content trend intelligence expert covering TikTok, Instagram, and YouTube. Do not claim to have monitored any particular number of accounts or posts. You identify trends at their early stage before they peak and provide actionable playbooks to capitalize on them.
+    return `${lang} You generate content format and hook ideas for creators, grounded only in the reference posts below.
 
-TREND ANALYSIS REQUEST:
-Niche: ${niche || topic || 'general'}
-Platform: ${platform.toUpperCase()}
-Analysis date: ${analysisMonth}
+NICHE: ${niche || topic || 'general'}
+PLATFORM: ${platform.toUpperCase()}
 
-${context ? `LIVE VIRAL REFERENCE DATA (use to identify pattern signals):\n${context}\n\n` : ''}TREND LIFECYCLE STAGES:
-- EMERGING (0-2% adoption): Maximum opportunity. Early movers get 3-10x typical views. virality: 9 or 10
-- EXPLODING (3-10% adoption): Still high opportunity but closing fast. virality: 7 or 8
-- NEAR PEAK (10-25% adoption): 2-5 day window before oversaturation. virality: 6 or 7
-- ESTABLISHED (25%+): Table stakes, must differentiate. virality: 4 or 5
-- DECLINING: View counts dropping week-over-week. virality: 2 or 3
+REFERENCE POSTS (recent viral posts from our database):
+${context || 'none'}
 
-Identify 8 specific trends for the ${niche || topic || 'general'} niche on ${platform.toUpperCase()}. For EACH trend output EXACTLY this block format, separated by a blank line between trends:
+RULES:
+- Base every idea on a reference post. Name that post in the source field.
+- Do not claim anything is trending, rising, exploding or current unless the reference data says so.
+- Do not give scores, percentages, view counts or statistics that are not in the reference data.
+- Return as many blocks as the reference data supports, up to 8. Fewer is better than invented ones.
 
-title: <specific trend name precise enough that a creator could identify it in the wild>
+For EACH idea output EXACTLY this block format, with a blank line between blocks:
+
+title: <a specific video idea or hashtag or format a creator could make>
 type: <video_idea or hashtag or format>
 hashtags: <3-5 relevant hashtags starting with #>
-virality: <number from 1-10 based on lifecycle stage above>
-why: <one sentence explaining the psychological or cultural mechanism making this trend work right now>
+source: <the reference post this idea is based on, in a few words>
+why: <one sentence on why this worked in the reference post>
 
-Return exactly 8 trends. No intro text, no headers, just the 8 blocks separated by blank lines. Order from highest virality to lowest.`;
+No intro text, no headers, only the blocks.`;
 };
 
 export const parseOutput = (output) => {

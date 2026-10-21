@@ -1,5 +1,9 @@
 import { fetchAccount, fetchAccountVideos, type SocialPlatform, type SocialPost } from '@/lib/social'
+import { sql } from '@/lib/db'
 import { readVideoMeta } from './video-url'
+
+// The trend detector only generates from recent viral posts; below this many, it refuses before charging.
+const MIN_TREND_POSTS = 5
 
 // Tools that analyse a real account or video must confirm it exists before any quota or credit is spent.
 // The model only receives numbers computed here from real posts, so it cannot invent frequencies or averages.
@@ -64,9 +68,9 @@ export async function readProfileSummary(profile: ProfileRef): Promise<string | 
     const account = await fetchAccount(profile.platform, profile.username).catch(() => null)
     if (!account || account.is_demo) return null
 
-    const posts = (await fetchAccountVideos(profile.platform, profile.username, RECENT_POSTS_LIMIT).catch(() => [])).filter(
-        post => !post.is_demo
-    )
+    const posts = (
+        await fetchAccountVideos(profile.platform, profile.username, RECENT_POSTS_LIMIT).catch(() => [])
+    ).filter(post => !post.is_demo)
     const isReal = (account.follower_count ?? 0) > 0 || posts.length > 0
     if (!isReal) return null
     return summarizeProfile(profile.username, posts, account.follower_count)
@@ -80,6 +84,10 @@ const MESSAGES = {
     profile_not_found: {
         en: "We couldn't find that public profile. Check the link or username.",
         es: 'No encontramos ese perfil público. Revisa el enlace o el usuario.',
+    },
+    no_trend_data: {
+        en: "We don't have recent viral posts for this niche yet, so we can't generate trend ideas. Try a broader niche.",
+        es: 'Todavía no tenemos posts virales recientes de este nicho, así que no podemos generar ideas. Prueba con un nicho más amplio.',
     },
     unsupported_profile_url: {
         en: 'Use a profile link from TikTok, Instagram or YouTube.',
@@ -127,6 +135,25 @@ export async function prepareToolInput(
             ok: true,
             input: { ...input, your_profile_data: yourSummary, competitor_profile_data: competitorSummary },
         }
+    }
+
+    if (toolSlug === 'viral-trend-detector') {
+        const niche = input.niche || input.topic || ''
+        // Fail closed: a missing table or failed query means no data, so nothing is generated or charged
+        const [row] = await (niche
+            ? sql`
+                SELECT count(*)::int AS n FROM viral_videos
+                WHERE viral_score >= 60 AND analyzed_at > NOW() - INTERVAL '7 days'
+                  AND (niche = ${niche} OR caption ILIKE ${'%' + niche + '%'} OR hashtags::text ILIKE ${'%' + niche + '%'})`
+            : sql`
+                SELECT count(*)::int AS n FROM viral_videos
+                WHERE viral_score >= 60 AND analyzed_at > NOW() - INTERVAL '7 days'`
+        ).catch((err: unknown) => {
+            console.error('[source-check] trend data query failed:', err)
+            return [{ n: 0 }]
+        })
+        if (row.n < MIN_TREND_POSTS) return fail('no_trend_data', locale)
+        return { ok: true, input }
     }
 
     return { ok: true, input }

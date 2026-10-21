@@ -22,7 +22,7 @@ Video author: ${video_author || 'unknown'}
 Platform: ${platform.toUpperCase()}
 Niche: ${niche || 'general'}
 
-You only have the title and author, not the video itself. Say in [HOOK] which parts are inferred from the title and which are general niche patterns.
+You have only the title and author, not the video. Do not describe what happens in this video (no moves, scenes, timings or quotes from it). Write STRUCTURE as a generic template for this niche and say so in [HOOK].
 ${context ? `\nREFERENCE DATA (primary evidence):\n${context}\n` : ''}
 PLATFORM MECHANICS: ${platformMechanics[platform] || platformMechanics.tiktok}
 
