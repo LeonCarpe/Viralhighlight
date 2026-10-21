@@ -54,7 +54,6 @@ export function SoftwareApplicationJsonLd() {
             'Bio Generator — high-converting social media bios',
             'Title Generator — click-optimized YouTube and TikTok titles',
             'Viral Trend Detector — AI-powered trend signals by niche',
-            'Viral Radar — competitor account analysis',
             'Viral Library — browse proven viral post patterns',
             'Niche Finder — evaluate niche viability and monetization',
             'Engagement Calculator — predict content performance',

@@ -1,13 +1,17 @@
 export const buildPrompt = (input, locale, context) => {
-    const { title, description, hashtags, topic, niche, platform = 'tiktok' } = input;
-    const concept = [title || topic || niche, description, hashtags && `Hashtags: ${hashtags}`].filter(Boolean).join(' | ');
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const { title, description, hashtags, topic, niche, platform = 'tiktok' } = input
+    const concept = [title || topic || niche, description, hashtags && `Hashtags: ${hashtags}`]
+        .filter(Boolean)
+        .join(' | ')
+    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.'
 
     const platformBenchmarks = {
         tiktok: 'TikTok: Viral threshold = 10x-100x follower count views. Hook drives first 3 seconds. Retention >70% triggers FYP push. Share rate >0.1% = algorithm boost.',
-        instagram: 'Instagram Reels: Viral threshold = 5x-10x normal reach. Saves >2% of views = Explore push. Algorithm rewards >80% watch completion.',
-        youtube: 'YouTube: Viral threshold = significantly above channel average. CTR >4-5% = strong. Average view duration >50% = strong signal.',
-    };
+        instagram:
+            'Instagram Reels: Viral threshold = 5x-10x normal reach. Saves >2% of views = Explore push. Algorithm rewards >80% watch completion.',
+        youtube:
+            'YouTube: Viral threshold = significantly above channel average. CTR >4-5% = strong. Average view duration >50% = strong signal.',
+    }
 
     return `${lang} You are a viral content prediction analyst who uses pattern recognition across 100,000+ data points to forecast whether content will succeed before it is posted.
 
@@ -42,11 +46,15 @@ Rules:
 - Analysis must be plain text with no tags inside it
 - Suggestion titles should be 3-5 words
 - Do not use the pipe character "|" within the text of suggestion fields
-- Return ONLY the tagged content — no intro, no extra text`;
-};
+- Return ONLY the tagged content — no intro, no extra text`
+}
 
-export const parseOutput = (output) => {
-    return [output.trim()];
-};
+// Without the SCORE, ANALYSIS and SUGGESTION tags the results view shows placeholder values.
+// Returning [] makes generate.ts fail, so the credits are refunded instead.
+export const parseOutput = output => {
+    const hasSection = tag => new RegExp(`\\[${tag}\\][\\s\\S]*?\\S[\\s\\S]*?\\[\\/${tag}\\]`, 'i').test(output)
+    if (!hasSection('SCORE') || !hasSection('ANALYSIS') || !hasSection('SUGGESTION')) return []
+    return [output.trim()]
+}
 
-export default { buildPrompt, parseOutput };
+export default { buildPrompt, parseOutput }

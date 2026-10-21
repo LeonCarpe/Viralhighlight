@@ -82,12 +82,12 @@ export default function OnboardingModal({ locale }: { locale: string }) {
                         </div>
                         <div>
                             <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
-                                {isEs ? 'Viral Radar y Biblioteca' : 'Viral Radar & Library'}
+                                {isEs ? 'Biblioteca viral' : 'Viral Library'}
                             </p>
                             <p className="text-xs text-zinc-500">
                                 {isEs
-                                    ? 'Analiza cuentas de la competencia y explora patrones virales probados.'
-                                    : 'Analyze competitor accounts and explore proven viral patterns.'}
+                                    ? 'Explora patrones virales probados de los mejores posts.'
+                                    : 'Explore proven viral patterns from top posts.'}
                             </p>
                         </div>
                     </div>

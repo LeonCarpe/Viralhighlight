@@ -1,5 +1,5 @@
 export const buildPrompt = (input, locale, context) => {
-    const { topic, niche, platform = 'tiktok' } = input;
+    const { topic, niche, platform = 'tiktok', your_profile_data, competitor_profile_data } = input;
     const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
 
     return `${lang} You are a competitive intelligence strategist who has conducted competitive analyses for 300+ creators across TikTok, Instagram, and YouTube. You identify exactly how new creators are being outcompeted and what tactical moves close the gap fastest.
@@ -7,6 +7,16 @@ export const buildPrompt = (input, locale, context) => {
 COMPETITIVE ANALYSIS REQUEST:
 Niche: ${niche || topic || 'general'}
 Platform: ${platform.toUpperCase()}
+
+YOUR PROFILE (computed from the real account):
+${your_profile_data || 'not available'}
+
+COMPETITOR PROFILE (computed from the real account):
+${competitor_profile_data || 'not available'}
+
+REAL DATA RULES:
+- Use only the numbers and posts in the data below. Do not invent follower counts, posting frequencies, percentages or quotes.
+- If a metric is not in the data, say it is unknown instead of estimating it.
 
 ${context ? `LIVE MARKET INTELLIGENCE (viral content data):\n${context}\n\n` : ''}Analyze the competitive landscape for the ${niche || topic || 'general'} niche on ${platform.toUpperCase()}.
 

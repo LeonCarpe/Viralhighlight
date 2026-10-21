@@ -1,5 +1,5 @@
 export const buildPrompt = (input, locale, context) => {
-    const { topic, niche, platform = 'instagram' } = input;
+    const { topic, niche, platform = 'instagram', profile_data } = input;
     const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
 
     const platformCriteria = {
@@ -13,6 +13,13 @@ export const buildPrompt = (input, locale, context) => {
 PROFILE AUDIT REQUEST:
 Niche: ${niche || topic || 'general'}
 Platform: ${platform.toUpperCase()}
+
+PROFILE DATA (computed from the real account):
+${profile_data || 'not available'}
+
+REAL DATA RULES:
+- Use only the numbers and posts in the data below. Do not invent follower counts, posting frequencies, percentages or quotes.
+- If a metric is not in the data, say it is unknown instead of estimating it.
 ${context ? `\nVIRAL REFERENCE DATA:\n${context}\n` : ''}
 PLATFORM CRITERIA: ${platformCriteria[platform] || platformCriteria.instagram}
 

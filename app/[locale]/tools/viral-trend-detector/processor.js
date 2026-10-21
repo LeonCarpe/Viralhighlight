@@ -1,13 +1,14 @@
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'tiktok' } = input;
+    const analysisMonth = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date());
     const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
 
-    return `${lang} You are a viral content trend intelligence expert monitoring 10,000+ creator accounts daily across TikTok, Instagram, and YouTube. You identify trends at their early stage before they peak and provide actionable playbooks to capitalize on them.
+    return `${lang} You are a viral content trend intelligence expert covering TikTok, Instagram, and YouTube. Do not claim to have monitored any particular number of accounts or posts. You identify trends at their early stage before they peak and provide actionable playbooks to capitalize on them.
 
 TREND ANALYSIS REQUEST:
 Niche: ${niche || topic || 'general'}
 Platform: ${platform.toUpperCase()}
-Analysis date: Early 2026
+Analysis date: ${analysisMonth}
 
 ${context ? `LIVE VIRAL REFERENCE DATA (use to identify pattern signals):\n${context}\n\n` : ''}TREND LIFECYCLE STAGES:
 - EMERGING (0-2% adoption): Maximum opportunity. Early movers get 3-10x typical views. virality: 9 or 10
