@@ -1,24 +1,28 @@
-// The model cannot open video_url, so the analysis is built from niche patterns.
+// The route checks video_url is a public TikTok/YouTube video and passes its title and author.
+// The model sees only that metadata, so the analysis is built from it and niche patterns.
 // Output uses the tags ViralVideoAnalyzerResultsView parses (HOOK, STRUCTURE, DURATION, TIP).
 // parseOutput returns [] when those sections are empty, so generate.ts fails and the credits are refunded.
 export const buildPrompt = (input, locale, context) => {
-    const { video_url, niche, platform = 'tiktok' } = input;
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const { video_url, video_title, video_author, niche, platform = 'tiktok' } = input
+    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.'
 
     const platformMechanics = {
         tiktok: 'TikTok: retention in the first seconds, loop cohesion, shares, caption keywords for search.',
         instagram: 'Instagram Reels: saves, DM shares, direct-to-camera opening in the first 2 seconds.',
-        youtube: 'YouTube Shorts: retention spikes at value reveals, keyword relevance in the first words of the transcript.',
-    };
+        youtube:
+            'YouTube Shorts: retention spikes at value reveals, keyword relevance in the first words of the transcript.',
+    }
 
     return `${lang} You are a viral content analyst.
 
 ANALYSIS REQUEST:
-Video URL: ${video_url || 'not provided'}
+Video URL: ${video_url}
+Video title: ${video_title || 'unknown'}
+Video author: ${video_author || 'unknown'}
 Platform: ${platform.toUpperCase()}
 Niche: ${niche || 'general'}
 
-You cannot open the URL. Base the breakdown on what works in this niche and platform, and say in [HOOK] that the analysis is niche-based and not a review of this specific video.
+You only have the title and author, not the video itself. Say in [HOOK] which parts are inferred from the title and which are general niche patterns.
 ${context ? `\nREFERENCE DATA (primary evidence):\n${context}\n` : ''}
 PLATFORM MECHANICS: ${platformMechanics[platform] || platformMechanics.tiktok}
 
@@ -33,13 +37,13 @@ Return EXACTLY these tagged sections and nothing else:
 
 Rules:
 - Do not invent view counts, follower counts or quotes from real accounts.
-- Do not use the pipe character "|" inside the HOOK, STRUCTURE or DURATION text.`;
-};
+- Do not use the pipe character "|" inside the HOOK, STRUCTURE or DURATION text.`
+}
 
 export const parseOutput = output => {
-    const hasSection = tag => new RegExp(`\\[${tag}\\][\\s\\S]*?\\S[\\s\\S]*?\\[\\/${tag}\\]`, 'i').test(output);
-    if (!hasSection('HOOK') || !hasSection('STRUCTURE')) return [];
-    return [output.trim()];
-};
+    const hasSection = tag => new RegExp(`\\[${tag}\\][\\s\\S]*?\\S[\\s\\S]*?\\[\\/${tag}\\]`, 'i').test(output)
+    if (!hasSection('HOOK') || !hasSection('STRUCTURE')) return []
+    return [output.trim()]
+}
 
-export default { buildPrompt, parseOutput };
+export default { buildPrompt, parseOutput }

@@ -5,6 +5,7 @@ import { sendCreditsLowEmail } from '@/lib/email'
 import { generateContent } from '@/lib/ai/generate'
 import { getAllTools } from '@/lib/tools/registry'
 import { getCreditCost } from '@/lib/credits/config'
+import { readVideoMeta } from '@/lib/tools/video-url'
 import { checkAndDeductCredits } from '@/lib/credits/service'
 import { getModelForPlan } from '@/lib/ai/generate'
 
@@ -114,6 +115,24 @@ export async function POST(request: NextRequest) {
             }
         }
 
+        // Video analyzer: the link must be a readable public video, checked before any quota or credit is spent
+        let generationInput = input
+        if (toolSlug === 'viral-video-analyzer') {
+            const videoMeta = await readVideoMeta(typeof input.video_url === 'string' ? input.video_url.trim() : '')
+            if (!videoMeta) {
+                return NextResponse.json(
+                    {
+                        error: 'invalid_video_url',
+                        message: locale === 'es'
+                            ? 'No pudimos leer ese vídeo. Usa un enlace público de TikTok o YouTube (Instagram aún no está soportado).'
+                            : "We couldn't read that video. Use a public TikTok or YouTube link (Instagram isn't supported yet).",
+                    },
+                    { status: 400 }
+                )
+            }
+            generationInput = { ...input, video_title: videoMeta.title, video_author: videoMeta.author }
+        }
+
         // Auth check — guests allowed only for cheap (≤4-credit) tools
         const session = await getServerSession(authOptions)
         const creditCost = getCreditCost(toolSlug)
@@ -154,7 +173,7 @@ export async function POST(request: NextRequest) {
                 return NextResponse.json({ error: 'Tool not found' }, { status: 404 })
             }
 
-            const guestResult = await generateContent({ toolSlug, input, locale, userPlan: 'free' })
+            const guestResult = await generateContent({ toolSlug, input: generationInput, locale, userPlan: 'free' })
             if (guestResult.error) {
                 console.error('Guest Generation Error:', guestResult.error)
                 refundGuestUse(ip)
@@ -280,7 +299,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Generate content
-        const result = await generateContent({ toolSlug, input, locale, userPlan, liveContext })
+        const result = await generateContent({ toolSlug, input: generationInput, locale, userPlan, liveContext })
 
         if (result.error) {
             console.error('Generation Result Error:', result.error)

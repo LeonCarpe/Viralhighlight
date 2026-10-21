@@ -143,11 +143,12 @@ export function EngagementCalculator() {
                         {/* Base Metrics */}
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <label className="mb-1 block text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                <label htmlFor="calc-followers" className="mb-1 block text-xs font-semibold text-slate-700 flex items-center gap-1.5">
                                     <Users className="w-3.5 h-3.5 text-slate-400" />
                                     {locale === 'es' ? 'Seguidores' : 'Followers'}
                                 </label>
                                 <input
+                                    id="calc-followers"
                                     type="text" inputMode="numeric"
                                     value={followers}
                                     onChange={(e) => setFollowers(e.target.value)}
@@ -156,11 +157,12 @@ export function EngagementCalculator() {
                                 />
                             </div>
                             <div>
-                                <label className="mb-1 block text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                <label htmlFor="calc-views" className="mb-1 block text-xs font-semibold text-slate-700 flex items-center gap-1.5">
                                     <Eye className="w-3.5 h-3.5 text-slate-400" />
                                     {locale === 'es' ? 'Visitas (Views)' : 'Views'}
                                 </label>
                                 <input
+                                    id="calc-views"
                                     type="text" inputMode="numeric"
                                     value={views}
                                     onChange={(e) => setViews(e.target.value)}
@@ -175,9 +177,9 @@ export function EngagementCalculator() {
 
                         {/* Engagement Metrics */}
                         <div className="pt-2 border-t border-slate-100">
-                            <label className="mb-3 block text-xs font-bold text-slate-400 uppercase tracking-wider">
+                            <p className="mb-3 block text-xs font-bold text-slate-400 uppercase tracking-wider">
                                 {locale === 'es' ? 'Métricas de Interacción' : 'Interaction Metrics'}
-                            </label>
+                            </p>
 
                             <div className="space-y-3">
                                 <div className="flex items-center gap-3">
@@ -186,6 +188,7 @@ export function EngagementCalculator() {
                                     </div>
                                     <input
                                         type="text" inputMode="numeric"
+                                        aria-label="Likes"
                                         value={likes}
                                         onChange={(e) => setLikes(e.target.value)}
                                         placeholder={locale === 'es' ? 'Likes / Me Gusta' : 'Likes'}
@@ -199,6 +202,7 @@ export function EngagementCalculator() {
                                     </div>
                                     <input
                                         type="text" inputMode="numeric"
+                                        aria-label={locale === 'es' ? 'Comentarios' : 'Comments'}
                                         value={comments}
                                         onChange={(e) => setComments(e.target.value)}
                                         placeholder={locale === 'es' ? 'Comentarios' : 'Comments'}
@@ -212,6 +216,7 @@ export function EngagementCalculator() {
                                     </div>
                                     <input
                                         type="text" inputMode="numeric"
+                                        aria-label={locale === 'es' ? 'Compartidos / Guardados' : 'Shares / Saves'}
                                         value={shares}
                                         onChange={(e) => setShares(e.target.value)}
                                         placeholder={locale === 'es' ? 'Compartidos / Guardados' : 'Shares / Saves'}
