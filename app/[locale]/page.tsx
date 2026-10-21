@@ -7,7 +7,7 @@ import { getToolUrl } from '@/lib/utils'
 import { coreToolRegistry } from '@/lib/tools/registry'
 import {
     ArrowRight, Sparkles, TrendingUp, Zap,
-    CheckCircle, Eye, Flame
+    CheckCircle, Flame
 } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -56,13 +56,6 @@ const stats = [
 ]
 
 const featurePillars = [
-    {
-        icon: <Eye className="h-5 w-5 text-brand-600" />,
-        title: 'Viral Radar',
-        desc: 'Track any creator on TikTok, Instagram, YouTube, and Twitter. Get notified the moment a post goes viral so you can ride the wave.',
-        color: 'bg-brand-50',
-        href: '/dashboard/viral-radar',
-    },
     {
         icon: <TrendingUp className="h-5 w-5 text-violet-600" />,
         title: 'Trend Discovery',
@@ -238,21 +231,6 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
 
                         <div className="grid gap-6 md:grid-cols-3">
                             <Link
-                                href={`/${locale}/dashboard/viral-radar`}
-                                className="card-interactive group flex flex-col p-7"
-                            >
-                                <div className={`mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50`}>
-                                    <Eye className="h-5 w-5 text-brand-600" />
-                                </div>
-                                <h3 className="heading-md text-zinc-950">{t('viral_radar.title')}</h3>
-                                <p className="mt-3 body-sm flex-1">{t('viral_radar.description')}</p>
-                                <div className="mt-6 flex items-center gap-1.5 text-sm font-semibold text-brand-600 opacity-0 transition-opacity group-hover:opacity-100">
-                                    {t('home.explore_feature')}
-                                    <ArrowRight className="h-3.5 w-3.5" />
-                                </div>
-                            </Link>
-
-                            <Link
                                 href={`/${locale}/dashboard/trend-discovery`}
                                 className="card-interactive group flex flex-col p-7"
                             >
@@ -281,89 +259,6 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                                     <ArrowRight className="h-3.5 w-3.5" />
                                 </div>
                             </Link>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ══════════════════════════════════════
-                    VIRAL RADAR SPOTLIGHT
-                ══════════════════════════════════════ */}
-                <section className="section bg-zinc-50">
-                    <div className="container-lg">
-                        <div className="grid items-center gap-16 lg:grid-cols-2">
-                            {/* Text */}
-                            <div>
-                                <p className="section-label">Viral Radar</p>
-                                <h2 className="heading-xl text-zinc-950">
-                                    {t('viral_radar.spotlight_title')}
-                                </h2>
-                                <p className="mt-5 body-lg">
-                                    {t('viral_radar.spotlight_description')}
-                                </p>
-                                <ul className="mt-8 flex flex-col gap-3">
-                                    {[
-                                        t('viral_radar.feature1'),
-                                        t('viral_radar.feature2'),
-                                        t('viral_radar.feature3'),
-                                        t('viral_radar.feature4'),
-                                    ].map(item => (
-                                        <li key={item} className="flex items-start gap-3 text-sm text-zinc-600">
-                                            <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
-                                <div className="mt-8">
-                                    <Link href={`/${locale}/dashboard/viral-radar`} className="btn-primary">
-                                        {t('viral_radar.try_button')}
-                                        <ArrowRight className="h-4 w-4" />
-                                    </Link>
-                                </div>
-                            </div>
-
-                            {/* Product mockup */}
-                            <div className="mockup-window">
-                                <div className="mockup-titlebar">
-                                    <span className="mockup-dot bg-red-400" />
-                                    <span className="mockup-dot bg-yellow-400" />
-                                    <span className="mockup-dot bg-green-400" />
-                                    <span className="ml-3 text-xs text-zinc-400 font-medium">{t('viral_radar.mockup_title')}</span>
-                                </div>
-                                <div className="p-5 space-y-3 bg-white">
-                                    {/* Account rows */}
-                                    {[
-                                        { name: 'marketing.tips', platform: 'TikTok', followers: '2.4M', score: 94, color: 'bg-emerald-500' },
-                                        { name: 'growthlab.io', platform: 'Instagram', followers: '890K', score: 78, color: 'bg-brand-500' },
-                                        { name: 'ContentPro', platform: 'YouTube', followers: '1.1M', score: 61, color: 'bg-amber-500' },
-                                    ].map(acc => (
-                                        <div key={acc.name} className="flex items-center gap-3 rounded-xl border border-zinc-100 bg-white p-3.5 shadow-xs">
-                                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-xs font-bold text-zinc-600 shrink-0">
-                                                {acc.name[0].toUpperCase()}
-                                            </div>
-                                            <div className="flex-1 min-w-0">
-                                                <p className="text-sm font-semibold text-zinc-900 truncate">@{acc.name}</p>
-                                                <p className="text-xs text-zinc-400">{acc.platform} · {acc.followers}</p>
-                                            </div>
-                                            <div className="flex items-center gap-2 shrink-0">
-                                                <div className="h-1.5 w-16 overflow-hidden rounded-full bg-zinc-100">
-                                                    <div className={`h-full ${acc.color} rounded-full`} style={{ width: `${acc.score}%` }} />
-                                                </div>
-                                                <span className="text-xs font-bold text-zinc-700">{acc.score}</span>
-                                            </div>
-                                        </div>
-                                    ))}
-                                    {/* Viral alert */}
-                                    <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
-                                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 shrink-0">
-                                            <Flame className="h-4 w-4 text-emerald-600" />
-                                        </div>
-                                        <div>
-                                            <p className="text-sm font-semibold text-zinc-900">{t('viral_radar.alert_prefix')}marketing.tips</p>
-                                            <p className="text-xs text-zinc-500 mt-0.5">{t('viral_radar.alert_desc')}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </section>
