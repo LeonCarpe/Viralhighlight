@@ -54,6 +54,13 @@ function checkGuestLimit(ip: string): { allowed: boolean; remaining: number } {
     entry.count++
     return { allowed: true, remaining: GUEST_DAILY_LIMIT - entry.count }
 }
+
+// Failed generations must not consume the guest's daily use
+function refundGuestUse(ip: string): void {
+    const dayKey = Math.floor(Date.now() / 86_400_000)
+    const entry = guestUsageMap.get(`${ip}:${dayKey}`)
+    if (entry && entry.count > 0) entry.count--
+}
 // ─────────────────────────────────────────────────────────────────────────────
 
 export async function POST(request: NextRequest) {
@@ -78,7 +85,9 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Request body too large' }, { status: 413 })
         }
         let body: any
-        try { body = JSON.parse(rawBody) } catch {
+        try {
+            body = JSON.parse(rawBody)
+        } catch {
             return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
         }
 
@@ -129,9 +138,10 @@ export async function POST(request: NextRequest) {
                 return NextResponse.json(
                     {
                         error: 'guest_limit_reached',
-                        message: locale === 'es'
-                            ? 'Has alcanzado el límite de 2 usos gratuitos al día. Regístrate gratis para obtener 50 créditos mensuales.'
-                            : 'You have reached the 2 free daily uses limit. Sign up for free to get 50 monthly credits.',
+                        message:
+                            locale === 'es'
+                                ? 'Has alcanzado el límite de 2 usos gratuitos al día. Regístrate gratis para obtener 50 créditos mensuales.'
+                                : 'You have reached the 2 free daily uses limit. Sign up for free to get 50 monthly credits.',
                         remaining: 0,
                     },
                     { status: 429 }
@@ -147,6 +157,7 @@ export async function POST(request: NextRequest) {
             const guestResult = await generateContent({ toolSlug, input, locale, userPlan: 'free' })
             if (guestResult.error) {
                 console.error('Guest Generation Error:', guestResult.error)
+                refundGuestUse(ip)
                 return NextResponse.json({ error: guestResult.error }, { status: 500 })
             }
 
@@ -180,12 +191,7 @@ export async function POST(request: NextRequest) {
         // Credit check & deduct (atomic)
         const modelToUse = getModelForPlan(userPlan)
 
-        const { ok: creditsOk, remaining } = await checkAndDeductCredits(
-            userId,
-            creditCost,
-            toolSlug,
-            modelToUse
-        )
+        const { ok: creditsOk, remaining } = await checkAndDeductCredits(userId, creditCost, toolSlug, modelToUse)
 
         if (!creditsOk) {
             const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
@@ -228,10 +234,14 @@ export async function POST(request: NextRequest) {
 
             const recentViral = rows as any[]
             if (recentViral.length >= 5) {
-                liveContext = `REAL VIRAL DATA FROM LAST 7 DAYS (${recentViral.length} posts):\n` +
-                    recentViral.map(v =>
-                        `[${v.platform.toUpperCase()}] score:${v.viral_score} views:${v.views} hashtags:${(v.hashtags ?? []).slice(0, 5).join(' ')} caption:"${(v.caption ?? '').slice(0, 120)}"`
-                    ).join('\n')
+                liveContext =
+                    `REAL VIRAL DATA FROM LAST 7 DAYS (${recentViral.length} posts):\n` +
+                    recentViral
+                        .map(
+                            v =>
+                                `[${v.platform.toUpperCase()}] score:${v.viral_score} views:${v.views} hashtags:${(v.hashtags ?? []).slice(0, 5).join(' ')} caption:"${(v.caption ?? '').slice(0, 120)}"`
+                        )
+                        .join('\n')
             }
         } else {
             // All other tools: pull top viral hooks/captions this user's analyzed accounts produced
@@ -258,10 +268,14 @@ export async function POST(request: NextRequest) {
 
             const userViral = rows as any[]
             if (userViral.length >= 3) {
-                liveContext = `TOP VIRAL POSTS FROM ACCOUNTS YOU ANALYZED (use as style/pattern reference):\n` +
-                    userViral.map(v =>
-                        `[${v.platform.toUpperCase()}] score:${v.viral_score} hashtags:${(v.hashtags ?? []).slice(0, 5).join(' ')} caption:"${(v.caption ?? '').slice(0, 150)}"`
-                    ).join('\n')
+                liveContext =
+                    `TOP VIRAL POSTS FROM ACCOUNTS YOU ANALYZED (use as style/pattern reference):\n` +
+                    userViral
+                        .map(
+                            v =>
+                                `[${v.platform.toUpperCase()}] score:${v.viral_score} hashtags:${(v.hashtags ?? []).slice(0, 5).join(' ')} caption:"${(v.caption ?? '').slice(0, 150)}"`
+                        )
+                        .join('\n')
             }
         }
 
@@ -271,9 +285,12 @@ export async function POST(request: NextRequest) {
         if (result.error) {
             console.error('Generation Result Error:', result.error)
             // Refund credits on AI error — fire-and-forget so a DB failure doesn't swallow the original error
-            import('@/lib/db').then(({ sql }) =>
-                sql`UPDATE users SET credits_remaining = credits_remaining + ${creditCost}, credits_used = credits_used - ${creditCost} WHERE id = ${userId}`
-            ).catch((err: unknown) => console.error('[Refund] Credit refund failed for user', userId, err))
+            import('@/lib/db')
+                .then(
+                    ({ sql }) =>
+                        sql`UPDATE users SET credits_remaining = credits_remaining + ${creditCost}, credits_used = credits_used - ${creditCost} WHERE id = ${userId}`
+                )
+                .catch((err: unknown) => console.error('[Refund] Credit refund failed for user', userId, err))
             return NextResponse.json({ error: result.error }, { status: 500 })
         }
 
@@ -285,8 +302,9 @@ export async function POST(request: NextRequest) {
 
         // Notify user when credits drop to 5 or below (fire-and-forget)
         if (remaining !== undefined && remaining <= 5 && session.user.email) {
-            sendCreditsLowEmail(session.user.email, session.user.name ?? '', remaining)
-                .catch((err: unknown) => console.error('[Credits] Low-credit email failed:', err))
+            sendCreditsLowEmail(session.user.email, session.user.name ?? '', remaining).catch((err: unknown) =>
+                console.error('[Credits] Low-credit email failed:', err)
+            )
         }
 
         return NextResponse.json(
@@ -295,9 +313,12 @@ export async function POST(request: NextRequest) {
         )
     } catch (error: any) {
         console.error('API Error in /api/tools/generate:', error)
-        return NextResponse.json({
-            error: 'Internal server error',
-            message: 'An unexpected error occurred. Please try again later.'
-        }, { status: 500 })
+        return NextResponse.json(
+            {
+                error: 'Internal server error',
+                message: 'An unexpected error occurred. Please try again later.',
+            },
+            { status: 500 }
+        )
     }
 }

@@ -53,16 +53,23 @@ async function loadDataset(fileName: string): Promise<any | null> {
 async function loadDatasetContext(slug: string, niche?: string, topic?: string): Promise<string> {
     let contextString = ''
     try {
-        const fileName = DATASET_MAP[slug] || (slug.includes('hook') ? 'viral_hooks_dataset.json' : slug.includes('hashtag') ? 'viral_hashtags_dataset.json' : null)
+        const fileName =
+            DATASET_MAP[slug] ||
+            (slug.includes('hook')
+                ? 'viral_hooks_dataset.json'
+                : slug.includes('hashtag')
+                  ? 'viral_hashtags_dataset.json'
+                  : null)
 
         if (fileName) {
             const data = await loadDataset(fileName)
             if (Array.isArray(data)) {
                 // Find niche-specific examples first
-                const nicheMatch = data.filter((item: any) =>
-                    item.category?.toLowerCase() === niche?.toLowerCase() ||
-                    item.niche?.toLowerCase() === niche?.toLowerCase() ||
-                    item.category?.toLowerCase() === topic?.toLowerCase()
+                const nicheMatch = data.filter(
+                    (item: any) =>
+                        item.category?.toLowerCase() === niche?.toLowerCase() ||
+                        item.niche?.toLowerCase() === niche?.toLowerCase() ||
+                        item.category?.toLowerCase() === topic?.toLowerCase()
                 )
 
                 if (nicheMatch.length > 0) {
@@ -84,9 +91,14 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
         )
 
         if (viralDBMatches.length > 0) {
-            const examples = viralDBMatches.sort(() => 0.5 - Math.random()).slice(0, 3).map(v =>
-                `- Format: ${v.format}\n  Hook Framework: ${v.hookType}\n  Proven Hook: "${v.hookText}"\n  Why it worked: ${v.whyItWorked}\n  Retention Drivers: ${v.retentionDrivers.join(', ')}`
-            ).join('\n\n')
+            const examples = viralDBMatches
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 3)
+                .map(
+                    v =>
+                        `- Format: ${v.format}\n  Hook Framework: ${v.hookType}\n  Proven Hook: "${v.hookText}"\n  Why it worked: ${v.whyItWorked}\n  Retention Drivers: ${v.retentionDrivers.join(', ')}`
+                )
+                .join('\n\n')
             contextString += `RECENT VIRAL DATA & RETENTION ANALYSIS:\n${examples}\n`
         }
 
@@ -98,11 +110,7 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
 }
 
 // Ordered list of fallback models — first available wins on each call
-const GROQ_MODELS = [
-    'openai/gpt-oss-20b',
-    'openai/gpt-oss-120b',
-    'qwen/qwen3.6-27b',
-]
+const GROQ_MODELS = ['openai/gpt-oss-20b', 'openai/gpt-oss-120b']
 
 export function getModelForPlan(plan?: string): string {
     void plan
@@ -165,11 +173,11 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         const extras: string[] = []
         if (input.goal) extras.push(`Content goal: ${input.goal}`)
         if (input.extra_context) extras.push(`Additional context: ${input.extra_context}`)
-        const prompt = extras.length
-            ? `${basePrompt}\n\n[ADDITIONAL REQUIREMENTS: ${extras.join(' | ')}]`
-            : basePrompt
+        const prompt = extras.length ? `${basePrompt}\n\n[ADDITIONAL REQUIREMENTS: ${extras.join(' | ')}]` : basePrompt
 
-        console.log(`[AI] Prompt built (${prompt.length} chars)${extras.length ? ` + ${extras.length} advanced field(s)` : ''}`)
+        console.log(
+            `[AI] Prompt built (${prompt.length} chars)${extras.length ? ` + ${extras.length} advanced field(s)` : ''}`
+        )
 
         console.log(`[AI] Calling Groq API, trying models in order...`)
         const startTime = Date.now()
@@ -181,12 +189,12 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         if (toolCategory === 'analytics') temperature = 0.4
 
         // Try each model in the fallback list
-        let completion: Awaited<ReturnType<typeof groq.chat.completions.create>> | null = null
+        let rawOutput = ''
         let modelUsed = modelToUse
         for (const model of [modelToUse, ...GROQ_MODELS.filter(m => m !== modelToUse)]) {
             try {
                 console.log(`[AI] Trying model: ${model}`)
-                completion = await groq.chat.completions.create({
+                const completion = await groq.chat.completions.create({
                     model,
                     messages: [
                         {
@@ -210,7 +218,15 @@ Return only the requested content. No conversational filler.`,
                     ],
                     temperature,
                     max_tokens: maxTokens,
+                    reasoning_effort: 'low',
                 })
+                // Reasoning models can return empty content; treat as failure so the next model runs
+                rawOutput = (completion.choices[0]?.message?.content || '')
+                    .replace(/<think>[\s\S]*?<\/think>/g, '')
+                    .trim()
+                if (!rawOutput) {
+                    throw new Error(`empty content (finish_reason=${completion.choices[0]?.finish_reason})`)
+                }
                 modelUsed = model
                 break
             } catch (modelErr: any) {
@@ -218,25 +234,19 @@ Return only the requested content. No conversational filler.`,
             }
         }
 
-        if (!completion) {
-            return { items: [], error: locale === 'es'
-                ? 'El servicio de IA está experimentando problemas. Por favor, inténtalo de nuevo en unos momentos.'
-                : 'The AI service is currently experiencing issues. Please try again in a few moments.'
+        if (!rawOutput) {
+            return {
+                items: [],
+                error:
+                    locale === 'es'
+                        ? 'El servicio de IA está experimentando problemas. Por favor, inténtalo de nuevo en unos momentos.'
+                        : 'The AI service is currently experiencing issues. Please try again in a few moments.',
             }
         }
 
         const duration = Date.now() - startTime
         console.log(`[AI] Groq response received in ${duration}ms`)
 
-        let rawOutput = completion.choices[0]?.message?.content || ''
-        
-        // Strip reasoning blocks if the model is a reasoning variant (like DeepSeek-R1 or Qwen-R)
-        rawOutput = rawOutput.replace(/<think>[\s\S]*?<\/think>/g, '').trim()
-
-        if (!rawOutput) {
-            console.error('[AI] Empty output from model')
-            return { items: [], error: 'AI returned empty result' }
-        }
         console.log(`[AI] Raw output received (${rawOutput.length} chars)`)
 
         const items = processor.parseOutput ? processor.parseOutput(rawOutput) : [rawOutput]
@@ -251,9 +261,10 @@ Return only the requested content. No conversational filler.`,
     } catch (error: any) {
         console.error('[AI] Exception in generateContent:', error)
         // Return a generic error to the client so we don't expose model names or internal provider errors
-        const errorMsg = locale === 'es'
-            ? 'El servicio de IA está experimentando problemas o está sobrecargado. Por favor, inténtalo de nuevo en unos momentos.'
-            : 'The AI service is currently experiencing issues or is overloaded. Please try again in a few moments.'
+        const errorMsg =
+            locale === 'es'
+                ? 'El servicio de IA está experimentando problemas o está sobrecargado. Por favor, inténtalo de nuevo en unos momentos.'
+                : 'The AI service is currently experiencing issues or is overloaded. Please try again in a few moments.'
         return { items: [], error: errorMsg }
     }
 }
