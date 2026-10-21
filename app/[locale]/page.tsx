@@ -28,7 +28,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
 
     const t = await getTranslations({ locale, namespace: 'hero' })
 
-    const title = `ViralHighlight — AI Tools for Social Media Creators`
+    const title = locale === 'es'
+        ? 'ViralHighlight — Herramientas de IA para creadores'
+        : 'ViralHighlight — AI Tools for Social Media Creators'
     const description = t('subtitle')
 
     return {
@@ -51,7 +53,7 @@ const platforms = ['TikTok', 'Instagram', 'YouTube', 'Twitter / X', 'LinkedIn', 
 const stats = [
     { value: '20+', label: 'AI-powered tools' },
     { value: '<3s', label: 'Generation time' },
-    { value: '10', label: 'Platforms supported' },
+    { value: '6', label: 'Platforms supported' },
     { value: '100%', label: 'Free to start' },
 ]
 

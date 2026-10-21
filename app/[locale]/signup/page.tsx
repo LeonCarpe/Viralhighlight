@@ -5,6 +5,7 @@ import Footer from '@/components/Footer'
 import { SignupForm } from '@/components/auth/SignupForm'
 
 export const metadata: Metadata = {
+    title: 'Sign up',
     robots: { index: false, follow: false },
 }
 
