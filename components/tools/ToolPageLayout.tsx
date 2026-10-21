@@ -39,13 +39,7 @@ interface ToolPageLayoutProps {
     seoText: string
 }
 
-export default function ToolPageLayout({
-    tool,
-    FormComponent,
-    examples,
-    faq,
-    seoText,
-}: ToolPageLayoutProps) {
+export default function ToolPageLayout({ tool, FormComponent, examples, faq, seoText }: ToolPageLayoutProps) {
     const t = useTranslations('tool_page')
     const tUi = useTranslations('tool_ui')
     const tTools = useTranslations('tools')
@@ -99,23 +93,29 @@ export default function ToolPageLayout({
             const data = await res.json()
 
             if (res.status === 401) {
-                setError(locale === 'es'
-                    ? 'Debes iniciar sesión para usar esta herramienta.'
-                    : 'Please sign in to use this tool.')
+                setError(
+                    locale === 'es'
+                        ? 'Debes iniciar sesión para usar esta herramienta.'
+                        : 'Please sign in to use this tool.'
+                )
                 return
             }
 
             if (data.error === 'guest_limit_reached') {
-                setError(locale === 'es'
-                    ? 'Has alcanzado el límite de 2 usos gratuitos al día. Regístrate gratis para obtener 50 créditos mensuales.'
-                    : 'You have reached the 2 free daily uses limit. Sign up for free to get 50 monthly credits.')
+                setError(
+                    locale === 'es'
+                        ? 'Has alcanzado el límite de 2 usos gratuitos al día. Regístrate gratis para obtener 50 créditos mensuales.'
+                        : 'You have reached the 2 free daily uses limit. Sign up for free to get 50 monthly credits.'
+                )
                 return
             }
 
             if (res.status === 429 || data.error === 'insufficient_credits') {
-                setError(locale === 'es'
-                    ? 'Sin créditos disponibles. Mejora tu plan para continuar generando.'
-                    : 'No credits left. Upgrade your plan to keep generating.')
+                setError(
+                    locale === 'es'
+                        ? 'Sin créditos disponibles. Mejora tu plan para continuar generando.'
+                        : 'No credits left. Upgrade your plan to keep generating.'
+                )
                 return
             }
 
@@ -148,9 +148,10 @@ export default function ToolPageLayout({
     }
 
     const relatedSlugs = RELATED_MAPPING[resolvedTool.slug] || []
-    const relatedTools = relatedSlugs.length > 0
-        ? toolList.filter(t => relatedSlugs.includes(t.slug))
-        : toolList.filter(t => t.slug !== resolvedTool.slug).slice(0, 3)
+    const relatedTools =
+        relatedSlugs.length > 0
+            ? toolList.filter(t => relatedSlugs.includes(t.slug))
+            : toolList.filter(t => t.slug !== resolvedTool.slug).slice(0, 3)
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-zinc-950">
@@ -160,27 +161,29 @@ export default function ToolPageLayout({
                 description={toolDescription}
                 url={`${BASE_URL}/${locale}/tools/${resolvedTool.slug}`}
             />
-            <BreadcrumbListJsonLd items={[
-                { name: locale === 'es' ? 'Inicio' : 'Home', url: `${BASE_URL}/${locale}` },
-                { name: locale === 'es' ? 'Herramientas' : 'Tools', url: `${BASE_URL}/${locale}/tools` },
-                { name: toolName, url: `${BASE_URL}/${locale}/tools/${resolvedTool.slug}` },
-            ]} />
+            <BreadcrumbListJsonLd
+                items={[
+                    { name: locale === 'es' ? 'Inicio' : 'Home', url: `${BASE_URL}/${locale}` },
+                    { name: locale === 'es' ? 'Herramientas' : 'Tools', url: `${BASE_URL}/${locale}/tools` },
+                    { name: toolName, url: `${BASE_URL}/${locale}/tools/${resolvedTool.slug}` },
+                ]}
+            />
             <HowToJsonLd toolName={toolName} toolDescription={toolDescription} locale={locale} />
             <Navbar />
 
             {/* ── Header ── */}
             <section className="border-b border-slate-200 bg-white px-4 py-8 sm:px-6 dark:border-zinc-800 dark:bg-zinc-900">
                 <div className="mx-auto max-w-7xl flex items-center gap-4">
-                    <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${resolvedTool.color} shadow-sm border border-slate-100`}>
+                    <div
+                        className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${resolvedTool.color} shadow-sm border border-slate-100`}
+                    >
                         <ToolIcon iconRef={resolvedTool.icon} className="text-white" size={24} />
                     </div>
                     <div>
                         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
                             {toolName}
                         </h1>
-                        <p className="mt-1 text-sm text-slate-500 dark:text-zinc-600">
-                            {toolDescription}
-                        </p>
+                        <p className="mt-1 text-sm text-slate-500 dark:text-zinc-600">{toolDescription}</p>
                     </div>
                 </div>
             </section>
@@ -188,7 +191,6 @@ export default function ToolPageLayout({
             {/* ── Main content ── */}
             <section className="px-4 py-8 sm:px-6" id="main-content">
                 <div className="mx-auto max-w-7xl grid gap-8 lg:grid-cols-12">
-
                     {/* Left: Form (sticky) */}
                     <div className="lg:col-span-4 max-lg:order-1">
                         <div className="sticky top-24 space-y-4">
@@ -203,19 +205,44 @@ export default function ToolPageLayout({
                                         className="flex w-full items-center justify-between text-xs font-semibold text-slate-500 hover:text-slate-700 transition-colors dark:text-zinc-600 dark:hover:text-zinc-200"
                                     >
                                         <span className="flex items-center gap-1.5">
-                                            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
+                                            <svg
+                                                className="h-3.5 w-3.5"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    strokeWidth="2"
+                                                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+                                                />
+                                            </svg>
                                             {t('form.advanced_label' as any)}
                                         </span>
-                                        <svg className={`h-3.5 w-3.5 transition-transform ${advancedOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+                                        <svg
+                                            className={`h-3.5 w-3.5 transition-transform ${advancedOpen ? 'rotate-180' : ''}`}
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth="2"
+                                                d="M19 9l-7 7-7-7"
+                                            />
+                                        </svg>
                                     </button>
 
                                     {advancedOpen && (
                                         <div className="mt-3 space-y-3 animate-fade-in">
                                             <div>
-                                                <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-zinc-600">
+                                                <label htmlFor="advanced-goal" className="mb-1 block text-xs font-semibold text-slate-600 dark:text-zinc-600">
                                                     {t('form.goal_label' as any)}
                                                 </label>
                                                 <select
+                                                    id="advanced-goal"
                                                     value={goal}
                                                     onChange={e => setGoal(e.target.value)}
                                                     className="select-field text-sm"
@@ -223,18 +250,25 @@ export default function ToolPageLayout({
                                                 >
                                                     <option value="">{t('form.goal_default' as any)}</option>
                                                     <option value="go viral">{t('form.goal_viral' as any)}</option>
-                                                    <option value="gain followers">{t('form.goal_followers' as any)}</option>
-                                                    <option value="increase engagement">{t('form.goal_engagement' as any)}</option>
+                                                    <option value="gain followers">
+                                                        {t('form.goal_followers' as any)}
+                                                    </option>
+                                                    <option value="increase engagement">
+                                                        {t('form.goal_engagement' as any)}
+                                                    </option>
                                                     <option value="drive sales">{t('form.goal_sales' as any)}</option>
-                                                    <option value="educate my audience">{t('form.goal_educate' as any)}</option>
+                                                    <option value="educate my audience">
+                                                        {t('form.goal_educate' as any)}
+                                                    </option>
                                                     <option value="entertain">{t('form.goal_entertain' as any)}</option>
                                                 </select>
                                             </div>
                                             <div>
-                                                <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-zinc-600">
+                                                <label htmlFor="advanced-extra" className="mb-1 block text-xs font-semibold text-slate-600 dark:text-zinc-600">
                                                     {t('form.extra_label' as any)}
                                                 </label>
                                                 <textarea
+                                                    id="advanced-extra"
                                                     value={extraContext}
                                                     onChange={e => setExtraContext(e.target.value)}
                                                     placeholder={t('form.extra_placeholder' as any)}
@@ -252,9 +286,14 @@ export default function ToolPageLayout({
                             {tool?.slug && (
                                 <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-500 px-1">
                                     <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 border border-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-brand-950 dark:border-brand-900 dark:text-brand-400">
-                                        ⚡ {getCreditCost(tool.slug)} {getCreditCost(tool.slug) === 1
-                                            ? (locale === 'es' ? 'crédito' : 'credit')
-                                            : (locale === 'es' ? 'créditos' : 'credits')}
+                                        ⚡ {getCreditCost(tool.slug)}{' '}
+                                        {getCreditCost(tool.slug) === 1
+                                            ? locale === 'es'
+                                                ? 'crédito'
+                                                : 'credit'
+                                            : locale === 'es'
+                                              ? 'créditos'
+                                              : 'credits'}
                                     </span>
                                     {locale === 'es' ? 'por generación' : 'per generation'}
                                 </p>
@@ -277,7 +316,9 @@ export default function ToolPageLayout({
                                                 href={getToolUrl(locale, related.slug)}
                                                 className="group flex items-center gap-3 rounded-xl border border-slate-100 p-3 hover:border-brand-200 hover:bg-brand-50/50 transition-all dark:border-zinc-800 dark:hover:border-brand-800 dark:hover:bg-brand-950/30"
                                             >
-                                                <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${related.color} text-white shadow-sm`}>
+                                                <div
+                                                    className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${related.color} text-white shadow-sm`}
+                                                >
                                                     <ToolIcon iconRef={related.icon} size={16} />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
@@ -288,7 +329,10 @@ export default function ToolPageLayout({
                                                         {related.slug.split('-').join(' ')}
                                                     </p>
                                                 </div>
-                                                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-brand-500 group-hover:translate-x-1 transition-all dark:text-zinc-600 dark:group-hover:text-brand-400" aria-hidden="true" />
+                                                <ArrowRight
+                                                    className="w-4 h-4 text-slate-300 group-hover:text-brand-500 group-hover:translate-x-1 transition-all dark:text-zinc-600 dark:group-hover:text-brand-400"
+                                                    aria-hidden="true"
+                                                />
                                             </Link>
                                         )
                                     })}
@@ -305,13 +349,17 @@ export default function ToolPageLayout({
                                 role="alert"
                                 className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 animate-fade-in shadow-sm flex items-start gap-3"
                             >
-                                <div className="mt-0.5 whitespace-nowrap rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-600 border border-red-200">!</div>
+                                <div className="mt-0.5 whitespace-nowrap rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-600 border border-red-200">
+                                    !
+                                </div>
                                 <div className="flex-1">
                                     {error}
                                     {lastFormInput.current && (
                                         <button
                                             type="button"
-                                            onClick={() => lastFormInput.current && handleGenerate(lastFormInput.current)}
+                                            onClick={() =>
+                                                lastFormInput.current && handleGenerate(lastFormInput.current)
+                                            }
                                             className="mt-2 block font-semibold underline underline-offset-2 hover:text-red-900"
                                         >
                                             {locale === 'es' ? 'Reintentar' : 'Try again'}
@@ -325,7 +373,10 @@ export default function ToolPageLayout({
                         {loading && (
                             <div className="space-y-4 animate-pulse" aria-label="Loading results" aria-busy="true">
                                 {[1, 2, 3, 4, 5].map(i => (
-                                    <div key={i} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+                                    <div
+                                        key={i}
+                                        className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+                                    >
                                         <div className="flex justify-between items-start mb-3">
                                             <div className="h-4 w-1/4 rounded-md bg-slate-100" />
                                             <div className="h-8 w-20 rounded-md bg-slate-50" />
@@ -342,7 +393,9 @@ export default function ToolPageLayout({
                         {/* Empty state */}
                         {!loading && results.length === 0 && !error && (
                             <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-white p-12 text-center shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
-                                <div className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${resolvedTool.color} opacity-50 grayscale text-2xl`}>
+                                <div
+                                    className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${resolvedTool.color} opacity-50 grayscale text-2xl`}
+                                >
                                     <ToolIcon iconRef={resolvedTool.icon} size={24} />
                                 </div>
                                 <h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100">
@@ -391,12 +444,17 @@ export default function ToolPageLayout({
                                 {examples?.length > 0 && (
                                     <div>
                                         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 dark:text-zinc-100 dark:border-zinc-800">
-                                            <span className="text-brand-500" aria-hidden="true">✨</span>
+                                            <span className="text-brand-500" aria-hidden="true">
+                                                ✨
+                                            </span>
                                             {t('examples_title')}
                                         </h3>
                                         <div className="space-y-3">
                                             {examples.map((ex, i) => (
-                                                <div key={i} className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-sm text-slate-700 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-300">
+                                                <div
+                                                    key={i}
+                                                    className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-sm text-slate-700 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-300"
+                                                >
                                                     {ex}
                                                 </div>
                                             ))}
@@ -407,7 +465,9 @@ export default function ToolPageLayout({
                                 {faq?.length > 0 && (
                                     <div>
                                         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 dark:text-zinc-100 dark:border-zinc-800">
-                                            <span className="text-brand-500" aria-hidden="true">❓</span>
+                                            <span className="text-brand-500" aria-hidden="true">
+                                                ❓
+                                            </span>
                                             {t('faq_title')}
                                         </h3>
                                         <div className="space-y-4">
@@ -418,8 +478,14 @@ export default function ToolPageLayout({
                                                         <svg
                                                             aria-hidden="true"
                                                             className="transition group-open:rotate-180 flex-shrink-0"
-                                                            fill="none" height="20" viewBox="0 0 24 24" width="20"
-                                                            stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"
+                                                            fill="none"
+                                                            height="20"
+                                                            viewBox="0 0 24 24"
+                                                            width="20"
+                                                            stroke="currentColor"
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            strokeWidth="1.5"
                                                         >
                                                             <path d="M6 9l6 6 6-6" />
                                                         </svg>

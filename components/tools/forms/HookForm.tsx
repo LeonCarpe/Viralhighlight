@@ -30,10 +30,10 @@ export default function HookForm({ onSubmit, loading }: FormProps) {
     return (
         <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-700">
+                <label htmlFor="hook-1" className="mb-1.5 block text-sm font-semibold text-slate-700">
                     {t('keyword_label')} <span className="text-red-500">*</span>
                 </label>
-                <input
+                <input id="hook-1"
                     type="text"
                     value={topic}
                     onChange={e => setTopic(e.target.value)}
@@ -44,16 +44,16 @@ export default function HookForm({ onSubmit, loading }: FormProps) {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
                 <div className="flex flex-col">
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-700 h-5">{t('platform_label')}</label>
-                    <select value={platform} onChange={e => setPlatform(e.target.value)} className="select-field">
+                    <label htmlFor="hook-2" className="mb-1.5 block text-sm font-semibold text-slate-700 h-5">{t('platform_label')}</label>
+                    <select id="hook-2" value={platform} onChange={e => setPlatform(e.target.value)} className="select-field">
                         <option value="tiktok">{tP('tiktok')}</option>
                         <option value="instagram">{tP('instagram')}</option>
                         <option value="youtube">{tP('youtube')}</option>
                     </select>
                 </div>
                 <div className="flex flex-col">
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-700 h-5">{t('tone_label')}</label>
-                    <select value={tone} onChange={e => setTone(e.target.value)} className="select-field">
+                    <label htmlFor="hook-3" className="mb-1.5 block text-sm font-semibold text-slate-700 h-5">{t('tone_label')}</label>
+                    <select id="hook-3" value={tone} onChange={e => setTone(e.target.value)} className="select-field">
                         {['funny', 'serious', 'inspirational', 'educational', 'controversial', 'casual'].map(v => (
                             <option key={v} value={v}>{tT(v as any)}</option>
                         ))}
@@ -61,7 +61,7 @@ export default function HookForm({ onSubmit, loading }: FormProps) {
                 </div>
             </div>
             <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-700 h-5">
+                <label htmlFor="target" className="mb-1.5 block text-sm font-semibold text-slate-700 h-5">
                     {t('form.target_label')}
                 </label>
                 <input

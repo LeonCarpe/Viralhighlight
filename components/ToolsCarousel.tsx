@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useRef, useCallback, useEffect } from 'react'
+import { useRef, useCallback, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { useLocale } from 'next-intl'
@@ -35,14 +35,18 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
     const { status } = useSession()
     const locale = useLocale()
 
-    // Triple content: gives a full set-width of room to drag right before hitting scrollLeft=0
+    // Triple content: gives a full set-width of room to drag right before hitting scrollLeft=0.
+    // Only after mount, so the server HTML lists each tool once (SEO, no hidden duplicate links).
+    const [expanded, setExpanded] = useState(false)
+    useEffect(() => setExpanded(true), [])
     const tripled = [...tools, ...tools, ...tools]
+    const list = expanded ? tripled : tools
 
     const fadeMaskFrom = dark ? 'from-zinc-950' : 'from-white'
 
     useEffect(() => {
         const container = containerRef.current
-        if (!container) return
+        if (!expanded || !container) return
 
         let rafId: number
         let lastTime: number | null = null
@@ -80,7 +84,7 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
         })
 
         return () => cancelAnimationFrame(rafId)
-    }, [])
+    }, [expanded])
 
     const onPointerDown = useCallback((e: React.PointerEvent) => {
         isDragging.current = true
@@ -126,9 +130,9 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
                     className="flex gap-4 px-2 py-4"
                     style={{ width: 'max-content', userSelect: 'none' }}
                 >
-                    {tripled.map((tool, i) => {
+                    {list.map((tool, i) => {
                         // Only the middle third is accessible to keyboard/screen readers
-                        const isMiddle = i >= tools.length && i < tools.length * 2
+                        const isMiddle = !expanded || (i >= tools.length && i < tools.length * 2)
                         return (
                             <Link
                                 key={`${tool.slug}-${i}`}

@@ -29,10 +29,10 @@ export default function BioForm({ onSubmit, loading }: FormProps) {
     return (
         <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-700">
+                <label htmlFor="bio-1" className="mb-1.5 block text-sm font-semibold text-slate-700">
                     {t('name_label')} <span className="text-red-500">*</span>
                 </label>
-                <input
+                <input id="bio-1"
                     type="text"
                     value={name}
                     onChange={e => setName(e.target.value)}
@@ -43,24 +43,24 @@ export default function BioForm({ onSubmit, loading }: FormProps) {
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-700">{t('platform_label')}</label>
-                    <select value={platform} onChange={e => setPlatform(e.target.value)} className="select-field">
+                    <label htmlFor="bio-2" className="mb-1.5 block text-sm font-semibold text-slate-700">{t('platform_label')}</label>
+                    <select id="bio-2" value={platform} onChange={e => setPlatform(e.target.value)} className="select-field">
                         <option value="tiktok">{tP('tiktok')}</option>
                         <option value="instagram">{tP('instagram')}</option>
                         <option value="youtube">{tP('youtube')}</option>
                     </select>
                 </div>
                 <div>
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-700">{t('tone_label')}</label>
-                    <select value={tone} onChange={e => setTone(e.target.value)} className="select-field">
+                    <label htmlFor="bio-3" className="mb-1.5 block text-sm font-semibold text-slate-700">{t('tone_label')}</label>
+                    <select id="bio-3" value={tone} onChange={e => setTone(e.target.value)} className="select-field">
                         {['funny', 'serious', 'inspirational', 'educational', 'casual'].map(v => (
                             <option key={v} value={v}>{tT(v as any)}</option>
                         ))}
                     </select>
                 </div>
                 <div>
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-700">{t('niche_label')}</label>
-                    <select value={niche} onChange={e => setNiche(e.target.value)} className="select-field">
+                    <label htmlFor="bio-4" className="mb-1.5 block text-sm font-semibold text-slate-700">{t('niche_label')}</label>
+                    <select id="bio-4" value={niche} onChange={e => setNiche(e.target.value)} className="select-field">
                         {['fitness', 'food', 'finance', 'travel', 'beauty', 'gaming', 'tech', 'education', 'lifestyle', 'business', 'health', 'other'].map(v => (
                             <option key={v} value={v}>{tN(v as any)}</option>
                         ))}

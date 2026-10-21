@@ -27,10 +27,10 @@ export default function HashtagForm({ onSubmit, loading }: FormProps) {
     return (
         <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-                <label className="mb-1.5 block text-sm font-semibold text-slate-700">
+                <label htmlFor="hashtag-1" className="mb-1.5 block text-sm font-semibold text-slate-700">
                     {t('keyword_label')} <span className="text-red-500">*</span>
                 </label>
-                <input
+                <input id="hashtag-1"
                     type="text"
                     value={topic}
                     onChange={e => setTopic(e.target.value)}
@@ -41,16 +41,16 @@ export default function HashtagForm({ onSubmit, loading }: FormProps) {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-700">{t('platform_label')}</label>
-                    <select value={platform} onChange={e => setPlatform(e.target.value)} className="select-field">
+                    <label htmlFor="hashtag-2" className="mb-1.5 block text-sm font-semibold text-slate-700">{t('platform_label')}</label>
+                    <select id="hashtag-2" value={platform} onChange={e => setPlatform(e.target.value)} className="select-field">
                         <option value="tiktok">{tP('tiktok')}</option>
                         <option value="instagram">{tP('instagram')}</option>
                         <option value="youtube">{tP('youtube')}</option>
                     </select>
                 </div>
                 <div>
-                    <label className="mb-1.5 block text-sm font-semibold text-slate-700">{t('niche_label')}</label>
-                    <select value={niche} onChange={e => setNiche(e.target.value)} className="select-field">
+                    <label htmlFor="hashtag-3" className="mb-1.5 block text-sm font-semibold text-slate-700">{t('niche_label')}</label>
+                    <select id="hashtag-3" value={niche} onChange={e => setNiche(e.target.value)} className="select-field">
                         {['fitness', 'food', 'finance', 'travel', 'beauty', 'gaming', 'tech', 'education', 'lifestyle', 'business', 'health', 'other'].map(v => (
                             <option key={v} value={v}>{tN(v as any)}</option>
                         ))}
