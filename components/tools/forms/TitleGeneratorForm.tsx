@@ -103,7 +103,7 @@ export default function TitleGeneratorForm({
                 {/* Target Audience (Takes full width) */}
                 <div className="space-y-2 sm:col-span-2">
                     <label htmlFor="target" className="block text-sm font-semibold text-slate-700">
-                        {locale === 'es' ? 'Público objetivo' : 'Target audience'} <span className="text-slate-400 font-normal">(Opcional)</span>
+                        {locale === 'es' ? 'Público objetivo' : 'Target audience'} <span className="text-slate-400 font-normal">{locale === 'es' ? '(Opcional)' : '(Optional)'}</span>
                     </label>
                     <div className="relative">
                         <input
