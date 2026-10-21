@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
@@ -78,7 +78,10 @@ export default function ToolPageLayout({
     const toolName = tTools(`${toolNameKey}.name` as any)
     const toolDescription = tTools(`${toolDescKey}.description` as any)
 
+    const lastFormInput = useRef<Record<string, string> | null>(null)
+
     const handleGenerate = async (formInput: Record<string, string>) => {
+        lastFormInput.current = formInput
         const input: Record<string, string> = { ...formInput }
         if (goal) input.goal = goal
         if (extraContext.trim()) input.extra_context = extraContext.trim()
@@ -303,7 +306,18 @@ export default function ToolPageLayout({
                                 className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 animate-fade-in shadow-sm flex items-start gap-3"
                             >
                                 <div className="mt-0.5 whitespace-nowrap rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-600 border border-red-200">!</div>
-                                {error}
+                                <div className="flex-1">
+                                    {error}
+                                    {lastFormInput.current && (
+                                        <button
+                                            type="button"
+                                            onClick={() => lastFormInput.current && handleGenerate(lastFormInput.current)}
+                                            className="mt-2 block font-semibold underline underline-offset-2 hover:text-red-900"
+                                        >
+                                            {locale === 'es' ? 'Reintentar' : 'Try again'}
+                                        </button>
+                                    )}
+                                </div>
                             </div>
                         )}
 

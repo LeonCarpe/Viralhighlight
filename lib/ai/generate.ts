@@ -16,7 +16,11 @@ export interface GenerateResult {
     items: string[]
     error?: string
     modelUsed?: string
+    retryable?: boolean
 }
+
+const MAX_GENERATION_ATTEMPTS = 3
+const RETRY_BASE_DELAY_MS = 1500
 
 // Map tool characteristics to dataset files
 const DATASET_MAP: Record<string, string> = {
@@ -117,7 +121,20 @@ export function getModelForPlan(plan?: string): string {
     return GROQ_MODELS[0]
 }
 
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
+
+// Retries only transient AI failures (empty output, provider errors), with linear backoff
 export async function generateContent(options: GenerateOptions): Promise<GenerateResult> {
+    let result = await generateContentOnce(options)
+    for (let attempt = 1; result.retryable && attempt < MAX_GENERATION_ATTEMPTS; attempt++) {
+        console.warn(`[AI] Retrying ${options.toolSlug} (attempt ${attempt + 1}/${MAX_GENERATION_ATTEMPTS})`)
+        await sleep(RETRY_BASE_DELAY_MS * attempt)
+        result = await generateContentOnce(options)
+    }
+    return result
+}
+
+async function generateContentOnce(options: GenerateOptions): Promise<GenerateResult> {
     const { toolSlug, input, locale, userPlan = 'free' } = options
     console.log(`[AI] Starting generation for ${toolSlug}...`)
 
@@ -208,6 +225,7 @@ CRITICAL DIRECTIVES:
 3. CONCRETE DATA: Use exact numbers, timeframes, and results. Specificity breeds authority.
 4. AVOID REASONING BLOCKS: Do not output any <think> or reasoning blocks. Output only the requested content.
 5. LOCALIZATION: Write with native flair in the requested language (${locale}). Avoid formal or robotic translations.
+6. NO FABRICATED DATA: Never invent statistics, percentages, follower counts, or claims about real accounts. If a number is needed and not provided, use a placeholder like [X] and label it as an estimate.
 
 Return only the requested content. No conversational filler.`,
                         },
@@ -237,6 +255,7 @@ Return only the requested content. No conversational filler.`,
         if (!rawOutput) {
             return {
                 items: [],
+                retryable: true,
                 error:
                     locale === 'es'
                         ? 'El servicio de IA está experimentando problemas. Por favor, inténtalo de nuevo en unos momentos.'
@@ -265,6 +284,6 @@ Return only the requested content. No conversational filler.`,
             locale === 'es'
                 ? 'El servicio de IA está experimentando problemas o está sobrecargado. Por favor, inténtalo de nuevo en unos momentos.'
                 : 'The AI service is currently experiencing issues or is overloaded. Please try again in a few moments.'
-        return { items: [], error: errorMsg }
+        return { items: [], error: errorMsg, retryable: true }
     }
 }
