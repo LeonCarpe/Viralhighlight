@@ -108,7 +108,7 @@ export default async function BlogPage(props: { params: Promise<{ locale: string
                                     <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2 flex-1">{post.excerpt}</p>
                                     <div className="mt-4 flex items-center gap-3 text-xs text-slate-400">
                                         <span className="flex items-center gap-1"><Clock size={12} /> {post.readTime} min</span>
-                                        <span>{new Date(post.publishedAt).toLocaleDateString(isEs ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric' })}</span>
+                                        <span>{new Date(post.publishedAt).toLocaleDateString(isEs ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                                     </div>
                                 </div>
                             </Link>

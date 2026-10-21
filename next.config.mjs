@@ -37,13 +37,13 @@ const nextConfig = {
   async headers() {
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' *.vercel-scripts.com va.vercel-scripts.com *.googletagmanager.com *.google-analytics.com pagead2.googlesyndication.com *.googlesyndication.com",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' *.vercel-scripts.com va.vercel-scripts.com *.googletagmanager.com *.google-analytics.com pagead2.googlesyndication.com *.googlesyndication.com fundingchoicesmessages.google.com",
       "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
       "font-src 'self' fonts.gstatic.com",
       "img-src 'self' data: blob: *.cdninstagram.com *.fbcdn.net *.tiktokcdn.com i.ytimg.com pbs.twimg.com lh3.googleusercontent.com placehold.co *.googlesyndication.com *.doubleclick.net *.google.com",
       // Sentry tunnel goes through /monitoring (self), BetterStack logs to in.logs.betterstack.com
-      "connect-src 'self' *.huggingface.co *.neon.tech *.supabase.co api.stripe.com *.vercel-insights.com va.vercel-scripts.com in.logs.betterstack.com *.google-analytics.com *.analytics.google.com *.doubleclick.net",
-      "frame-src 'self' js.stripe.com hooks.stripe.com *.googlesyndication.com *.doubleclick.net googleads.g.doubleclick.net",
+      "connect-src 'self' *.huggingface.co *.neon.tech *.supabase.co api.stripe.com *.vercel-insights.com va.vercel-scripts.com in.logs.betterstack.com *.google-analytics.com *.analytics.google.com *.doubleclick.net fundingchoicesmessages.google.com",
+      "frame-src 'self' js.stripe.com hooks.stripe.com *.googlesyndication.com *.doubleclick.net googleads.g.doubleclick.net fundingchoicesmessages.google.com",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",

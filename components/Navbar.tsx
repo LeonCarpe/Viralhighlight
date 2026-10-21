@@ -233,6 +233,7 @@ export default function Navbar() {
                         {[
                             { href: `/${locale}/tools`, label: t('tools') },
                             { href: `/${locale}/pricing`, label: t('pricing') },
+                            { href: `/${locale}/blog`, label: 'Blog' },
                         ].map(link => (
                             <Link
                                 key={link.href}
