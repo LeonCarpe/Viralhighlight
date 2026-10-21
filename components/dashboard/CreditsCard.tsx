@@ -11,12 +11,16 @@ interface Props {
 
 export function CreditsCard({ locale, labelCredits, labelBuyMore }: Props) {
     const [remaining, setRemaining] = useState<number | null>(null)
+    const [loadFailed, setLoadFailed] = useState(false)
 
     useEffect(() => {
         fetch('/api/credits/usage')
             .then(r => r.ok ? r.json() : null)
-            .then(d => { if (d?.remaining != null) setRemaining(d.remaining) })
-            .catch(() => {})
+            .then(d => {
+                if (d?.remaining != null) setRemaining(d.remaining)
+                else setLoadFailed(true)
+            })
+            .catch(() => setLoadFailed(true))
     }, [])
 
     return (
@@ -28,7 +32,9 @@ export function CreditsCard({ locale, labelCredits, labelBuyMore }: Props) {
                     <span className="text-xs font-bold uppercase tracking-wider">{labelCredits}</span>
                 </div>
                 <div className="flex items-baseline gap-1">
-                    {remaining === null ? (
+                    {loadFailed ? (
+                        <span className="text-4xl font-black text-zinc-400">—</span>
+                    ) : remaining === null ? (
                         <div className="h-10 w-20 rounded-lg bg-zinc-100 dark:bg-zinc-800 animate-pulse" />
                     ) : (
                         <span className="text-4xl font-black text-zinc-900 dark:text-zinc-50">

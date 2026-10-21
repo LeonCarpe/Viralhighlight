@@ -1,14 +1,11 @@
-import { use } from "react";
+import { use } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { getToolUrl } from '@/lib/utils'
 import { coreToolRegistry } from '@/lib/tools/registry'
-import {
-    ArrowRight, Sparkles, TrendingUp, Zap,
-    CheckCircle, Flame
-} from 'lucide-react'
+import { ArrowRight, Sparkles, TrendingUp, Zap, CheckCircle, Flame } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { ToolIcon } from '@/components/tools/ToolIcon'
@@ -20,17 +17,16 @@ export const revalidate = 86400 // ISR: regenerate every 24 hours (cached at edg
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-    const params = await props.params;
+    const params = await props.params
 
-    const {
-        locale
-    } = params;
+    const { locale } = params
 
     const t = await getTranslations({ locale, namespace: 'hero' })
 
-    const title = locale === 'es'
-        ? 'ViralHighlight — Herramientas de IA para creadores'
-        : 'ViralHighlight — AI Tools for Social Media Creators'
+    const title =
+        locale === 'es'
+            ? 'ViralHighlight — Herramientas de IA para creadores'
+            : 'ViralHighlight — AI Tools for Social Media Creators'
     const description = t('subtitle')
 
     return {
@@ -61,7 +57,7 @@ const featurePillars = [
     {
         icon: <TrendingUp className="h-5 w-5 text-violet-600" />,
         title: 'Trend Discovery',
-        desc: "Our AI scans thousands of posts per day to surface the formats, hooks, and topics that are growing before they peak. Stay ahead.",
+        desc: 'Our AI scans viral posts from top creators every day to surface the formats, hooks, and topics that are growing before they peak. Stay ahead.',
         color: 'bg-violet-50',
         href: '/dashboard/trend-discovery',
     },
@@ -75,11 +71,9 @@ const featurePillars = [
 ]
 
 export default function HomePage(props: { params: Promise<{ locale: string }> }) {
-    const params = use(props.params);
+    const params = use(props.params)
 
-    const {
-        locale
-    } = params;
+    const { locale } = params
 
     setRequestLocale(locale)
     const t = useTranslations()
@@ -106,7 +100,6 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
             <Navbar />
 
             <main id="main-content">
-
                 {/* ══════════════════════════════════════
                     HERO
                 ══════════════════════════════════════ */}
@@ -115,7 +108,8 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                     <div
                         className="absolute inset-0 opacity-100"
                         style={{
-                            backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
+                            backgroundImage:
+                                'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
                             backgroundSize: '64px 64px',
                         }}
                     />
@@ -137,11 +131,12 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                                 {t('home.announcement')}
                             </div>
 
-
                             {/* Headline */}
-                            <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-[72px]" style={{ lineHeight: '1.06' }}>
-                                {t('hero.title')}{' '}
-                                <br className="hidden sm:block" />
+                            <h1
+                                className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-[72px]"
+                                style={{ lineHeight: '1.06' }}
+                            >
+                                {t('hero.title')} <br className="hidden sm:block" />
                                 <span className="bg-gradient-to-r from-brand-400 via-accent-400 to-brand-300 bg-clip-text text-transparent">
                                     {t('hero.title_highlight')}
                                 </span>
@@ -154,17 +149,14 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
 
                             {/* CTAs */}
                             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-                                <Link
-                                    href={`/${locale}/tools`}
-                                    className="group btn-primary-lg"
-                                >
+                                <Link href={`/${locale}/tools`} className="group btn-primary-lg">
                                     {t('hero.cta_primary')}
-                                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                    <ArrowRight
+                                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                                        aria-hidden="true"
+                                    />
                                 </Link>
-                                <Link
-                                    href={`/${locale}/pricing`}
-                                    className="btn-outline-white"
-                                >
+                                <Link href={`/${locale}/pricing`} className="btn-outline-white">
                                     {t('home.see_pricing')}
                                 </Link>
                             </div>
@@ -173,7 +165,9 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
 
                             {/* Platform tags */}
                             <div className="mt-12 flex flex-wrap items-center justify-center gap-2">
-                                <span className="text-xs font-medium uppercase tracking-widest text-white/30">{t('home.works_for')}</span>
+                                <span className="text-xs font-medium uppercase tracking-widest text-white/30">
+                                    {t('home.works_for')}
+                                </span>
                                 {platforms.map(p => (
                                     <span
                                         key={p}
@@ -226,9 +220,7 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                         <div className="section-header">
                             <p className="section-label">{t('home.features_label')}</p>
                             <h2 className="section-title">{t('home.features_title')}</h2>
-                            <p className="section-subtitle">
-                                {t('home.features_description')}
-                            </p>
+                            <p className="section-subtitle">{t('home.features_description')}</p>
                         </div>
 
                         <div className="grid gap-6 md:grid-cols-3">
@@ -236,7 +228,9 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                                 href={`/${locale}/dashboard/trend-discovery`}
                                 className="card-interactive group flex flex-col p-7"
                             >
-                                <div className={`mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50`}>
+                                <div
+                                    className={`mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50`}
+                                >
                                     <TrendingUp className="h-5 w-5 text-violet-600" />
                                 </div>
                                 <h3 className="heading-md text-zinc-950">{t('trend_discovery.title')}</h3>
@@ -247,11 +241,10 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                                 </div>
                             </Link>
 
-                            <Link
-                                href={`/${locale}/tools`}
-                                className="card-interactive group flex flex-col p-7"
-                            >
-                                <div className={`mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50`}>
+                            <Link href={`/${locale}/tools`} className="card-interactive group flex flex-col p-7">
+                                <div
+                                    className={`mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50`}
+                                >
                                     <Sparkles className="h-5 w-5 text-amber-600" />
                                 </div>
                                 <h3 className="heading-md text-zinc-950">{t('tools_section_home.title')}</h3>
@@ -273,9 +266,7 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                         <div className="section-header">
                             <p className="section-label">{t('tools_section_home.label')}</p>
                             <h2 className="section-title">{t('tools_section_home.title')}</h2>
-                            <p className="section-subtitle">
-                                {t('tools_section_home.description')}
-                            </p>
+                            <p className="section-subtitle">{t('tools_section_home.description')}</p>
                         </div>
 
                         <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
@@ -289,12 +280,12 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                                         className="card-interactive group flex flex-col gap-3 p-5"
                                     >
                                         <div className="flex items-start justify-between">
-                                            <div className={`inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br ${tool.color || 'from-indigo-500 to-violet-500'} text-white shadow-soft`}>
+                                            <div
+                                                className={`inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br ${tool.color || 'from-indigo-500 to-violet-500'} text-white shadow-soft`}
+                                            >
                                                 <ToolIcon iconRef={tool.icon} size={16} className="opacity-90" />
                                             </div>
-                                            {tool.isPremium && (
-                                                <span className="badge-premium text-[10px]">Pro</span>
-                                            )}
+                                            {tool.isPremium && <span className="badge-premium text-[10px]">Pro</span>}
                                         </div>
                                         <div>
                                             <h3 className="text-sm font-semibold text-zinc-900 group-hover:text-brand-700 transition-colors">
@@ -334,27 +325,58 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                                     <span className="mockup-dot bg-red-400" />
                                     <span className="mockup-dot bg-yellow-400" />
                                     <span className="mockup-dot bg-green-400" />
-                                    <span className="ml-3 text-xs text-zinc-400 font-medium">{t('trend_discovery_home.mockup_title')}</span>
+                                    <span className="ml-3 text-xs text-zinc-400 font-medium">
+                                        {t('trend_discovery_home.mockup_title')}
+                                    </span>
                                 </div>
                                 <div className="p-5 space-y-3 bg-white">
                                     {/* Trend score header */}
                                     <div className="flex items-center justify-between mb-1">
-                                        <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">{t('trend_discovery_home.trending_now')}</p>
-                                        <span className="badge-success text-[10px]">{t('trend_discovery_home.live_status')}</span>
+                                        <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                                            {t('trend_discovery_home.trending_now')}
+                                        </p>
+                                        <span className="badge-success text-[10px]">
+                                            {t('trend_discovery_home.live_status')}
+                                        </span>
                                     </div>
                                     {/* Trend cards */}
                                     {[
-                                        { topic: 'Day-in-my-life content', score: 97, growth: '+312%', category: 'Format' },
-                                        { topic: 'Storytime hooks', score: 89, growth: '+178%', category: 'Hook style' },
-                                        { topic: 'POV: creator lifestyle', score: 82, growth: '+145%', category: 'Topic' },
-                                        { topic: '#SmallBusiness reveals', score: 74, growth: '+98%', category: 'Niche' },
+                                        {
+                                            topic: 'Day-in-my-life content',
+                                            score: 97,
+                                            growth: '+312%',
+                                            category: 'Format',
+                                        },
+                                        {
+                                            topic: 'Storytime hooks',
+                                            score: 89,
+                                            growth: '+178%',
+                                            category: 'Hook style',
+                                        },
+                                        {
+                                            topic: 'POV: creator lifestyle',
+                                            score: 82,
+                                            growth: '+145%',
+                                            category: 'Topic',
+                                        },
+                                        {
+                                            topic: '#SmallBusiness reveals',
+                                            score: 74,
+                                            growth: '+98%',
+                                            category: 'Niche',
+                                        },
                                     ].map((trend, i) => (
-                                        <div key={trend.topic} className="flex items-center gap-3 rounded-xl border border-zinc-100 bg-white p-3 shadow-xs">
+                                        <div
+                                            key={trend.topic}
+                                            className="flex items-center gap-3 rounded-xl border border-zinc-100 bg-white p-3 shadow-xs"
+                                        >
                                             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-50 text-xs font-bold text-brand-700 shrink-0">
                                                 {i + 1}
                                             </div>
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-sm font-semibold text-zinc-900 truncate">{trend.topic}</p>
+                                                <p className="text-sm font-semibold text-zinc-900 truncate">
+                                                    {trend.topic}
+                                                </p>
                                                 <p className="text-xs text-zinc-400">{trend.category}</p>
                                             </div>
                                             <div className="text-right shrink-0">
@@ -369,8 +391,12 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                                             <Sparkles className="h-4 w-4 text-brand-600" />
                                         </div>
                                         <div>
-                                            <p className="text-sm font-semibold text-zinc-900">{t('trend_discovery_home.ai_insight_label')}</p>
-                                            <p className="text-xs text-zinc-500 mt-0.5">{t('trend_discovery_home.ai_insight_desc')}</p>
+                                            <p className="text-sm font-semibold text-zinc-900">
+                                                {t('trend_discovery_home.ai_insight_label')}
+                                            </p>
+                                            <p className="text-xs text-zinc-500 mt-0.5">
+                                                {t('trend_discovery_home.ai_insight_desc')}
+                                            </p>
                                         </div>
                                     </div>
                                 </div>
@@ -379,12 +405,8 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                             {/* Text — right side */}
                             <div className="order-1 lg:order-2">
                                 <p className="section-label">{t('trend_discovery.title')}</p>
-                                <h2 className="heading-xl text-zinc-950">
-                                    {t('trend_discovery_home.section_title')}
-                                </h2>
-                                <p className="mt-5 body-lg">
-                                    {t('trend_discovery_home.section_description')}
-                                </p>
+                                <h2 className="heading-xl text-zinc-950">{t('trend_discovery_home.section_title')}</h2>
+                                <p className="mt-5 body-lg">{t('trend_discovery_home.section_description')}</p>
                                 <ul className="mt-8 flex flex-col gap-3">
                                     {[
                                         t('trend_discovery_home.feature1'),
@@ -421,9 +443,7 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                                 <h2 className="heading-xl text-zinc-950">
                                     {t('saved_inspiration_home.section_title')}
                                 </h2>
-                                <p className="mt-5 body-lg">
-                                    {t('saved_inspiration_home.section_description')}
-                                </p>
+                                <p className="mt-5 body-lg">{t('saved_inspiration_home.section_description')}</p>
                                 <ul className="mt-8 flex flex-col gap-3">
                                     {[
                                         t('saved_inspiration_home.feature1'),
@@ -451,30 +471,61 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                                     <span className="mockup-dot bg-red-400" />
                                     <span className="mockup-dot bg-yellow-400" />
                                     <span className="mockup-dot bg-green-400" />
-                                    <span className="ml-3 text-xs text-zinc-400 font-medium">{t('saved_inspiration_home.mockup_title')}</span>
+                                    <span className="ml-3 text-xs text-zinc-400 font-medium">
+                                        {t('saved_inspiration_home.mockup_title')}
+                                    </span>
                                 </div>
                                 <div className="p-5 bg-white">
                                     {/* Filter chips */}
                                     <div className="flex gap-2 mb-4">
                                         <span className="badge-brand text-[11px] py-1">{t('platforms.all')}</span>
                                         <span className="badge-default text-[11px] py-1">{t('platforms.tiktok')}</span>
-                                        <span className="badge-default text-[11px] py-1">{t('library_categories.hooks.title')}</span>
-                                        <span className="badge-default text-[11px] py-1">{t('library_categories.structures.title')}</span>
+                                        <span className="badge-default text-[11px] py-1">
+                                            {t('library_categories.hooks.title')}
+                                        </span>
+                                        <span className="badge-default text-[11px] py-1">
+                                            {t('library_categories.structures.title')}
+                                        </span>
                                     </div>
                                     {/* Saved cards */}
                                     <div className="grid grid-cols-2 gap-2.5">
                                         {[
-                                            { type: 'Hook', platform: 'TikTok', preview: '"POV: you asked me how I..."', saved: '2h ago' },
-                                            { type: 'Script', platform: 'Instagram', preview: 'The 30-60-90 storytelling format', saved: '1d ago' },
-                                            { type: 'Idea', platform: 'YouTube', preview: 'Reaction videos with original take', saved: '3d ago' },
-                                            { type: 'Caption', platform: 'TikTok', preview: '"This is what nobody tells you about..."', saved: '5d ago' },
+                                            {
+                                                type: 'Hook',
+                                                platform: 'TikTok',
+                                                preview: '"POV: you asked me how I..."',
+                                                saved: '2h ago',
+                                            },
+                                            {
+                                                type: 'Script',
+                                                platform: 'Instagram',
+                                                preview: 'The 30-60-90 storytelling format',
+                                                saved: '1d ago',
+                                            },
+                                            {
+                                                type: 'Idea',
+                                                platform: 'YouTube',
+                                                preview: 'Reaction videos with original take',
+                                                saved: '3d ago',
+                                            },
+                                            {
+                                                type: 'Caption',
+                                                platform: 'TikTok',
+                                                preview: '"This is what nobody tells you about..."',
+                                                saved: '5d ago',
+                                            },
                                         ].map(item => (
-                                            <div key={item.preview} className="rounded-xl border border-zinc-100 bg-zinc-50 p-3">
+                                            <div
+                                                key={item.preview}
+                                                className="rounded-xl border border-zinc-100 bg-zinc-50 p-3"
+                                            >
                                                 <div className="flex items-center justify-between mb-2">
                                                     <span className="badge-default text-[10px]">{item.type}</span>
                                                     <span className="text-[10px] text-zinc-400">{item.saved}</span>
                                                 </div>
-                                                <p className="text-xs text-zinc-700 leading-relaxed line-clamp-2">{item.preview}</p>
+                                                <p className="text-xs text-zinc-700 leading-relaxed line-clamp-2">
+                                                    {item.preview}
+                                                </p>
                                                 <p className="text-[10px] text-zinc-400 mt-1.5">{item.platform}</p>
                                             </div>
                                         ))}
@@ -516,7 +567,9 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                                 },
                             ].map(item => (
                                 <div key={item.title} className="card-p flex flex-col items-start">
-                                    <div className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl ${item.bg}`}>
+                                    <div
+                                        className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl ${item.bg}`}
+                                    >
                                         {item.icon}
                                     </div>
                                     <h3 className="heading-sm text-zinc-950">{item.title}</h3>
@@ -535,17 +588,19 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                         <div className="section-header">
                             <p className="section-label">{t('pricing_home.label')}</p>
                             <h2 className="section-title">{t('pricing_home.title')}</h2>
-                            <p className="section-subtitle">
-                                {t('pricing_home.description')}
-                            </p>
+                            <p className="section-subtitle">{t('pricing_home.description')}</p>
                         </div>
 
                         <div className="grid gap-5 sm:grid-cols-2">
                             {/* Free */}
                             <div className="card-p flex flex-col">
                                 <div className="mb-6">
-                                    <p className="text-sm font-semibold uppercase tracking-widest text-zinc-400">{t('pricing.free_name')}</p>
-                                    <p className="mt-2 text-4xl font-extrabold tracking-tight text-zinc-950">{t('pricing.free_price')}</p>
+                                    <p className="text-sm font-semibold uppercase tracking-widest text-zinc-400">
+                                        {t('pricing.free_name')}
+                                    </p>
+                                    <p className="mt-2 text-4xl font-extrabold tracking-tight text-zinc-950">
+                                        {t('pricing.free_price')}
+                                    </p>
                                     <p className="mt-1 text-sm text-zinc-400">{t('pricing_home.forever')}</p>
                                 </div>
                                 <ul className="flex flex-col gap-2.5 flex-1">
@@ -556,7 +611,10 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                                         </li>
                                     ))}
                                 </ul>
-                                <Link href={`/${locale}/signup`} className="btn-secondary-lg mt-8 w-full justify-center">
+                                <Link
+                                    href={`/${locale}/signup`}
+                                    className="btn-secondary-lg mt-8 w-full justify-center"
+                                >
                                     {t('pricing.cta_free')}
                                 </Link>
                             </div>
@@ -566,10 +624,16 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                                 <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 rounded-full bg-accent-500/20 blur-3xl translate-x-1/3 -translate-y-1/3" />
                                 <div className="relative mb-6">
                                     <div className="flex items-center gap-2">
-                                        <p className="text-sm font-semibold uppercase tracking-widest text-brand-200">{t('pricing_home.credits_label')}</p>
-                                        <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold text-white">{t('pricing_home.most_popular')}</span>
+                                        <p className="text-sm font-semibold uppercase tracking-widest text-brand-200">
+                                            {t('pricing_home.credits_label')}
+                                        </p>
+                                        <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold text-white">
+                                            {t('pricing_home.most_popular')}
+                                        </span>
                                     </div>
-                                    <p className="mt-2 text-4xl font-extrabold tracking-tight">{t('pricing_home.credits_price')}</p>
+                                    <p className="mt-2 text-4xl font-extrabold tracking-tight">
+                                        {t('pricing_home.credits_price')}
+                                    </p>
                                     <p className="mt-1 text-sm text-brand-200">{t('pricing_home.credits_per_pack')}</p>
                                 </div>
                                 <ul className="relative flex flex-col gap-2.5 flex-1">
@@ -606,7 +670,8 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                     <div
                         className="absolute inset-0"
                         style={{
-                            backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
+                            backgroundImage:
+                                'linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
                             backgroundSize: '64px 64px',
                         }}
                     />
@@ -614,12 +679,13 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                     <div className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-600/10 blur-3xl" />
 
                     <div className="relative mx-auto max-w-2xl">
-                        <h2 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl" style={{ lineHeight: '1.1' }}>
+                        <h2
+                            className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl"
+                            style={{ lineHeight: '1.1' }}
+                        >
                             {t('cta_section.title')}
                         </h2>
-                        <p className="mt-5 text-lg text-white/50">
-                            {t('cta_section.subtitle')}
-                        </p>
+                        <p className="mt-5 text-lg text-white/50">{t('cta_section.subtitle')}</p>
                         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
                             <Link href={`/${locale}/tools`} className="group btn-primary-lg">
                                 {t('hero.cta_primary')}
@@ -632,10 +698,9 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                         <p className="mt-5 text-sm text-white/30">{t('hero.no_credit_card')}</p>
                     </div>
                 </section>
-
             </main>
 
             <Footer />
-        </div >
+        </div>
     )
 }
