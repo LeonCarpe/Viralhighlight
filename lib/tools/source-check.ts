@@ -3,7 +3,7 @@ import { sql } from '@/lib/db'
 import { readVideoMeta } from './video-url'
 
 // The trend detector only generates from recent viral posts; below this many, it refuses before charging.
-const MIN_TREND_POSTS = 5
+const MIN_TREND_POSTS = 3
 
 // Tools that analyse a real account or video must confirm it exists before any quota or credit is spent.
 // The model only receives numbers computed here from real posts, so it cannot invent frequencies or averages.
