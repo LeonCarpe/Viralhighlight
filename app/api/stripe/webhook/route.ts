@@ -5,6 +5,16 @@ import { CREDIT_PACK_AMOUNT } from '@/lib/credits/config'
 import { grantCreditPack } from '@/lib/credits/service'
 import type Stripe from 'stripe'
 
+async function handleCreditPackSession(session: Stripe.Checkout.Session) {
+    const userId = session.metadata?.userId
+    if (session.payment_status !== 'paid' || !userId) {
+        console.warn('[stripe] credit pack session not granted', session.id, session.payment_status, Boolean(userId))
+        return
+    }
+    const granted = await grantCreditPack(session.id, userId, CREDIT_PACK_AMOUNT)
+    console.log('[stripe] credit pack', session.id, granted ? 'granted' : 'already granted')
+}
+
 export async function POST(request: NextRequest) {
     const body = await request.text()
     const signature = request.headers.get('stripe-signature')
@@ -16,11 +26,7 @@ export async function POST(request: NextRequest) {
     let event: Stripe.Event
 
     try {
-        event = stripe.webhooks.constructEvent(
-            body,
-            signature,
-            process.env.STRIPE_WEBHOOK_SECRET!
-        )
+        event = stripe.webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!)
     } catch (err) {
         const message = err instanceof Error ? err.message : 'Unknown error'
         return NextResponse.json({ error: `Webhook error: ${message}` }, { status: 400 })
@@ -31,13 +37,13 @@ export async function POST(request: NextRequest) {
             const session = event.data.object as Stripe.Checkout.Session
 
             if (session.mode === 'payment' && session.metadata?.kind === 'credit_pack') {
-                if (session.payment_status === 'paid' && session.metadata.userId) {
-                    await grantCreditPack(session.id, session.metadata.userId, CREDIT_PACK_AMOUNT)
-                }
+                // Async methods (SEPA, Bancontact...) complete as 'unpaid'; checkout.session.async_payment_succeeded grants them
+                await handleCreditPackSession(session)
                 break
             }
 
-            const userId = ((session as unknown as { subscription_data?: { metadata?: { userId?: string } } }).subscription_data)?.metadata?.userId
+            const userId = (session as unknown as { subscription_data?: { metadata?: { userId?: string } } })
+                .subscription_data?.metadata?.userId
             const subscriptionId = session.subscription as string
 
             if (userId && subscriptionId) {
@@ -53,6 +59,11 @@ export async function POST(request: NextRequest) {
                 `
                 await sql`UPDATE users SET plan = 'pro', stripe_customer_id = ${session.customer as string} WHERE id = ${userId}`
             }
+            break
+        }
+
+        case 'checkout.session.async_payment_succeeded': {
+            await handleCreditPackSession(event.data.object as Stripe.Checkout.Session)
             break
         }
 
