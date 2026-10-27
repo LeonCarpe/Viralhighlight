@@ -100,6 +100,7 @@ export const authOptions: NextAuthOptions = {
                     token.stripeCustomerId = rows[0].stripe_customer_id
                     token.loginCount = rows[0].login_count
                     token.surveyCompletedAt = rows[0].survey_completed_at
+                    token.needsSurvey = (rows[0].login_count as number) >= 2 && !rows[0].survey_completed_at
                 }
             }
             // Calculate needsSurvey on initial sign-in
