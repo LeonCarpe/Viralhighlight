@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { isValidSecret } from '@/lib/auth/secret'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { sql } from '@/lib/db'
@@ -119,7 +120,7 @@ export async function GET(req: NextRequest) {
  */
 export async function POST(req: NextRequest) {
     const cronSecret = req.headers.get('x-cron-secret')
-    const isInternalCron = cronSecret === process.env.CRON_SECRET
+    const isInternalCron = isValidSecret(cronSecret, process.env.CRON_SECRET)
 
     try {
         const body = await req.json().catch(() => null)
@@ -187,7 +188,20 @@ export async function POST(req: NextRequest) {
         const hoursOld = Math.max((Date.now() - new Date(postData.postedAt).getTime()) / 3_600_000, 0.5)
         const scoring = baseline
             ? scorePost({ post, baseline, hoursOld })
-            : { score: 0, status: 'normal' as const, isViral: false, isHighViral: false, viewsMultiplier: 1, engagementMultiplier: 1, growthVelocity: 'normal' as const, engagementRate: 0, engagementScore: 0, viewsScore: 0, growthVelocityScore: 0, trendSignalScore: 0 }
+            : {
+                  score: 0,
+                  status: 'normal' as const,
+                  isViral: false,
+                  isHighViral: false,
+                  viewsMultiplier: 1,
+                  engagementMultiplier: 1,
+                  growthVelocity: 'normal' as const,
+                  engagementRate: 0,
+                  engagementScore: 0,
+                  viewsScore: 0,
+                  growthVelocityScore: 0,
+                  trendSignalScore: 0,
+              }
 
         // Store in Neon
         const savedRows = await sql`

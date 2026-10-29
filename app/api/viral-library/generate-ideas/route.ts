@@ -1,12 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { viralLibraryDB } from '@/lib/data/viral-library-db'
+import { getServerSession } from 'next-auth'
 import OpenAI from 'openai'
+import { authOptions } from '@/lib/auth'
+import { viralLibraryDB } from '@/lib/data/viral-library-db'
+import { getCreditCost } from '@/lib/credits/config'
+import { checkAndDeductCredits, refundCredits } from '@/lib/credits/service'
+
+const TOOL_SLUG = 'viral-library-ideas'
+const MODEL = 'gpt-4o-mini'
 
 export async function POST(req: NextRequest) {
-    const body = await req.json()
-    const { postId, userNiche } = body as { postId: string; userNiche: string }
+    const session = await getServerSession(authOptions)
+    if (!session?.user?.id) {
+        return NextResponse.json({ error: 'auth_required' }, { status: 401 })
+    }
 
-    if (!postId || !userNiche || userNiche.length > 200) {
+    const body = await req.json().catch(() => null)
+    const { postId, userNiche } = (body ?? {}) as { postId?: unknown; userNiche?: unknown }
+
+    if (typeof postId !== 'string' || typeof userNiche !== 'string' || !userNiche.trim() || userNiche.length > 200) {
         return NextResponse.json({ error: 'Invalid input' }, { status: 400 })
     }
 
@@ -16,7 +28,14 @@ export async function POST(req: NextRequest) {
     }
 
     if (!process.env.OPENAI_API_KEY) {
-        return NextResponse.json(getDemoIdeas(post.hookText, userNiche))
+        return NextResponse.json({ error: 'ai_unavailable' }, { status: 503 })
+    }
+
+    const userId = session.user.id
+    const cost = getCreditCost(TOOL_SLUG)
+    const { ok, remaining } = await checkAndDeductCredits(userId, cost, TOOL_SLUG, MODEL)
+    if (!ok) {
+        return NextResponse.json({ error: 'insufficient_credits', remaining }, { status: 429 })
     }
 
     try {
@@ -40,37 +59,26 @@ Generate:
 Return a JSON object with exactly these keys: hooks (array of 5 strings), videoIdeas (array of 3 strings), adaptedScript (string)`
 
         const response = await openai.chat.completions.create({
-            model: 'gpt-4o-mini',
+            model: MODEL,
             response_format: { type: 'json_object' },
             messages: [{ role: 'user', content: prompt }],
             max_tokens: 1500,
         })
 
         const result = JSON.parse(response.choices[0].message.content ?? '{}')
-        return NextResponse.json({
-            hooks: result.hooks ?? [],
-            videoIdeas: result.videoIdeas ?? [],
-            adaptedScript: result.adaptedScript ?? '',
-        })
-    } catch {
-        return NextResponse.json(getDemoIdeas(post.hookText, userNiche))
-    }
-}
-
-function getDemoIdeas(originalHook: string, niche: string) {
-    return {
-        hooks: [
-            `This is exactly why your ${niche} journey isn't working (and what to do instead).`,
-            `Stop doing this one thing in ${niche}. It's costing you everything.`,
-            `I spent 3 years figuring out ${niche}. Here's what actually works.`,
-            `Nobody talks about the real reason people fail at ${niche}.`,
-            `The ${niche} strategy that took me from 0 to results in 30 days.`,
-        ],
-        videoIdeas: [
-            `"The 5 ${niche} mistakes beginners make (and how to avoid them)" — Listicle format with your own story`,
-            `"30-day ${niche} challenge results" — Document a real challenge with weekly updates`,
-            `"What I wish I knew before starting ${niche}" — Confession-style educational video`,
-        ],
-        adaptedScript: `Hook (0-4s): "${originalHook.replace(/[^a-zA-Z\s]/g, '').substring(0, 50)}..." adapted for ${niche}.\n\nAgitation (4-15s): Paint the pain point your audience faces in ${niche}.\n\nSolution (15-40s): Reveal your unique framework or approach that solves the problem.\n\nProof (40-52s): Quick result or example showing it works.\n\nCTA (52-60s): "Follow for more ${niche} tips — save this for later."`,
+        return NextResponse.json(
+            {
+                hooks: result.hooks ?? [],
+                videoIdeas: result.videoIdeas ?? [],
+                adaptedScript: result.adaptedScript ?? '',
+            },
+            { headers: { 'X-Credits-Remaining': String(remaining) } }
+        )
+    } catch (err) {
+        console.error('[viral-library/generate-ideas] Generation failed for user', userId, err)
+        await refundCredits(userId, cost).catch((refundErr: unknown) =>
+            console.error('[Refund] Credit refund failed for user', userId, refundErr)
+        )
+        return NextResponse.json({ error: 'generation_failed' }, { status: 502 })
     }
 }

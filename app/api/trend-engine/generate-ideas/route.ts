@@ -1,16 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getServerSession } from 'next-auth'
 import OpenAI from 'openai'
+import { authOptions } from '@/lib/auth'
 import { getTrendReport } from '@/lib/trend-engine/demo-data'
+import { getCreditCost } from '@/lib/credits/config'
+import { checkAndDeductCredits, refundCredits } from '@/lib/credits/service'
+
+const TOOL_SLUG = 'trend-ideas'
+const MODEL = 'gpt-4o-mini'
 
 export async function POST(req: NextRequest) {
-    const body = await req.json()
-    const { trendId, trendType, userNiche } = body as {
-        trendId: string
-        trendType: 'hook' | 'format' | 'topic' | 'combined'
-        userNiche: string
+    const session = await getServerSession(authOptions)
+    if (!session?.user?.id) {
+        return NextResponse.json({ error: 'auth_required' }, { status: 401 })
     }
 
-    if (!trendId || !trendType || !userNiche || userNiche.length > 200) {
+    const body = await req.json().catch(() => null)
+    const { trendId, trendType, userNiche } = (body ?? {}) as {
+        trendId?: string
+        trendType?: 'hook' | 'format' | 'topic' | 'combined'
+        userNiche?: string
+    }
+
+    if (!trendId || !trendType || typeof userNiche !== 'string' || !userNiche.trim() || userNiche.length > 200) {
         return NextResponse.json({ error: 'Invalid input' }, { status: 400 })
     }
 
@@ -53,7 +65,14 @@ export async function POST(req: NextRequest) {
     }
 
     if (!process.env.OPENAI_API_KEY) {
-        return NextResponse.json(getDemoIdeas(trendName, userNiche, hookExamples))
+        return NextResponse.json({ error: 'ai_unavailable' }, { status: 503 })
+    }
+
+    const userId = session.user.id
+    const cost = getCreditCost(TOOL_SLUG)
+    const { ok, remaining } = await checkAndDeductCredits(userId, cost, TOOL_SLUG, MODEL)
+    if (!ok) {
+        return NextResponse.json({ error: 'insufficient_credits', remaining }, { status: 429 })
     }
 
     try {
@@ -73,38 +92,26 @@ Generate:
 Return a JSON object with keys: hooks (array of 5 strings), videoIdeas (array of 3 strings), scriptOutline (string)`
 
         const response = await openai.chat.completions.create({
-            model: 'gpt-4o-mini',
+            model: MODEL,
             response_format: { type: 'json_object' },
             messages: [{ role: 'user', content: prompt }],
             max_tokens: 1500,
         })
 
         const result = JSON.parse(response.choices[0].message.content ?? '{}')
-        return NextResponse.json({
-            hooks: result.hooks ?? [],
-            videoIdeas: result.videoIdeas ?? [],
-            scriptOutline: result.scriptOutline ?? '',
-        })
-    } catch {
-        return NextResponse.json(getDemoIdeas(trendName, userNiche, hookExamples))
-    }
-}
-
-function getDemoIdeas(trendName: string, niche: string, hookExamples: string[]) {
-    const baseHook = hookExamples[0] ?? 'Nobody talks about this...'
-    return {
-        hooks: [
-            `Nobody talks about the real reason your ${niche} content isn't growing.`,
-            `Stop doing this one thing in ${niche} — it's holding you back.`,
-            `I went 30 days applying this ${niche} trend. Here's what happened.`,
-            `The ${niche} strategy everyone's using but nobody explains properly.`,
-            `3 ${niche} content formats that are blowing up right now.`,
-        ],
-        videoIdeas: [
-            `"${trendName} applied to ${niche}" — Document your experiment using this exact trend format for 7 days`,
-            `"The ${niche} version of '${baseHook.substring(0, 40)}...'" — Adapt the top-performing hook directly for your audience`,
-            `"Why ${niche} creators who use this format get 3x more saves" — Educational breakdown of the trend with your own analysis`,
-        ],
-        scriptOutline: `Hook (0-4s): "Nobody talks about what's actually driving ${niche} growth right now."\n\nAgitation (4-15s): Paint the frustration — your audience is creating content using outdated formats while this trend is quietly dominating.\n\nRevelation (15-38s): Walk through the "${trendName}" pattern with 2-3 specific examples from your ${niche} niche.\n\nProof (38-50s): Show engagement numbers or results from creators already using this format.\n\nCTA (50-60s): "Save this — this trend won't stay early-stage for long. Follow for weekly trend breakdowns."`,
+        return NextResponse.json(
+            {
+                hooks: result.hooks ?? [],
+                videoIdeas: result.videoIdeas ?? [],
+                scriptOutline: result.scriptOutline ?? '',
+            },
+            { headers: { 'X-Credits-Remaining': String(remaining) } }
+        )
+    } catch (err) {
+        console.error('[trend-engine/generate-ideas] Generation failed for user', userId, err)
+        await refundCredits(userId, cost).catch((refundErr: unknown) =>
+            console.error('[Refund] Credit refund failed for user', userId, refundErr)
+        )
+        return NextResponse.json({ error: 'generation_failed' }, { status: 502 })
     }
 }

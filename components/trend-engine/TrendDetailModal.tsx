@@ -98,11 +98,13 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ trendId: trend.id, trendType: info.trendType, userNiche: niche }),
             })
-            const data = await res.json()
-            if (!res.ok) throw new Error(data.error ?? 'Failed')
-            setIdeas(data)
+            if (!res.ok) {
+                setError(ideasErrorMessage(res.status))
+                return
+            }
+            setIdeas(await res.json())
         } catch {
-            setError('Failed to generate ideas. Please try again.')
+            setError(ideasErrorMessage())
         } finally {
             setLoading(false)
         }
@@ -290,4 +292,10 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
             </div>
         </div>
     )
+}
+
+function ideasErrorMessage(status?: number): string {
+    if (status === 401) return 'Sign in to generate ideas.'
+    if (status === 429) return 'Not enough credits. Upgrade to Pro or buy a credit pack.'
+    return 'Failed to generate ideas. Please try again.'
 }

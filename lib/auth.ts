@@ -4,6 +4,9 @@ import CredentialsProvider from 'next-auth/providers/credentials'
 import bcrypt from 'bcryptjs'
 import { sql } from '@/lib/db'
 
+// ponytail: one indexed lookup per session read once stale (Server Components can't persist the refreshed cookie); cache in Redis if it shows up in DB load
+const PLAN_REFRESH_MS = 5 * 60_000
+
 export const authOptions: NextAuthOptions = {
     providers: [
         GoogleProvider({
@@ -89,6 +92,19 @@ export const authOptions: NextAuthOptions = {
                 token.id = user.id
                 token.plan = (user as any).plan ?? 'free'
                 token.stripeCustomerId = (user as any).stripeCustomerId ?? null
+                token.planCheckedAt = Date.now()
+            }
+            // The plan changes in the Stripe webhook, not here: re-read it so upgrades and cancellations reach the session
+            const planIsStale = Date.now() - ((token.planCheckedAt as number | undefined) ?? 0) > PLAN_REFRESH_MS
+            if (!user && trigger !== 'update' && token.id && planIsStale) {
+                const rows = await sql`
+                    SELECT plan, stripe_customer_id FROM users WHERE id = ${token.id as string} LIMIT 1
+                `
+                if (rows[0]) {
+                    token.plan = rows[0].plan
+                    token.stripeCustomerId = rows[0].stripe_customer_id
+                }
+                token.planCheckedAt = Date.now()
             }
             // Refresh plan and survey status from DB on explicit session update (e.g. after survey completion)
             if (trigger === 'update' && token.id) {
@@ -98,6 +114,7 @@ export const authOptions: NextAuthOptions = {
                 if (rows[0]) {
                     token.plan = rows[0].plan
                     token.stripeCustomerId = rows[0].stripe_customer_id
+                    token.planCheckedAt = Date.now()
                     token.loginCount = rows[0].login_count
                     token.surveyCompletedAt = rows[0].survey_completed_at
                     token.needsSurvey = (rows[0].login_count as number) >= 2 && !rows[0].survey_completed_at
@@ -120,7 +137,7 @@ export const authOptions: NextAuthOptions = {
         async session({ session, token }) {
             if (session.user) {
                 session.user.id = token.id as string
-                session.user.plan = (token.plan as string) as 'free' | 'pro'
+                session.user.plan = token.plan as string as 'free' | 'pro'
                 session.user.stripeCustomerId = (token.stripeCustomerId as string | null) ?? null
                 session.user.needsSurvey = (token.needsSurvey as boolean | undefined) ?? false
             }

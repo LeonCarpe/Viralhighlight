@@ -6,7 +6,7 @@ import { generateContent } from '@/lib/ai/generate'
 import { getAllTools } from '@/lib/tools/registry'
 import { getCreditCost } from '@/lib/credits/config'
 import { prepareToolInput } from '@/lib/tools/source-check'
-import { checkAndDeductCredits } from '@/lib/credits/service'
+import { checkAndDeductCredits, refundCredits } from '@/lib/credits/service'
 import { getModelForPlan } from '@/lib/ai/generate'
 
 const VALID_LOCALES = ['en', 'es'] as const
@@ -293,12 +293,9 @@ export async function POST(request: NextRequest) {
         if (result.error) {
             console.error('Generation Result Error:', result.error)
             // Refund credits on AI error — fire-and-forget so a DB failure doesn't swallow the original error
-            import('@/lib/db')
-                .then(
-                    ({ sql }) =>
-                        sql`UPDATE users SET credits_remaining = credits_remaining + ${creditCost}, credits_used = credits_used - ${creditCost} WHERE id = ${userId}`
-                )
-                .catch((err: unknown) => console.error('[Refund] Credit refund failed for user', userId, err))
+            refundCredits(userId, creditCost).catch((err: unknown) =>
+                console.error('[Refund] Credit refund failed for user', userId, err)
+            )
             return NextResponse.json({ error: result.error }, { status: 500 })
         }
 

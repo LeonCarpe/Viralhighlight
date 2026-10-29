@@ -58,11 +58,13 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ postId: post.id, userNiche: niche }),
             })
-            const data = await res.json()
-            if (!res.ok) throw new Error(data.error ?? 'Failed')
-            setIdeas(data)
+            if (!res.ok) {
+                setIdeasError(ideasErrorMessage(res.status))
+                return
+            }
+            setIdeas(await res.json())
         } catch {
-            setIdeasError('Failed to generate ideas. Please try again.')
+            setIdeasError(ideasErrorMessage())
         } finally {
             setLoading(false)
         }
@@ -309,4 +311,10 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
             </div>
         </div>
     )
+}
+
+function ideasErrorMessage(status?: number): string {
+    if (status === 401) return 'Sign in to generate ideas.'
+    if (status === 429) return 'Not enough credits. Upgrade to Pro or buy a credit pack.'
+    return 'Failed to generate ideas. Please try again.'
 }

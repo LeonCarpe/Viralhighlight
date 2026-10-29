@@ -58,6 +58,15 @@ export async function checkAndDeductCredits(
     return { ok: true, remaining: rows[0].remaining }
 }
 
+// Refunds go to the monthly balance: the deduction doesn't record which balance paid for it
+export async function refundCredits(userId: string, cost: number): Promise<void> {
+    await sql`
+        UPDATE users
+        SET credits_remaining = credits_remaining + ${cost}, credits_used = credits_used - ${cost}, updated_at = NOW()
+        WHERE id = ${userId}
+    `
+}
+
 // Single statement: the purchase row and the balance change succeed or fail together.
 // ON CONFLICT makes a retried webhook for the same Checkout session a no-op.
 export async function grantCreditPack(stripeSessionId: string, userId: string, credits: number): Promise<boolean> {
@@ -87,7 +96,8 @@ export interface ResetUser {
 export async function resetMonthlyCredits(): Promise<ResetUser[]> {
     // Advance each user's reset date by exactly 30 days from their previous reset,
     // preserving their signup anniversary (not tied to the 1st of the month).
-    // Users with a pack balance are skipped: no monthly allowance until the pack is spent.
+    // Free users with a pack balance are skipped: no monthly allowance until the pack is spent.
+    // Pro subscribers always get the allowance they pay for.
     const result = await sql`
         UPDATE users
         SET
@@ -96,7 +106,7 @@ export async function resetMonthlyCredits(): Promise<ResetUser[]> {
             credits_reset_at  = credits_reset_at + interval '30 days',
             updated_at        = NOW()
         WHERE credits_reset_at <= NOW()
-          AND pack_credits = 0
+          AND (pack_credits = 0 OR plan = 'pro')
         RETURNING id, email, name, plan, locale
     `
     return result as unknown as ResetUser[]

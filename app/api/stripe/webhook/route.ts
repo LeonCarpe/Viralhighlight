@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe'
 import { sql } from '@/lib/db'
-import { CREDIT_PACK_AMOUNT } from '@/lib/credits/config'
+import { CREDIT_PACK_AMOUNT, PRO_MONTHLY_CREDITS } from '@/lib/credits/config'
 import { grantCreditPack } from '@/lib/credits/service'
 import type Stripe from 'stripe'
+
+const PRO_STATUSES: Stripe.Subscription.Status[] = ['active', 'trialing']
 
 async function handleCreditPackSession(session: Stripe.Checkout.Session) {
     const userId = session.metadata?.userId
@@ -13,6 +15,51 @@ async function handleCreditPackSession(session: Stripe.Checkout.Session) {
     }
     const granted = await grantCreditPack(session.id, userId, CREDIT_PACK_AMOUNT)
     console.log('[stripe] credit pack', session.id, granted ? 'granted' : 'already granted')
+}
+
+// subscription_data.metadata from checkout lands on the subscription; the customer lookup covers older ones
+async function resolveUserId(sub: Stripe.Subscription, customerId: string): Promise<string | null> {
+    if (sub.metadata?.userId) return sub.metadata.userId
+    const rows = await sql`SELECT id FROM users WHERE stripe_customer_id = ${customerId} LIMIT 1`
+    return (rows[0]?.id as string | undefined) ?? null
+}
+
+// Re-reads the subscription from Stripe so out-of-order events can't apply stale state.
+// Idempotent: the row is upserted and the Pro allowance is granted only on the free → pro transition.
+async function syncSubscription(subscriptionId: string) {
+    const sub = await stripe.subscriptions.retrieve(subscriptionId)
+    const customerId = typeof sub.customer === 'string' ? sub.customer : sub.customer.id
+    const userId = await resolveUserId(sub, customerId)
+    if (!userId) {
+        console.error('[stripe] subscription has no matching user', sub.id, customerId)
+        return
+    }
+
+    const plan = PRO_STATUSES.includes(sub.status) ? 'pro' : 'free'
+    const periodStart = new Date(sub.current_period_start * 1000).toISOString()
+    const periodEnd = new Date(sub.current_period_end * 1000).toISOString()
+
+    await sql`
+        INSERT INTO subscriptions (user_id, stripe_subscription_id, stripe_customer_id, plan, status, current_period_start, current_period_end)
+        VALUES (${userId}, ${sub.id}, ${customerId}, ${plan}, ${sub.status}, ${periodStart}, ${periodEnd})
+        ON CONFLICT (stripe_subscription_id) DO UPDATE
+        SET plan = EXCLUDED.plan, status = EXCLUDED.status,
+            current_period_start = EXCLUDED.current_period_start, current_period_end = EXCLUDED.current_period_end,
+            updated_at = NOW()
+    `
+
+    if (plan === 'pro') {
+        await sql`
+            UPDATE users
+            SET plan = 'pro', stripe_customer_id = ${customerId},
+                credits_remaining = GREATEST(credits_remaining, ${PRO_MONTHLY_CREDITS}::integer),
+                credits_reset_at = NOW() + interval '30 days', updated_at = NOW()
+            WHERE id = ${userId} AND plan <> 'pro'
+        `
+    } else {
+        await sql`UPDATE users SET plan = 'free', updated_at = NOW() WHERE id = ${userId}`
+    }
+    console.log('[stripe] subscription synced', sub.id, sub.status, plan)
 }
 
 export async function POST(request: NextRequest) {
@@ -42,22 +89,10 @@ export async function POST(request: NextRequest) {
                 break
             }
 
-            const userId = (session as unknown as { subscription_data?: { metadata?: { userId?: string } } })
-                .subscription_data?.metadata?.userId
-            const subscriptionId = session.subscription as string
-
-            if (userId && subscriptionId) {
-                const sub = await stripe.subscriptions.retrieve(subscriptionId)
-                const subAny = sub as unknown as { current_period_start: number; current_period_end: number }
-                await sql`
-                    INSERT INTO subscriptions (user_id, stripe_subscription_id, stripe_customer_id, plan, status, current_period_start, current_period_end)
-                    VALUES (${userId}, ${subscriptionId}, ${session.customer as string}, 'pro', ${sub.status},
-                        ${new Date(subAny.current_period_start * 1000).toISOString()},
-                        ${new Date(subAny.current_period_end * 1000).toISOString()})
-                    ON CONFLICT (stripe_subscription_id) DO UPDATE
-                    SET status = EXCLUDED.status, current_period_end = EXCLUDED.current_period_end
-                `
-                await sql`UPDATE users SET plan = 'pro', stripe_customer_id = ${session.customer as string} WHERE id = ${userId}`
+            if (session.mode === 'subscription' && session.subscription) {
+                const subscriptionId =
+                    typeof session.subscription === 'string' ? session.subscription : session.subscription.id
+                await syncSubscription(subscriptionId)
             }
             break
         }
@@ -67,30 +102,10 @@ export async function POST(request: NextRequest) {
             break
         }
 
-        case 'customer.subscription.updated': {
-            const sub = event.data.object as Stripe.Subscription
-            const userId = sub.metadata?.userId
-            if (userId) {
-                const isActive = ['active', 'trialing'].includes(sub.status)
-                const plan = isActive ? 'pro' : 'free'
-                const subAny = sub as unknown as { current_period_start: number; current_period_end: number }
-                await sql`
-                    UPDATE subscriptions SET status = ${sub.status}, plan = ${plan},
-                        current_period_end = ${new Date(subAny.current_period_end * 1000).toISOString()}
-                    WHERE stripe_subscription_id = ${sub.id}
-                `
-                await sql`UPDATE users SET plan = ${plan} WHERE id = ${userId}`
-            }
-            break
-        }
-
+        case 'customer.subscription.created':
+        case 'customer.subscription.updated':
         case 'customer.subscription.deleted': {
-            const sub = event.data.object as Stripe.Subscription
-            const userId = sub.metadata?.userId
-            if (userId) {
-                await sql`UPDATE subscriptions SET status = 'canceled', plan = 'free' WHERE stripe_subscription_id = ${sub.id}`
-                await sql`UPDATE users SET plan = 'free' WHERE id = ${userId}`
-            }
+            await syncSubscription((event.data.object as Stripe.Subscription).id)
             break
         }
     }
