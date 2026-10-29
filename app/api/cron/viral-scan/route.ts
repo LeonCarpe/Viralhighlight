@@ -3,6 +3,7 @@ import { computeBaseline, scorePost } from '@/lib/viral-radar/scoring'
 import type { Post } from '@/lib/viral-radar/types'
 import { sendViralAlertEmail } from '@/lib/email'
 import { sql } from '@/lib/db'
+import { bearerToken, isValidSecret } from '@/lib/auth/secret'
 
 /**
  * GET /api/cron/viral-scan
@@ -15,8 +16,9 @@ import { sql } from '@/lib/db'
  * }
  */
 export async function GET(req: NextRequest) {
-    const cronSecret = req.headers.get('x-cron-secret') ?? req.nextUrl.searchParams.get('secret')
-    if (process.env.CRON_SECRET && cronSecret !== process.env.CRON_SECRET) {
+    // GitHub Actions sends x-cron-secret; Vercel Cron sends Authorization: Bearer
+    const cronSecret = req.headers.get('x-cron-secret') ?? bearerToken(req)
+    if (!isValidSecret(cronSecret, process.env.CRON_SECRET)) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
@@ -79,10 +81,7 @@ export async function GET(req: NextRequest) {
                 // 4. Re-score the 5 most recent posts
                 for (const rawPost of recentRows.slice(0, 5)) {
                     const post = rawPost as unknown as Post
-                    const hoursOld = Math.max(
-                        (Date.now() - new Date(post.postedAt).getTime()) / 3_600_000,
-                        0.5
-                    )
+                    const hoursOld = Math.max((Date.now() - new Date(post.postedAt).getTime()) / 3_600_000, 0.5)
 
                     const scoring = scorePost({ post, baseline: newBaseline, hoursOld })
 

@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { resetMonthlyCredits } from '@/lib/credits/service'
 import { sendCreditsRenewedEmail } from '@/lib/email'
+import { bearerToken, isValidSecret } from '@/lib/auth/secret'
 
 export async function GET(request: NextRequest) {
-    // Verify cron secret to prevent unauthorized calls
-    const authHeader = request.headers.get('authorization')
-    if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+    if (!isValidSecret(bearerToken(request), process.env.CRON_SECRET)) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
@@ -21,24 +20,26 @@ export async function GET(request: NextRequest) {
         // Send renewal emails in background — stagger to avoid Resend rate limits
         // (fire-and-forget: don't block the cron response)
         if (resetUsers.length > 0) {
-            Promise.resolve().then(async () => {
-                for (const user of resetUsers) {
-                    if (!user.email) continue
-                    try {
-                        await sendCreditsRenewedEmail(
-                            user.email,
-                            user.name ?? '',
-                            user.plan === 'pro' ? 'pro' : 'free',
-                            user.locale ?? 'en',
-                        )
-                    } catch (emailErr) {
-                        console.error(`[cron/reset-credits] Email failed for ${user.email}:`, emailErr)
+            Promise.resolve()
+                .then(async () => {
+                    for (const user of resetUsers) {
+                        if (!user.email) continue
+                        try {
+                            await sendCreditsRenewedEmail(
+                                user.email,
+                                user.name ?? '',
+                                user.plan === 'pro' ? 'pro' : 'free',
+                                user.locale ?? 'en'
+                            )
+                        } catch (emailErr) {
+                            console.error(`[cron/reset-credits] Email failed for ${user.email}:`, emailErr)
+                        }
+                        // 150ms gap between emails to respect Resend rate limits
+                        await new Promise(r => setTimeout(r, 150))
                     }
-                    // 150ms gap between emails to respect Resend rate limits
-                    await new Promise(r => setTimeout(r, 150))
-                }
-                console.log('[cron/reset-credits] Email batch complete')
-            }).catch(err => console.error('[cron/reset-credits] Email batch failed:', err))
+                    console.log('[cron/reset-credits] Email batch complete')
+                })
+                .catch(err => console.error('[cron/reset-credits] Email batch failed:', err))
         }
 
         return NextResponse.json({

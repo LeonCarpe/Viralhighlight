@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { timingSafeEqual } from 'crypto'
 import { sql } from '@/lib/db'
+import { bearerToken, isValidSecret } from '@/lib/auth/secret'
 import { fetchAccountVideos } from '@/lib/social'
 import { analyzeAccountVideos } from '@/lib/viral-analysis'
 import { GLOBAL_SEED_ACCOUNTS } from '@/lib/ai/seeds'
@@ -11,23 +11,11 @@ import { GLOBAL_SEED_ACCOUNTS } from '@/lib/ai/seeds'
  * Triggers every 24 hours.
  */
 export async function GET(req: NextRequest) {
-    // Vercel Cron sends "Authorization: Bearer <CRON_SECRET>"; manual calls may use the other two
-    const cronSecret =
-        req.headers.get('x-cron-secret') ??
-        req.headers.get('authorization')?.replace(/^Bearer /, '') ??
-        req.nextUrl.searchParams.get('secret') ??
-        ''
-    const expected = process.env.CRON_SECRET ?? ''
-
-    // Auth check
-    if (expected) {
-        const valid =
-            cronSecret.length === expected.length &&
-            timingSafeEqual(Buffer.from(cronSecret), Buffer.from(expected))
-        if (!valid) {
-            console.warn('[Cron/GlobalSync] Rejected request: bad or missing cron secret')
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-        }
+    // Vercel Cron sends "Authorization: Bearer <CRON_SECRET>"; manual calls may use x-cron-secret
+    const cronSecret = req.headers.get('x-cron-secret') ?? bearerToken(req)
+    if (!isValidSecret(cronSecret, process.env.CRON_SECRET)) {
+        console.warn('[Cron/GlobalSync] Rejected request: bad or missing cron secret')
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     console.log('[Cron/GlobalSync] Starting global trend synchronization...')
@@ -55,7 +43,8 @@ export async function GET(req: NextRequest) {
 
                 if (topPerformers.length > 0) {
                     await Promise.all(
-                        topPerformers.map(post => sql`
+                        topPerformers.map(post =>
+                            sql`
                             INSERT INTO viral_videos (
                                 platform, username, video_id, video_url, thumbnail, caption,
                                 hashtags, views, likes, comments, shares, saves,
@@ -76,8 +65,9 @@ export async function GET(req: NextRequest) {
                                 engagement_rate = EXCLUDED.engagement_rate,
                                 analyzed_at = NOW()
                         `.catch(err => {
-                            console.error(`[Cron/GlobalSync] Failed to upsert video ${post.video_id}:`, err)
-                        }))
+                                console.error(`[Cron/GlobalSync] Failed to upsert video ${post.video_id}:`, err)
+                            })
+                        )
                     )
                     totalVideosIngested += topPerformers.length
                 }
@@ -89,15 +79,16 @@ export async function GET(req: NextRequest) {
         }
 
         const duration = Date.now() - startTime
-        console.log(`[Cron/GlobalSync] Sync complete. Processed ${accountsProcessed} accounts, ingested ${totalVideosIngested} trends. Duration: ${duration}ms`)
+        console.log(
+            `[Cron/GlobalSync] Sync complete. Processed ${accountsProcessed} accounts, ingested ${totalVideosIngested} trends. Duration: ${duration}ms`
+        )
 
         return NextResponse.json({
             success: true,
             accountsProcessed,
             totalVideosIngested,
-            durationMs: duration
+            durationMs: duration,
         })
-
     } catch (err: any) {
         console.error('[Cron/GlobalSync] Critical failure:', err)
         return NextResponse.json({ error: 'Global sync failed' }, { status: 500 })
