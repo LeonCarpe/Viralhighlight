@@ -15,7 +15,7 @@ export function CreditsCard({ locale, labelCredits, labelBuyMore }: Props) {
 
     useEffect(() => {
         fetch('/api/credits/usage')
-            .then(r => r.ok ? r.json() : null)
+            .then(r => (r.ok ? r.json() : null))
             .then(d => {
                 if (d?.remaining != null) setRemaining(d.remaining)
                 else setLoadFailed(true)

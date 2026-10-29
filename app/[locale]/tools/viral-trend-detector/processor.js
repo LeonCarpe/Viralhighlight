@@ -1,8 +1,8 @@
 // Ideas are built only from recent viral posts supplied in the context (the route refuses to run without them).
 // No live trend data, lifecycle stages or scores are produced, because nothing in the input measures them.
 export const buildPrompt = (input, locale, context) => {
-    const { topic, niche, platform = 'tiktok' } = input;
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const { topic, niche, platform = 'tiktok' } = input
+    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.'
 
     return `${lang} You generate content format and hook ideas for creators, grounded only in the reference posts below.
 
@@ -26,12 +26,12 @@ hashtags: <3-5 relevant hashtags starting with #>
 source: <the reference post this idea is based on, in a few words>
 why: <one sentence on why this worked in the reference post>
 
-No intro text, no headers, only the blocks.`;
-};
+No intro text, no headers, only the blocks.`
+}
 
-export const parseOutput = (output) => {
-    const trends = output.split(/\n\s*\n/).filter(block => block.trim().length > 30);
-    return trends.slice(0, 8).map(block => block.trim());
-};
+export const parseOutput = output => {
+    const trends = output.split(/\n\s*\n/).filter(block => block.trim().length > 30)
+    return trends.slice(0, 8).map(block => block.trim())
+}
 
-export default { buildPrompt, parseOutput };
+export default { buildPrompt, parseOutput }

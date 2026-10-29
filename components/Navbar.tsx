@@ -57,10 +57,11 @@ export default function Navbar() {
 
     return (
         <header
-            className={`sticky top-0 z-50 transition-all duration-200 ${scrolled
-                ? 'border-b border-zinc-200/80 bg-white/95 shadow-xs backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/95'
-                : 'border-b border-transparent bg-white/80 backdrop-blur-md dark:bg-zinc-950/80'
-                }`}
+            className={`sticky top-0 z-50 transition-all duration-200 ${
+                scrolled
+                    ? 'border-b border-zinc-200/80 bg-white/95 shadow-xs backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/95'
+                    : 'border-b border-transparent bg-white/80 backdrop-blur-md dark:bg-zinc-950/80'
+            }`}
         >
             <a
                 href="#main-content"
@@ -143,13 +144,17 @@ export default function Navbar() {
                                         Pro
                                     </span>
                                 )}
-                                <ChevronDown className={`h-3.5 w-3.5 text-zinc-600 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} />
+                                <ChevronDown
+                                    className={`h-3.5 w-3.5 text-zinc-600 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`}
+                                />
                             </button>
 
                             {userMenuOpen && (
                                 <div className="absolute right-0 top-full mt-1.5 w-48 rounded-2xl border border-zinc-100 bg-white shadow-xl py-1.5 z-50 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-zinc-950/50">
                                     <div className="px-4 py-2 border-b border-zinc-100 mb-1 dark:border-zinc-800">
-                                        <p className="text-xs font-bold text-zinc-900 truncate dark:text-zinc-100">{session.user?.name ?? session.user?.email}</p>
+                                        <p className="text-xs font-bold text-zinc-900 truncate dark:text-zinc-100">
+                                            {session.user?.name ?? session.user?.email}
+                                        </p>
                                         <p className="text-[11px] text-zinc-600 truncate">{session.user?.email}</p>
                                     </div>
                                     <Link
@@ -177,7 +182,10 @@ export default function Navbar() {
                                         Blog
                                     </Link>
                                     <button
-                                        onClick={() => { setUserMenuOpen(false); signOut({ callbackUrl: `/${locale}` }) }}
+                                        onClick={() => {
+                                            setUserMenuOpen(false)
+                                            signOut({ callbackUrl: `/${locale}` })
+                                        }}
                                         className="flex w-full items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors border-t border-zinc-100 mt-1 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:border-zinc-800"
                                     >
                                         <LogOut className="h-4 w-4 text-zinc-500" />
@@ -195,10 +203,7 @@ export default function Navbar() {
                             >
                                 {t('login')}
                             </Link>
-                            <Link
-                                href={`/${locale}/signup`}
-                                className="btn-primary py-2 text-sm"
-                            >
+                            <Link href={`/${locale}/signup`} className="btn-primary py-2 text-sm">
                                 {t('signup')}
                             </Link>
                         </>
@@ -213,10 +218,11 @@ export default function Navbar() {
                     aria-expanded={mobileOpen}
                     aria-controls="mobile-menu"
                 >
-                    {mobileOpen
-                        ? <X className="h-5 w-5" aria-hidden="true" />
-                        : <Menu className="h-5 w-5" aria-hidden="true" />
-                    }
+                    {mobileOpen ? (
+                        <X className="h-5 w-5" aria-hidden="true" />
+                    ) : (
+                        <Menu className="h-5 w-5" aria-hidden="true" />
+                    )}
                 </button>
             </nav>
 
@@ -254,7 +260,9 @@ export default function Navbar() {
                                         {firstName.charAt(0)}
                                     </div>
                                     <div>
-                                        <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">{firstName}</p>
+                                        <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                                            {firstName}
+                                        </p>
                                         <p className="text-xs text-zinc-600">{isPro ? 'Pro' : 'Free'}</p>
                                     </div>
                                 </div>
@@ -266,7 +274,10 @@ export default function Navbar() {
                                     {t('dashboard')}
                                 </Link>
                                 <button
-                                    onClick={() => { closeMobile(); signOut({ callbackUrl: `/${locale}` }) }}
+                                    onClick={() => {
+                                        closeMobile()
+                                        signOut({ callbackUrl: `/${locale}` })
+                                    }}
                                     className="w-full rounded-xl border border-zinc-200 py-2.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-600 dark:hover:bg-zinc-800"
                                 >
                                     {locale === 'es' ? 'Cerrar sesión' : 'Sign out'}

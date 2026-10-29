@@ -18,12 +18,8 @@ export default function LoginPage() {
             <main className="flex flex-grow items-center justify-center px-4 py-24">
                 <div className="w-full max-w-md space-y-8 rounded-3xl border border-slate-100 bg-white p-10 shadow-xl shadow-brand-500/5">
                     <div className="text-center">
-                        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-                            {t('login_title')}
-                        </h1>
-                        <p className="mt-2 text-sm text-slate-500">
-                            {t('login_subtitle')}
-                        </p>
+                        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">{t('login_title')}</h1>
+                        <p className="mt-2 text-sm text-slate-500">{t('login_subtitle')}</p>
                     </div>
                     <LoginForm />
                 </div>

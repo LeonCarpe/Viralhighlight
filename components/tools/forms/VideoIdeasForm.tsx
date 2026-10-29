@@ -6,7 +6,7 @@ import { Loader2 } from 'lucide-react'
 
 export default function VideoIdeasForm({
     onSubmit,
-    loading
+    loading,
 }: {
     onSubmit: (data: Record<string, string>) => void
     loading: boolean
@@ -30,7 +30,6 @@ export default function VideoIdeasForm({
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
-
             {/* Search Input */}
             <div>
                 <label htmlFor="topic" className="block text-sm font-semibold text-slate-700 mb-2">
@@ -42,8 +41,12 @@ export default function VideoIdeasForm({
                         name="topic"
                         type="text"
                         value={topic}
-                        onChange={(e) => setTopic(e.target.value)}
-                        placeholder={locale === 'es' ? 'ej. coches deportivos, marketing digital, recetas veganas...' : 'e.g. sports cars, digital marketing, vegan recipes...'}
+                        onChange={e => setTopic(e.target.value)}
+                        placeholder={
+                            locale === 'es'
+                                ? 'ej. coches deportivos, marketing digital, recetas veganas...'
+                                : 'e.g. sports cars, digital marketing, vegan recipes...'
+                        }
                         className="input-field shadow-sm"
                         required
                         disabled={loading}
@@ -53,7 +56,6 @@ export default function VideoIdeasForm({
 
             {/* Grid for settings */}
             <div className="grid gap-5 sm:grid-cols-2 bg-slate-50 p-5 rounded-2xl border border-slate-100">
-
                 {/* Platform */}
                 <div className="space-y-2">
                     <label htmlFor="platform" className="block text-sm font-semibold text-slate-700">
@@ -73,7 +75,14 @@ export default function VideoIdeasForm({
                             <option value="youtube">YouTube Shorts</option>
                         </select>
                         <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
-                            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+                            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M19 9l-7 7-7-7"
+                                ></path>
+                            </svg>
                         </div>
                     </div>
                 </div>
@@ -92,13 +101,26 @@ export default function VideoIdeasForm({
                             className="w-full appearance-none bg-transparent px-4 py-3 text-sm font-medium text-slate-900 focus:outline-none cursor-pointer disabled:opacity-50"
                             disabled={loading}
                         >
-                            <option value="educational">{locale === 'es' ? 'Educativo / Valor' : 'Educational / Value'}</option>
+                            <option value="educational">
+                                {locale === 'es' ? 'Educativo / Valor' : 'Educational / Value'}
+                            </option>
                             <option value="entertaining">{locale === 'es' ? 'Entretenimiento' : 'Entertaining'}</option>
-                            <option value="controversial">{locale === 'es' ? 'Polemica / Debate' : 'Controversial / Debate'}</option>
-                            <option value="storytelling">{locale === 'es' ? 'Historia personal' : 'Storytelling'}</option>
+                            <option value="controversial">
+                                {locale === 'es' ? 'Polemica / Debate' : 'Controversial / Debate'}
+                            </option>
+                            <option value="storytelling">
+                                {locale === 'es' ? 'Historia personal' : 'Storytelling'}
+                            </option>
                         </select>
                         <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
-                            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+                            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M19 9l-7 7-7-7"
+                                ></path>
+                            </svg>
                         </div>
                     </div>
                 </div>
@@ -106,7 +128,10 @@ export default function VideoIdeasForm({
                 {/* Target Audience (Takes full width) */}
                 <div className="space-y-2 sm:col-span-2">
                     <label htmlFor="target" className="block text-sm font-semibold text-slate-700">
-                        {locale === 'es' ? 'Público objetivo' : 'Target audience'} <span className="text-slate-400 font-normal">{locale === 'es' ? '(Opcional)' : '(Optional)'}</span>
+                        {locale === 'es' ? 'Público objetivo' : 'Target audience'}{' '}
+                        <span className="text-slate-400 font-normal">
+                            {locale === 'es' ? '(Opcional)' : '(Optional)'}
+                        </span>
                     </label>
                     <div className="relative">
                         <input
@@ -115,13 +140,16 @@ export default function VideoIdeasForm({
                             name="target"
                             value={target}
                             onChange={e => setTarget(e.target.value)}
-                            placeholder={locale === 'es' ? 'ej. principiantes, compradores, madres...' : 'e.g. beginners, buyers, moms...'}
+                            placeholder={
+                                locale === 'es'
+                                    ? 'ej. principiantes, compradores, madres...'
+                                    : 'e.g. beginners, buyers, moms...'
+                            }
                             className="input-field shadow-sm bg-white"
                             disabled={loading}
                         />
                     </div>
                 </div>
-
             </div>
 
             <button

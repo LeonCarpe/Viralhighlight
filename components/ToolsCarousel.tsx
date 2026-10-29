@@ -112,24 +112,29 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
     return (
         <div className="relative">
             {/* Masks outside the scrollable container — stay fixed at edges */}
-            <div className={`pointer-events-none absolute left-0 top-0 z-10 h-full w-24 bg-gradient-to-r ${fadeMaskFrom} to-transparent`} />
-            <div className={`pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l ${fadeMaskFrom} to-transparent`} />
+            <div
+                className={`pointer-events-none absolute left-0 top-0 z-10 h-full w-24 bg-gradient-to-r ${fadeMaskFrom} to-transparent`}
+            />
+            <div
+                className={`pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l ${fadeMaskFrom} to-transparent`}
+            />
 
             <div
                 ref={containerRef}
                 className="overflow-x-auto scrollbar-none"
                 style={{ cursor: 'grab' }}
-                onMouseEnter={() => { pausedRef.current = true }}
-                onMouseLeave={() => { if (!isDragging.current) pausedRef.current = false }}
+                onMouseEnter={() => {
+                    pausedRef.current = true
+                }}
+                onMouseLeave={() => {
+                    if (!isDragging.current) pausedRef.current = false
+                }}
                 onPointerDown={onPointerDown}
                 onPointerMove={onPointerMove}
                 onPointerUp={onPointerUp}
                 onPointerCancel={onPointerUp}
             >
-                <div
-                    className="flex gap-4 px-2 py-4"
-                    style={{ width: 'max-content', userSelect: 'none' }}
-                >
+                <div className="flex gap-4 px-2 py-4" style={{ width: 'max-content', userSelect: 'none' }}>
                     {list.map((tool, i) => {
                         // Only the middle third is accessible to keyboard/screen readers
                         const isMiddle = !expanded || (i >= tools.length && i < tools.length * 2)
@@ -141,7 +146,10 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
                                 aria-hidden={!isMiddle}
                                 draggable={false}
                                 onClick={e => {
-                                    if (didDrag.current) { e.preventDefault(); return }
+                                    if (didDrag.current) {
+                                        e.preventDefault()
+                                        return
+                                    }
                                     if (status !== 'authenticated') {
                                         e.preventDefault()
                                         router.push(`/${locale}/login?callbackUrl=${encodeURIComponent(tool.href)}`)
@@ -154,11 +162,15 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
                                 }`}
                             >
                                 <div className="flex items-center gap-3">
-                                    <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${tool.color} shadow-sm`}>
+                                    <div
+                                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${tool.color} shadow-sm`}
+                                    >
                                         <ToolIcon iconRef={tool.icon} size={16} className="text-white" />
                                     </div>
                                     <div className="flex flex-col gap-0.5">
-                                        <span className={`text-sm font-semibold leading-tight transition-colors ${dark ? 'text-white/90 group-hover:text-brand-400' : 'text-zinc-900 group-hover:text-brand-600'}`}>
+                                        <span
+                                            className={`text-sm font-semibold leading-tight transition-colors ${dark ? 'text-white/90 group-hover:text-brand-400' : 'text-zinc-900 group-hover:text-brand-600'}`}
+                                        >
                                             {tool.name}
                                         </span>
                                         {tool.isPremium && (
@@ -166,7 +178,9 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
                                         )}
                                     </div>
                                 </div>
-                                <p className={`text-xs leading-relaxed line-clamp-2 ${dark ? 'text-white/40' : 'text-zinc-600'}`}>
+                                <p
+                                    className={`text-xs leading-relaxed line-clamp-2 ${dark ? 'text-white/40' : 'text-zinc-600'}`}
+                                >
                                     {tool.description}
                                 </p>
                             </Link>
