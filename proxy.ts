@@ -13,7 +13,7 @@ const LOGIN_REQUIRED_PREFIXES = ['/dashboard', '/viral-library']
 
 function requiresLogin(pathname: string): boolean {
     const p = pathname.replace(/^\/(en|es)/, '')
-    return LOGIN_REQUIRED_PREFIXES.some((prefix) => p.startsWith(prefix))
+    return LOGIN_REQUIRED_PREFIXES.some(prefix => p.startsWith(prefix))
 }
 
 function isAuthPage(pathname: string): boolean {
@@ -26,18 +26,13 @@ const VIRAL_RADAR_PATH = /^(\/(en|es))?\/(dashboard\/viral-radar|api\/viral-rada
 
 export async function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl
-    const host = request.headers.get('host')
 
     if (VIRAL_RADAR_PATH.test(pathname)) {
         return new NextResponse(null, { status: 404 })
     }
 
-    // 1. Non-WWW to WWW redirect (Domain Unification) — modern standard for SEO
-    if (host && !host.startsWith('www.') && !host.includes('localhost') && !host.startsWith('127.0.0.1')) {
-        const newUrl = new URL(request.nextUrl.toString())
-        newUrl.host = `www.${host}`
-        return NextResponse.redirect(newUrl, 308)
-    }
+    // Apex ↔ www unification lives in Vercel's domain settings (www primary). Redirecting here too
+    // loops forever whenever the dashboard points the other way.
 
     if (!requiresLogin(pathname)) {
         const response = intlMiddleware(request)
