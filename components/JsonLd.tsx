@@ -1,4 +1,4 @@
-const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com').replace(/\/$/, '')
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 const LOGO_URL = `${BASE_URL}/img/Logo.png`
 
 export function OrganizationJsonLd() {

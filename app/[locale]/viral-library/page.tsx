@@ -8,7 +8,7 @@ import { ArrowRight, Library, Magnet, Video, Hash, FileText, Calendar, Lock, Zap
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 
-const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com').replace(/\/$/, '')
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const params = await props.params;

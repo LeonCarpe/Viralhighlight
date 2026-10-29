@@ -14,7 +14,7 @@ import { FavoriteButton } from '@/components/tools/FavoriteButton'
 import { ToolFavoritesSection } from '@/components/tools/ToolFavoritesSection'
 import { BreadcrumbListJsonLd } from '@/components/JsonLd'
 
-const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com').replace(/\/$/, '')
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const params = await props.params;
@@ -51,7 +51,7 @@ export default function ToolsPage(props: { params: Promise<{ locale: string }> }
     const tPage = useTranslations('tools_page')
     const tCommon = useTranslations('common')
 
-    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
+    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
     return (
         <div className="min-h-screen bg-white">

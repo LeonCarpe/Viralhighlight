@@ -1,6 +1,6 @@
 // Served as a route handler because robots.ts cannot emit Content-Signal directives.
 export function GET() {
-    const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com').replace(/\/$/, '')
+    const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
     const body = [
         'User-Agent: *',
         'Allow: /',

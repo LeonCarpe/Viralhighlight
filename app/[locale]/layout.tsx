@@ -22,7 +22,7 @@ const inter = Inter({
     variable: '--font-inter',
 })
 
-const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com').replace(/\/$/, '')
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
 export const metadata: Metadata = {
     title: {

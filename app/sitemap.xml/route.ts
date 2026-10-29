@@ -6,7 +6,7 @@ import { seoToolRegistry } from '@/lib/tools/seo_registry'
 // Static generation — sitemap is rebuilt at deploy time, not on every request
 export const dynamic = 'force-static'
 
-const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com').replace(/\/$/, '')
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 const LOCALES = ['en', 'es'] as const
 // Reflects when we last updated the site structure (canonical + www consolidation)
 const CORE_LASTMOD = '2026-05-22'

@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import { Metadata } from 'next'
 
-const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com').replace(/\/$/, '')
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
 export async function getToolMetadata(slug: string, locale: string): Promise<Metadata> {
     if (!slug) {

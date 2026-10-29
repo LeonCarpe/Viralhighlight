@@ -124,7 +124,7 @@ export async function sendCreditsLowEmail(to: string, name: string, remaining: n
     if (!resend) return
 
     const firstName = name?.split(' ')[0] || 'there'
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
     return resend.emails.send({
         from: FROM,
@@ -157,7 +157,7 @@ export async function sendUpgradeConfirmationEmail(to: string, name: string) {
     if (!resend) return
 
     const firstName = name?.split(' ')[0] || 'there'
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.viralhighlight.com'
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
     return resend.emails.send({
         from: FROM,
