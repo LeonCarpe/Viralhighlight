@@ -188,7 +188,7 @@
       "meta_description": "Find the perfect emoji combinations for your social media content instantly. Generate customized emojis for TikTok, Instagram and YouTube."
     },
     "character_counter": {
-      "name": "Character Counter & Social Media Limits",
+      "name": "Contatore di Caratteri e Limiti Social Media",
       "description": "Check the exact length of your captions and bio. Stay within the limits of Instagram, TikTok, and Twitter.",
       "faq_q1": "Why use a character counter?",
       "faq_a1": "Each social network has its own limits. If you write a post that is too long it will be cut off, and if it is too short, you might not convey your entire message. This tool helps you verify the exact length before posting.",
@@ -216,13 +216,13 @@
       "meta_description": "Create high-retention, short-form video scripts instantly. Hook your viewers and keep them watching with AI generated scripts."
     },
     "best_posting_time": {
-      "name": "Best Time to Post",
+      "name": "Miglior Momento per Postare",
       "description": "Never guess again. Find exactly when your niche is active down to the hour so algorithms reward your timing.",
       "meta_title": "Best Time to Post on Instagram, TikTok, YouTube | ViralHighlight",
       "meta_description": "Discover when to upload your content based on your niche and timezone so your viewers see it fast and the algorithm amplifies it."
     },
     "engagement_calculator": {
-      "name": "Engagement Calculator",
+      "name": "Calcolatore di Engagement",
       "description": "Analyze instantly if your profile is attractive to algorithms or if you suffer from ghost followers.",
       "meta_title": "Engagement Rate Calculator for Creators | ViralHighlight",
       "meta_description": "Find out your true engagement rate on Instagram, TikTok, or YouTube in seconds for free. Perfect for brand deals."
@@ -1318,11 +1318,11 @@
     }
   },
   "tool_page": {
-    "generate_button": "Generate",
-    "generating": "Generating...",
+    "generate_button": "Genera",
+    "generating": "Generazione in corso...",
     "results_title": "Your results",
-    "copy": "Copy",
-    "copied": "Copied!",
+    "copy": "Copia",
+    "copied": "Copiato!",
     "regenerate": "Regenerate",
     "examples_title": "Example outputs",
     "how_it_works": "How it works",
@@ -1355,7 +1355,7 @@
       "timezone_explanation": "We use your local time to give you accurate suggestions relative to when you post.",
       "discover_time_button": "Discover my best time ✨",
       "generate_button": "Generate ✨",
-      "generating": "Generating...",
+      "generating": "Generazione in corso...",
       "advanced_label": "Advanced options",
       "goal_label": "Content goal",
       "goal_default": "No specific goal",
@@ -2307,7 +2307,7 @@
     "browse_watch_video": "Watch video",
     "browse_new": "new",
     "browse_full_script": "Full script",
-    "copy": "Copy",
+    "copy": "Copia",
     "copied": "Copied",
     "status_high_viral": "high viral",
     "status_viral": "viral",
@@ -2936,7 +2936,7 @@
       "e_g_fitness_finance_fashion": "e.g. Fitness, Finance, Fashion...",
       "goal_engagement_subscribers_clicks": "Goal (Engagement, Subscribers, Clicks...)",
       "e_g_follow_me_visit_my": "e.g. Follow me, visit my website...",
-      "generating": "Generating...",
+      "generating": "Generazione in corso...",
       "fill_in_the_niche_and_goal": "Fill in the niche and goal to generate.",
       "generate_ctas": "Generate CTAs ✨"
     },
@@ -3049,7 +3049,7 @@
       "your_bios_are_ready": "Your Bios Are Ready",
       "copy_the_one_you_like_most": "Copy the one you like most and paste it into your social profile.",
       "copied": "Copied",
-      "copy": "Copy",
+      "copy": "Copia",
       "generate_bios_to_see_the_output": "Generate bios to see the output here."
     },
     "competitor_analyzer": {
@@ -3074,11 +3074,11 @@
       "copy_the_cta_that_best_aligns": "Copy the CTA that best aligns with your post goals.",
       "copy_cta": "Copy CTA",
       "copied": "Copied",
-      "copy": "Copy",
+      "copy": "Copia",
       "generate_ctas_to_see_the_output": "Generate CTAs to see the output here."
     },
     "emoji_generator": {
-      "copy": "Copy"
+      "copy": "Copia"
     },
     "hashtag": {
       "massive_reach_1m": "Massive Reach (1M+)",
@@ -3090,7 +3090,7 @@
       "active_tags": "active tags",
       "deselect_all": "Deselect all",
       "select_all": "Select all",
-      "copied": "Copied!",
+      "copied": "Copiato!",
       "copy_selected": "Copy selected",
       "mixing_different_popularity_tiers_helps_you": "💡 Mixing different popularity tiers helps you rank on smaller tags while competing for the big ones."
     },
@@ -3116,7 +3116,7 @@
     "username_generator": {
       "username_ideas_generated": "Username Ideas Generated",
       "copy_the_names_you_like_most": "Copy the names you like most and check their availability.",
-      "copy": "Copy",
+      "copy": "Copia",
       "generate_usernames_to_see_the_output": "Generate usernames to see the output here."
     },
     "video_predictor": {
@@ -3129,8 +3129,8 @@
     },
     "viral_trend": {
       "ideas_based_on_recent_viral_posts": "{ideas_count} ideas based on recent viral posts from our database",
-      "copied": "Copied!",
-      "copy": "Copy",
+      "copied": "Copiato!",
+      "copy": "Copia",
       "based_on": "Based on",
       "type_video_idea": "Video Idea",
       "type_hashtag": "Hashtag",
@@ -3371,7 +3371,7 @@
       "n3_video_ideas": "3 Video Ideas",
       "copy_hook": "Copy hook",
       "n5_hook_ideas": "5 Hook Ideas",
-      "generate": "Generate",
+      "generate": "Genera",
       "your_niche_e_g_fitness_cooking": "Your niche (e.g. fitness, cooking, finance)",
       "adapt_this_viral_format_to_your": "Adapt this viral format to your content niche",
       "generate_ideas_for_your_niche": "Generate Ideas for Your Niche",
@@ -3394,7 +3394,7 @@
       "full_library": "Full Library",
       "search_results": "Search Results",
       "saved_posts": "Saved Posts",
-      "copied": "Copied!",
+      "copied": "Copiato!",
       "top_performing_hooks_click_to_copy": "Top-performing hooks — click to copy",
       "trending_hooks": "Trending Hooks",
       "content_formats_ranked_by_average_viral": "Content formats ranked by average viral score",
@@ -3459,7 +3459,7 @@
       "script_outline": "Script Outline",
       "n3_video_ideas": "3 Video Ideas",
       "n5_hook_ideas": "5 Hook Ideas",
-      "generate": "Generate",
+      "generate": "Genera",
       "your_niche_e_g_fitness_finance": "Your niche (e.g. fitness, finance, tech)",
       "get_hooks_video_ideas_and_a": "Get hooks, video ideas, and a script adapted to your content niche",
       "generate_ideas_for_your_niche": "Generate Ideas for Your Niche",
@@ -3575,7 +3575,7 @@
     }
   },
   "history_page": {
-    "copy": "Copy",
+    "copy": "Copia",
     "use_again": "Use again",
     "browse_tools": "Browse Tools",
     "use_any_tool_and_your_results": "Use any tool and your results will appear here.",
