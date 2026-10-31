@@ -1,0 +1,3613 @@
+{
+  "nav": {
+    "tools": "工具",
+    "viral_library": "病毒 库",
+    "pricing": "价格",
+    "blog": "博客",
+    "blog_title": "Creator Resources & 博客",
+    "blog_subtitle": "Level up 您的 内容 strategy 与 expert tips 和 tutorials.",
+    "coming_soon": "Coming Soon",
+    "feature_coming_soon": "Feature Coming Soon",
+    "growth_tips": "Growth Tips",
+    "how_to_viral": "How 到 go 病毒 上 TikTok 在 2026",
+    "how_to_viral_desc": "发现 the exact editing patterns and hook structures that algorithms are rewarding this season...",
+    "spy_agent": "病毒 Radar",
+    "spy_agent_desc": "Track competitor accounts",
+    "trend_discovery": "趋势 发现y",
+    "trend_discovery_desc": "AI-powered trend analysis",
+    "viral_library_desc": "保存 & organize inspiration",
+    "comparison": "Comparisons",
+    "comparison_desc": "Real-time 病毒 alerts",
+    "login": "登录",
+    "signup": "获取 started 免费",
+    "switch_to": "Switch 到",
+    "skip_to_content": "Skip 到 main 内容",
+    "dashboard": "仪表板",
+    "language": "语言",
+    "change_language": "语言: {language}. Change language"
+  },
+  "auth": {
+    "login_title": "欢迎回来",
+    "login_subtitle": "登录 to 您的 账户 to continue.",
+    "signup_title": "创建 您的 账户",
+    "signup_subtitle": "免费 forever. 50 AI credits per 月 否 credit card required.",
+    "email": "电子邮件地址",
+    "email_placeholder": "you@example.com",
+    "password": "密码",
+    "password_placeholder": "••••••••",
+    "password_min_chars": "Min. 8 characters",
+    "name": "全名",
+    "name_placeholder": "您的 名称",
+    "forgot_password": "忘记密码?",
+    "no_account": "Don't 有 an 账户",
+    "have_account": "Already 有 an 账户",
+    "sign_in": "签署 在",
+    "sign_up": "注册",
+    "or_continue_with": "或 continue 与",
+    "google": "Google",
+    "twitter": "Twitter",
+    "logging_in": "Logging 在",
+    "creating_account": "Creating 账户",
+    "redirecting": "Redirecting...",
+    "account_created": "账户 created!",
+    "login_now": "log 在",
+    "login_now_desc": "您 可以 now {link}.",
+    "or": "或",
+    "errors": {
+      "invalid_credentials": "Invalid 电子邮件 或 密码",
+      "generic": "Something went wrong"
+    },
+    "login_meta_title": "登录",
+    "signup_meta_title": "注册"
+  },
+  "library_categories": {
+    "hooks": {
+      "title": "病毒 钩子s 库",
+      "description": "的 world's largest database 的 scroll-stopping hooks 为 TikTok 和 Reels."
+    },
+    "ideas": {
+      "title": "病毒 视频 创意",
+      "description": "Proven 视频 concepts that 是 currently trending 在 您的 niche."
+    },
+    "hashtags": {
+      "title": "病毒 主题标签 Lists",
+      "description": "Selected hashtags 到 boost 您的 reach without getting shadowbanned."
+    },
+    "structures": {
+      "title": "视频 脚本 Structures",
+      "description": "High-retention frameworks 到 keep viewers watching till 的 end."
+    },
+    "plans": {
+      "title": "内容 Plans",
+      "description": "Weekly strategies 到 maintain consistency 和 growth 上 任何 platform."
+    }
+  },
+  "library_hub": {
+    "hero_description": "发现 the best free resources to go 病毒. Updated libraries of hooks, ideas, and strategies.",
+    "explore_button": "探索 library",
+    "not_found_title": "Can't find what you're looking 为",
+    "not_found_desc": "使用 我们的 AI tools 到 generate 100% unique 和 personalized 内容 为 您的 niche.",
+    "live_badge": "Live Intelligence Database",
+    "content_libraries": "内容 Libraries",
+    "meta_description": "探索 的 world's best 病毒 social media posts. Search 通过 niche, platform, hook type, 和 内容 format. Copy hooks 和 generate ideas 为 您的 own 内容."
+  },
+  "hero": {
+    "badge": "🚀 AI-powered creator tools",
+    "title": "创建 病毒 内容",
+    "title_highlight": "在 seconds",
+    "subtitle": "钩子 generators, hashtag tools, bio builders and more. Everything a creator needs to grow faster on TikTok, Instagram and YouTube.",
+    "cta_primary": "Try 为 免费",
+    "cta_secondary": "See 所有 tools",
+    "no_credit_card": "无需信用卡 required"
+  },
+  "stats": {
+    "free_tools": "免费 tools",
+    "possible_ideas": "Possible ideas",
+    "to_generate": "到 generate"
+  },
+  "why_section": {
+    "title": "Why 病毒Highlight?",
+    "fast_title": "Lightning fast",
+    "fast_desc": "生成 5 hooks, 25 hashtags or 视频 ideas in under 3 seconds.",
+    "viral_title": "Designed 到 go 病毒",
+    "viral_desc": "Every prompt 是 trained 上 real 病毒 内容 从 TikTok, Instagram 和 YouTube.",
+    "free_title": "免费 到 start",
+    "free_desc": "无需信用卡 needed. 生成 内容 from minute one.",
+    "label": "Why creators choose us"
+  },
+  "cta_section": {
+    "title": "Ready 到 创建 病毒 内容?",
+    "subtitle": "Start free today. 无需信用卡 required."
+  },
+  "tools_page": {
+    "title": "所有 tools",
+    "subtitle": "免费 AI tools 到 grow 您的 social media presence"
+  },
+  "common": {
+    "use_tool": "使用 tool",
+    "use_free": "使用 免费",
+    "switch_to": "Switch 到",
+    "viral": "病毒",
+    "posts_saved": "posts saved",
+    "post_saved": "post saved",
+    "credit_count": "{count, plural, one {# credit} other {# credits}}",
+    "loading": "Loading…"
+  },
+  "tool_ui": {
+    "top_pick": "🔥 Top Pick",
+    "high_potential": "🔥 High Potential",
+    "retention_tip": "💡 Based on proven retention patterns.",
+    "ready_title": "Ready 到 generate",
+    "ready_desc": "Fill out 的 form 上 的 left 和 hit generate 到 获取 AI-powered, ready-to-use results."
+  },
+  "tools_section": {
+    "title": "Powerful tools 为 every creator",
+    "subtitle": "Simple, fast, 和 designed 到 save 您 hours every 周"
+  },
+  "tools": {
+    "hook_generator": {
+      "name": "钩子 Generator",
+      "description": "生成 powerful opening hooks that stop the scroll and keep viewers watching.",
+      "meta_title": "TikTok 钩子 Generator — 创建 病毒 钩子s | 病毒Highlight",
+      "meta_description": "生成 powerful TikTok hooks in seconds with AI. Stop the scroll and grow 您的 audience. Free hook generator for creators."
+    },
+    "hashtag_generator": {
+      "name": "主题标签 Generator",
+      "description": "查找 the best hashtags for 您的 内容 to maximize reach and discovery.",
+      "meta_title": "主题标签 Generator — 查找 病毒 主题标签s | 病毒Highlight",
+      "meta_description": "生成 the perfect hashtags for TikTok, Instagram and YouTube. Maximize 您的 reach with AI-powered hashtag suggestions."
+    },
+    "video_ideas": {
+      "name": "视频 创意 Generator",
+      "description": "Never run out 的 内容 ideas. 获取 病毒 视频 concepts tailored 到 您的 niche.",
+      "meta_title": "视频 创意 Generator — Get 病毒 内容 创意 | 病毒Highlight",
+      "meta_description": "生成 病毒 视频 ideas for TikTok, Instagram Reels and YouTube. AI-powered ideas tailored to 您的 niche and style."
+    },
+    "bio_generator": {
+      "name": "个人简介 Generator",
+      "description": "Write 一个 captivating bio that converts 资料 visitors into followers.",
+      "meta_title": "Social Media 个人简介 Generator — Write the Perfect 个人简介 | 病毒Highlight",
+      "meta_description": "创建 a compelling social media bio in seconds. AI-powered bio generator for TikTok, Instagram and YouTube creators."
+    },
+    "username_generator": {
+      "name": "用户名 Generator",
+      "description": "查找 a unique, memorable username that perfectly represents 您的 brand.",
+      "meta_title": "用户名 Generator — 查找 Your Perfect Handle | 病毒Highlight",
+      "meta_description": "生成 creative and unique usernames for 您的 social media accounts. 查找 the perfect handle for TikTok, Instagram and YouTube."
+    },
+    "title_generator": {
+      "name": "Title Generator",
+      "description": "生成 highly clicking, engaging titles for 您的 videos and posts.",
+      "meta_title": "Title Generator — Catchy 视频 Titles | 病毒Highlight",
+      "meta_description": "生成 powerful, catchy titles in seconds. Stop the scroll and boost 您的 views."
+    },
+    "emoji_generator": {
+      "name": "Emoji Generator",
+      "description": "Suggests 的 best emojis 到 enhance 您的 posts 或 bio 在 seconds.",
+      "meta_title": "Emoji Generator — Enhance Posts with Emojis | 病毒Highlight",
+      "meta_description": "查找 the perfect emoji combinations for 您的 social media 内容 instantly. 生成 customized emojis for TikTok, Instagram and YouTube."
+    },
+    "character_counter": {
+      "name": "Character Counter & Social Media Limits",
+      "description": "检查 的 exact length 的 您的 captions 和 bio. Stay within 的 limits 的 Instagram, TikTok, 和 Twitter.",
+      "faq_q1": "Why 使用 一个 character counter?",
+      "faq_a1": "每个 social network 有 its own limits. If 您 write 一个 post that 是 too long it 将 是 cut off, 和 if it 是 too short, 您 might 不 convey 您的 entire message. This tool helps 您 verify 的 exact length before posting.",
+      "faq_q2": "How 是 characters counted?",
+      "faq_a2": "Characters include letters, numbers, punctuation marks, emojis, 和 spaces. An emoji 可以 count as one 或 更多 characters depending 上 的 platform 和 device.",
+      "meta_title": "Character Counter 工具 — 检查 Length Limits | 病毒Highlight",
+      "meta_description": "免费 social media character counter 为 Instagram, TikTok, Twitter 和 YouTube. Instantly track 您的 text length 和 stay within limits."
+    },
+    "cta_generator": {
+      "name": "CTA Generator",
+      "description": "生成 engaging call-to-actions that drive clicks and followers.",
+      "meta_title": "Call to Action Generator — Get More Engagement | 病毒Highlight",
+      "meta_description": "生成 persuasive and high-converting Call to Action phrases for 您的 social media. Perfect for TikTok, Instagram and YouTube."
+    },
+    "caption_generator": {
+      "name": "标题 Generator",
+      "description": "生成 engaging, 病毒-ready captions for Instagram, TikTok, and YouTube.",
+      "meta_title": "标题 Generator — 病毒 Social Media 标题s | 病毒Highlight",
+      "meta_description": "创建 amazing captions for 您的 social media posts in seconds with AI. Maximize engagement and grow 您的 audience."
+    },
+    "script_generator": {
+      "name": "脚本 Generator",
+      "description": "生成 perfectly structured, high-retention 视频 scripts for TikTok and Reels.",
+      "meta_title": "视频 脚本 Generator — Short Form Scripts | 病毒Highlight",
+      "meta_description": "创建 high-retention, short-form 视频 scripts instantly. 钩子 您的 viewers and keep them watching with AI generated scripts."
+    },
+    "best_posting_time": {
+      "name": "Best 时间 到 Post",
+      "description": "Never guess again. 查找 exactly when 您的 niche is active down to the hour so algorithms reward 您的 timing.",
+      "meta_title": "Best Time to Post on Instagram, TikTok, YouTube | 病毒Highlight",
+      "meta_description": "发现 when to upload 您的 内容 based on 您的 niche and timezone so 您的 viewers see it fast and the algorithm amplifies it."
+    },
+    "engagement_calculator": {
+      "name": "Engagement Calculator",
+      "description": "分析 instantly if 您的 profile is attractive to algorithms or if you suffer from ghost followers.",
+      "meta_title": "Engagement Rate Calculator for Creators | 病毒Highlight",
+      "meta_description": "查找 out 您的 true engagement rate on Instagram, TikTok, or YouTube in seconds for free. Perfect for brand deals."
+    },
+    "niche_finder": {
+      "name": "Niche 查找er",
+      "description": "发现 low-competition, high-growth niches tailored to 您的 interest and platform so you can start growing fast.",
+      "meta_title": "Niche 查找er — 查找 Your Profitable Niche | 病毒Highlight",
+      "meta_description": "不 sure what niche 到 pick? 获取 5 specific, low-competition niche ideas 与 trend scores instantly."
+    },
+    "profile_analyzer": {
+      "name": "资料 分析r",
+      "description": "获取 一个 brutally honest, AI-powered growth report 为 您的 TikTok, Instagram 或 YouTube 资料",
+      "meta_title": "Social Media 资料 分析r | 病毒Highlight",
+      "meta_description": "Get a free AI analysis of 您的 social media profile. 发现 您的 strengths, weaknesses, and a custom growth plan."
+    },
+    "viral_video_analyzer": {
+      "name": "病毒 视频 分析r",
+      "description": "Break down 任何 病毒 视频 到 reveal its hook, structure, 和 why it exploded so 您 可以 replicate it.",
+      "meta_title": "病毒 视频 分析r — Breakdown TikToks & Reels | 病毒Highlight",
+      "meta_description": "分析 病毒 videos on TikTok, Instagram and YouTube. 发现 their hook, duration, and structure to replicate their success."
+    },
+    "competitor_analyzer": {
+      "name": "Competitor 分析r",
+      "description": "Compare 您的 资料 against 您的 competitors 到 uncover 内容 gaps 和 strategic advantages.",
+      "meta_title": "Competitor 分析r — Social Media Analysis | 病毒Highlight",
+      "meta_description": "分析 您的 competitors on TikTok, Instagram, and YouTube. 查找 out what they do better and steal their reach."
+    },
+    "video_predictor": {
+      "name": "视频 Predictor",
+      "description": "Predict 的 likelihood 的 您的 内容 going 病毒 before 您 publish 通过 analyzing its core metadata 和 hook.",
+      "meta_title": "视频 Performance Predictor — Test 病毒ity | 病毒Highlight",
+      "meta_description": "Input 您的 视频's hook, length, 和 metadata 到 获取 an AI-powered 病毒 score 和 fix mistakes before posting."
+    },
+    "content_gap_analyzer": {
+      "name": "内容 Gap 分析r",
+      "description": "查找 missing 内容 opportunities with high search volume and low competition in 您的 niche.",
+      "meta_title": "内容 Gap 分析r — 查找 New Angles | 病毒Highlight",
+      "meta_description": "发现 underexplored 内容 ideas 您的 audience is searching for but other creators are ignoring."
+    },
+    "viral_trend_detector": {
+      "name": "病毒 趋势 Detector",
+      "description": "获取 内容 format 和 hook ideas 为 您的 niche, based 上 recent 病毒 posts.",
+      "meta_title": "病毒 趋势 Detector — 查找 趋势ing Topics | 病毒Highlight",
+      "meta_description": "查找 内容 formats, hooks and hashtags that worked recently in 您的 niche on TikTok, Instagram and YouTube."
+    },
+    "trending_hashtag_finder": {
+      "name": "趋势ing 主题标签 查找er",
+      "description": "查找 trending hashtags for Instagram, TikTok, and YouTube instantly. 输入 您的 niche and get tags 您的 audience is actually searching for.",
+      "meta_title": "Free 主题标签 查找er — 趋势ing 主题标签s for Instagram & TikTok | 病毒Highlight",
+      "meta_description": "查找 trending hashtags for Instagram, TikTok, and YouTube in seconds. Free AI-powered hashtag finder — enter 您的 niche and instantly get tags that drive reach."
+    },
+    "instagram_reels_script_template": {
+      "name": "Instagram Reels 脚本 Template",
+      "description": "Write a high-retention Reels script using proven 病毒 structures. 钩子, body, and CTA — ready to film in seconds.",
+      "meta_title": "Instagram Reels 脚本 Template — Write 病毒 Scripts Fast | 病毒Highlight",
+      "meta_description": "Get a proven Instagram Reels script template instantly. 钩子, body, and CTA structure built for 90%+ completion rate. Free AI tool — fill the form and start filming."
+    },
+    "tiktok-hook-generator_name": {
+      "name": "TikTok 钩子 Generator"
+    },
+    "tiktok-hook-generator_desc": {
+      "name": "Automatically generate hooks 为 TikTok 到 increase reach.",
+      "description": "免费在线 tiktok hook generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "tiktok-caption-generator_name": {
+      "name": "TikTok 标题 Generator"
+    },
+    "tiktok-caption-generator_desc": {
+      "name": "Automatically generate captions 为 TikTok 到 increase reach.",
+      "description": "免费在线 tiktok caption generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "tiktok-title-generator_name": {
+      "name": "TikTok Title Generator"
+    },
+    "tiktok-title-generator_desc": {
+      "name": "Automatically generate titles 为 TikTok 到 increase reach.",
+      "description": "免费在线 tiktok title generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "tiktok-hashtag-generator_name": {
+      "name": "TikTok 主题标签 Generator"
+    },
+    "tiktok-hashtag-generator_desc": {
+      "name": "Automatically generate hashtags 为 TikTok 到 increase reach.",
+      "description": "免费在线 tiktok hashtag generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "tiktok-bio-generator_name": "TikTok 个人简介 Generator",
+    "tiktok-bio-generator_desc": "Automatically generate bios 为 TikTok 到 increase reach.",
+    "tiktok-username-generator_name": {
+      "name": "TikTok 用户名 Generator"
+    },
+    "tiktok-username-generator_desc": {
+      "name": "Automatically generate usernames 为 TikTok 到 increase reach.",
+      "description": "免费在线 tiktok username generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "tiktok-content-idea-generator_name": "TikTok 内容 创意 Generator",
+    "tiktok-content-idea-generator_desc": "Automatically generate 内容 ideas 为 TikTok 到 increase reach.",
+    "tiktok-script-generator_name": "TikTok 脚本 Generator",
+    "tiktok-script-generator_desc": "Automatically generate 视频 scripts 为 TikTok 到 increase reach.",
+    "tiktok-content-plan-generator_name": "TikTok 内容 Plan Generator",
+    "tiktok-content-plan-generator_desc": "Automatically generate 内容 plans 为 TikTok 到 increase reach.",
+    "tiktok-engagement-generator_name": "TikTok Engagement Generator",
+    "tiktok-engagement-generator_desc": "Automatically generate engagement questions 为 TikTok 到 increase reach.",
+    "instagram-hook-generator_name": {
+      "name": "Instagram 钩子 Generator"
+    },
+    "instagram-hook-generator_desc": {
+      "name": "Automatically generate hooks 为 Instagram 到 increase reach.",
+      "description": "免费在线 instagram hook generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "instagram-caption-generator_name": {
+      "name": "Instagram 标题 Generator"
+    },
+    "instagram-caption-generator_desc": {
+      "name": "Automatically generate captions 为 Instagram 到 increase reach.",
+      "description": "免费在线 instagram caption generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "instagram-title-generator_name": {
+      "name": "Instagram Title Generator"
+    },
+    "instagram-title-generator_desc": {
+      "name": "Automatically generate titles 为 Instagram 到 increase reach.",
+      "description": "免费在线 instagram title generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "instagram-hashtag-generator_name": {
+      "name": "Instagram 主题标签 Generator"
+    },
+    "instagram-hashtag-generator_desc": {
+      "name": "Automatically generate hashtags 为 Instagram 到 increase reach.",
+      "description": "免费在线 instagram hashtag generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "instagram-bio-generator_name": "Instagram 个人简介 Generator",
+    "instagram-bio-generator_desc": "Automatically generate bios 为 Instagram 到 increase reach.",
+    "instagram-username-generator_name": {
+      "name": "Instagram 用户名 Generator"
+    },
+    "instagram-username-generator_desc": {
+      "name": "Automatically generate usernames 为 Instagram 到 increase reach.",
+      "description": "免费在线 instagram username generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "instagram-content-idea-generator_name": "Instagram 内容 创意 Generator",
+    "instagram-content-idea-generator_desc": "Automatically generate 内容 ideas 为 Instagram 到 increase reach.",
+    "instagram-script-generator_name": "Instagram 脚本 Generator",
+    "instagram-script-generator_desc": "Automatically generate 视频 scripts 为 Instagram 到 increase reach.",
+    "instagram-content-plan-generator_name": "Instagram 内容 Plan Generator",
+    "instagram-content-plan-generator_desc": "Automatically generate 内容 plans 为 Instagram 到 increase reach.",
+    "instagram-engagement-generator_name": "Instagram Engagement Generator",
+    "instagram-engagement-generator_desc": "Automatically generate engagement questions 为 Instagram 到 increase reach.",
+    "youtube-shorts-hook-generator_name": {
+      "name": "YouTube Shorts 钩子 Generator"
+    },
+    "youtube-shorts-hook-generator_desc": {
+      "name": "Automatically generate hooks 为 YouTube Shorts 到 increase reach.",
+      "description": "免费在线 youtube shorts hook generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "youtube-shorts-caption-generator_name": {
+      "name": "YouTube Shorts 标题 Generator"
+    },
+    "youtube-shorts-caption-generator_desc": {
+      "name": "Automatically generate captions 为 YouTube Shorts 到 increase reach.",
+      "description": "免费在线 youtube shorts caption generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "youtube-shorts-title-generator_name": {
+      "name": "YouTube Shorts Title Generator"
+    },
+    "youtube-shorts-title-generator_desc": {
+      "name": "Automatically generate titles 为 YouTube Shorts 到 increase reach.",
+      "description": "免费在线 youtube shorts title generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "youtube-shorts-hashtag-generator_name": {
+      "name": "YouTube Shorts 主题标签 Generator"
+    },
+    "youtube-shorts-hashtag-generator_desc": {
+      "name": "Automatically generate hashtags 为 YouTube Shorts 到 increase reach.",
+      "description": "免费在线 youtube shorts hashtag generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "youtube-channel-description-generator_name": "YouTube Channel Description Generator",
+    "youtube-channel-description-generator_desc": "Automatically generate bios 为 YouTube Shorts 到 increase reach.",
+    "youtube-shorts-username-generator_name": {
+      "name": "YouTube Shorts 用户名 Generator"
+    },
+    "youtube-shorts-username-generator_desc": {
+      "name": "Automatically generate usernames 为 YouTube Shorts 到 increase reach.",
+      "description": "免费在线 youtube shorts username generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "youtube-shorts-content-idea-generator_name": "YouTube Shorts 内容 创意 Generator",
+    "youtube-shorts-content-idea-generator_desc": "Automatically generate 内容 ideas 为 YouTube Shorts 到 increase reach.",
+    "youtube-shorts-script-generator_name": "YouTube Shorts 脚本 Generator",
+    "youtube-shorts-script-generator_desc": "Automatically generate 视频 scripts 为 YouTube Shorts 到 increase reach.",
+    "youtube-shorts-content-plan-generator_name": "YouTube Shorts 内容 Plan Generator",
+    "youtube-shorts-content-plan-generator_desc": "Automatically generate 内容 plans 为 YouTube Shorts 到 increase reach.",
+    "youtube-shorts-engagement-generator_name": "YouTube Shorts Engagement Generator",
+    "youtube-shorts-engagement-generator_desc": "Automatically generate engagement questions 为 YouTube Shorts 到 increase reach.",
+    "viral-hook-generator_name": "病毒 钩子 Generator",
+    "viral-hook-generator_desc": "创建 high-impact 病毒 hooks tailored specifically for 您的 niche.",
+    "aesthetic-caption-generator_name": "Aesthetic 标题 Generator",
+    "aesthetic-caption-generator_desc": "Craft elegant 和 visually striking captions 为 您的 posts.",
+    "clickbait-title-maker_name": "Clickbait Title Maker",
+    "clickbait-title-maker_desc": "创建 irresistible titles that drive massive clicks and views.",
+    "trending-hashtag-finder_name": "趋势ing 主题标签 查找er",
+    "trending-hashtag-finder_desc": "发现 the most effective hashtags to maximize 您的 reach.",
+    "business-bio-generator_name": "Business 个人简介 Generator",
+    "business-bio-generator_desc": "Write 一个 professional biography that converts visitors into customers.",
+    "gaming-idea-generator_name": "Gaming 创意 Generator",
+    "gaming-idea-generator_desc": "Fresh, 病毒 concepts 为 您的 gaming streams 和 videos.",
+    "faceless-video-ideas_name": "Faceless 视频 创意",
+    "faceless-video-ideas_desc": "Creative concepts 为 channels that succeed without showing 一个 face.",
+    "reels-script-writer_name": "Reels 脚本 Writer",
+    "reels-script-writer_desc": "Write dynamic scripts optimized 为 audience retention 上 Instagram.",
+    "30-day-content-challenge_name": "30-Day 内容 Challenge",
+    "30-day-content-challenge_desc": "一个 complete monthly roadmap 到 boost 您的 social media presence.",
+    "story-poll-generator_name": "Story Poll Generator",
+    "story-poll-generator_desc": "Interactive poll ideas 到 increase engagement 在 您的 stories.",
+    "motivational-shorts-generator_name": "Motivational Shorts Generator",
+    "motivational-shorts-generator_desc": "创建 inspiring 内容 that connects deeply with 您的 followers.",
+    "couple-caption-generator_name": "Couple 标题 Generator",
+    "couple-caption-generator_desc": "Perfect, romantic phrases 为 您的 shared photos 和 videos.",
+    "fitness-hashtag-generator_name": "Fitness 主题标签 Generator",
+    "fitness-hashtag-generator_desc": "Optimized tags 到 reach 的 health 和 fitness community.",
+    "finance-title-generator_name": "Finance Title Generator",
+    "finance-title-generator_desc": "清除, professional titles 为 您的 investment 和 saving tips.",
+    "pov-script-generator_name": "POV 脚本 Generator",
+    "pov-script-generator_desc": "Original scripts 为 creating relatable 和 病毒 'Point 的 查看' scenarios.",
+    "travel-caption-maker_name": "Travel 标题 Maker",
+    "travel-caption-maker_desc": "Describe 您的 adventures 与 phrases that inspire wanderlust.",
+    "meme-sound-idea-generator_name": "Meme Sound 创意 Generator",
+    "meme-sound-idea-generator_desc": "查找 the perfect audio to make 您的 videos shareable and fun.",
+    "tech-review-script-generator_name": "Tech Review 脚本 Generator",
+    "tech-review-script-generator_desc": "Detailed frameworks 为 analyzing 的 latest gadgets 和 software.",
+    "b2b-content-plan-generator_name": "B2B 内容 Plan Generator",
+    "b2b-content-plan-generator_desc": "Result-oriented 内容 strategies 为 businesses 和 professionals.",
+    "real-estate-hook-generator_name": "Real Estate 钩子 Generator",
+    "real-estate-hook-generator_desc": "Capture potential buyers' interest 从 的 very first second.",
+    "food-blogger-hashtag-generator_name": "Food 博客ger 主题标签 Generator",
+    "food-blogger-hashtag-generator_desc": "获取 您的 recipes 在 front 的 food lovers worldwide.",
+    "vlog-title-generator_name": "Vlog Title Generator",
+    "vlog-title-generator_desc": "Turn 您的 daily life into exciting 内容 否 one wants 到 miss.",
+    "anime-edit-caption-maker_name": "Anime 编辑 标题 Maker",
+    "anime-edit-caption-maker_desc": "Epic 和 stylized phrases 为 您的 best anime edits.",
+    "wedding-bio-generator_name": "Wedding 个人简介 Generator",
+    "wedding-bio-generator_desc": "Elegant 和 emotional biographies 为 wedding-focused accounts.",
+    "algorithm-trigger-title-maker_name": "Algorithm Trigger Title Maker",
+    "algorithm-trigger-title-maker_desc": "Titles designed 到 please both 您的 audience 和 的 search algorithms.",
+    "e-commerce-video-ideas_name": "E-commerce 视频 创意",
+    "e-commerce-video-ideas_desc": "Showcase 您的 products attractively 到 drive 更多 sales.",
+    "model-username-generator_name": "Model 用户名 Generator",
+    "model-username-generator_desc": "创建 a unique and professional identity for 您的 modeling career.",
+    "dance-trend-predictor_name": "Dance 趋势 Predictor",
+    "dance-trend-predictor_desc": "Anticipate 的 next big steps 和 choreographies dominating TikTok.",
+    "true-crime-script-outline_name": "True Crime 脚本 Outline",
+    "true-crime-script-outline_desc": "Compelling narratives 到 tell 的 world's 最多 shocking mysteries.",
+    "qa-sticker-idea-library_name": "Q&A Sticker 创意 库",
+    "qa-sticker-idea-library_desc": "Original question ideas 到 spark conversation 与 您的 community.",
+    "day-in-the-life-script_name": "天 在 的 Life 脚本",
+    "day-in-the-life-script_desc": "Structure 您的 daily routine into entertaining 和 病毒 内容.",
+    "outfit-check-caption-generator_name": "Outfit 检查 标题 Generator",
+    "outfit-check-caption-generator_desc": "Stylish fashion captions 为 showcasing 您的 best looks.",
+    "unboxing-video-hooks_name": "Unboxing 视频 钩子s",
+    "unboxing-video-hooks_desc": "Magnetic hooks 到 build suspense while opening 新的 products.",
+    "beauty-routine-video-ideas_name": "Beauty Routine 视频 创意",
+    "beauty-routine-video-ideas_desc": "Practical skincare 和 makeup 内容 您的 audience 将 love.",
+    "motivational-quotes-generator_name": "Motivational Quotes Generator",
+    "motivational-quotes-generator_desc": "Powerful quotes that inspire action 和 drive engagement.",
+    "productivity-content-calendar_name": "Productivity 内容 Calendar",
+    "productivity-content-calendar_desc": "Organize 您的 posting schedule 为 maximum efficiency.",
+    "skincare-hashtag-generator_name": "Skincare 主题标签 Generator",
+    "skincare-hashtag-generator_desc": "Maximize 的 reach 的 您的 personal care 和 beauty routines.",
+    "photography-username-maker_name": "Photography 用户名 Maker",
+    "photography-username-maker_desc": "Artistic 和 professional names 到 stand out 在 的 visual world.",
+    "podcast-clip-hook-generator_name": "Podcast Clip 钩子 Generator",
+    "podcast-clip-hook-generator_desc": "Direct hooks 到 pull listeners into 您的 full episodes.",
+    "top-10-list-script-writer_name": "Top 10 List 脚本 Writer",
+    "top-10-list-script-writer_desc": "Structured scripts 为 list videos that keep viewers hooked.",
+    "giveaway-caption-generator_name": "Giveaway 标题 Generator",
+    "giveaway-caption-generator_desc": "清除 calls 到 action 到 boost participation 在 您的 contests.",
+    "reaction-video-idea-maker_name": "Reaction 视频 创意 Maker",
+    "reaction-video-idea-maker_desc": "查找 病毒 内容 to react to and reach new audiences.",
+    "storytime-video-hooks_name": "Storytime 视频 钩子s",
+    "storytime-video-hooks_desc": "Magnetic introductions 到 获取 viewers invested 在 您的 story.",
+    "event-planner-content-plan_name": "Event Planner 内容 Plan",
+    "event-planner-content-plan_desc": "Visual strategies 到 promote celebrations 和 special events.",
+    "street-interview-question-generator_name": "Street Interview Question Generator",
+    "street-interview-question-generator_desc": "Icebreaker 和 病毒 questions 为 您的 on-the-street interviews.",
+    "compilation-video-title-maker_name": "Compilation 视频 Title Maker",
+    "compilation-video-title-maker_desc": "Direct titles 到 summarize 的 best 的 您的 themed 内容.",
+    "luxury-lifestyle-caption-maker_name": "Luxury Lifestyle 标题 Maker",
+    "luxury-lifestyle-caption-maker_desc": "Sophisticated texts that reflect 一个 高级 和 aspirational brand.",
+    "asmr-video-idea-generator_name": "ASMR 视频 创意 Generator",
+    "asmr-video-idea-generator_desc": "Sensory 和 relaxing ideas 为 您的 immersive audio videos.",
+    "diy-craft-script-idea_name": "DIY Craft 脚本 创意",
+    "diy-craft-script-idea_desc": "Simple, creative steps 到 guide 您的 handmade projects.",
+    "graphic-design-hashtag-generator_name": "Graphic Design 主题标签 Generator",
+    "graphic-design-hashtag-generator_desc": "Position 您的 visual portfolio 在 front 的 clients 和 creatives.",
+    "song-promo-campaign-planner_name": "Song Promo Campaign Planner",
+    "song-promo-campaign-planner_desc": "Launch 您的 music 与 一个 内容 strategy that reaches everyone.",
+    "movie-review-template_name": "Movie Review Template",
+    "movie-review-template_desc": "Critical 和 entertaining frameworks 为 analyzing modern cinema.",
+    "pet-influencer-bio-generator_name": "Pet Influencer 个人简介 Generator",
+    "pet-influencer-bio-generator_desc": "创建 a fun and unique personality for 您的 pet on social media.",
+    "local-business-hook-generator_name": "Local Business 钩子 Generator",
+    "local-business-hook-generator_desc": "Attract local customers 与 direct 和 effective messaging.",
+    "language-learning-ideas_name": "语言 Learning 创意",
+    "language-learning-ideas_desc": "Daily tricks 和 exercises 到 master 任何 新的 language.",
+    "restaurant-reel-storyboards_name": "Restaurant Reel Storyboards",
+    "restaurant-reel-storyboards_desc": "Plan mouth-watering shots that leave 您的 followers hungry 为 更多",
+    "car-guy-caption-generator_name": "Car Guy 标题 Generator",
+    "car-guy-caption-generator_desc": "Powerful captions 到 accompany 您的 passion 为 automotive culture.",
+    "fishing-video-title-maker_name": "Fishing 视频 Title Maker",
+    "fishing-video-title-maker_desc": "Exciting titles 为 您的 best catches 和 days 上 的 water.",
+    "tattoo-artist-content-plan_name": "Tattoo Artist 内容 Plan",
+    "tattoo-artist-content-plan_desc": "Showcase 您的 art 和 process 到 attract 新的 clients.",
+    "thrift-haul-idea-generator_name": "Thrift Haul 创意 Generator",
+    "thrift-haul-idea-generator_desc": "Inspiration 为 sharing 您的 best second-hand finds.",
+    "sneakerhead-script-template_name": "Sneakerhead 脚本 Template",
+    "sneakerhead-script-template_desc": "分析 kicks and urban culture with specialized 视频 scripts.",
+    "gym-bro-hashtag-finder_name": "Gym Bro 主题标签 查找er",
+    "gym-bro-hashtag-finder_desc": "Connect 与 的 fitness community 和 motivate others 到 train.",
+    "teacher-advice-hooks_name": "Teacher Advice 钩子s",
+    "teacher-advice-hooks_desc": "Educational hooks 到 share knowledge 和 school-related tips.",
+    "sports-highlight-title-generator_name": "Sports Highlight Title Generator",
+    "sports-highlight-title-generator_desc": "Summarize 的 thrill 的 的 best plays 与 epic titles.",
+    "nail-tech-username-maker_name": "Nail Tech 用户名 Maker",
+    "nail-tech-username-maker_desc": "Creative 和 professional names 为 manicure experts.",
+    "lawyer-video-content-generator_name": "Lawyer 视频 内容 Generator",
+    "lawyer-video-content-generator_desc": "Explain legal concepts 在 一个 simple 和 engaging way.",
+    "history-fact-script-maker_name": "History Fact 脚本 Maker",
+    "history-fact-script-maker_desc": "Turn historical data into fascinating curiosities 为 today's audience.",
+    "digital-nomad-bio-ideas_name": "Digital Nomad 个人简介 创意",
+    "digital-nomad-bio-ideas_desc": "Reflect 您的 免费 和 professional lifestyle 在 您的 资料",
+    "mechanic-tips-video-ideas_name": "Mechanic Tips 视频 创意",
+    "mechanic-tips-video-ideas_desc": "Practical maintenance advice that saves 您的 audience money.",
+    "crypto-trading-content-plan_name": "Crypto Trading 内容 Plan",
+    "crypto-trading-content-plan_desc": "分析 the market and share forecasts with a solid strategy.",
+    "30_day_content_challenge": {
+      "description": "免费在线 30 day 内容 challenge for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "30 Day 内容 Challenge"
+    },
+    "aesthetic_caption_generator": {
+      "description": "免费在线 aesthetic caption generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Aesthetic 标题 Generator"
+    },
+    "aesthetic_instagram_captions": {
+      "description": "免费在线 aesthetic instagram captions for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Aesthetic Instagram 标题s"
+    },
+    "aesthetic_modeling_usernames": {
+      "description": "免费在线 aesthetic modeling usernames for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Aesthetic Modeling 用户名s"
+    },
+    "algorithm_trigger_title_maker": {
+      "description": "免费在线 algorithm trigger title maker for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Algorithm Trigger Title Maker"
+    },
+    "anime_edit_caption_maker": {
+      "description": "免费在线 anime edit caption maker for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Anime 编辑 标题 Maker"
+    },
+    "anime_edit_tiktok_captions": {
+      "description": "免费在线 anime edit tiktok captions for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Anime 编辑 TikTok 标题s"
+    },
+    "asmr_video_idea_generator": {
+      "description": "免费在线 asmr 视频 idea generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Asmr 视频 创意 Generator"
+    },
+    "b2b_content_plan_generator": {
+      "description": "免费在线 b2b 内容 plan generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "B2b 内容 Plan Generator"
+    },
+    "b2b_instagram_content_strategy": {
+      "description": "免费在线 b2b instagram 内容 strategy for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "B2b Instagram 内容 Strategy"
+    },
+    "beauty_routine_tiktok_ideas": {
+      "description": "免费在线 beauty routine tiktok ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Beauty Routine TikTok 创意"
+    },
+    "beauty_routine_video_ideas": {
+      "description": "免费在线 beauty routine 视频 ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Beauty Routine 视频 创意"
+    },
+    "business_bio_generator": {
+      "description": "免费在线 business bio generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Business 个人简介 Generator"
+    },
+    "car_guy_caption_generator": {
+      "description": "免费在线 car guy caption generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Car Guy 标题 Generator"
+    },
+    "clickbait_title_maker": {
+      "description": "免费在线 clickbait title maker for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Clickbait Title Maker"
+    },
+    "compilation_video_title_maker": {
+      "description": "免费在线 compilation 视频 title maker for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Compilation 视频 Title Maker"
+    },
+    "couple_caption_generator": {
+      "description": "免费在线 couple caption generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Couple 标题 Generator"
+    },
+    "crypto_trading_content_plan": {
+      "description": "免费在线 crypto trading 内容 plan for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Crypto Trading 内容 Plan"
+    },
+    "dance_trend_predictor": {
+      "description": "免费在线 dance trend predictor for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Dance 趋势 Predictor"
+    },
+    "day_in_the_life_script": {
+      "description": "免费在线 day in the life script for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "天 在 的 Life 脚本"
+    },
+    "day_in_the_life_tiktok_ideas": {
+      "description": "免费在线 day in the life tiktok ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Day In The Life TikTok 创意"
+    },
+    "digital_nomad_bio_ideas": {
+      "description": "免费在线 digital nomad bio ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Digital Nomad 个人简介 创意"
+    },
+    "diy_craft_script_idea": {
+      "description": "免费在线 diy craft script idea for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Diy Craft 脚本 创意"
+    },
+    "e_commerce_video_ideas": {
+      "description": "免费在线 e commerce 视频 ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "E Commerce 视频 创意"
+    },
+    "event_planner_content_plan": {
+      "description": "免费在线 event planner 内容 plan for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Event Planner 内容 Plan"
+    },
+    "facebook-bio-ideas_desc": {
+      "description": "免费在线 facebook bio ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "facebook-bio-ideas_name": {
+      "name": "Facebook 个人简介 创意"
+    },
+    "facebook-caption-generator_desc": {
+      "description": "免费在线 facebook caption generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "facebook-caption-generator_name": {
+      "name": "Facebook 标题 Generator"
+    },
+    "facebook-content-calendar_desc": {
+      "description": "免费在线 facebook 内容 calendar for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "facebook-content-calendar_name": {
+      "name": "Facebook 内容 Calendar"
+    },
+    "facebook-hashtag-generator_desc": {
+      "description": "免费在线 facebook hashtag generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "facebook-hashtag-generator_name": {
+      "name": "Facebook 主题标签 Generator"
+    },
+    "facebook-hook-generator_desc": {
+      "description": "免费在线 facebook hook generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "facebook-hook-generator_name": {
+      "name": "Facebook 钩子 Generator"
+    },
+    "facebook-questions-for-engagement_desc": {
+      "description": "免费在线 facebook questions for engagement for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "facebook-questions-for-engagement_name": {
+      "name": "Facebook Questions 为 Engagement"
+    },
+    "facebook-username-generator_desc": {
+      "description": "免费在线 facebook username generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "facebook-username-generator_name": {
+      "name": "Facebook 用户名 Generator"
+    },
+    "facebook-video-ideas_desc": {
+      "description": "免费在线 facebook 视频 ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "facebook-video-ideas_name": {
+      "name": "Facebook 视频 创意"
+    },
+    "facebook-video-script-template_desc": {
+      "description": "免费在线 facebook 视频 script template for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "facebook-video-script-template_name": {
+      "name": "Facebook 视频 脚本 Template"
+    },
+    "faceless_tiktok_account_ideas": {
+      "description": "免费在线 faceless tiktok 账户 ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Faceless TikTok Account 创意"
+    },
+    "faceless_video_ideas": {
+      "description": "免费在线 faceless 视频 ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Faceless 视频 创意"
+    },
+    "finance_title_generator": {
+      "description": "免费在线 finance title generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Finance Title Generator"
+    },
+    "fishing_video_title_maker": {
+      "description": "免费在线 fishing 视频 title maker for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Fishing 视频 Title Maker"
+    },
+    "fitness_hashtag_generator": {
+      "description": "免费在线 fitness hashtag generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Fitness 主题标签 Generator"
+    },
+    "food_blogger_hashtag_generator": {
+      "description": "免费在线 food blogger hashtag generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Food 博客ger 主题标签 Generator"
+    },
+    "food_blogger_hashtags_instagram": {
+      "description": "免费在线 food blogger hashtags instagram for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Food 博客ger 主题标签s Instagram"
+    },
+    "gaming_idea_generator": {
+      "description": "免费在线 gaming idea generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Gaming 创意 Generator"
+    },
+    "giveaway_caption_generator": {
+      "description": "免费在线 giveaway caption generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Giveaway 标题 Generator"
+    },
+    "graphic_design_hashtag_generator": {
+      "description": "免费在线 graphic design hashtag generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Graphic Design 主题标签 Generator"
+    },
+    "gym_bro_hashtag_finder": {
+      "description": "免费在线 gym bro hashtag finder for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Gym Bro 主题标签 查找er"
+    },
+    "history_fact_script_maker": {
+      "description": "免费在线 history fact script maker for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "History Fact 脚本 Maker"
+    },
+    "instagram_bio_for_business": {
+      "description": "免费在线 instagram bio for business for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Instagram 个人简介 For Business"
+    },
+    "instagram_bio_generator": {
+      "description": "免费在线 instagram bio generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Instagram 个人简介 Generator"
+    },
+    "instagram-bio-ideas_desc": {
+      "description": "免费在线 instagram bio ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "instagram-bio-ideas_name": {
+      "name": "Instagram 个人简介 创意"
+    },
+    "instagram-content-calendar_desc": {
+      "description": "免费在线 instagram 内容 calendar for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "instagram-content-calendar_name": {
+      "name": "Instagram 内容 Calendar"
+    },
+    "instagram_content_idea_generator": {
+      "description": "免费在线 instagram 内容 idea generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Instagram 内容 创意 Generator"
+    },
+    "instagram_content_plan_generator": {
+      "description": "免费在线 instagram 内容 plan generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Instagram 内容 Plan Generator"
+    },
+    "instagram_engagement_generator": {
+      "description": "免费在线 instagram engagement generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Instagram Engagement Generator"
+    },
+    "instagram_fitness_hashtags": {
+      "description": "免费在线 instagram fitness hashtags for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Instagram Fitness 主题标签s"
+    },
+    "instagram-questions-for-engagement_desc": {
+      "description": "免费在线 instagram questions for engagement for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "instagram-questions-for-engagement_name": {
+      "name": "Instagram Questions 为 Engagement"
+    },
+    "instagram_script_generator": {
+      "description": "免费在线 instagram script generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Instagram 脚本 Generator"
+    },
+    "instagram_story_poll_ideas": {
+      "description": "免费在线 instagram story poll ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Instagram Story Poll 创意"
+    },
+    "instagram-video-ideas_desc": {
+      "description": "免费在线 instagram 视频 ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "instagram-video-ideas_name": {
+      "name": "Instagram 视频 创意"
+    },
+    "instagram-video-script-template_desc": {
+      "description": "免费在线 instagram 视频 script template for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "instagram-video-script-template_name": {
+      "name": "Instagram 视频 脚本 Template"
+    },
+    "language_learning_ideas": {
+      "description": "免费在线 language learning ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "语言 Learning 创意"
+    },
+    "lawyer_video_content_generator": {
+      "description": "免费在线 lawyer 视频 内容 generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Lawyer 视频 内容 Generator"
+    },
+    "linkedin-article-ideas_desc": {
+      "description": "免费在线 linkedin article ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "linkedin-article-ideas_name": {
+      "name": "LinkedIn Article 创意"
+    },
+    "linkedin-bio-ideas_desc": {
+      "description": "免费在线 linkedin bio ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "linkedin-bio-ideas_name": {
+      "name": "LinkedIn 个人简介 创意"
+    },
+    "linkedin-caption-generator_desc": {
+      "description": "免费在线 linkedin caption generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "linkedin-caption-generator_name": {
+      "name": "LinkedIn 标题 Generator"
+    },
+    "linkedin-content-calendar_desc": {
+      "description": "免费在线 linkedin 内容 calendar for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "linkedin-content-calendar_name": {
+      "name": "LinkedIn 内容 Calendar"
+    },
+    "linkedin-hashtag-generator_desc": {
+      "description": "免费在线 linkedin hashtag generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "linkedin-hashtag-generator_name": {
+      "name": "LinkedIn 主题标签 Generator"
+    },
+    "linkedin-hook-generator_desc": {
+      "description": "免费在线 linkedin hook generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "linkedin-hook-generator_name": {
+      "name": "LinkedIn 钩子 Generator"
+    },
+    "linkedin-questions-for-engagement_desc": {
+      "description": "免费在线 linkedin questions for engagement for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "linkedin-questions-for-engagement_name": {
+      "name": "LinkedIn Questions 为 Engagement"
+    },
+    "linkedin-username-generator_desc": {
+      "description": "免费在线 linkedin username generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "linkedin-username-generator_name": {
+      "name": "LinkedIn 用户名 Generator"
+    },
+    "local_business_hook_generator": {
+      "description": "免费在线 local business hook generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Local Business 钩子 Generator"
+    },
+    "luxury_lifestyle_caption_maker": {
+      "description": "免费在线 luxury lifestyle caption maker for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Luxury Lifestyle 标题 Maker"
+    },
+    "mechanic_tips_video_ideas": {
+      "description": "免费在线 mechanic tips 视频 ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Mechanic Tips 视频 创意"
+    },
+    "meme_sound_idea_generator": {
+      "description": "免费在线 meme sound idea generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Meme Sound 创意 Generator"
+    },
+    "model_username_generator": {
+      "description": "免费在线 model username generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Model 用户名 Generator"
+    },
+    "motivational_quotes_generator": {
+      "description": "免费在线 motivational quotes generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Motivational Quotes Generator"
+    },
+    "motivational_shorts_generator": {
+      "description": "免费在线 motivational shorts generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Motivational Shorts Generator"
+    },
+    "movie_review_template": {
+      "description": "免费在线 movie review template for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Movie Review Template"
+    },
+    "nail_tech_username_maker": {
+      "description": "免费在线 nail tech username maker for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Nail Tech 用户名 Maker"
+    },
+    "outfit_check_caption_generator": {
+      "description": "免费在线 outfit check caption generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Outfit 检查 标题 Generator"
+    },
+    "outfit_check_captions": {
+      "description": "免费在线 outfit check captions for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Outfit 检查 标题s"
+    },
+    "pet_influencer_bio_generator": {
+      "description": "免费在线 pet influencer bio generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Pet Influencer 个人简介 Generator"
+    },
+    "photography_username_maker": {
+      "description": "免费在线 photography username maker for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Photography 用户名 Maker"
+    },
+    "pinterest-bio-ideas_desc": {
+      "description": "免费在线 pinterest bio ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "pinterest-bio-ideas_name": {
+      "name": "Pinterest 个人简介 创意"
+    },
+    "pinterest-caption-generator_desc": {
+      "description": "免费在线 pinterest caption generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "pinterest-caption-generator_name": {
+      "name": "Pinterest 标题 Generator"
+    },
+    "pinterest-content-calendar_desc": {
+      "description": "免费在线 pinterest 内容 calendar for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "pinterest-content-calendar_name": {
+      "name": "Pinterest 内容 Calendar"
+    },
+    "pinterest-hashtag-generator_desc": {
+      "description": "免费在线 pinterest hashtag generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "pinterest-hashtag-generator_name": {
+      "name": "Pinterest 主题标签 Generator"
+    },
+    "pinterest-hook-generator_desc": {
+      "description": "免费在线 pinterest hook generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "pinterest-hook-generator_name": {
+      "name": "Pinterest 钩子 Generator"
+    },
+    "pinterest-questions-for-engagement_desc": {
+      "description": "免费在线 pinterest questions for engagement for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "pinterest-questions-for-engagement_name": {
+      "name": "Pinterest Questions 为 Engagement"
+    },
+    "pinterest-username-generator_desc": {
+      "description": "免费在线 pinterest username generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "pinterest-username-generator_name": {
+      "name": "Pinterest 用户名 Generator"
+    },
+    "pinterest-video-ideas_desc": {
+      "description": "免费在线 pinterest 视频 ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "pinterest-video-ideas_name": {
+      "name": "Pinterest 视频 创意"
+    },
+    "pinterest-video-script-template_desc": {
+      "description": "免费在线 pinterest 视频 script template for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "pinterest-video-script-template_name": {
+      "name": "Pinterest 视频 脚本 Template"
+    },
+    "podcast_clip_hook_generator": {
+      "description": "免费在线 podcast clip hook generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Podcast Clip 钩子 Generator"
+    },
+    "pov_script_generator": {
+      "description": "免费在线 pov script generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Pov 脚本 Generator"
+    },
+    "productivity_content_calendar": {
+      "description": "免费在线 productivity 内容 calendar for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Productivity 内容 Calendar"
+    },
+    "qa_sticker_idea_library": {
+      "description": "免费在线 qa sticker idea library for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Qa Sticker 创意 库"
+    },
+    "reaction_video_idea_maker": {
+      "description": "免费在线 reaction 视频 idea maker for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Reaction 视频 创意 Maker"
+    },
+    "real_estate_hook_generator": {
+      "description": "免费在线 real estate hook generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Real Estate 钩子 Generator"
+    },
+    "real_estate_tiktok_hooks": {
+      "description": "免费在线 real estate tiktok hooks for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Real Estate TikTok 钩子s"
+    },
+    "reels_script_writer": {
+      "description": "免费在线 reels script writer for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Reels 脚本 Writer"
+    },
+    "restaurant_reel_storyboards": {
+      "description": "免费在线 restaurant reel storyboards for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Restaurant Reel Storyboards"
+    },
+    "skincare_hashtag_generator": {
+      "description": "免费在线 skincare hashtag generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Skincare 主题标签 Generator"
+    },
+    "sneakerhead_script_template": {
+      "description": "免费在线 sneakerhead script template for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Sneakerhead 脚本 Template"
+    },
+    "song_promo_campaign_planner": {
+      "description": "免费在线 song promo campaign planner for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Song Promo Campaign Planner"
+    },
+    "sports_highlight_title_generator": {
+      "description": "免费在线 sports highlight title generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Sports Highlight Title Generator"
+    },
+    "story_poll_generator": {
+      "description": "免费在线 story poll generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Story Poll Generator"
+    },
+    "storytime_video_hooks": {
+      "description": "免费在线 storytime 视频 hooks for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Storytime 视频 钩子s"
+    },
+    "street_interview_question_generator": {
+      "description": "免费在线 street interview question generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Street Interview Question Generator"
+    },
+    "tattoo_artist_content_plan": {
+      "description": "免费在线 tattoo artist 内容 plan for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Tattoo Artist 内容 Plan"
+    },
+    "teacher_advice_hooks": {
+      "description": "免费在线 teacher advice hooks for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Teacher Advice 钩子s"
+    },
+    "tech_review_script_generator": {
+      "description": "免费在线 tech review script generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Tech Review 脚本 Generator"
+    },
+    "tech_review_script_template": {
+      "description": "免费在线 tech review script template for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Tech Review 脚本 Template"
+    },
+    "thrift_haul_idea_generator": {
+      "description": "免费在线 thrift haul idea generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Thrift Haul 创意 Generator"
+    },
+    "tiktok_30_day_challenge_ideas": {
+      "description": "免费在线 tiktok 30 day challenge ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "TikTok 30 Day Challenge 创意"
+    },
+    "tiktok_bio_generator": {
+      "description": "免费在线 tiktok bio generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "TikTok 个人简介 Generator"
+    },
+    "tiktok-bio-ideas_desc": {
+      "description": "免费在线 tiktok bio ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "tiktok-bio-ideas_name": {
+      "name": "TikTok 个人简介 创意"
+    },
+    "tiktok_captions_for_couples": {
+      "description": "免费在线 tiktok captions for couples for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "TikTok 标题s For Couples"
+    },
+    "tiktok-content-calendar_desc": {
+      "description": "免费在线 tiktok 内容 calendar for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "tiktok-content-calendar_name": {
+      "name": "TikTok 内容 Calendar"
+    },
+    "tiktok_content_idea_generator": {
+      "description": "免费在线 tiktok 内容 idea generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "TikTok 内容 创意 Generator"
+    },
+    "tiktok_content_plan_generator": {
+      "description": "免费在线 tiktok 内容 plan generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "TikTok 内容 Plan Generator"
+    },
+    "tiktok_dance_trends": {
+      "description": "免费在线 tiktok dance trends for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "TikTok Dance 趋势s"
+    },
+    "tiktok_engagement_generator": {
+      "description": "免费在线 tiktok engagement generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "TikTok Engagement Generator"
+    },
+    "tiktok_ideas_for_small_business": {
+      "description": "免费在线 tiktok ideas for small business for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "TikTok 创意 For Small Business"
+    },
+    "tiktok_meme_ideas": {
+      "description": "免费在线 tiktok meme ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "TikTok Meme 创意"
+    },
+    "tiktok_pov_ideas": {
+      "description": "免费在线 tiktok pov ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "TikTok Pov 创意"
+    },
+    "tiktok-questions-for-engagement_desc": {
+      "description": "免费在线 tiktok questions for engagement for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "tiktok-questions-for-engagement_name": {
+      "name": "TikTok Questions 为 Engagement"
+    },
+    "tiktok_script_generator": {
+      "description": "免费在线 tiktok script generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "TikTok 脚本 Generator"
+    },
+    "tiktok-video-ideas_desc": {
+      "description": "免费在线 tiktok 视频 ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "tiktok-video-ideas_name": {
+      "name": "TikTok 视频 创意"
+    },
+    "tiktok-video-script-template_desc": {
+      "description": "免费在线 tiktok 视频 script template for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "tiktok-video-script-template_name": {
+      "name": "TikTok 视频 脚本 Template"
+    },
+    "tiktok_viral_hooks": {
+      "description": "免费在线 tiktok 病毒 hooks for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "TikTok 病毒 钩子s"
+    },
+    "top_10_list_script_writer": {
+      "description": "免费在线 top 10 list script writer for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Top 10 List 脚本 Writer"
+    },
+    "travel_caption_maker": {
+      "description": "免费在线 travel caption maker for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Travel 标题 Maker"
+    },
+    "travel_instagram_captions": {
+      "description": "免费在线 travel instagram captions for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Travel Instagram 标题s"
+    },
+    "trending_tiktok_hashtags_today": {
+      "description": "免费在线 trending tiktok hashtags today for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "趋势ing TikTok 主题标签s Today"
+    },
+    "true_crime_script_outline": {
+      "description": "免费在线 true crime script outline for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "True Crime 脚本 Outline"
+    },
+    "true_crime_script_template": {
+      "description": "免费在线 true crime script template for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "True Crime 脚本 Template"
+    },
+    "twitter-bio-ideas_desc": {
+      "description": "免费在线 twitter bio ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "twitter-bio-ideas_name": {
+      "name": "Twitter 个人简介 创意"
+    },
+    "twitter-caption-generator_desc": {
+      "description": "免费在线 twitter caption generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "twitter-caption-generator_name": {
+      "name": "Twitter 标题 Generator"
+    },
+    "twitter-content-calendar_desc": {
+      "description": "免费在线 twitter 内容 calendar for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "twitter-content-calendar_name": {
+      "name": "Twitter 内容 Calendar"
+    },
+    "twitter-hashtag-generator_desc": {
+      "description": "免费在线 twitter hashtag generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "twitter-hashtag-generator_name": {
+      "name": "Twitter 主题标签 Generator"
+    },
+    "twitter-hook-generator_desc": {
+      "description": "免费在线 twitter hook generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "twitter-hook-generator_name": {
+      "name": "Twitter 钩子 Generator"
+    },
+    "twitter-questions-for-engagement_desc": {
+      "description": "免费在线 twitter questions for engagement for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "twitter-questions-for-engagement_name": {
+      "name": "Twitter Questions 为 Engagement"
+    },
+    "twitter-username-generator_desc": {
+      "description": "免费在线 twitter username generator for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "twitter-username-generator_name": {
+      "name": "Twitter 用户名 Generator"
+    },
+    "twitter-video-ideas_desc": {
+      "description": "免费在线 twitter 视频 ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "twitter-video-ideas_name": {
+      "name": "Twitter 视频 创意"
+    },
+    "twitter-video-script-template_desc": {
+      "description": "免费在线 twitter 视频 script template for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "twitter-video-script-template_name": {
+      "name": "Twitter 视频 脚本 Template"
+    },
+    "unboxing_video_hooks": {
+      "description": "免费在线 unboxing 视频 hooks for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Unboxing 视频 钩子s"
+    },
+    "viral_hook_generator": {
+      "description": "免费在线 病毒 hook generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "病毒 钩子 Generator"
+    },
+    "vlog_title_generator": {
+      "description": "免费在线 vlog title generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Vlog Title Generator"
+    },
+    "wedding_bio_generator": {
+      "description": "免费在线 wedding bio generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Wedding 个人简介 Generator"
+    },
+    "wedding_instagram_bio": {
+      "description": "免费在线 wedding instagram bio for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "Wedding Instagram 个人简介"
+    },
+    "youtube_channel_description_generator": {
+      "description": "免费在线 youtube channel description generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "YouTube Channel Description Generator"
+    },
+    "youtube_finance_video_titles": {
+      "description": "免费在线 youtube finance 视频 titles for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "YouTube Finance 视频 Titles"
+    },
+    "youtube_shorts_algorithm_titles": {
+      "description": "免费在线 youtube shorts algorithm titles for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "YouTube Shorts Algorithm Titles"
+    },
+    "youtube-shorts-bio-ideas_desc": {
+      "description": "免费在线 youtube shorts bio ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "youtube-shorts-bio-ideas_name": {
+      "name": "YouTube Shorts 个人简介 创意"
+    },
+    "youtube_shorts_clickbait_titles": {
+      "description": "免费在线 youtube shorts clickbait titles for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "YouTube Shorts Clickbait Titles"
+    },
+    "youtube-shorts-content-calendar_desc": {
+      "description": "免费在线 youtube shorts 内容 calendar for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "youtube-shorts-content-calendar_name": {
+      "name": "YouTube Shorts 内容 Calendar"
+    },
+    "youtube_shorts_content_idea_generator": {
+      "description": "免费在线 youtube shorts 内容 idea generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "YouTube Shorts 内容 创意 Generator"
+    },
+    "youtube_shorts_content_plan_generator": {
+      "description": "免费在线 youtube shorts 内容 plan generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "YouTube Shorts 内容 Plan Generator"
+    },
+    "youtube_shorts_engagement_generator": {
+      "description": "免费在线 youtube shorts engagement generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "YouTube Shorts Engagement Generator"
+    },
+    "youtube_shorts_gaming_ideas": {
+      "description": "免费在线 youtube shorts gaming ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "YouTube Shorts Gaming 创意"
+    },
+    "youtube_shorts_motivation_ideas": {
+      "description": "免费在线 youtube shorts motivation ideas for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "YouTube Shorts Motivation 创意"
+    },
+    "youtube-shorts-questions-for-engagement_desc": {
+      "description": "免费在线 youtube shorts questions for engagement for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "youtube-shorts-questions-for-engagement_name": {
+      "name": "YouTube Shorts Questions 为 Engagement"
+    },
+    "youtube_shorts_script_generator": {
+      "description": "免费在线 youtube shorts script generator for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "YouTube Shorts 脚本 Generator"
+    },
+    "youtube-shorts-video-ideas_desc": {
+      "description": "免费在线 youtube shorts 视频 ideas for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "youtube-shorts-video-ideas_name": {
+      "name": "YouTube Shorts 视频 创意"
+    },
+    "youtube-shorts-video-script-template_desc": {
+      "description": "免费在线 youtube shorts 视频 script template for social media creators. 生成 ready-to-use ideas in seconds."
+    },
+    "youtube-shorts-video-script-template_name": {
+      "name": "YouTube Shorts 视频 脚本 Template"
+    },
+    "youtube_vlog_titles": {
+      "description": "免费在线 youtube vlog titles for social media creators. 生成 ready-to-use ideas in seconds.",
+      "name": "YouTube Vlog Titles"
+    }
+  },
+  "tool_page": {
+    "generate_button": "生成",
+    "generating": "Generating...",
+    "results_title": "您的 results",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "regenerate": "Regenerate",
+    "examples_title": "Example outputs",
+    "how_it_works": "How it works",
+    "step1": "Fill 在 的 form",
+    "step2": "Click generate",
+    "step3": "Copy 和 使用",
+    "faq_title": "Frequently asked questions",
+    "related_tools": "Related tools",
+    "platform_label": "Platform",
+    "tone_label": "Tone",
+    "niche_label": "Niche",
+    "keyword_label": "Topic 或 keyword",
+    "keyword_placeholder": "e.g. fitness, cooking, travel...",
+    "name_label": "您的 名称 或 brand",
+    "name_placeholder": "e.g. Sarah, FitWithMaria...",
+    "style_label": "Style",
+    "error_generic": "Something went wrong. Please try again.",
+    "limit_anonymous": "You've used 您的 2 free daily generations for this tool. 注册 free to get 50 credits/month and unlock all tools.",
+    "limit_free": "You've used 所有 您的 daily generations. Upgrade 到 专业版 为 更多",
+    "form": {
+      "topic_label": "视频 topic or idea",
+      "topic_placeholder": "e.g. 3 tips 到 build muscle 为 beginners...",
+      "target_label": "Target audience (Optional)",
+      "target_placeholder": "e.g. beginners, moms, founders...",
+      "tone_label": "Tone",
+      "platform_label": "Platform",
+      "niche_label": "What 是 您的 账户 关于 (Niche)",
+      "niche_placeholder": "e.g. Fitness 为 women 在 their 30s...",
+      "timezone_detected": "Detected Timezone:",
+      "timezone_explanation": "我们 使用 您的 local 时间 到 give 您 accurate suggestions relative 到 when 您 post.",
+      "discover_time_button": "发现 my best time ✨",
+      "generate_button": "生成 ✨",
+      "generating": "Generating...",
+      "advanced_label": "高级 options",
+      "goal_label": "内容 goal",
+      "goal_default": "否 specific goal",
+      "goal_viral": "Go 病毒",
+      "goal_followers": "Gain followers",
+      "goal_engagement": "Increase engagement",
+      "goal_sales": "Drive sales",
+      "goal_educate": "Educate my audience",
+      "goal_entertain": "Entertain",
+      "extra_label": "Additional context (Optional)",
+      "extra_placeholder": "Brand voice, specific constraints, target 国家 或 anything else 的 AI should know..."
+    },
+    "character_counter": {
+      "text_label": "Text",
+      "character_count": "{count} characters",
+      "placeholder": "Paste 您的 caption 或 bio here 到 count characters live...",
+      "copy_button": "Copy text",
+      "platform_limits_title": "Platform Limits",
+      "why_it_matters_title": "Why 做 it matter?",
+      "why_it_matters_desc": "Going over 的 limit truncates 您的 message. Optimize length so 您的 call 到 action (CTA) stays visible 和 做 不 获取 hidden under 的 \"see more\" button."
+    },
+    "best_posting_time": {
+      "event_title": "Post new 视频 (病毒Highlight)",
+      "results_explanation": "These 是 您的 optimal posting times based 上 algorithmic retention 和 activity within 您的 local timezone. Add them 到 您的 calendar 到 stay consistent.",
+      "add_to_calendar": "Add 到 Google Calendar"
+    },
+    "emoji_generator": {
+      "results_title": "Emoji Recommendations",
+      "results_subtitle": "Copy 的 combination that best fits 您的 内容.",
+      "empty_state": "生成 emojis to see the output here."
+    }
+  },
+  "tool_pages": {
+    "hook_generator": {
+      "examples": [
+        "🎣 \"I did this weird thing at the gym and nobody talked to me again...\"",
+        "⚡ \"I lost 20 lbs in 60 days without stopping eating. Here's the truth.\"",
+        "😱 \"What nutritionists DON'T tell you about intermittent fasting...\"",
+        "🚨 \"POV: you've been going to the gym 3 years and look the same. Here's why.\"",
+        "💡 \"The mistake 90% of people make when starting a diet.\""
+      ],
+      "faq": [
+        {
+          "q": "What is a TikTok hook?",
+          "a": "A hook is the opening line or image of your video that captures attention within the first 1-3 seconds. Without a strong hook, people scroll past and move to the next video."
+        },
+        {
+          "q": "How many hooks does the tool generate?",
+          "a": "It generates 5 unique, varied hooks per use, with different styles and psychological angles."
+        },
+        {
+          "q": "Is this tool free?",
+          "a": "Yes, it's free with a free account. You get 50 credits per month with no credit card required."
+        },
+        {
+          "q": "Does it work for Instagram Reels?",
+          "a": "Absolutely. The hooks work great for TikTok, Instagram Reels, and YouTube Shorts. You can select the platform in the form."
+        }
+      ],
+      "seo_text": "一个 great hook 可以 是 的 difference between 100 views 和 1 million. 我们的 TikTok hook generator uses AI trained 上 thousands 的 病毒 videos 到 创建 scroll-stopping, curiosity-driven hooks that keep viewers watching till 的 end. Perfect 为 TikTok, Instagram Reels, 和 YouTube Shorts."
+    },
+    "hashtag_generator": {
+      "examples": [
+        "#fitness #gym #workout #fitlife #exercise #health #wellness #motivation #bodybuilding #crossfit — generated for a functional training account targeting adults aged 25-35",
+        "#cooking #easyrecipes #food #homecooking #recipes #foodie #gastronomy #healthy #vegetarian #vegan #mealprep #quickrecipes — for a Mediterranean recipe blog",
+        "#entrepreneurship #business #digitalmarketing #money #success #entrepreneur #finance #startups #investing #financialfreedom — for personal finance and investment content"
+      ],
+      "faq": [
+        {
+          "q": "How many hashtags should I use on Instagram in 2026?",
+          "a": "In 2026, Instagram recommends using 3 to 5 highly relevant hashtags rather than filling your post with 30. Meta's own research indicates that overusing hashtags does not improve reach and can actually dilute the relevance signal for the algorithm. The most effective strategy is to combine 1-2 broad hashtags (over 1M posts), 2-3 mid-niche ones (100K-1M), and 1-2 highly specific community hashtags (under 100K)."
+        },
+        {
+          "q": "How many hashtags work best on TikTok?",
+          "a": "For TikTok, 3 to 5 hashtags is the consensus among high-performing creators. The key is to include at least one trending hashtag that is active (#fyp, #foryou, or one from your niche that is surging that week) and the rest should be specific to your topic. More than 7-8 hashtags on TikTok rarely provides additional benefit."
+        },
+        {
+          "q": "Hashtags vs keywords: what does the algorithm prioritize?",
+          "a": "Both matter, but they serve different purposes. Hashtags categorize your content for the discovery algorithm. Keywords in the caption, on-screen text, and the video audio feed TikTok's and Instagram's semantic search engine. In 2026, optimizing keywords in your caption is at least as important as hashtags, especially on TikTok where the search function has become central to how Gen Z discovers content."
+        },
+        {
+          "q": "How to find niche hashtags for my account?",
+          "a": "The most effective method has three steps: first, find your top 5-10 competitors and analyze which hashtags they use in their highest-engagement posts. Second, type your topic into the Instagram or TikTok search bar and pay attention to the autocomplete suggestions — those are hashtags with real demand. Third, use our hashtag generator to automatically get a calibrated combination for your specific niche, saving hours of manual research."
+        },
+        {
+          "q": "Hashtags in the caption or in the comments?",
+          "a": "On Instagram, there is no significant difference in algorithmic reach between placing them in the caption or in the first comment. It is purely aesthetic. If you prefer a clean, professional caption, you can move hashtags to the first comment. On TikTok, hashtags must always go in the video description for the algorithm to process them correctly."
+        },
+        {
+          "q": "Does using #fyp or #viral actually work?",
+          "a": "Since 2023, generic hashtags like #fyp, #foryou, #viral, or #trending have minimal impact on real reach. They are so saturated that competition is overwhelming and the algorithm largely ignores them as a niche signal. Use them if you want, but not at the expense of more specific and relevant hashtags for your community."
+        },
+        {
+          "q": "Should I change my hashtags in every post?",
+          "a": "Yes. Using the exact same block of hashtags in every single post can be flagged as spam behavior by the algorithm, especially on Instagram. The ideal approach is to have 3-4 thematic hashtag groups and rotate them. Our generator helps you create different combinations for each type of content you produce."
+        },
+        {
+          "q": "Do hashtags work the same on Reels as on photo posts?",
+          "a": "Reels have significantly greater organic reach than static photos, so hashtags are less critical for Reels (the video content itself is the strongest signal). On static photos and carousels, hashtags remain more relevant for discovery. Either way, a quality hashtag selection never hurts."
+        }
+      ],
+      "seo_text": "的 right hashtags 可以 multiply 您的 内容 reach 通过 10x. 我们的 AI-powered hashtag generator analyzes 您的 niche, platform, 和 goal 到 suggest 的 perfect mix 的 large, medium, 和 niche hashtags. Instead 的 spending hours 上 manual research, 获取 一个 calibrated selection 在 seconds that 的 Instagram 和 TikTok algorithm actually rewards. 更多 organic reach, higher-quality followers, 更多 sustainable growth."
+    },
+    "niche_finder": {
+      "examples": [
+        "Fitness → Home workouts for busy moms, Bodyweight training for seniors, Gym anxiety tips",
+        "Finance → Investing for Gen Z, Crypto explained simply, Side hustle tax tips"
+      ],
+      "faq": [
+        {
+          "q": "Why does picking a specific niche matter?",
+          "a": "TikTok, Instagram and YouTube algorithms reward thematic consistency. A niche account gets up to 5x more organic reach than a general one."
+        },
+        {
+          "q": "What does \"Low competition\" mean?",
+          "a": "It means there are few quality creators in that specific space, so it's much easier to stand out even with a small following."
+        }
+      ],
+      "seo_text": "的 right niche 是 的 difference between grinding 为 years 与 否 results 和 hitting 10,000 followers 在 3 months. Don't start creating 内容 without finding 您的 unique angle first."
+    },
+    "username_generator": {
+      "examples": [
+        "Name: \"Alex\", Niche: \"Fitness\", Style: \"Short\". Output → \"@FitAlex, @AlexGym, @AlexLifts\".",
+        "Name: \"Tech\", Niche: \"Reviews\", Style: \"Professional\". Output → \"@TechReviews, @TechInsider, @DailyTech\"."
+      ],
+      "faq": [
+        {
+          "q": "What makes a good username?",
+          "a": "The best usernames are short, memorable, easy to spell, and free of random numbers or excessive underscores. They should reflect your niche or personal style."
+        },
+        {
+          "q": "Are these names available?",
+          "a": "We generate creative ideas. You will need to manually check availability on each platform, but we provide enough options so you can always find a perfect fit."
+        }
+      ],
+      "seo_text": "生成 the best social media usernames. 查找 the perfect @ handle for 您的 TikTok, Instagram, or YouTube 账户 in seconds."
+    },
+    "video_ideas": {
+      "examples": [
+        "TITLE: \"I tried the astronaut diet for 30 days and this happened\"\nCONCEPT: Document your personal experience following an unusual eating plan. The \"personal experiment\" format builds massive curiosity and high retention.",
+        "TITLE: \"The exercise trainers do but never tell you about\"\nCONCEPT: Reveal \"insider information\" from the fitness world. The perceived secrecy makes people want to watch the full video."
+      ],
+      "faq": [
+        {
+          "q": "Are the ideas tailored to my niche?",
+          "a": "Yes. You select your niche and platform, and the AI generates ideas specific to your content type."
+        },
+        {
+          "q": "Can I request more ideas?",
+          "a": "Yes, you can regenerate as many times as you want (within your daily limit)."
+        }
+      ],
+      "seo_text": "Never run out 的 视频 ideas again. 我们的 视频 idea generator uses AI 到 创建 病毒 concepts tailored 到 您的 niche, style, 和 platform. 每个 idea includes 一个 title 和 一个 concept explanation."
+    },
+    "caption_generator": {
+      "examples": [
+        "Transform your body with these 5 simple steps 💪\n\nDon't let another Monday pass without starting your journey. Start today. 🔥\n\n👇 Save this post for your next workout!",
+        "Stop wasting time in the gym! 🚫\n\nHere is what actually works if you want to see real progress this week.\n\nComment \"ROUTINE\" if you want me to send you my 3-day split 👇"
+      ],
+      "faq": [
+        {
+          "q": "Do the captions include calls-to-action (CTAs)?",
+          "a": "Yes, all our suggestions include strategies to encourage comments, saves, or bio link clicks based on context."
+        },
+        {
+          "q": "Can I generate captions for YouTube Shorts or Reels?",
+          "a": "Absolutely! Select your primary platform from the dropdown menu and we will adapt the length and styling optimally."
+        }
+      ],
+      "seo_text": "Stop wasting hours overthinking what to write. Our AI 标题 Generator creates engaging, ready-to-post text designed to maximize engagement on Instagram, TikTok, and YouTube."
+    },
+    "best_posting_time": {
+      "examples": [
+        "Niche: Online Business & SaaS\nDetected Timezone: America/New_York\nPlatform: YouTube",
+        "Niche: Daily vlogs in college\nDetected Timezone: Europe/London\nPlatform: TikTok"
+      ],
+      "faq": [
+        {
+          "q": "Why does my timezone matter?",
+          "a": "The AI crunches when the most specific audience in your niche gets online and converts those peaks entirely to your local clock, so you know exactly when to hit publish."
+        },
+        {
+          "q": "Do ideal times shift depending on the platform?",
+          "a": "Yes. Instagram users typically check feeds on weekday nights/weekends, whereas long-form YouTube videos thrive when uploaded on weekend mornings."
+        }
+      ],
+      "seo_text": "Posting a 病毒-worthy 视频 at the wrong time can kill its momentum completely. 发现 exactly when 您的 specific audience is online and natively add reminders to 您的 Google Calendar to build extreme consistency."
+    },
+    "cta_generator": {
+      "examples": [
+        "Niche \"Fitness\", Goal: \"Followers\". Output → \"Follow for daily fitness tips!\", \"Don’t miss today’s workout — hit follow!\".",
+        "Niche: \"Finance\", Goal: \"Comments\". Output → \"What are you investing in? Let me know below!\", \"Comment your golden rule for saving money!\"."
+      ],
+      "faq": [
+        {
+          "q": "Why do I need a CTA?",
+          "a": "A Call to Action tells your viewers exactly what to do next. If you don’t ask, they won’t act. CTAs drastically increase conversion."
+        },
+        {
+          "q": "What is the best goal?",
+          "a": "It depends on your needs. Use clicks for traffic/sales, follows for audience growth, or comments/shares to push the viral algorithm."
+        }
+      ],
+      "seo_text": "生成 irresistible calls to action for 您的 social media. Optimize 您的 posts to get more followers, likes, and clicks using our AI generator."
+    },
+    "competitor_analyzer": {
+      "examples": [
+        "Compare your TikTok with a big \"Comedy\" creator → Identifies their hook is 1s shorter and uses faster cuts",
+        "Compare your Instagram with local competition → Highlights if your posting frequency is too low"
+      ],
+      "faq": [
+        {
+          "q": "What metrics does the tool evaluate?",
+          "a": "Our AI analyzes strategic aspects specific to each platform and niche. It focuses on: Posting Volume, Hook Quality, Formats, and Community Retention, generating a tactical, estimated breakdown."
+        },
+        {
+          "q": "Do I need access to their account?",
+          "a": "Not at all. Just input both public URLs. The AI deduces positioning based on known growth patterns."
+        },
+        {
+          "q": "Can I cross-compare different networks?",
+          "a": "You can, but the analysis will be far less relevant. We strongly recommend comparing TikTok vs TikTok or Instagram vs Instagram."
+        }
+      ],
+      "seo_text": "Accelerate 您的 growth 通过 copying what already works. Put 您的 账户 head-to-head against competitors 和 instantly discover 内容 gaps 和 why they beat 您的 engagement, 所有 powered 通过 AI."
+    },
+    "profile_analyzer": {
+      "examples": [
+        "https://www.instagram.com/natgeo + \"nature photography\" → strengths, weaknesses & 5 growth actions",
+        "https://www.tiktok.com/@charlidamelio + \"entertainment & dance\" → growth score + strategy report"
+      ],
+      "faq": [
+        {
+          "q": "Do I need to give access to my account?",
+          "a": "No. You just enter your public profile URL. No login or permissions required."
+        },
+        {
+          "q": "Why doesn't it read my real profile data?",
+          "a": "TikTok, Instagram and YouTube APIs are restricted and require corporate approval. The analysis is based on deep knowledge of growth patterns in your specific platform and niche, which is equally actionable."
+        },
+        {
+          "q": "Does it work with private profiles?",
+          "a": "Public profiles only. If your account is private, the AI uses your niche and platform context to give equally valid strategic recommendations."
+        }
+      ],
+      "seo_text": "最多 TikTok, Instagram 和 YouTube creators don't know what's holding back their growth. This tool analyzes 您的 niche 和 platform 到 give 您 一个 report 与 real strengths, weak spots, 和 immediate actions. 否 manual metrics. Just 您的 URL."
+    },
+    "emoji_generator": {
+      "examples": [
+        "Niche \"Fitness\". Output → \"💪 🏋️‍♂️ 🔥 🥗 🏃‍♀️\", \"🧘‍♀️ 🧘‍♂️ 🌿 ✨ 🤍\".",
+        "Niche: \"Gaming\", Style: \"Funny\". Output → \"🎮 👾 🕹️ 🎧 💻\", \"🤪 🎲 🏆 🎯 🥇\"."
+      ],
+      "faq": [
+        {
+          "q": "Why are emojis important?",
+          "a": "Emojis add personality, break up boring blocks of text, and can significantly increase retention and engagement."
+        },
+        {
+          "q": "Where should I use these emojis?",
+          "a": "Use them in your Instagram bio, TikTok captions, or video titles to highlight key points."
+        }
+      ],
+      "seo_text": "查找 the best emoji combinations for 您的 niche. AI emoji generator to make 您的 posts and bios more engaging."
+    },
+    "bio_generator": {
+      "examples": [
+        "Niche \"Finance\", Tone: \"Professional\". Output → \"Helping you build real wealth through passive investing 📈\".",
+        "Niche: \"Fitness\", Tone: \"Funny\". Output → \"I lift heavy things and occasionally eat pizza 🍕🏋️‍♂️\"."
+      ],
+      "faq": [
+        {
+          "q": "What makes a high-converting bio?",
+          "a": "A bio that clearly communicates your value proposition (who you are and who you help) alongside a strong Call to Action (CTA). It makes profile visitors hit the follow button instantly."
+        },
+        {
+          "q": "Can I generate bios for any network?",
+          "a": "Yes. We tailor length, styling, and emoji density based on TikTok, Instagram, and YouTube structure to optimize for their native formats."
+        }
+      ],
+      "seo_text": "生成 social media bios that actually convert profile visitors into followers. Get attractive profile ideas for TikTok, Instagram, and YouTube in seconds."
+    },
+    "content_gap_analyzer": {
+      "examples": [
+        "\"Fitness\" niche + \"TikTok\" platform → Reveals a gap in mobility drills for office workers",
+        "\"Cooking\" niche + \"Students\" audience → Identifies a need for ultra-cheap 5-minute recipes"
+      ],
+      "faq": [
+        {
+          "q": "What is a content gap?",
+          "a": "It is a \"hole\" in the market: topics with high interest but very little high-quality content. It is the fastest shortcut to rapid growth."
+        },
+        {
+          "q": "How does the AI find these gaps?",
+          "a": "It cross-references search intent trends against content saturation for your specific topics to find under-served angles."
+        }
+      ],
+      "seo_text": "Stop competing with everyone else. Use our AI to find \"内容 Gaps\" in 您的 niche. 发现 which topics are under-served on TikTok, Reels and Instagram and dominate them before anyone else."
+    },
+    "viral_trend_detector": {
+      "examples": [
+        "Niche: Fitness on TikTok → \"10-min ab challenge\", \"#homeworkout\", \"Before & after 30 days\"",
+        "Niche: Finance on YouTube → \"Mistake costing you thousands\", \"How to invest with no money\", \"#personalfinance\""
+      ],
+      "faq": [
+        {
+          "q": "How often do trends change?",
+          "a": "On TikTok trends can shift every 48-72h. On YouTube and Instagram cycles are longer (2-4 weeks). This tool gives you signals of what's climbing now, not what has already peaked."
+        },
+        {
+          "q": "Should I always follow trends?",
+          "a": "Only if they fit your niche. Forcing a trend that has nothing to do with your usual content can confuse the algorithm and your audience. Use them as angles, not full topics."
+        }
+      ],
+      "seo_text": "结果 是 AI-generated ideas built 从 recent 病毒 posts 在 我们的 database. They 是 不 一个 live trend feed: 使用 them as 一个 starting point 和 check them against 您的 niche."
+    },
+    "video_predictor": {
+      "examples": [
+        "Title \"3 iPhone tricks\", 15s on TikTok → Estimated Viral Score + tip: \"Make the intro hook more aggressive\".",
+        "60s Storytelling on Instagram → Explains why the IG algorithm rewards retention differently for this format."
+      ],
+      "faq": [
+        {
+          "q": "How accurate is the \"Viral Score\" percentage?",
+          "a": "Our AI cross-analyzes video length, hook density, and hashtags against current algorithmic rules (such as retention capability). It is a highly-informed predictive estimate based on successful trends, not a magic guarantee."
+        },
+        {
+          "q": "Does this work for static posts?",
+          "a": "No. It is strictly optimized for vertical short-form video (TikTok, Reels, Shorts) and scroll/watch-time mechanics."
+        }
+      ],
+      "seo_text": "Stop posting blind. Simulate how 您的 next 视频 will perform with our predictor AI. Calculate 您的 \"病毒 Score\" and tune 您的 title, description, and length before hitting publish."
+    },
+    "script_generator": {
+      "examples": [
+        "Are you making these 3 beginner mistakes at the gym?\n\nMistake 1: Skipping warm-up. This increases injury risk and kills your real lifting performance.\n\nMistake 2: Poor form from ego lifting. Drop the weight, master the form, and that is where hypertrophy happens.\n\nMistake 3: No plan. Showing up and doing random machines won't build muscle.\n\n👇 Save this video and fix your routine today!",
+        "Stop making this mistake when buying your first car...\n\nEveryone looks for the cheapest or most stylish car, but they forget about the long-term maintenance costs.\n\nThe purchase price is just the beginning.\n\n👉 Follow me for more financial and auto tips."
+      ],
+      "faq": [
+        {
+          "q": "What exactly is a starting hook?",
+          "a": "A hook is the very first sentence of your video designed to grab attention immediately before the user scrolls away."
+        },
+        {
+          "q": "Do I have to provide the hook myself?",
+          "a": "No! If you leave the field empty, the AI will automatically generate powerful, scroll-stopping hooks based on your topic."
+        }
+      ],
+      "seo_text": "Learn 到 structure 内容 that retains 您的 audience. 我们的 脚本 Generator creates short 视频 scripts optimized 为 TikTok, Reels, 和 Shorts featuring 一个 perfect beginning (hook), middle (value) 和 end (CTA) that works."
+    },
+    "title_generator": {
+      "examples": [
+        "10 Mistakes That Are Ruining Your Workouts",
+        "The Ultimate Gym Routine for Beginners",
+        "How to Get Abs Fast (Without Mistakes)"
+      ],
+      "faq": [
+        {
+          "q": "Are the titles focused on SEO or clickbait?",
+          "a": "Our AI utilizes a hybrid approach. The titles remain algorithm-friendly for search (SEO) while employing psychological hooks that maximize Click-Through Rate (CTR)."
+        },
+        {
+          "q": "What is the optimal length for a title?",
+          "a": "For platforms like YouTube, we recommend keeping them under 60 characters so they avoid getting truncated on mobile devices."
+        }
+      ],
+      "seo_text": "Skyrocket 您的 views 与 的 best Title Generator 为 videos 和 social media. Turn plain ideas into irresistible, clickable titles 在 just seconds."
+    },
+    "viral_video_analyzer": {
+      "examples": [
+        "https://www.tiktok.com/@mrbeast/video... → Visual hook breakdown, editing pace & retention drivers",
+        "https://www.instagram.com/reel/... → Structure analysis, CTA placement and ideal duration"
+      ],
+      "faq": [
+        {
+          "q": "What exactly does this analyze?",
+          "a": "The tool looks for proven structural and psychological patterns that make videos go viral on TikTok, YouTube and Instagram: the specific 3-second hook format, the narrative pacing, and the CTA mechanics."
+        },
+        {
+          "q": "Can I submit private videos?",
+          "a": "It only works with public video URLs."
+        },
+        {
+          "q": "How does this help me grow?",
+          "a": "Most creators try to copy viral videos without understanding WHY they worked. By breaking down the psychological elements (the hook, retention drivers, and duration), you can reverse-engineer that success for your own content."
+        }
+      ],
+      "seo_text": "Unlock 的 success formula 的 任何 病毒 视频. Paste 一个 link 从 TikTok, Reels, 或 YouTube Shorts, 和 我们的 AI 将 break down 的 opening hook, narrative structure, 和 retention strategies 到 tell 您 exactly why it blew up 和 how 到 replicate it."
+    },
+    "instagram_reels_script_template": {
+      "examples": [
+        "🎣 HOOK: 'I gained 10,000 followers in 30 days doing this one thing every morning.' | BODY: Share the specific routine step-by-step, show the before/after in numbers. | CTA: 'Save this and try it for 7 days — then tell me the results.'",
+        "🎣 HOOK: 'Nobody told me this about [niche topic] and I wasted 6 months.' | BODY: Reveal the mistake, explain why it happens, give the correct approach. | CTA: 'Follow for more honest takes — I post every week.'",
+        "🎣 HOOK: '3 signs you're doing [niche thing] wrong (most people make #2).' | BODY: List each sign with a short explanation. | CTA: 'Which one are you guilty of? Drop it in the comments.'"
+      ],
+      "faq": [
+        {
+          "q": "What is an Instagram Reels script template?",
+          "a": "It's a structured framework for your Reel: hook (first 2–3 seconds), body (the core value), and CTA (what to do next). This structure maximizes retention because viewers know what to expect and stay to get the payoff."
+        },
+        {
+          "q": "How long should an Instagram Reels script be?",
+          "a": "For maximum reach, aim for 15–30 seconds (roughly 60–90 words when spoken). Reels under 30 seconds have the highest average completion rate, which is the #1 signal the algorithm uses to push content to new audiences."
+        },
+        {
+          "q": "Do I need to follow the script exactly?",
+          "a": "No — use it as a framework. Add your personality, change the examples to fit your story, and keep your natural tone. The template gives you the proven structure; you provide the authentic voice."
+        },
+        {
+          "q": "What makes a good Reels hook?",
+          "a": "A good hook creates an open loop in the first 2 seconds — something the brain can't ignore. Questions, bold claims, counterintuitive statements, or a 'wait for it' visual all work. Never start with 'Hey guys' or 'In this video'."
+        }
+      ],
+      "seo_text": "The difference between a Reel that gets 500 views and one that gets 500,000 is almost always the script structure — not the production quality. Instagram's algorithm measures completion rate above everything else. If viewers watch all the way through, the Reel gets pushed to new audiences. This means 您的 hook must stop the scroll, 您的 body must deliver on the hook's promise, and 您的 CTA must 创建 a reason to interact. Use this template as a repeatable system: test different hook styles, keep the body under 30 seconds, and always end with a question or a save prompt."
+    },
+    "trending_hashtag_finder": {
+      "examples": [
+        "#FitnessMotivation · #HomeWorkout · #GymLife · #FitTips · #WorkoutRoutine — for a fitness account targeting beginners",
+        "#SmallBusiness · #EntrepreneurLife · #BusinessTips · #StartupLife · #SideHustle — for a business/money niche",
+        "#MealPrep · #HealthyEating · #CleanEating · #NutritionTips · #EasyRecipes — for a food/nutrition niche"
+      ],
+      "faq": [
+        {
+          "q": "How does the trending hashtag finder work?",
+          "a": "You enter your niche or topic and our AI suggests the most effective hashtags — a balanced mix of high-volume and niche-specific tags that maximize reach without getting buried in competition."
+        },
+        {
+          "q": "How many hashtags should I use on Instagram vs TikTok?",
+          "a": "On Instagram, 5–10 targeted hashtags outperform 30 generic ones since the 2022 algorithm update. On TikTok, 3–5 relevant tags are enough — the algorithm relies more on content than tags. Our tool adjusts suggestions per platform."
+        },
+        {
+          "q": "Are the hashtag suggestions niche-specific?",
+          "a": "Yes. The more specific your niche input (e.g. 'fitness for women over 40' vs just 'fitness'), the better the suggestions. The AI targets tag clusters that real users in your niche are following and searching."
+        },
+        {
+          "q": "Can I use this for any niche?",
+          "a": "Yes — fitness, beauty, food, business, travel, gaming, education, fashion, and more. It works for any content category on Instagram, TikTok, and YouTube."
+        }
+      ],
+      "seo_text": "查找ing the right hashtags is one of the fastest ways to grow 您的 reach on Instagram and TikTok without spending money on ads. The 病毒Highlight 主题标签 查找er uses AI to analyze which tags are actually driving impressions in 您的 niche — not just the most popular ones, which are too competitive for smaller accounts. Use a mix of 2–3 high-volume hashtags, 3–4 mid-range niche tags, and 1–2 micro-niche tags specific to 您的 内容. This increases 您的 chances of ranking in multiple hashtag feeds and getting discovered by the right audience."
+    }
+  },
+  "platforms": {
+    "tiktok": "TikTok",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "all": "所有 platforms"
+  },
+  "tones": {
+    "funny": "Funny",
+    "serious": "Serious",
+    "inspirational": "Inspirational",
+    "educational": "Educational",
+    "controversial": "Controversial",
+    "casual": "Casual",
+    "engaging": "Engaging",
+    "professional": "Professional"
+  },
+  "niches": {
+    "fitness": "Fitness",
+    "food": "Food & Cooking",
+    "finance": "Finance",
+    "travel": "Travel",
+    "beauty": "Beauty & Fashion",
+    "gaming": "Gaming",
+    "tech": "Technology",
+    "education": "Education",
+    "lifestyle": "Lifestyle",
+    "business": "Business",
+    "health": "Health & Wellness",
+    "other": "Other"
+  },
+  "footer": {
+    "tagline": "AI-powered tools 为 social media creators. Go 病毒, faster.",
+    "platform": "Platform",
+    "tools": "工具",
+    "top_tools": "Top 工具",
+    "resources": "Resources",
+    "company": "Company",
+    "privacy": "隐私 政策",
+    "terms": "条款 的 Service",
+    "contact": "联系",
+    "pricing": "价格",
+    "rights": "所有 权利 保留",
+    "made_by": "Made 通过 <link>Leon Carpe Studios</link>",
+    "dashboard": "仪表板",
+    "more": "更多",
+    "contact_heading": "联系",
+    "home_link": "病毒Highlight home",
+    "languages": "语言s"
+  },
+  "seo": {
+    "site_name": "病毒Highlight",
+    "og_locale": "en_US",
+    "default_title": "病毒Highlight — AI 工具 for Social Media Creators",
+    "default_description": "钩子 generators, hashtag tools, bio builders and more. Free AI-powered tools for TikTok, Instagram and YouTube creators."
+  },
+  "legal": {
+    "privacy_title": "隐私 政策",
+    "terms_title": "条款 的 Service",
+    "last_updated": "Last updated: March 7, 2026",
+    "privacy_content": "This Privacy Policy describes how 病毒Highlight collects, uses, and shares 您的 personal information when you use our AI tools.",
+    "terms_content": "By using 病毒Highlight, you agree to these terms of service. Our tools are provided 'as is' for 内容 creation purposes.",
+    "terms_sec1_title": "1. 使用 的 Service",
+    "terms_sec1_desc": "您 agree 到 使用 我们的 tools responsibly 和 在 compliance 与 social media platform guidelines.",
+    "terms_sec2_title": "2. AI 内容",
+    "terms_sec2_desc": "内容 generated by our AI is for 您的 use. While we strive for accuracy, users are responsible for final publication.",
+    "priv_sec1_title": "1. Data Collection",
+    "priv_sec1_desc": "我们 only collect information necessary 到 provide 我们的 AI services 和 improve 您的 experience.",
+    "priv_sec2_title": "2. Usage 政策",
+    "priv_sec2_desc": "您的 data 是 never sold 到 third parties. 我们 使用 industry-standard encryption 到 protect 您的 information.",
+    "terms_page": {
+      "terms_of_service_viralhighlight": "Terms of Service | 病毒Highlight",
+      "terms_and_conditions_for_using_viralhighlight": "Terms and conditions for using 病毒Highlight, the AI tools platform for social media creators.",
+      "terms_of_service": "条款 的 Service",
+      "last_updated_may_30_2026": "Last updated: 可能 30, 2026",
+      "n1_acceptance_of_terms": "1. Acceptance 的 条款",
+      "by_accessing_or_using_viralhighlight_the": "By accessing or using 病毒Highlight (\"the Service\"), you confirm that you have read, understood, and agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree, do not use the Service. The Service is not directed at persons under 16 years of age; by registering you declare that you are at least 16 years old.",
+      "n2_description_of_service": "2. Description 的 Service",
+      "viralhighlight_is_a_saas_platform_offering": "病毒Highlight is a SaaS platform offering AI-powered 内容 generation tools for social media creators (hook generators, captions, scripts, hashtags, bios, and more). The Service is offered under a freemium model with the following plans:",
+      "free_plan": "免费 Plan:",
+      "n50_credits_month_access_to_basic": "50 credits/month, access 到 基础 tools.",
+      "pro_monthly_plan": "专业版 Monthly Plan:",
+      "n1_500_credits_month_at_49": "1,500 credits/month at €49/month.",
+      "pro_annual_plan": "专业版 Annual Plan:",
+      "n20_000_credits_year_at_480": "20,000 credits/year at €480/year (€40/month).",
+      "we_reserve_the_right_to_modify": "我们 reserve 的 right 到 modify, suspend, 或 discontinue 任何 part 的 的 Service 在 任何 时间 与 reasonable prior notice.",
+      "n3_account_registration": "3. 账户 Registration",
+      "to_access_the_service_features_you": "到 access 的 Service features 您 must 创建 an 账户 您 agree 到 (a) provide truthful, accurate, 和 complete information during registration; (b) maintain 和 update such information; (c) maintain 的 confidentiality 的 您的 密码 (d) notify us immediately 的 任何 unauthorized 使用 的 您的 账户 您 是 responsible 为 所有 activities carried out under 您的 账户 Creating multiple 免费 accounts 到 circumvent 的 免费 plan limits 是 prohibited.",
+      "n4_credits_and_usage": "4. Credits 和 Usage",
+      "the_service_operates_on_a_credit": "的 Service operates 上 一个 credit system. 每个 AI 内容 generation consumes credits according 到 的 type 的 tool used. Credits:",
+      "are_allocated_at_the_start_of": "是 allocated 在 的 start 的 每个 billing period.",
+      "do_not_roll_over_between_billing": "做 不 roll over between billing periods.",
+      "unused_credits_expire_at_the_end": "Unused credits expire 在 的 end 的 的 period.",
+      "are_non_transferable_and_not_redeemable": "是 non-transferable 和 不 redeemable 为 cash.",
+      "n5_subscription_plans_and_billing": "5. Subscription Plans 和 Billing",
+      "pro_subscriptions_are_billed_in_advance": "Pro subscriptions are billed in advance on a monthly or annual basis through Stripe, our payment provider. By subscribing you authorize 病毒Highlight to charge the corresponding amount to 您的 payment method at each renewal period.",
+      "prices_are_displayed_in_euros_eur": "Prices 是 displayed 在 euros (EUR) 和 include applicable VAT 在 accordance 与 current regulations.",
+      "subscriptions_renew_automatically_unless_you_cancel": "Subscriptions renew automatically unless 您 cancel before 的 end 的 的 current period.",
+      "prices_may_be_modified_with_at": "Prices 可能 是 modified 与 在 least 30 days prior notice 通过 电子邮件",
+      "failed_payments_may_result_in_suspension": "Failed payments 可能 result 在 suspension 的 专业版 access.",
+      "n6_cancellation_and_refunds": "6. 取消lation and Refunds",
+      "you_may_cancel_your_subscription_at": "You may cancel 您的 subscription at any time from 您的 账户 settings or by contacting info@viralhighlight.com. 取消lation takes effect at the end of the current billing period; you will retain Pro access until that date.",
+      "refund_policy": "Refund 政策",
+      "we_offer_a_full_refund_within": "我们 offer 一个 full refund within 14 calendar days 的 的 first subscription 或 一个 renewal, provided 您 有 不 consumed 更多 than 10% 的 的 credits allocated 在 that period. Requests outside this window 是 不 eligible 为 一个 refund. 到 request 一个 refund, 联系 info@viralhighlight.com 与 您的 registration 电子邮件 和 reason.",
+      "refunds_do_not_apply_to_partial": "Refunds 做 不 apply 到 partial billing periods 或 到 additional credits purchased outside 的 的 subscription.",
+      "n7_ai_generated_content": "7. AI-生成d 内容",
+      "content_generated_by_our_ai_tools": "内容 generated by our AI tools is provided \"as is\" without warranties of accuracy, originality, fitness for a particular purpose, or non-infringement of third-party rights. The user is solely responsible for reviewing, editing, and verifying the 内容 before publishing it.",
+      "viralhighlight_does_not_claim_ownership_of": "病毒Highlight does not claim ownership of the 内容 you generate.",
+      "the_prompts_and_inputs_you_submit": "的 prompts 和 inputs 您 submit 是 processed 通过 third-party APIs (OpenAI, Groq) subject 到 their own policies.",
+      "do_not_use_the_service_to": "做 不 使用 的 Service 到 generate illegal, defamatory, fraudulent, 或 copyright-infringing 内容.",
+      "n8_acceptable_use_policy": "8. Acceptable 使用 政策",
+      "the_following_are_strictly_prohibited": "的 following 是 strictly prohibited:",
+      "using_the_service_to_generate_mass": "Using 的 Service 到 generate mass spam, phishing, disinformation, 或 内容 that violates third-party 权利",
+      "attempting_to_reverse_engineer_decompile_or": "Attempting 到 reverse-engineer, decompile, 或 disassemble 任何 part 的 的 platform.",
+      "reselling_sublicensing_or_distributing_the_service": "Reselling, sublicensing, 或 distributing 的 Service 或 generated 内容 为 commercial purposes without express authorization.",
+      "automating_requests_to_the_service_in": "Automating requests 到 的 Service 在 一个 manner that exceeds credit limits 或 overloads 的 infrastructure.",
+      "creating_multiple_free_accounts_to_circumvent": "Creating multiple 免费 accounts 到 circumvent 的 免费 plan limits.",
+      "using_the_service_for_illegal_activities": "Using 的 Service 为 illegal activities 或 activities that 可能 cause harm 到 third parties.",
+      "violation_of_this_policy_may_result": "Violation 的 this 政策 可能 result 在 的 immediate suspension 或 termination 的 您的 账户 without refund.",
+      "n9_third_party_services": "9. Third-Party Services",
+      "the_service_integrates_the_following_third": "的 Service integrates 的 following third-party providers, whose 条款 和 隐私 policies apply independently 从 these:",
+      "payment_processing_stripe_com_legal": "payment processing (stripe.com/legal)",
+      "oauth_authentication_policies_google_com": "OAuth authentication (policies.google.com)",
+      "ai_content_generation_openai_com_policies": "AI 内容 generation (openai.com/policies, groq.com/privacy)",
+      "hosting_and_analytics_vercel_com_legal": "hosting 和 analytics (vercel.com/legal)",
+      "error_monitoring_sentry_io_privacy": "error monitoring (sentry.io/privacy)",
+      "viralhighlight_is_not_responsible_for_the": "病毒Highlight is not responsible for the services, 内容, or privacy practices of these third parties.",
+      "n10_intellectual_property": "10. Intellectual Property",
+      "the_viralhighlight_platform_including_its_design": "The 病毒Highlight platform, including its design, source code, brand, logos, and original materials, is the property of its owners and protected by applicable intellectual property law. The AI models used are the property of their respective providers (OpenAI, Groq). The 内容 you generate using the Service is yours; we claim no rights over it.",
+      "n11_disclaimer_of_warranties": "11. Disclaimer 的 Warranties",
+      "the_service_is_provided_as_is": "的 SERVICE 是 PROVIDED \"AS IS\" 和 \"AS AVAILABLE\", WITHOUT WARRANTIES 的 任何 KIND, EXPRESS 或 IMPLIED. 我们 做 不 WARRANT THAT 的 SERVICE 将 是 UNINTERRUPTED, ERROR-FREE, 或 THAT GENERATED CONTENT 将 是 ACCURATE, ORIGINAL, 或 NON-INFRINGING. 到 的 MAXIMUM EXTENT PERMITTED 通过 APPLICABLE LAW, 我们 DISCLAIM 所有 IMPLIED WARRANTIES 的 MERCHANTABILITY, FITNESS 为 一个 PARTICULAR PURPOSE, 和 NON-INFRINGEMENT.",
+      "n12_limitation_of_liability": "12. Limitation 的 Liability",
+      "to_the_maximum_extent_permitted_by": "TO THE MAXIMUM EXTENT PERMITTED BY LAW, VIRALHIGHLIGHT SHALL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR LOSS OF PROFITS, DATA, OR GOODWILL, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. VIRALHIGHLIGHT'S TOTAL CUMULATIVE LIABILITY SHALL NOT EXCEED THE TOTAL AMOUNT PAID BY THE USER IN THE 12 MONTHS PRIOR TO THE EVENT GIVING RISE TO THE CLAIM, OR €50 IF NO PAYMENT HAS BEEN MADE.",
+      "n13_indemnification": "13. Indemnification",
+      "you_agree_to_indemnify_defend_and": "You agree to indemnify, defend, and hold harmless 病毒Highlight and its employees, officers, and agents from and against any claims, damages, losses, liabilities, costs, and expenses (including reasonable legal fees) arising from: (a) 您的 use of the Service; (b) 内容 you publish using the Service; (c) violation of these Terms; or (d) infringement of third-party rights.",
+      "n14_termination": "14. Termination",
+      "we_may_suspend_or_terminate_your": "我们 可能 suspend 或 terminate 您的 access 到 的 Service immediately, without prior notice, if 您 violate these 条款 或 为 任何 other justified reason. Users 可能 close their 账户 在 任何 时间 从 their 资料 设置 或 通过 contacting info@viralhighlight.com. After termination, data 是 retained 和 deleted 在 accordance 与 我们的 隐私 政策 Provisions that 通过 their nature should survive termination (limitation 的 liability, indemnification, governing law) shall remain 在 force.",
+      "n15_governing_law_and_dispute_resolution": "15. Governing Law 和 Dispute Resolution",
+      "these_terms_are_governed_by_and": "These 条款 是 governed 通过 和 construed 在 accordance 与 Spanish law 和 European Union legislation. 任何 dispute that cannot 是 resolved amicably shall 是 submitted 到 的 exclusive jurisdiction 的 的 competent courts 的 Spain.",
+      "for_consumers_in_the_european_union": "为 consumers 在 的 European Union, 的 EU Online Dispute Resolution Platform 是 available 在",
+      "n16_changes_to_terms": "16. Changes 到 条款",
+      "we_may_update_these_terms_periodically": "我们 可能 update these 条款 periodically. 我们 将 notify 您 的 material changes 通过 电子邮件 在 least 30 days before 的 effective 日期 Continued 使用 的 的 Service after that 日期 constitutes acceptance 的 的 新的 条款 If 您 做 不 agree 与 的 changes, 您 must cancel 您的 subscription 和 stop using 的 Service before 的 effective 日期",
+      "n17_contact": "17. 联系",
+      "if_you_have_questions_about_these": "If 您 有 questions 关于 these 条款 的 Service, 联系 us 在"
+    },
+    "privacy_page": {
+      "privacy_policy_viralhighlight": "Privacy Policy | 病毒Highlight",
+      "how_viralhighlight_collects_uses_and_protects": "How 病毒Highlight collects, uses, and protects 您的 personal data. GDPR and CCPA compliant.",
+      "privacy_policy": "隐私 政策",
+      "last_updated_may_30_2026": "Last updated: 可能 30, 2026",
+      "this_privacy_policy_describes_how_viralhighlight": "This Privacy Policy describes how 病毒Highlight (\"we\", \"our\") collects, uses, stores, and shares 您的 personal information when you use our platform. We comply with the EU General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA).",
+      "n1_data_controller": "1. Data Controller",
+      "the_data_controller_responsible_for_your": "The data controller responsible for 您的 personal data within the meaning of the GDPR is 病毒Highlight. For any privacy-related queries or to exercise 您的 rights, contact us at:",
+      "n2_data_we_collect": "2. Data 我们 Collect",
+      "account_data": "账户 data:",
+      "email_address": "电子邮件地址",
+      "username": "用户名",
+      "password_stored_as_bcrypt_hash_never": "Password (stored as bcrypt hash — never in plain text)",
+      "avatar_url_only_for_google_oauth": "Avatar URL (only 为 Google OAuth accounts)",
+      "billing_data": "Billing data:",
+      "stripe_customer_id": "Stripe Customer ID",
+      "subscription_plan_free_pro": "Subscription plan (free/pro)",
+      "remaining_and_consumed_credits": "Remaining 和 consumed credits",
+      "note_credit_card_data_is_managed": "Note: credit card data is managed exclusively by Stripe. 病毒Highlight never stores payment card data.",
+      "usage_data": "Usage data:",
+      "ai_generation_history_tool_used_inputs": "AI generation history (tool used, inputs, outputs)",
+      "result_ratings": "Result ratings (👍/👎)",
+      "login_count_and_last_access_date": "登录 count 和 last access 日期",
+      "satisfaction_survey_responses_if_you_complete": "Satisfaction survey responses (if 您 complete them)",
+      "technical_data": "Technical data:",
+      "ip_address_and_browser_type_access": "IP 地址 和 browser type (access logs)",
+      "session_data_httponly_jwt_token_expires": "Session data (httpOnly JWT token, expires 在 30 days)",
+      "technical_error_logs_via_sentry": "Technical error logs (via Sentry)",
+      "analytics_data": "分析 data:",
+      "pages_visited_and_interactions_vercel_analytics": "Pages visited and interactions (Vercel 分析 — no third-party cookies, aggregated and anonymous data)",
+      "n3_how_we_use_your_data": "3. How 我们 使用 您的 Data",
+      "provide_operate_and_maintain_the_service": "Provide, operate, 和 maintain 的 Service",
+      "manage_your_account_and_authentication": "Manage 您的 账户 和 authentication",
+      "process_payments_and_manage_subscriptions_through": "Process payments 和 manage subscriptions through Stripe",
+      "personalize_ai_generations_with_examples_you": "Personalize AI generations 与 examples 您 有 rated positively (few-shot learning)",
+      "send_transactional_emails_welcome_payment_confirmation": "Send transactional emails (welcome, payment confirmation, low credit alerts, 条款 changes)",
+      "detect_prevent_and_investigate_fraud_and": "Detect, prevent, 和 investigate fraud 和 abusive 使用",
+      "monitor_technical_errors_and_improve_platform": "Monitor technical errors 和 improve platform stability",
+      "aggregated_and_anonymous_usage_analytics_to": "Aggregated 和 anonymous usage analytics 到 improve 的 Service",
+      "comply_with_legal_and_tax_obligations": "Comply 与 legal 和 tax obligations",
+      "n4_legal_basis_for_processing_gdpr": "4. Legal Basis 为 Processing (GDPR)",
+      "performance_of_a_contract_art_6": "Performance 的 一个 contract (Art. 6.1.b GDPR):",
+      "account_management_credits_billing_and_ai": "账户 management, credits, billing, 和 AI generations.",
+      "legitimate_interests_art_6_1_f": "Legitimate interests (Art. 6.1.f GDPR):",
+      "platform_security_fraud_prevention_service_improvement": "platform security, fraud prevention, service improvement, 和 anonymous analytics.",
+      "legal_obligation_art_6_1_c": "Legal obligation (Art. 6.1.c GDPR):",
+      "accounting_records_and_tax_compliance_7": "accounting records 和 tax compliance (7-year retention obligation under Spanish tax law).",
+      "n5_data_sharing_with_third_parties": "5. Data Sharing 与 Third Parties",
+      "we_do_not_sell_rent_or": "我们 做 不 sell, rent, 或 transfer 您的 personal data 到 third parties 为 advertising purposes. 我们 share data only 与 的 following service providers, 到 的 extent necessary 为 them 到 provide their services:",
+      "payment_processing_receives_email_and_billing": "payment processing. Receives 电子邮件 和 billing data necessary 为 的 transaction.",
+      "oauth_authentication_optional_if_you_choose": "OAuth authentication (optional). If 您 choose \"Sign 在 与 Google\", receives 您的 名称 和 电子邮件 到 创建 的 session.",
+      "ai_content_generation_the_inputs_and": "AI 内容 generation. 的 inputs 和 prompts 您 submit 是 processed 通过 these APIs. Per their business policies (API), they 是 不 used 到 train models.",
+      "hosting_cdn_and_cookie_free_analytics": "hosting, CDN, 和 cookie-free analytics. 分析 是 privacy-first, without personal fingerprinting, using aggregated data.",
+      "error_monitoring_receives_stack_traces_and": "error monitoring. Receives stack traces 和 technical data (without deliberately including sensitive personal data).",
+      "serverless_postgresql_database_where_all_user": "serverless PostgreSQL database where 所有 用户 data 是 stored.",
+      "we_may_also_disclose_data_if": "我们 可能 also disclose data if required 通过 law, court order, 或 competent regulatory authority.",
+      "n6_data_retention": "6. Data Retention",
+      "for_the_duration_of_the_account": "为 的 duration 的 的 账户 + 90 days after deletion.",
+      "generation_history": "Generation history:",
+      "n24_months": "24 months.",
+      "error_logs_sentry": "Error logs (Sentry):",
+      "n30_days": "30 days.",
+      "accounting_records": "Accounting records:",
+      "n7_years_spanish_tax_obligation": "7 years (Spanish tax obligation).",
+      "session_data_jwt": "Session data (JWT):",
+      "n30_day_expiration": "30-day expiration.",
+      "after_the_retention_periods_data_is": "After 的 retention periods, data 是 securely deleted 或 anonymized.",
+      "n7_your_rights_gdpr": "7. 您的 权利 (GDPR)",
+      "if_you_reside_in_the_european": "If 您 reside 在 的 European Economic Area (EEA) 或 Spain, 您 有 的 following 权利 regarding 您的 personal data:",
+      "access_art_15": "Access (Art. 15):",
+      "request_a_copy_of_the_data": "request 一个 copy 的 的 data 我们 hold 关于 您",
+      "rectification_art_16": "Rectification (Art. 16):",
+      "correct_inaccurate_or_incomplete_data": "correct inaccurate 或 incomplete data.",
+      "erasure_right_to_be_forgotten_art": "Erasure / \"Right 到 是 forgotten\" (Art. 17):",
+      "delete_your_account_and_data_from": "delete 您的 账户 和 data 从 资料 设置 或 通过 requesting it 通过 电子邮件",
+      "portability_art_20": "Portability (Art. 20):",
+      "receive_your_data_in_a_structured": "receive 您的 data 在 一个 structured, machine-readable format (JSON/CSV).",
+      "restriction_of_processing_art_18": "Restriction 的 processing (Art. 18):",
+      "request_restriction_of_processing_while_a": "request restriction 的 processing while 一个 dispute 是 being resolved.",
+      "objection_art_21": "Objection (Art. 21):",
+      "object_to_processing_based_on_our": "object 到 processing based 上 我们的 legitimate interests.",
+      "withdraw_consent": "Withdraw consent:",
+      "at_any_time_without_affecting_the": "在 任何 时间 without affecting 的 lawfulness 的 prior processing.",
+      "to_exercise_any_of_these_rights": "到 exercise 任何 的 these 权利 联系 us 在",
+      "we_will_respond_within_a_maximum": "我们 将 respond within 一个 maximum 的 30 days.",
+      "you_also_have_the_right_to": "您 also 有 的 right 到 lodge 一个 complaint 与 的 Spanish Data Protection Agency (AEPD):",
+      "n8_ccpa_rights_california_residents": "8. CCPA 权利 (California Residents)",
+      "if_you_reside_in_california_usa": "If 您 reside 在 California (USA), 的 California Consumer 隐私 Act (CCPA) grants 您 的 following additional 权利",
+      "right_to_know_what_personal_data": "Right 到 know what personal data 是 collected, used, disclosed, 或 sold.",
+      "right_to_request_deletion_of_your": "Right 到 request deletion 的 您的 personal data.",
+      "right_to_non_discrimination_for_exercising": "Right 到 non-discrimination 为 exercising 您的 CCPA 权利",
+      "viralhighlight_does_not_sell_personal_data": "病毒Highlight does not sell personal data; therefore, the right to opt-out of sale does not apply. To exercise 您的 rights, contact: ",
+      "n9_cookies_and_tracking_technologies": "9. 饼干 和 Tracking Technologies",
+      "essential_cookies_session": "Essential 饼干 (session):",
+      "we_use_an_httponly_cookie_to": "我们 使用 an httpOnly cookie 到 manage 的 用户 session (NextAuth.js JWT). This cookie 是 strictly necessary 为 登录 functionality 和 做 不 require consent.",
+      "analytics_vercel_web_analytics": "分析 (Vercel Web 分析):",
+      "we_use_vercel_analytics_a_privacy": "我们 使用 Vercel 分析, 一个 privacy-first analytics solution that 做 不 使用 third-party 饼干 或 perform personal fingerprinting. Data 是 aggregated 和 anonymous.",
+      "google_adsense_potential": "Google AdSense (potential):",
+      "the_site_may_load_the_google": "的 site 可能 load 的 Google AdSense script, which could place advertising 饼干 See Google's 隐私 政策 为 更多 information.",
+      "we_do_not_use_tracking_pixels": "我们 做 不 使用 tracking pixels, retargeting technologies, 或 我们的 own third-party advertising 饼干",
+      "n10_data_security": "10. Data Security",
+      "we_implement_appropriate_technical_and_organizational": "我们 implement appropriate technical 和 organizational measures 到 protect 您的 personal data:",
+      "passwords_stored_with_bcrypt_hash_cost": "Passwords stored with bcrypt hash (cost factor ≥ 12)",
+      "sessions_managed_with_jwts_signed_with": "Sessions managed 与 JWTs signed 与 server-side secret key",
+      "all_communications_encrypted_with_tls_https": "所有 communications encrypted 与 TLS/HTTPS",
+      "neon_database_with_access_restricted_by": "Neon database 与 access restricted 通过 encrypted connection string",
+      "periodic_security_reviews_and_dependency_updates": "Periodic security reviews 和 dependency updates",
+      "no_system_is_100_secure_in": "否 system 是 100% secure. 在 的 event 的 一个 security breach affecting 您的 data, 我们 将 notify 您 在 accordance 与 的 timeframes established 通过 的 GDPR (maximum 72 hours 到 的 competent authority, without undue delay 到 those affected).",
+      "n11_international_data_transfers": "11. International Data Transfers",
+      "some_of_our_providers_stripe_google": "一些 的 我们的 providers (Stripe, Google, OpenAI, Groq, Vercel, Sentry) process data 上 servers located 在 的 United States 或 other jurisdictions outside 的 European Economic Area. These transfers 是 covered 通过",
+      "standard_contractual_clauses_sccs_approved_by": "Standard Contractual Clauses (SCCs) approved by the European Commission (for EU→US transfers)",
+      "the_eu_u_s_data_privacy": "的 EU-U.S. Data 隐私 Framework, where 的 provider 是 certified",
+      "n12_children_s_privacy": "12. Children's 隐私",
+      "the_service_is_not_directed_at": "的 Service 是 不 directed 在 persons under 16 years 的 age. 我们 做 不 intentionally collect personal data 从 persons under 16. If 您 become aware that 一个 minor 有 created an 账户 或 provided personal data, 联系 us 在 info@viralhighlight.com 和 我们 将 delete that information immediately.",
+      "n13_changes_to_this_policy": "13. Changes 到 This 政策",
+      "we_may_update_this_privacy_policy": "我们 可能 update this 隐私 政策 periodically. 我们 将 notify 您 的 material changes 通过 电子邮件 before they take effect. 的 \"Last updated\" 日期 在 的 top reflects 的 current version. Continued 使用 的 的 Service after notification 的 changes constitutes acceptance 的 的 新的 政策",
+      "n14_contact_and_data_protection": "14. 联系 and Data Protection",
+      "for_any_questions_about_this_privacy": "为 任何 questions 关于 this 隐私 政策 到 exercise 您的 权利 或 到 report 一个 隐私 incident, 联系 us:",
+      "data_controller": "Data Controller",
+      "we_commit_to_responding_to_all": "我们 commit 到 responding 到 所有 inquiries 和 权利 requests within 一个 maximum 的 30 calendar days."
+    }
+  },
+  "saved_inspiration": {
+    "title": "保存d Inspiration",
+    "subtitle": "Posts you've bookmarked from the 病毒 库",
+    "empty_title": "否 saved posts yet",
+    "empty_desc": "Browse the 病毒 库 and save posts that inspire you.",
+    "browse_cta": "Browse 病毒 库",
+    "remove": "Remove",
+    "open_original": "Open original",
+    "posts_count": "{count} posts saved"
+  },
+  "pricing": {
+    "title": "Simple 价格",
+    "subtitle": "选择 的 plan that's right 为 您的 growth.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "save": "保存 20%",
+    "free_name": "免费",
+    "free_price": "€0",
+    "free_desc": "为 getting started.",
+    "pro_name": "专业版",
+    "pro_price_monthly": "€49",
+    "pro_price_yearly": "€40",
+    "pro_desc": "为 serious creators.",
+    "per_month": "/month",
+    "billed_annually": "Billed annually (€{price}/year)",
+    "cta_free": "Start 为 免费",
+    "cta_pro": "Upgrade 到 专业版",
+    "features_free": [
+      "50 AI credits per month",
+      "5 core tools: hooks, captions, hashtags",
+      "Video ideas & title generator",
+      "Character counter & bio generator",
+      "English & Spanish support"
+    ],
+    "features_pro": [
+      "1,000 AI credits per month",
+      "All 20 AI tools unlocked",
+      "Trend Discovery Engine & real-time alerts",
+      "Saved Inspiration Library",
+      "Competitor & video analyzer",
+      "Priority support"
+    ],
+    "features_pro_monthly": [
+      "1,000 AI credits per month",
+      "All 20 AI tools unlocked",
+      "Trend Discovery Engine & real-time alerts",
+      "Saved Inspiration Library",
+      "Competitor & video analyzer",
+      "Priority support"
+    ],
+    "features_pro_yearly": [
+      "20,000 AI credits per year",
+      "All 20 AI tools unlocked",
+      "Trend Discovery Engine & real-time alerts",
+      "Saved Inspiration Library",
+      "Competitor & video analyzer",
+      "Priority support"
+    ]
+  },
+  "viral_radar": {
+    "title": "病毒 Radar",
+    "alerts_subtitle": "Alerts",
+    "autonomous_tracking": "Autonomous Tracking",
+    "description": "Monitor 您的 competitors, track niche keywords, 和 获取 instant notifications when 一个 视频 goes 病毒 在 您的 space.",
+    "new_tracker": "新的 Tracker",
+    "recent_activity": "Recent Activity",
+    "mark_all_read": "Mark 所有 as read",
+    "all_caught_up": "所有 caught up",
+    "no_alerts": "否 新的 alerts 从 您的 trackers.",
+    "active_trackers": "Active Trackers",
+    "sms_alerts_title": "Want real-time SMS alerts?",
+    "sms_alerts_desc": "Upgrade 到 专业版 到 获取 SMS alerts 的 second 一个 competitor drops 一个 病毒 视频.",
+    "upgrade_now": "Upgrade Now",
+    "tracked_accounts": "Tracked Accounts",
+    "viral_posts": "病毒 Posts",
+    "active_trends": "Active 趋势s",
+    "new_alerts": "新的 Alerts",
+    "total": "total",
+    "unread": "unread",
+    "high_viral": "high 病毒",
+    "detected_patterns": "detected patterns",
+    "spotlight_title": "Know when competitors go 病毒 — before anyone else",
+    "spotlight_description": "Add 任何 public 账户 和 we'll watch it 24/7. 的 moment 一个 post breaks 10x their average engagement, 您 获取 an alert.",
+    "feature1": "Track TikTok, Instagram, YouTube, 和 Twitter",
+    "feature2": "Real-time 病毒 score 为 every post",
+    "feature3": "Radar alerts straight 到 您的 dashboard",
+    "feature4": "保存 病毒 posts to 您的 inspiration library",
+    "try_button": "Try 病毒 Radar",
+    "mockup_title": "病毒 Radar — Tracked Accounts",
+    "alert_prefix": "病毒 alert: ",
+    "alert_desc": "Post reached 10× avg engagement · 2 min ago",
+    "analyze_video": "分析 视频",
+    "no_trackers_yet": "否 trackers yet. Add one 到 获取 started.",
+    "add_tracker_title": "Add Tracker",
+    "field_platform": "Platform",
+    "field_handle": "用户名 (@handle)",
+    "field_handle_placeholder": "@username",
+    "btn_cancel": "取消",
+    "btn_adding": "Adding…",
+    "btn_add": "Add Tracker",
+    "error_add_tracker": "Error adding tracker",
+    "delete_alert": "删除 alert",
+    "tab_analyze": "分析",
+    "tab_my_accounts": "My Accounts",
+    "tab_discover": "发现",
+    "tab_tracked": "Tracked",
+    "tab_feed": "病毒 Feed",
+    "active": "active",
+    "remove_tracker": "Remove tracker",
+    "add_tracker_hint": "Click \"New Tracker\" 到 start monitoring an 账户",
+    "replicate_script": "Replicate 脚本",
+    "discover_title": "发现 病毒 Accounts",
+    "discover_subtitle": "查找 the most 病毒 creators in any niche — track them and extract their script strategies.",
+    "discover_placeholder": "fitness, cooking, finance…",
+    "discover_search_btn": "Search",
+    "discover_no_results": "否 病毒 creators found 为 this niche.",
+    "discover_try_another": "Try 一个 broader term 或 一个 different niche.",
+    "discover_found": "Found {n} 病毒 creators 在 \"{niche}\"",
+    "discover_ai_report": "AI Niche 报告 (16 credits)",
+    "virality_score": "virality score",
+    "top_hook": "Top 钩子",
+    "track_account": "Track 账户",
+    "tracked": "Tracked",
+    "insight_title": "AI Niche Intelligence",
+    "insight_top_hooks": "Top 钩子 Types",
+    "insight_best_formats": "Best Formats",
+    "insight_key_insight": "Key Insight",
+    "insight_action_plan": "Action Plan",
+    "my_accounts_title": "My Accounts",
+    "my_accounts_subtitle": "Add 您的 own accounts 到 获取 an AI performance diagnosis vs. 病毒 benchmarks.",
+    "my_accounts_add_btn": "Add 账户",
+    "my_accounts_save_btn": "保存 Account",
+    "my_accounts_empty": "否 accounts added yet.",
+    "my_accounts_empty_sub": "Add 您的 first 账户 到 获取 an AI analysis.",
+    "field_niche": "Niche",
+    "field_niche_placeholder": "fitness, cooking, finance…",
+    "field_followers": "Followers",
+    "field_avg_views": "Avg. Views",
+    "field_avg_er": "Avg. Engagement Rate",
+    "analyze_ai_btn": "AI Analysis (4 credits)",
+    "error_analyze": "Error running analysis. Please try again.",
+    "no_posts_found": "否 posts found 为 this 账户 检查 的 username 是 correct 和 的 资料 是 public.",
+    "account_private": "This 账户 appears 到 是 private 或 doesn't exist.",
+    "ai_diagnosis": "AI Diagnosis",
+    "ai_strengths": "Strengths",
+    "ai_gaps": "Areas 到 Improve",
+    "ai_actions": "Action Plan",
+    "ai_hook_recs": "钩子 Recommendations",
+    "metric_followers": "Followers",
+    "metric_avg_views": "Avg. Views",
+    "script_modal_title": "Replicate 病毒 脚本",
+    "script_step": "Step {step} 的 {total}",
+    "script_step1_title": "Original 视频 Analysis",
+    "script_step1_subtitle": "Review 的 病毒 breakdown before adapting it 到 您的 niche.",
+    "script_hook_label": "钩子",
+    "script_structure_label": "内容 Structure",
+    "script_why_worked_label": "Why It Worked",
+    "script_retention_label": "Retention Drivers",
+    "script_cta_label": "Call 到 Action",
+    "script_next_btn": "Next",
+    "script_step2_title": "您的 Niche",
+    "script_step2_subtitle": "Tell us 您的 niche 和 AI 将 adapt 的 script 为 您的 audience.",
+    "script_niche_label": "您的 Niche",
+    "script_niche_placeholder": "e.g. personal finance, fitness for moms, tech reviews…",
+    "script_context_label": "Additional Context (optional)",
+    "script_context_placeholder": "Your style, target audience, specific topic…",
+    "script_back_btn": "返回",
+    "script_generate_btn": "生成 脚本 (20 credits)",
+    "script_generating": "Generating…",
+    "script_error": "Error generating script. Please try again.",
+    "insufficient_credits": "Insufficient credits. Please upgrade 您的 plan.",
+    "script_step3_title": "您的 Adapted 脚本",
+    "script_step3_subtitle": "Adapted for {niche} — copy each section to 您的 editor.",
+    "script_copy_all": "Copy 所有",
+    "script_section_hook": "钩子",
+    "script_section_setup": "Setup",
+    "script_section_dev": "Development",
+    "script_section_conclusion": "Conclusion",
+    "script_section_cta": "Call 到 Action",
+    "script_tips_label": "Adaptation Tips",
+    "script_regenerate": "Regenerate",
+    "script_done": "Done",
+    "analyzer_title": "分析 Any Account",
+    "analyzer_subtitle": "输入 一个 username 到 detect 病毒 videos, extract hooks, 和 generate 内容 ideas.",
+    "analyzer_username_placeholder": "@username 或 channel 名称",
+    "analyzer_btn": "分析",
+    "analyzer_cost_note": "10 credits · YouTube, TikTok & Instagram use live data",
+    "analyzing": "Analyzing…",
+    "analyze_this_video": "分析 视频",
+    "analyzing_video": "Analyzing 视频",
+    "watch_video": "Watch",
+    "view_profile": "查看 资料",
+    "demo_data": "demo data",
+    "viral_videos_found": "病毒 videos found",
+    "no_viral_found": "否 病毒 videos detected",
+    "no_viral_hint": "This 账户 可能 不 有 病毒 内容 yet, 或 try showing 所有 posts.",
+    "show_all_posts": "Show 所有 posts",
+    "show_viral_only": "Show 病毒 only",
+    "hook_analysis": "钩子 Analysis",
+    "script_structure": "脚本 Structure",
+    "viral_elements": "病毒 Elements",
+    "why_it_worked": "Why It Worked",
+    "replication_steps": "Replication Steps",
+    "view_transcript": "查看 Transcript",
+    "loading_transcript": "Loading transcript",
+    "transcript": "Transcript",
+    "generate_ideas": "生成 创意",
+    "content_ideas": "内容 创意",
+    "use_idea": "使用 this idea",
+    "credits": "credits",
+    "credit": "credit",
+    "browse_starting": "Starting…",
+    "browse_all_posts": "所有 posts ({n})",
+    "browse_viral_n": "病毒 ({n})",
+    "browse_filter_hint": "Click 任何 post 到 extract its script",
+    "browse_poll_hint": "Usually 30–90s",
+    "browse_scraping": "Analyzing @{username} on {platform}…",
+    "browse_no_viral_batch": "否 病毒 posts detected 在 this batch",
+    "browse_get_script": "Get 脚本 →",
+    "browse_yt_hint": "输入 一个 YouTube channel handle (e.g. @MrBeast). Requires YOUTUBE_API_KEY 到 是 configured.",
+    "browse_apify_hint": "输入 任何 public {platform} 账户 到 analyze 病毒 posts.",
+    "browse_timeout": "的 scraper 是 taking too long (>3 min). Please try again.",
+    "browse_network_error": "Network error. Please try again.",
+    "browse_try_another": "← Try another 账户",
+    "browse_followers": "followers",
+    "browse_avg_views": "Avg Views",
+    "browse_avg_er": "Avg ER",
+    "browse_posts_count": "Posts",
+    "browse_sort_recent": "Recent",
+    "browse_load_more": "Load 更多 posts",
+    "browse_loading": "Loading…",
+    "browse_view_text_audio": "查看 text, audio & script",
+    "browse_post_text": "Post text",
+    "browse_spoken_words": "Spoken words",
+    "browse_audio_unavailable": "Audio unavailable — CDN 视频 not accessible from server",
+    "browse_script_acting": "脚本 / Acting",
+    "browse_visual_description": "Visual description",
+    "browse_username_placeholder": "@username",
+    "browse_watch_youtube": "Watch 上 YouTube",
+    "browse_watch_tiktok": "Watch 上 TikTok",
+    "browse_watch_instagram": "Watch 上 Instagram",
+    "browse_watch_video": "Watch 视频",
+    "browse_new": "新的",
+    "browse_full_script": "Full script",
+    "copy": "Copy",
+    "copied": "Copied",
+    "status_high_viral": "high 病毒",
+    "status_viral": "病毒",
+    "status_rising": "rising",
+    "status_normal": "normal",
+    "hook_type_curiosity": "curiosity",
+    "hook_type_question": "question",
+    "hook_type_bold_statement": "bold statement",
+    "hook_type_list": "list",
+    "hook_type_story": "story",
+    "hook_type_emotional": "emotional",
+    "hook_type_contrarian": "contrarian",
+    "hook_type_transformation": "transformation",
+    "account_fallback": {
+      "diagnosis": "您的 账户 有 一个 {er}% engagement rate, {position, select, above {above} other {below}} 的 niche 病毒 benchmark ({benchmark}%). 与 {followers} followers, there 是 room 为 growth.",
+      "strength_1": "Active presence 上 的 platform",
+      "strength_2": "Defined niche 与 available benchmark data",
+      "gap_1": "Optimize hook types used",
+      "gap_2": "Test high-virality formats 从 的 niche",
+      "action_1": "Try \"{hookType}\" hook types — they dominate the niche with {benchmark}%+ ER",
+      "action_2": "Switch 到 \"{format}\" format 在 您的 next 视频",
+      "action_3": "Study {creator}'s 内容 到 identify replicable patterns",
+      "hook_1": "\"Nobody 在 {niche} talks 关于 this...\"",
+      "hook_2": "\"The mistake 90% 制作 在 {niche}...\"",
+      "default_niche": "您的 niche",
+      "default_topic": "this"
+    },
+    "script_fallback": {
+      "hook": "Did 您 know nobody 在 {niche} talks 关于 this?",
+      "setup": "I've been 在 {niche} 为 [X 时间 和 discovered something that changed everything.",
+      "development": "[Adapt 的 original 视频's 内容: \"{excerpt}...\" 到 您的 experience 在 {niche}]",
+      "conclusion": "If 您 apply this 在 {niche}, 的 results 将 surprise 您",
+      "cta": "有 this happened 到 您 Tell me 在 的 comments.",
+      "tip_1": "使用 的 original hook but change 的 context 到 {niche}",
+      "tip_2": "Add specific data 或 numbers 从 您的 niche 到 increase credibility",
+      "tip_3": "Keep the original structure format — it's the key to 病毒 success"
+    },
+    "insight_fallback": {
+      "summary": "的 {niche} niche shows active signals 与 {er}% average engagement.",
+      "key_insight": "Focus 上 \"{hookType}\" hook types 到 maximize reach.",
+      "action_1": "使用 personal confession hooks",
+      "action_2": "Add 时间 或 number constraints",
+      "action_3": "End 与 comment question"
+    }
+  },
+  "dashboard": {
+    "welcome": "欢迎回来",
+    "welcome_creator": "Creator",
+    "subtitle": "您的 AI-powered 内容 hub.",
+    "remaining_credits": "Remaining Credits",
+    "tools_access": "All AI 工具",
+    "buy_more": "Buy 更多 credits"
+  },
+  "trend_discovery": {
+    "badge": "Early Signal Detection",
+    "title": "趋势 发现y",
+    "subtitle": "Detect emerging hook patterns, formats, 和 topics before they go 病毒. Act while creators 是 still early.",
+    "last_analyzed": "Last analyzed:",
+    "tab_overview": "Emerging 趋势s",
+    "tab_hooks": "趋势ing 钩子s",
+    "tab_formats": "趋势ing Formats",
+    "tab_topics": "趋势ing Topics",
+    "stat_trends_detected": "趋势s Detected",
+    "stat_strong_trends": "Strong 趋势s",
+    "stat_emerging": "Emerging",
+    "stat_posts_analyzed": "Posts 分析d",
+    "combined_views": "Combined Views Tracked",
+    "avg_engagement": "Avg Engagement (Strong 趋势s)",
+    "fastest_growing": "Fastest Growing 趋势",
+    "growth": "growth",
+    "your_action": "您的 Action",
+    "details": "详细信息",
+    "hook_patterns_detected": "{n} 钩子 Patterns Detected",
+    "click_to_copy": "Click 任何 hook example 到 copy it instantly",
+    "no_hook_trends": "否 hook trends detected yet.",
+    "format_trends_detected": "{n} Format 趋势s Detected",
+    "format_ranked_by": "视频 formats ranked by trend score and growth rate",
+    "no_format_trends": "否 format trends detected yet.",
+    "topic_trends_detected": "{n} Topic 趋势s Detected",
+    "topics_growing": "Topic clusters growing fastest across tracked platforms",
+    "no_topic_trends": "否 topic trends detected yet.",
+    "meta_title": "趋势 发现y Engine — 病毒Highlight",
+    "meta_description": "Detect emerging social media trends before they go 病毒. 分析 hook patterns, 内容 formats, and trending topics across platforms.",
+    "status_monitoring": "Monitoring",
+    "status_emerging": "Emerging",
+    "status_strong": "Strong 趋势",
+    "generate_ideas": "生成 创意",
+    "why_emerging": "Why It's Emerging"
+  },
+  "home": {
+    "announcement": "AI-powered creator platform · 20+ tools",
+    "see_pricing": "See pricing",
+    "works_for": "Works 为",
+    "features_label": "Platform features",
+    "features_title": "Everything 您 need 到 go 病毒",
+    "features_description": "病毒Highlight combines real-time intelligence, AI 内容 generation, and competitor tracking into a single platform.",
+    "explore_feature": "探索 feature"
+  },
+  "stats_bar": {
+    "ai_tools": "AI-powered tools",
+    "gen_time": "Generation 时间",
+    "platforms": "Platforms supported",
+    "free": "免费 到 start"
+  },
+  "tools_section_home": {
+    "label": "AI toolkit",
+    "title": "20 tools built 为 creators",
+    "carousel_title": "探索 every tool 在 的 kit",
+    "description": "Every tool is powered by AI and built specifically for social media. No generic 内容 — real results for real platforms.",
+    "open_tool": "Open tool",
+    "view_all": "查看 所有 tools"
+  },
+  "trend_discovery_home": {
+    "mockup_title": "趋势 发现y — AI Engine",
+    "trending_now": "趋势ing now",
+    "live_status": "Updated daily",
+    "score_label": "score",
+    "ai_insight_label": "AI Insight",
+    "ai_insight_desc": "Day-in-my-life format is peaking — post in the next 48h",
+    "section_title": "发现 病毒 trends before they peak",
+    "section_description": "我们的 AI analyzes 病毒 posts 从 top creators every 天 across 的 major platforms. 获取 actionable trend reports 与 timing recommendations so 您 可以 post 在 exactly 的 right moment.",
+    "feature1": "AI-scored trend rankings updated 在 real 时间",
+    "feature2": "Format, hook style, 和 topic trend breakdown",
+    "feature3": "Best posting 时间 recommendations 通过 platform",
+    "feature4": "Niche-specific trend filters",
+    "try_button": "Try 趋势 发现y"
+  },
+  "saved_inspiration_home": {
+    "section_title": "Build 您的 personal inspiration vault",
+    "section_description": "When a post stops you mid-scroll, save it. Organize 您的 best references by platform, format, or niche — and let AI help you turn inspiration into original 内容.",
+    "feature1": "One-click save 到 您的 library",
+    "feature2": "Tag 和 filter 您的 saved posts",
+    "feature3": "AI generates 新的 ideas 从 您的 saved 内容",
+    "feature4": "Access hooks, captions, 和 scripts libraries",
+    "explore_button": "探索 the 库",
+    "mockup_title": "病毒 库 — 保存d Inspiration",
+    "title": "保存d Inspiration",
+    "no_posts": "否 saved posts yet",
+    "count_label": "{count} {count, plural, one {post} other {posts}} saved",
+    "empty_state_description": "Browse the 病毒 库 and save posts that inspire you. They'll appear here for quick reference.",
+    "browse_library_button": "Browse 病毒 库",
+    "discover_more_button": "发现 more in 病毒 库"
+  },
+  "pricing_home": {
+    "label": "Simple pricing",
+    "title": "Start 免费 Buy credits when 您 need 更多",
+    "description": "否 subscription needed. 获取 50 免费 credits every 月 或 top up 与 一个 credits pack whenever 您 want.",
+    "forever": "forever",
+    "most_popular": "最多 popular",
+    "per_month": "per 月",
+    "credits_label": "Credits pack",
+    "credits_price": "€2.99",
+    "credits_per_pack": "per pack · no subscription",
+    "cta_credits": "获取 更多 credits",
+    "cta_pro_trial": "Upgrade 到 专业版",
+    "view_all_plans": "查看 all plans →",
+    "view_pricing": "查看 pricing",
+    "features_free": [
+      "50 AI credits per month, free",
+      "Hook, caption, hashtag generators",
+      "Video ideas & title generator",
+      "Character counter & bio generator",
+      "English & Spanish support"
+    ],
+    "features_credits": [
+      "1,000 extra AI credits",
+      "Use on any tool, any time",
+      "Never expires",
+      "No monthly commitment",
+      "Stacks with your free credits"
+    ],
+    "features_pro": [
+      "All 20 AI tools · 1,000 credits/month",
+      "Trend Discovery Engine",
+      "Saved Inspiration Library",
+      "Competitor & video analyzer",
+      "Video success predictor",
+      "Priority support"
+    ]
+  },
+  "comparison": {
+    "badge": "Deep 分析",
+    "title": "Compare Your 视频s vs {highlight}",
+    "viral_baselines": "病毒 Baselines",
+    "description": "Stop guessing why 您的 视频 flopped. Put 您的 URL below 和 we'll tell 您 exactly where 您 lost audience retention compared 到 proven 病毒 hits 在 您的 niche.",
+    "placeholder": "Paste 您的 TikTok, IG Reel, 或 YouTube Shorts URL...",
+    "analyzing": "Analyzing Drops...",
+    "analyze_button": "分析 Retention",
+    "waiting_title": "Waiting 为 您的 URL",
+    "waiting_desc": "Paste 一个 link 到 您的 内容 above 和 我们的 AI 将 benchmark it against 的 latest 病毒 trends 在 您的 niche.",
+    "hook_retention": "钩子 Retention (3s)",
+    "your_video": "Your 视频",
+    "viral_baseline": "病毒 Baseline",
+    "niche_average": "Niche Average",
+    "ai_diagnosis": "AI Diagnosis:",
+    "completion_rate": "Completion Rate",
+    "action_plan": "Recommended Action Plan",
+    "fix_with_ai": "Fix 视频 with AI"
+  },
+  "trend_engine": {
+    "hooks": {
+      "i-did-something": {
+        "template": "\"I [quit/saved/lost/automated] [X] doing this\"",
+        "description": "First-person confession hooks that combine personal proof 与 一个 transferable method.",
+        "whyItWorks": "First-person framing creates 一个 parasocial trust signal. 的 implied method (\"doing this\") creates an open loop that prevents drop-off."
+      },
+      "number-list": {
+        "template": "\"[N] things/tools/ways/steps [that change everything]\"",
+        "description": "Listicle hooks that set 一个 clear completion expectation 为 的 viewer.",
+        "whyItWorks": "Numbers signal structure 和 一个 defined endpoint, reducing perceived effort. 的 viewer knows exactly what they're committing 到 watching."
+      },
+      "nobody-talks": {
+        "template": "\"Nobody talks 关于 [X]\" / \"What nobody told me\"",
+        "description": "Hidden-truth hooks that position 的 creator as revealing suppressed knowledge.",
+        "whyItWorks": "的 presupposition 的 hidden information creates 一个 knowledge gap 的 viewer must close. Combined 与 relatable topics, it triggers instant curiosity 和 saves."
+      },
+      "transformation-reveal": {
+        "template": "\"[X lbs / X ingredients / X days] — [Surprising outcome]\"",
+        "description": "Transformation hooks that front-load 的 result 到 创建 powerful before/after tension.",
+        "whyItWorks": "的 brain 是 hardwired 为 transformation narratives. Specific numbers (lbs, days, ingredients) add credibility 和 制作 的 result feel achievable."
+      },
+      "days-challenge": {
+        "template": "\"[N] days [doing/in/on] [X] — Here's what happened\"",
+        "description": "Challenge-format hooks that 使用 一个 specific timeframe 到 创建 an episodic narrative.",
+        "whyItWorks": "的 timeframe creates 一个 natural story arc. Viewers expect progression 和 resolution, driving watch completion. 的 teased outcome keeps them through 的 entire 视频."
+      },
+      "popular-belief-lie": {
+        "template": "\"[Popular belief] 是 一个 lie / won't work\"",
+        "description": "Counterintuitive hooks that directly challenge 一个 commonly-held belief.",
+        "whyItWorks": "Attacking foundational beliefs triggers cognitive dissonance, forcing 的 viewer 到 engage. High comment volume 从 disagreers amplifies algorithmic reach."
+      },
+      "stop-doing": {
+        "template": "\"Stop doing [X] if 您 want [Y]\"",
+        "description": "Correction hooks that challenge 一个 behavior 的 viewer 是 likely doing right now.",
+        "whyItWorks": "Loss aversion + direct 地址 makes this one 的 的 highest-performing hook types. 的 viewer feels personally called out 和 must watch 到 self-assess."
+      },
+      "only-x-you-need": {
+        "template": "\"The only [X] you'll ever need\"",
+        "description": "Definitive-solution hooks that promise 到 end 的 viewer's search once 和 为 所有",
+        "whyItWorks": "The superlative promise (\"only... ever\") creates extreme save-worthiness — viewers save the post because it solves a permanent problem, not just a one-time need."
+      }
+    },
+    "formats": {
+      "tutorial-demo": {
+        "name": "Tutorial / Step-by-Step Demo",
+        "description": "Instructional format showing a process in real-time — cooking, coding, exercise, design.",
+        "whyItWorks": "High save rates because users return 到 reference 的 steps. 的 how-to format 是 的 最多 saved 内容 type across 所有 platforms."
+      },
+      "data-infographic": {
+        "name": "Data Visualization + Animation",
+        "description": "Animated charts, graphs, 或 infographics that 制作 complex data immediately digestible.",
+        "whyItWorks": "Visual data 是 3x 更多 shareable than text. Finance 和 tech audiences respond strongly 到 data-backed claims 与 visual proof."
+      },
+      "talking-head": {
+        "name": "Talking Head + Text Overlay",
+        "description": "Creator faces camera 与 on-screen text reinforcing key points. 最多 versatile 和 widely used format.",
+        "whyItWorks": "Combines personal connection (face-to-camera) 与 cognitive reinforcement (text overlay). Works across 所有 niches 和 requires minimal production."
+      },
+      "challenge-experiment": {
+        "name": "Challenge / Experiment Vlog",
+        "description": "Creator documents completing 一个 challenge 或 experiment over 时间 与 regular updates.",
+        "whyItWorks": "Episodic structure creates return viewers. The challenge premise is inherently suspenseful — will they succeed? Forces completion."
+      },
+      "screen-recording": {
+        "name": "Screen Recording + Voiceover",
+        "description": "Creator records their screen (tools, dashboards, tutorials) 与 narration explaining actions.",
+        "whyItWorks": "Shows real tools working in real-time — the highest-credibility format for tech/business 内容. Screen demos remove all skepticism."
+      },
+      "before-after": {
+        "name": "Before / After Transformation",
+        "description": "Side-by-side or sequential reveal of a transformation — body, design, business, recipe.",
+        "whyItWorks": "Transformation 是 的 最多 ancient story structure. 的 before/after format 是 visually rewarding 和 creates aspirational identification."
+      }
+    },
+    "topics": {
+      "personal-finance": {
+        "topic": "Personal Finance & FIRE",
+        "description": "内容 about saving, investing, passive income, early retirement, and financial independence."
+      },
+      "ai-automation": {
+        "topic": "AI 工具 & Automation",
+        "description": "内容 about AI tools replacing human tasks, automating businesses, and productivity multipliers."
+      },
+      "entrepreneurship": {
+        "topic": "Entrepreneurship & Side Hustles",
+        "description": "Starting businesses, quitting 9-5s, building income streams, 和 startup culture."
+      },
+      "mental-health": {
+        "topic": "Mental Health & Burnout Recovery",
+        "description": "内容 about burnout, anxiety, therapy, self-care, and emotional wellbeing."
+      },
+      "fitness-transform": {
+        "topic": "Fitness & Body Transformation",
+        "description": "Workout routines, nutrition tips, 和 physical transformation journeys."
+      },
+      "food-cooking": {
+        "topic": "Quick & Impressive Cooking Hacks",
+        "description": "Minimal-ingredient, minimal-effort recipes that produce impressive results."
+      },
+      "travel-nomad": {
+        "topic": "Budget Travel & Nomad Life",
+        "description": "Living abroad 上 一个 budget, travel hacks, destination guides, 和 digital nomad culture."
+      },
+      "relationships": {
+        "topic": "Relationships & Self-Growth",
+        "description": "Dating, red flags, boundaries, breakups, 和 personal development 内容."
+      }
+    },
+    "named_trends": {
+      "ot_transform": {
+        "name": "Transformation + Minimal Effort Formula",
+        "description": "Posts combining 一个 specific transformation result 与 一个 low-barrier method (no gym, 3 ingredients, 10 minutes) 是 achieving 35%+ average engagement rates 和 300k+ average saves.",
+        "whyEmerging": "Removing the barrier to entry (gym, time, money, skill) expands the addressable audience by 10x. 保存s are extremely high because users bookmark for \"when I'm ready.\"",
+        "actionableInsight": "Identify 您的 niche's 最多 intimidating barrier 和 eliminate it 在 您的 hook. \"You don't need X 到 achieve Y\" 是 一个 template that works 在 任何 niche."
+      },
+      "ot_nobody_knows": {
+        "name": "\"Nobody Talks 关于 This\" Revelation Series",
+        "description": "The \"hidden truth\" hook pattern is emerging across every niche simultaneously — parenting, mental health, finance, tech. Posts using this archetype average 40.3% engagement rate.",
+        "whyEmerging": "This hook type 是 growing because audiences 是 increasingly skeptical 的 polished, positive 内容. \"Hidden truth\" positioning reads as authentic 和 high-value vs. promotional.",
+        "actionableInsight": "Think 的 3 uncomfortable truths 在 您的 niche that established creators avoid talking 关于 的 更多 uncomfortable, 的 better 的 hook. Add personal experience 为 maximum credibility."
+      },
+      "ot_debunk": {
+        "name": "Debunking Popular Beliefs",
+        "description": "内容 that challenges widely-held beliefs across fitness, finance, and business is dominating engagement metrics. The controversy drives comment volume that the algorithm reads as high-quality engagement.",
+        "whyEmerging": "Viewers share \"debunking\" 内容 as intellectual identity signals — it makes them look smart and informed. The comment debates 创建 self-sustaining algorithm loops.",
+        "actionableInsight": "Pick 的 最多 common \"mistake\" 在 您的 niche 和 创建 一个 bold-claim hook that challenges it directly. End 与 一个 comment CTA asking viewers if they agree."
+      },
+      "ot_confession": {
+        "name": "Career Confession & Quit Stories",
+        "description": "First-person confession narratives — quitting high-paying jobs, pivoting to unexpected paths — are generating the highest comment counts in the database (38k+ comments on top posts).",
+        "whyEmerging": "These posts proxy-validate 的 viewer's own suppressed desires. High comment volume 从 both supporters (\"inspiring!\") 和 skeptics (\"irresponsible!\") creates 病毒 loops.",
+        "actionableInsight": "Frame 您的 journey as 一个 confession, 不 一个 brag. \"I quit my [$X] job 到 [unexpected thing]\" works because 的 contrast creates cognitive dissonance that demands resolution."
+      },
+      "ot_budget_challenge": {
+        "name": "Budget + 时间 Constraint Challenges",
+        "description": "Challenge 内容 与 specific financial 或 时间 constraints (30 days / $1500, 3-ingredient, 90-day transformation) 是 growing 67% week-over-week 和 commanding 28%+ engagement rates.",
+        "whyEmerging": "Constraints 创建 automatic credibility (\"if they 可以 做 it 与 $1500, I 可以 做 it\"). 的 specific numbers provide social proof 和 制作 results feel replicable.",
+        "actionableInsight": "Add 一个 specific constraint 到 您的 next challenge format: an exact dollar amount, calorie count, 或 时间 limit. Constraints transform generic 内容 into 一个 verifiable experiment."
+      },
+      "ot_ai_tools": {
+        "name": "AI Replaces Everything Narrative",
+        "description": "AI tool 内容 是 producing 的 highest absolute view counts 在 的 database. Posts framing AI as 一个 replacement (jobs, departments, workflows) outperform \"AI as helper\" 内容 通过 3x.",
+        "whyEmerging": "Existential stakes (job security, relevance) drive immediate engagement. Shared by both believers (\"exactly!\") and skeptics (\"this is wrong\") — creating cross-audience distribution.",
+        "actionableInsight": "Frame AI 内容 around disruption 和 replacement rather than assistance. \"X AI tools replacing entire [roles/departments]\" consistently outperforms \"X AI tools that 帮助 you.\""
+      }
+    }
+  },
+  "blog": {
+    "meta_title": "博客 — Social Media Growth Strategies & Tips | 病毒Highlight",
+    "meta_description": "Guides, strategies, and tips for growing on TikTok, Instagram, and YouTube. 钩子 writing, hashtag strategy, 内容 planning, and more.",
+    "post_meta_title": "{title} | 病毒Highlight 博客",
+    "home": "主页",
+    "eyebrow": "博客",
+    "heading": "Grow faster 上 social media",
+    "subheading": "Proven strategies 为 TikTok, Instagram, 和 YouTube creators.",
+    "min_read": "{minutes} min read",
+    "minutes_short": "{minutes} min",
+    "read_article": "Read article",
+    "back": "返回 to 博客",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "howto": {
+    "name": "How 到 使用 {tool}",
+    "steps": {
+      "niche": {
+        "name": "Describe 您的 niche",
+        "text": "输入 您的 内容 niche 或 topic, such as fitness, finance, 或 travel."
+      },
+      "platform": {
+        "name": "选择 您的 platform",
+        "text": "选择 您的 social network: TikTok, Instagram, YouTube, 或 another."
+      },
+      "generate": {
+        "name": "生成 with AI",
+        "text": "Click 生成 to receive AI-powered personalized results in seconds."
+      },
+      "copy": {
+        "name": "Copy 和 使用",
+        "text": "Copy 您的 favorite result 和 使用 it 在 您的 next post 或 视频."
+      }
+    }
+  },
+  "emails": {
+    "fallback_name": "there",
+    "welcome": {
+      "subject": "Welcome to 病毒Highlight 🚀",
+      "greeting": "Welcome, {name}! 👋",
+      "body": "Your free 账户 is ready. Start using our AI tools right now — no setup needed.",
+      "plan_title": "您的 免费 plan includes:",
+      "features": {
+        "credits": "50 AI credits per 月",
+        "generators": "钩子, caption & hashtag generators",
+        "ideas": "视频 ideas & title generator",
+        "bio": "个人简介 generator & character counter",
+        "languages": "Available 在 9 languages"
+      },
+      "cta": "Start creating →"
+    },
+    "credits_low": {
+      "subject": "You have {count, plural, one {# credit} other {# credits}} left — upgrade to keep creating",
+      "title": "Running low 上 credits",
+      "body": "Hey {name}, 您 有 <strong>{count, plural, one {# credit} other {# credits}}</strong> remaining.",
+      "upgrade": "Upgrade 到 <strong>Pro</strong> 为 1,000 credits/month + access 到 高级 analytics tools.",
+      "cta": "Upgrade to Pro →"
+    },
+    "upgrade": {
+      "subject": "You're now Pro! Welcome to 1,000 credits/month 🎉",
+      "title": "Welcome 到 专业版",
+      "body": "{name}, 您的 账户 是 now <strong>Pro</strong>. Here''s what 您 unlocked:",
+      "feature_credits": "1,000 credits/month",
+      "feature_profile": "资料 分析r",
+      "feature_competitor": "Competitor 分析r",
+      "feature_predictor": "视频 Predictor",
+      "feature_radar": "病毒 Radar",
+      "cta": "Go to 仪表板 →"
+    },
+    "credits_renewed": {
+      "available": "Available credits",
+      "free": {
+        "subject": "✨ Your {credits} credits have been renewed",
+        "title": "✨ Credits Renewed!",
+        "body": "Hey {name}, 您的 <strong>{credits} 免费 credits</strong> 有 just been reset. 时间 到 创建 something 病毒!",
+        "cta": "Use 您的 credits →",
+        "upgrade": "Need 更多 credits? <link>Upgrade 到 Pro</link> 为 1,000 credits/month."
+      },
+      "pro": {
+        "subject": "✨ Your {credits} Pro credits have been renewed",
+        "title": "✨ Pro Credits Renewed!",
+        "body": "Hey {name}, 您的 <strong>{credits} 专业版 credits</strong> 有 just been reset. Keep creating 病毒 内容!",
+        "cta": "Go to 仪表板 →"
+      }
+    },
+    "viral_alert": {
+      "subject": "🔥 病毒 内容 detected on {账户}",
+      "title": "🔥 病毒 内容 Detected",
+      "intro": "一个 post 从 <strong>{账户}</strong> 上 {platform} 是 going 病毒 right now.",
+      "score_label": "病毒 Score",
+      "desc_label": "Post summary",
+      "description": "Post scored {score}/100 与 {views} views ({multiplier}x above baseline).",
+      "cta": "查看 in 病毒 Radar →",
+      "footer": "You''re receiving this because you track this 账户 in 病毒 Radar."
+    }
+  },
+  "api_errors": {
+    "auth_required": "Please 签署 在 到 使用 this tool.",
+    "guest_limit_reached": "You have reached the {limit} free daily uses limit. 注册 for free to get 50 monthly credits.",
+    "rate_limit": "Too many requests. Please wait 一个 moment.",
+    "insufficient_credits": "您 有 run out 的 credits. Upgrade 到 专业版 为 更多",
+    "invalid_video_url": "我们 couldn't read that 视频. 使用 一个 public TikTok 或 YouTube link (Instagram isn't supported yet).",
+    "profile_not_found": "我们 couldn't find that public 资料 检查 的 link 或 username.",
+    "no_trend_data": "我们 don't 有 recent 病毒 posts 为 this niche yet, so 我们 can't generate trend ideas. Try 一个 broader niche.",
+    "unsupported_profile_url": "使用 一个 资料 link 从 TikTok, Instagram 或 YouTube.",
+    "ai_unavailable": "的 AI service 是 currently experiencing issues. Please try again 在 一个 few moments.",
+    "ai_overloaded": "的 AI service 是 currently experiencing issues 或 是 overloaded. Please try again 在 一个 few moments.",
+    "unexpected": "An unexpected error occurred. Please try again later.",
+    "generation_failed": "我们 couldn't generate results this 时间 Please try again.",
+    "tool_not_found": "工具 not found.",
+    "invalid_input": "一些 fields 是 missing 或 invalid. 检查 的 form 和 try again.",
+    "email_in_use": "电子邮件 already 在 使用"
+  },
+  "analysis": {
+    "script": {
+      "short": {
+        "structure": "Visual moment / Action",
+        "element_1": "Impactful visual 内容 without script text",
+        "element_2": "的 病毒 hook 是 visual, 不 textual",
+        "element_3": "Brevity 和 punch",
+        "reasoning": "This 视频 有 一个 very short caption (\"{hook}\"). 的 病毒 element 是 visual 或 auditory. 到 replicate it, focus 上 的 visual format, pacing, 和 emotion conveyed.",
+        "step_1": "1. Identify 的 visual format 的 的 视频 (dance, reaction, transformation, moment, etc.)",
+        "step_2": "2. Capture 的 key moment 在 的 first 2-3 seconds 与 否 prior context",
+        "step_3": "3. Use a short, punchy caption — less is more",
+        "step_4": "4. Audio/music 是 crucial: 使用 的 same trending audio if possible",
+        "step_5": "5. Don't explain — show. The viewer should understand without reading"
+      },
+      "structure": {
+        "hook": "钩子",
+        "question": "Problem / Question",
+        "list": "List / Breakdown",
+        "explanation": "Explanation",
+        "cta": "CTA"
+      },
+      "elements": {
+        "question_opening": "Opens 与 question 到 spark curiosity",
+        "direct_opening": "Direct, punchy opening",
+        "list_format": "List format: easy 到 consume 和 save",
+        "personal_narrative": "Personal narrative that connects emotionally",
+        "clear_cta": "清除 call-to-action 在 的 end",
+        "direct_value": "Direct value delivery without filler"
+      },
+      "hook_type": {
+        "question": "direct question",
+        "statement": "bold statement"
+      },
+      "reasoning": "This 视频 works through an effective {hookType} opening (\"{hook}...\") that connects 与 的 audience 和 delivers value{structured, select, yes { 在 一个 structured way} other { directly}}.",
+      "steps": {
+        "step_1": "1. Open with a {hookType} adapted to 您的 niche — take inspiration from: \"{hook}...\"",
+        "step_2": "2. Establish 的 core topic 在 的 first 3 seconds{question, select, yes { 通过 answering 您的 own question} other {}}",
+        "step_3": "3. {structured, select, yes {Develop 每个 list point 与 一个 concrete example} other {Develop 的 main 内容 concisely (max 30-45s)}}",
+        "step_4": "4. Add 一个 personal element 或 specific data point 为 credibility",
+        "step_5": "5. {cta, select, yes {Include a clear, specific call-to-action} other {关闭 with a statement or question that invites comments}}"
+      }
+    },
+    "hook_explanations": {
+      "question": "生成s immediate curiosity with a question the viewer wants to answer.",
+      "contrarian": "Breaks expectations 与 an idea that goes against common belief.",
+      "list": "List format promises concrete, easy-to-consume value.",
+      "story": "Personal narrative creates emotional connection 从 的 first second.",
+      "transformation": "Transformation arc generates aspiration 和 curiosity 关于 的 outcome.",
+      "curiosity": "Sets up 一个 scenario that activates curiosity 和 keeps 的 viewer hooked.",
+      "bold_statement": "Direct statement that captures attention 和 establishes authority immediately.",
+      "emotional": "Appeals 到 的 viewer's emotion creating an immediate connection."
+    }
+  },
+  "fallback_ideas": {
+    "library": {
+      "default_topic": "this topic",
+      "idea_1": {
+        "title": "的 truth nobody tells 您 关于 {topic}",
+        "hook": "Everyone talks 关于 {topic}, but nobody tells 您 的 real truth...",
+        "outline": "Curiosity hook | 的 real problem | 的 hidden truth | How 到 apply it | CTA",
+        "angle": "Counter-narrative 到 popular belief"
+      },
+      "idea_2": {
+        "title": "3 mistakes holding 您 back 在 {topic}",
+        "hook": "I made these 3 mistakes 与 {topic} before I learned 的 lesson...",
+        "outline": "Personal hook | Mistake #1 | Mistake #2 | Mistake #3 | 的 fix | CTA",
+        "angle": "Learning through personal mistakes"
+      },
+      "idea_3": {
+        "title": "How I changed my approach 到 {topic} 在 30 days",
+        "hook": "30 days ago I decided 到 completely change how I approach {topic}...",
+        "outline": "Transformation hook | 的 initial problem | 的 key change | 结果 | Next steps | CTA",
+        "angle": "Personal transformation story"
+      }
+    },
+    "radar": {
+      "default_topic": "您的 niche",
+      "idea_1": {
+        "title": "的 truth nobody tells 您 关于 {topic}",
+        "hook": "Everyone's talking 关于 {topic}, but nobody tells 您 this...",
+        "outline": "Curiosity hook | 的 real problem | 的 reveal | Practical example | CTA",
+        "angle": "Counter-narrative 到 popular belief"
+      },
+      "idea_2": {
+        "title": "3 mistakes killing 您的 {topic} growth",
+        "hook": "I made these 3 {topic} mistakes before I understood how it actually works.",
+        "outline": "Personal hook | Mistake #1 | Mistake #2 | Mistake #3 | 的 fix | CTA",
+        "angle": "Learning through personal failures"
+      },
+      "idea_3": {
+        "title": "How I transformed my {topic} 在 30 days",
+        "hook": "30 days ago I completely changed my {topic} approach. Here's what I learned.",
+        "outline": "Transformation hook | Starting point | 的 key shift | 结果 | 您的 next steps | CTA",
+        "angle": "Personal transformation story"
+      },
+      "idea_4": {
+        "title": "What {topic} experts don't share publicly",
+        "hook": "After studying 的 top {topic} creators, I found 的 pattern they 所有 hide.",
+        "outline": "Secret hook | 的 hidden pattern | Why they hide it | How 到 apply it | CTA",
+        "angle": "Insider knowledge reveal"
+      },
+      "idea_5": {
+        "title": "的 {topic} method nobody uses",
+        "hook": "There's 一个 {topic} strategy that works incredibly well 和 almost nobody knows 关于 it.",
+        "outline": "Rarity hook | 的 method | Why it works | Demonstration | CTA",
+        "angle": "Unconventional strategy"
+      }
+    }
+  },
+  "tool_forms": {
+    "script_generator": {
+      "video_topic_or_idea": "视频 topic or idea",
+      "e_g_how_to_start_working": "e.g. how 到 start working out without 一个 gym...",
+      "starting_hook": "Starting hook",
+      "optional": "(Optional)",
+      "e_g_stop_making_this_beginner": "e.g. Stop making this beginner mistake...",
+      "tone": "Tone",
+      "engaging": "Engaging",
+      "educational": "Educational",
+      "entertaining": "Entertaining",
+      "inspirational": "Inspirational",
+      "conversational": "Conversational",
+      "target_audience": "Target audience",
+      "e_g_working_moms_college_students": "e.g. working moms, college students..."
+    },
+    "best_posting_time": {
+      "detecting": "Detecting..."
+    },
+    "bio_generator": {
+      "name_or_brand": "名称 或 Brand",
+      "e_g_john_doe_fitlife": "e.g. John Doe, FitLife...",
+      "niche_main_topic": "Niche / Main Topic",
+      "e_g_marketing_fitness_travel": "e.g. Marketing, Fitness, Travel...",
+      "tone_personality": "Tone / Personality",
+      "e_g_professional_funny_motivational": "e.g. Professional, Funny, Motivational...",
+      "target_platform": "Target Platform",
+      "writing_bios": "Writing 个人简介s...",
+      "generate_bios": "生成 个人简介s ✍️"
+    },
+    "competitor_analyzer": {
+      "your_profile": "您的 资料",
+      "competitor_profile": "Competitor 资料",
+      "comparison_detected": "{label} Comparison Detected",
+      "warning_different_platforms_we_recommend_comparing": "Warning: Different platforms (we recommend comparing 的 same)",
+      "niche_optional": "Niche (optional)",
+      "e_g_fitness_beauty_comedy": "e.g. fitness, beauty, comedy...",
+      "analyzing_competitor": "Analyzing Competitor...",
+      "compare_profiles": "Compare Profiles ⚔️",
+      "compare_2_profiles_to_find_content": "Compare 2 profiles 到 find 内容 gaps 和 steal reach.",
+      "your_profile_placeholder": "https://www.instagram.com/your_account",
+      "competitor_profile_placeholder": "https://www.instagram.com/competitor"
+    },
+    "content_gap_analyzer": {
+      "your_main_niche": "您的 Main Niche",
+      "e_g_personal_finance_beginner_fitness": "e.g. Personal finance, Beginner fitness...",
+      "target_audience_optional": "Target Audience (Optional)",
+      "e_g_entrepreneurs_young_mothers": "e.g. Entrepreneurs, Young mothers...",
+      "target_platform": "Target Platform",
+      "analyzing_niche": "Analyzing Niche...",
+      "find_opportunities": "查找 Opportunities 🔍",
+      "discover_what_people_are_searching_for": "发现 what people are searching for that other creators are ignoring."
+    },
+    "cta_generator": {
+      "niche_or_topic": "Niche 或 Topic",
+      "e_g_fitness_finance_fashion": "e.g. Fitness, Finance, Fashion...",
+      "goal_engagement_subscribers_clicks": "Goal (Engagement, Subscribers, Clicks...)",
+      "e_g_follow_me_visit_my": "e.g. Follow me, visit my website...",
+      "generating": "Generating...",
+      "fill_in_the_niche_and_goal": "Fill 在 的 niche 和 goal 到 generate.",
+      "generate_ctas": "生成 CTAs ✨"
+    },
+    "emoji_generator": {
+      "niche_or_topic": "Niche 或 Topic",
+      "e_g_fitness_photography_travel": "e.g. Fitness, Photography, Travel...",
+      "style_or_vibe_optional": "Style 或 Vibe (Optional)",
+      "e_g_aesthetic_corporate_funny": "e.g. Aesthetic, corporate, funny...",
+      "finding_emojis": "查找ing Emojis...",
+      "generate_emojis": "生成 Emojis ✨"
+    },
+    "niche_finder": {
+      "what_is_your_general_interest": "What 是 您的 general interest?",
+      "e_g_fitness_finance_cooking_tech": "e.g. fitness, finance, cooking, tech...",
+      "the_more_specific_you_are_the": "的 更多 specific 您 是 的 better 的 results.",
+      "target_platform": "Target platform",
+      "analyzing_niches": "Analyzing niches...",
+      "find_my_perfect_niche": "查找 my perfect niche 🎯"
+    },
+    "profile_analyzer": {
+      "profile_url": "资料 URL",
+      "enter_a_tiktok_instagram_or_youtube": "输入 一个 TikTok, Instagram 或 YouTube URL",
+      "your_niche_topic": "您的 niche / topic",
+      "e_g_fitness_vegan_recipes_finance": "e.g. fitness, vegan recipes, finance...",
+      "content_type_optional": "内容 type (optional)",
+      "select_type": "— 选择 type —",
+      "short_video_reels_shorts_tiktoks": "Short 视频 (Reels / Shorts / TikToks)",
+      "long_video_youtube": "Long 视频 (YouTube)",
+      "photos_carousels": "Photos / Carousels",
+      "mixed": "Mixed",
+      "analyzing_profile": "Analyzing 资料",
+      "analyze_profile": "分析 profile 🔍",
+      "works_with_public_tiktok_instagram_youtube": "Works 与 public TikTok, Instagram & YouTube profiles"
+    },
+    "title_generator": {
+      "video_topic_or_keyword": "视频 topic or keyword",
+      "e_g_lose_weight_index_funds": "e.g. lose weight, index funds, how 到 制作 sushi...",
+      "tone": "Tone",
+      "engaging_clickable": "Engaging / Clickable",
+      "curiosity_inducing": "Curiosity-inducing",
+      "educational": "Educational",
+      "storytelling": "Storytelling",
+      "target_audience": "Target audience",
+      "optional": "(Optional)",
+      "e_g_beginners_moms_people_in": "e.g. beginners, moms, people 在 their 20s..."
+    },
+    "username_generator": {
+      "name_or_keyword": "名称 或 Keyword",
+      "e_g_alex_fitness_vlog": "e.g. Alex, fitness, vlog...",
+      "niche_industry": "Niche / Industry",
+      "e_g_beauty_gaming_tech": "e.g. Beauty, Gaming, Tech...",
+      "style_or_length": "Style 或 Length",
+      "e_g_short_professional_aesthetic": "e.g. Short, professional, aesthetic...",
+      "primary_platform": "Primary Platform",
+      "creating_usernames": "Creating 用户名s...",
+      "generate_ideas": "生成 创意 ✨"
+    },
+    "video_ideas": {
+      "niche_or_content_topic": "Niche 或 内容 topic",
+      "e_g_sports_cars_digital_marketing": "e.g. sports cars, digital marketing, vegan recipes...",
+      "format_style": "Format / Style",
+      "educational_value": "Educational / Value",
+      "entertaining": "Entertaining",
+      "controversial_debate": "Controversial / Debate",
+      "storytelling": "Storytelling",
+      "target_audience": "Target audience",
+      "optional": "(Optional)",
+      "e_g_beginners_buyers_moms": "e.g. beginners, buyers, moms..."
+    },
+    "video_predictor": {
+      "on_screen_video_text_the_hook": "On-Screen 视频 Text (The 钩子)",
+      "e_g_5_mistakes_you_are": "e.g. \"5 mistakes 您 是 making when filming reels\"",
+      "post_description_optional": "Post Description (Optional)",
+      "the_caption_text_that_goes_at": "的 caption text that goes 在 的 bottom...",
+      "planned_hashtags": "Planned 主题标签s",
+      "gym_fitness": "#gym #fitness",
+      "estimated_length_seconds": "Estimated Length (Seconds)",
+      "target_platform": "Target Platform",
+      "calculating_probability": "Calculating Probability...",
+      "predict_performance": "Predict Performance 🎯"
+    },
+    "viral_trend_detector": {
+      "what_do_you_create_content_about": "What 做 您 创建 内容 关于",
+      "e_g_fitness_cooking_finance_gaming": "e.g. fitness, cooking, finance, gaming...",
+      "platform": "Platform",
+      "detecting_trends": "Detecting trends...",
+      "detect_viral_trends": "Detect 病毒 trends 🔥"
+    },
+    "viral_video_analyzer": {
+      "video_url": "视频 URL",
+      "enter_a_valid_video_url_tiktok": "输入 一个 valid 视频 URL (TikTok, Instagram, YouTube)",
+      "niche_optional": "Niche (optional)",
+      "e_g_fitness_lifestyle_business": "e.g. fitness, lifestyle, business...",
+      "analyzing": "Analyzing...",
+      "analyze_video": "分析 视频 🚀",
+      "paste_any_public_video_to_break": "Paste 任何 public 视频 到 break down why it went 病毒.",
+      "platform_video": "{platform} 视频"
+    },
+    "username": {
+      "with_numbers": "与 numbers",
+      "aesthetic_minimal": "Aesthetic & minimal",
+      "professional": "Professional",
+      "playful_fun": "Playful & fun",
+      "short_punchy": "Short & punchy",
+      "any_style": "任何 style"
+    }
+  },
+  "tool_results": {
+    "bio_generator": {
+      "your_bios_are_ready": "Your 个人简介s Are Ready",
+      "copy_the_one_you_like_most": "Copy 的 one 您 like 最多 和 paste it into 您的 social 资料",
+      "copied": "Copied",
+      "copy": "Copy",
+      "generate_bios_to_see_the_output": "生成 bios to see the output here."
+    },
+    "competitor_analyzer": {
+      "strategic_breakdown": "Strategic Breakdown",
+      "how_your_profile_holds_up_against": "How 您的 资料 holds up against 的 competition.",
+      "download_analysis": "下载 Analysis",
+      "how_to_close_the_gap": "How To 关闭 The Gap",
+      "metric": "Metric",
+      "you": "您",
+      "competitor": "Competitor",
+      "no_comparison_data": "否 comparison data captured. Please regenerate."
+    },
+    "content_gap_analyzer": {
+      "market_opportunities_found": "Market Opportunities Found",
+      "high_demand_ideas_with_low_competition": "High-demand ideas 与 low competition 在 您的 niche.",
+      "save_ideas": "保存 创意",
+      "why_it_works": "Why it works:",
+      "generate_ideas_to_see_the_output": "生成 ideas to see the output here."
+    },
+    "cta_generator": {
+      "calls_to_action": "Calls 到 Action",
+      "copy_the_cta_that_best_aligns": "Copy 的 CTA that best aligns 与 您的 post goals.",
+      "copy_cta": "Copy CTA",
+      "copied": "Copied",
+      "copy": "Copy",
+      "generate_ctas_to_see_the_output": "生成 CTAs to see the output here."
+    },
+    "emoji_generator": {
+      "copy": "Copy"
+    },
+    "hashtag": {
+      "massive_reach_1m": "Massive Reach (1M+)",
+      "high_frequency_100k_1m": "High Frequency (100K-1M)",
+      "medium_reach_10k_100k": "Medium Reach (10K-100K)",
+      "niche_specific_10k": "Niche Specific (<10K)",
+      "other": "Other",
+      "selected_hashtags": "Selected hashtags",
+      "active_tags": "active tags",
+      "deselect_all": "Deselect 所有",
+      "select_all": "选择 所有",
+      "copied": "Copied!",
+      "copy_selected": "Copy selected",
+      "mixing_different_popularity_tiers_helps_you": "💡 Mixing different popularity tiers helps you rank on smaller tags while competing for the big ones."
+    },
+    "niche_finder": {
+      "niches_sorted_by_lowest_competition_first": "Niches sorted 通过 lowest competition first. Green ones 是 的 best opportunities 到 start today.",
+      "best_opportunity": "Best opportunity",
+      "trend_score": "趋势 Score",
+      "content_idea": "内容 创意",
+      "competition_low": "Low Competition",
+      "competition_medium": "Medium",
+      "competition_high": "High"
+    },
+    "profile_analyzer": {
+      "consultant_verdict": "Consultant Verdict",
+      "download_report_txt": "下载 report .txt",
+      "strengths": "Strengths",
+      "weaknesses": "Weaknesses",
+      "growth_actions": "Growth Actions",
+      "status_growing": "Growing",
+      "status_stagnant": "Stagnant",
+      "status_struggling": "Struggling"
+    },
+    "username_generator": {
+      "username_ideas_generated": "用户名 创意 生成d",
+      "copy_the_names_you_like_most": "Copy 的 names 您 like 最多 和 check their availability.",
+      "copy": "Copy",
+      "generate_usernames_to_see_the_output": "生成 usernames to see the output here."
+    },
+    "video_predictor": {
+      "performance_forecast": "Performance Forecast",
+      "estimated_potential_before_hitting_publish": "Estimated potential before hitting publish.",
+      "download_report": "下载 报告",
+      "viral_score": "病毒 Score",
+      "algorithm_analysis": "Algorithm Analysis",
+      "how_to_increase_your_score": "How 到 Increase 您的 Score"
+    },
+    "viral_trend": {
+      "ideas_based_on_recent_viral_posts": "{ideas_count} ideas based 上 recent 病毒 posts 从 我们的 database",
+      "copied": "Copied!",
+      "copy": "Copy",
+      "based_on": "Based 上",
+      "type_video_idea": "视频 创意",
+      "type_hashtag": "主题标签",
+      "type_format": "Format"
+    },
+    "viral_video_analyzer": {
+      "video_breakdown": "视频 Breakdown",
+      "the_anatomy_of_this_viral_video": "的 anatomy 的 this 病毒 视频 calculated 通过 AI",
+      "download_notes": "下载 Notes",
+      "the_hook": "The 钩子",
+      "optimal_duration": "Optimal Duration",
+      "visual_script_structure": "Visual & 脚本 Structure",
+      "how_to_replicate_this_success": "How 到 replicate this success"
+    }
+  },
+  "engagement_calculator": {
+    "select_platform": "选择 platform",
+    "followers": "Followers",
+    "views": "Views",
+    "interaction_metrics": "Interaction Metrics",
+    "likes": "Likes",
+    "comments": "Comments",
+    "shares_saves": "Shares / 保存s",
+    "engagement_rate": "Engagement Rate",
+    "interactions_cannot_exceed_views": "Interactions cannot exceed views",
+    "calculated_against_view_count_views_determine": "Calculated against view count. Views determine success 在 为 您 / Shorts algorithms.",
+    "calculated_against_follower_base_represents_average": "Calculated against follower base. Represents average loyalty 的 您的 core audience.",
+    "rating": {
+      "needs_improvement": "Needs Improvement",
+      "rating_viral": "病毒!",
+      "rating_excellent": "Excellent",
+      "rating_good": "Good",
+      "rating_average": "Average",
+      "waiting_for_data": "Waiting 为 data..."
+    }
+  },
+  "tool_page_layout": {
+    "please_sign_in_to_use_this": "Please 签署 在 到 使用 this tool.",
+    "you_have_reached_the_2_free": "You have reached the 2 free daily uses limit. 注册 for free to get 50 monthly credits.",
+    "no_credits_left_upgrade_your_plan": "否 credits left. Upgrade 您的 plan 到 keep generating.",
+    "generation_successful": "Generation successful!",
+    "home": "主页",
+    "tools": "工具",
+    "credit": "credit",
+    "credits": "credits",
+    "per_generation": "per generation",
+    "try_again": "Try again",
+    "loading_results": "Loading results"
+  },
+  "tool_favorites_section": {
+    "favorites": "Favorites"
+  },
+  "character_counter_client": {
+    "copied": "Copied"
+  },
+  "credits_badge": {
+    "credits": "Credits",
+    "upgrade": "Upgrade",
+    "no_credits_left_upgrade_to_keep": "否 credits left. Upgrade 到 keep generating.",
+    "running_low_on_credits": "Running low 上 credits!",
+    "plan_pro": "专业版",
+    "plan_free": "免费"
+  },
+  "onboarding_modal": {
+    "welcome_to_viralhighlight": "Welcome to 病毒Highlight",
+    "everything_you_need_to_get_started": "Everything 您 need 到 获取 started",
+    "ai_content_tools": "AI 内容 tools",
+    "generate_hooks_scripts_video_ideas_and": "生成 hooks, scripts, 视频 ideas and more in seconds.",
+    "n50_free_credits_every_month": "50 免费 credits every 月",
+    "each_tool_uses_4_20_credits": "Each tool uses 4–20 credits. Credits reset monthly.",
+    "viral_library": "病毒 库",
+    "explore_proven_viral_patterns_from_top": "探索 proven 病毒 patterns 从 top posts.",
+    "generation_history": "Generation history",
+    "access_everything_you_ve_generated_from": "Access everything you've generated 从 您的 dashboard.",
+    "start_creating": "Start creating",
+    "maybe_later": "Maybe later",
+    "close": "关闭"
+  },
+  "navbar": {
+    "history": "History",
+    "sign_out": "签署 out",
+    "main_navigation": "Main navigation",
+    "home_link": "病毒Highlight home",
+    "close_menu": "关闭 menu",
+    "open_menu": "Open menu",
+    "mobile_navigation": "Mobile navigation",
+    "plan_pro": "专业版",
+    "plan_free": "免费"
+  },
+  "survey": {
+    "title": "分享 您的 feedback",
+    "question": "How satisfied are you with 病毒Highlight?",
+    "opinion": "What 做 您 think 关于 的 app? What 做 您 like?",
+    "opinion_placeholder": "分享 您的 thoughts...",
+    "improvements": "What changes 或 improvements would 您 like 到 see?",
+    "improvements_placeholder": "新的 tools, features, changes...",
+    "later": "Later",
+    "send": "Send",
+    "select_rating": "Please select 一个 rating",
+    "success": "Thank 您 为 您的 feedback!",
+    "error": "Error sending survey",
+    "stars": "{count} 的 5 stars"
+  },
+  "generic_tool_page": {
+    "seo": {
+      "examples": [
+        "Example 1: Viral hook for any niche",
+        "Example 2: Engaging caption that drives clicks",
+        "Example 3: Optimized hashtags for maximum reach"
+      ],
+      "faq": [
+        {
+          "q": "Is this tool free?",
+          "a": "Yes, all our basic SEO tools are 100% free to use."
+        },
+        {
+          "q": "How does it work?",
+          "a": "Our AI analyzes your niche and topic to generate high-performing assets."
+        }
+      ],
+      "seo_text": "Skyrocket 您的 reach 与 我们的 免费 {tool}. Optimized 为 social media SEO."
+    },
+    "basic": {
+      "examples": [
+        "\"Secret to viral videos...\"",
+        "\"3 mistakes you are making...\""
+      ],
+      "faq": [
+        {
+          "q": "How does it work?",
+          "a": "AI generates custom assets based on your input."
+        }
+      ],
+      "seo_text": "生成s highly specific {tool} assets for 您的 niche. Use our free tool to skyrocket 您的 reach.",
+      "seo_text_auto": "Automatically generate 内容 与 我们的 {tool} 到 increase reach. 使用 我们的 免费 tool 到 skyrocket 您的 reach."
+    },
+    "power_tools": {
+      "title": "发现 Our Power 工具",
+      "subtitle": "Take 您的 内容 到 的 next level 与 我们的 featured generators.",
+      "card_description": "Professional tool 为 病毒 results.",
+      "try_now": "Try now"
+    }
+  },
+  "pricing_meta": {
+    "pricing_viralhighlight": "价格 | 病毒Highlight",
+    "viralhighlight_plans_and_pricing_start_for": "病毒Highlight plans and pricing. Start for free today."
+  },
+  "not_found": {
+    "this_page_does_not_exist": "This page 做 不 exist.",
+    "back_to_home": "返回 to home"
+  },
+  "breadcrumbs": {
+    "home": "主页",
+    "tools": "工具"
+  },
+  "viral_library_page": {
+    "viral_library_pro_only": "病毒 库 — Pro Only",
+    "access_the_database_of_the_best": "Access 的 database 的 的 best 病毒 内容. Available only 为 专业版 subscribers.",
+    "see_pro_plans": "See 专业版 plans"
+  },
+  "dashboard_page": {
+    "use_now": "使用 Now",
+    "meta_title": "仪表板 — 病毒Highlight",
+    "meta_description": "您的 AI generator dashboard."
+  },
+  "home_meta": {
+    "viralhighlight_ai_tools_for_social_media": "病毒Highlight — AI 工具 for Social Media Creators"
+  },
+  "pricing_page": {
+    "failed_to_process_payment": "Failed 到 process payment",
+    "simple_pricing": "Simple 价格",
+    "choose_the_plan_that_best_fits": "选择 的 plan that best fits 您的 内容 creation needs.",
+    "free_version": "免费 Version",
+    "forever": "forever",
+    "perfect_for_trying_our_tools_and": "Perfect 为 trying 我们的 tools 和 starting 到 grow.",
+    "n50_monthly_credits": "50 Monthly credits",
+    "access_to_all_tools": "Access 到 所有 tools",
+    "standard_support": "标准 支持",
+    "start_for_free": "Start 为 免费",
+    "popular": "Popular",
+    "credits": "Credits",
+    "one_time": "one-time",
+    "perfect_for_creators_who_need_an": "Perfect 为 creators who need an extra boost 为 their social media.",
+    "n1_000_immediate_credits": "1,000 Immediate credits",
+    "valid_for_all_tools": "Valid 为 所有 tools",
+    "never_expires": "Never expires",
+    "priority_support": "Priority 支持",
+    "buy_now": "Buy Now",
+    "secure_payment_processed_by_stripe": "Secure payment processed 通过 Stripe"
+  },
+  "viral_radar_page": {
+    "upgrade_to_pro_to_track_accounts": "Upgrade 到 专业版 到 track accounts 和 receive real-time 病毒 alerts.",
+    "see_plans": "See plans",
+    "viral_analysis": "病毒 Analysis",
+    "analyze_any_account": "— 分析 any 账户",
+    "search_any_account_discover_their_viral": "Search 任何 账户 discover their 病毒 posts, 和 extract 的 script 从 任何 视频 到 replicate it.",
+    "tracked_accounts": "Tracked accounts",
+    "active": "active",
+    "total": "total",
+    "add_tracker": "Add tracker",
+    "no_trackers_yet": "否 trackers yet",
+    "add_accounts_to_track_their_viral": "Add accounts 到 track their 病毒 posts.",
+    "requires_pro_plan": "Requires 专业版 plan.",
+    "remove_tracker": "Remove tracker",
+    "real_time_viral_alerts": "Real-time 病毒 alerts",
+    "track_accounts_and_get_email_alerts": "Track accounts 和 获取 电子邮件 alerts 的 moment they post 病毒 内容.",
+    "upgrade_to_pro": "Upgrade 到 专业版",
+    "recent_alerts": "Recent alerts",
+    "mark_all_read": "Mark 所有 read",
+    "add_tracker_2": "Add tracker",
+    "platform": "Platform",
+    "handle": "Handle",
+    "cancel": "取消",
+    "adding": "Adding…",
+    "add": "Add",
+    "alert_title_high_viral": "🔥 High 病毒 — {账户}",
+    "alert_title_viral": "📈 病毒 — {账户}"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "unexpected": "An unexpected error occurred. Please try again.",
+    "try_again": "Try again",
+    "tool_title": "This tool ran into 一个 problem",
+    "tool_unexpected": "Something went wrong loading this tool. Try refreshing 或 pick another tool.",
+    "all_tools": "所有 tools"
+  },
+  "viral_library": {
+    "post_modal": {
+      "failed_to_generate_ideas_please_try": "Failed 到 generate ideas. Please try again.",
+      "not_enough_credits_upgrade_to_pro": "不 enough credits. Upgrade 到 专业版 或 buy 一个 credit pack.",
+      "sign_in_to_generate_ideas": "签署 在 到 generate ideas.",
+      "view_original": "查看 Original",
+      "save_post": "保存 Post",
+      "saved": "保存d",
+      "copy_script": "Copy script",
+      "adapted_script_outline": "Adapted 脚本 Outline",
+      "copy_idea": "Copy idea",
+      "n3_video_ideas": "3 视频 创意",
+      "copy_hook": "Copy hook",
+      "n5_hook_ideas": "5 钩子 创意",
+      "generate": "生成",
+      "your_niche_e_g_fitness_cooking": "您的 niche (e.g. fitness, cooking, finance)",
+      "adapt_this_viral_format_to_your": "Adapt this 病毒 format 到 您的 内容 niche",
+      "generate_ideas_for_your_niche": "生成 创意 for Your Niche",
+      "retention_drivers": "Retention Drivers",
+      "why_it_went_viral": "Why It Went 病毒",
+      "content_structure": "内容 Structure",
+      "pattern_tags": "Pattern Tags",
+      "shares": "Shares",
+      "comments": "Comments",
+      "likes": "Likes",
+      "views": "Views",
+      "close": "关闭",
+      "viral_post_details": "病毒 post details",
+      "hook_breakdown": "钩子 Breakdown ({type})"
+    },
+    "client": {
+      "clear_filters": "清除 filters",
+      "try_adjusting_your_filters_or_search": "Try adjusting 您的 filters 或 search.",
+      "no_posts_found": "否 posts found",
+      "full_library": "Full 库",
+      "search_results": "Search 结果",
+      "saved_posts": "保存d Posts",
+      "copied": "Copied!",
+      "top_performing_hooks_click_to_copy": "Top-performing hooks — click to copy",
+      "trending_hooks": "趋势ing 钩子s",
+      "content_formats_ranked_by_average_viral": "内容 formats ranked by average 病毒 score",
+      "trending_formats": "趋势ing Formats",
+      "latest_viral_posts_added_to_the": "Latest 病毒 posts added 到 的 library",
+      "recently_detected": "Recently Detected",
+      "highest_viral_score_in_the_database": "Highest 病毒 score 在 的 database",
+      "trending_viral_posts": "趋势ing 病毒 Posts",
+      "show_saved_only": "Show saved only",
+      "filters": "Filters",
+      "search_hooks_niches_formats": "Search hooks, niches, formats...",
+      "niches_covered": "Niches Covered",
+      "platforms": "Platforms",
+      "total_views": "Total Views",
+      "viral_posts": "病毒 Posts",
+      "sort_viral_score": "病毒 Score",
+      "sort_most_views": "最多 Views",
+      "sort_most_recent": "最多 Recent",
+      "sort_engagement_rate": "Engagement Rate",
+      "total_views_rich": "<b>{views}</b> total views"
+    },
+    "niche_page": {
+      "generate_custom_hooks": "生成 Custom 钩子s",
+      "all_ai_tools": "All AI 工具",
+      "stop_guessing_use_our_ai_tools": "Stop guessing. 使用 我们的 AI tools 到 generate tailored 内容 exactly 为 您的 brand.",
+      "content_flow": "内容 Flow",
+      "copy_hook": "Copy hook",
+      "intro": "一个 curated list 的 high-performing {category} 为 的 {niche} niche. 使用 these 到 boost 您的 病毒 potential.",
+      "topic": "Topic: {topic}",
+      "cta_label": "CTA:",
+      "automate": "Automate 您的 {niche} strategy",
+      "frameworks": "Frameworks"
+    },
+    "advanced": {
+      "try_adjusting_your_search_filters": "Try adjusting 您的 search filters.",
+      "no_videos_found": "否 videos found",
+      "view_original_content": "查看 Original 内容",
+      "retention_drivers": "Retention Drivers",
+      "format_framework": "Format & Framework",
+      "all_niches": "所有 Niches",
+      "all_platforms": "所有 Platforms",
+      "search_hooks_niches_trends": "Search hooks, niches, trends...",
+      "duration": "{seconds}s duration"
+    },
+    "card": {
+      "open_original": "Open original",
+      "save": "保存",
+      "unsave": "Unsave",
+      "engagement_rate": "ER: <b>{rate}%</b>"
+    },
+    "category_page": {
+      "explore_ai_tools": "探索 AI 工具",
+      "our_ai_tools_can_generate_thousands": "我们的 AI tools 可以 generate thousands 的 unique options tailored specifically 到 您的 内容.",
+      "need_custom": "Need custom {category}?"
+    }
+  },
+  "trend_ui": {
+    "detail_modal": {
+      "failed_to_generate_ideas_please_try": "Failed 到 generate ideas. Please try again.",
+      "not_enough_credits_upgrade_to_pro": "不 enough credits. Upgrade 到 专业版 或 buy 一个 credit pack.",
+      "sign_in_to_generate_ideas": "签署 在 到 generate ideas.",
+      "script_outline": "脚本 Outline",
+      "n3_video_ideas": "3 视频 创意",
+      "n5_hook_ideas": "5 钩子 创意",
+      "generate": "生成",
+      "your_niche_e_g_fitness_finance": "您的 niche (e.g. fitness, finance, tech)",
+      "get_hooks_video_ideas_and_a": "获取 hooks, 视频 ideas, 和 一个 script adapted 到 您的 内容 niche",
+      "generate_ideas_for_your_niche": "生成 创意 for Your Niche",
+      "niches_where_it_appears": "Niches Where It Appears",
+      "top_performing_hooks": "Top Performing 钩子s",
+      "your_action": "您的 Action",
+      "why_it_s_emerging": "Why It's Emerging",
+      "growth": "Growth",
+      "posts": "Posts",
+      "total_views": "Total Views"
+    },
+    "hook_card": {
+      "generate_ideas": "生成 ideas",
+      "examples_click_to_copy": "Examples — Click to Copy",
+      "avg_er": "Avg ER",
+      "posts": "Posts",
+      "total_views": "Total Views",
+      "hook_pattern": "钩子 Pattern",
+      "growth_rate": "↑ {rate}% growth"
+    },
+    "format_card": {
+      "generate_ideas": "生成 ideas",
+      "why_it_works": "Why it works",
+      "example_hooks": "Example 钩子s",
+      "growth": "Growth",
+      "posts": "Posts",
+      "views": "Views",
+      "trend_strength": "趋势 Strength"
+    },
+    "topic_card": {
+      "generate_ideas": "生成 ideas",
+      "avg_engagement_rate": "Avg Engagement Rate",
+      "trending_tags": "趋势ing Tags",
+      "growth": "Growth",
+      "posts": "Posts",
+      "views": "Views"
+    },
+    "score_badge": {
+      "status": {
+        "monitoring": "Monitoring",
+        "emerging": "Emerging",
+        "strong": "Strong 趋势"
+      }
+    }
+  },
+  "viral_radar_ui": {
+    "post_card": {
+      "generate_ai_insight": "生成 AI Insight",
+      "why_it_went_viral": "Why it went 病毒",
+      "storytelling_pattern": "Storytelling Pattern",
+      "content_structure": "内容 Structure",
+      "hook_analysis": "钩子 Analysis",
+      "ai_insight": "AI Insight",
+      "open_post": "Open post",
+      "detected": "Detected",
+      "post_thumbnail": "Post thumbnail",
+      "growth_slow": "Slow Growth",
+      "growth_normal": "Normal Growth",
+      "growth_fast": "Fast Growth",
+      "growth_explosive": "Explosive Growth",
+      "views_multiplier": "{value}× views",
+      "engagement_multiplier": "{value}× engagement",
+      "just_now": "Just now"
+    },
+    "add_account": {
+      "start_tracking": "Start Tracking",
+      "adding": "Adding...",
+      "cancel": "取消",
+      "optional": "(optional)",
+      "followers": "Followers",
+      "e_g_gary_vaynerchuk": "e.g. Gary Vaynerchuk",
+      "display_name": "Display 名称",
+      "username_handle": "用户名 / Handle",
+      "platform": "Platform",
+      "close_dialog": "关闭 dialog",
+      "add_a_social_media_account_to": "Add 一个 social media 账户 到 monitor",
+      "track_a_creator": "Track 一个 Creator",
+      "something_went_wrong": "Something went wrong"
+    },
+    "trend_card": {
+      "format": "Format",
+      "common_hook": "Common 钩子",
+      "active": "ACTIVE",
+      "last_seen": "Last seen {time}",
+      "viral_posts": "<b>{count}</b> 病毒 posts",
+      "since": "Since {time}",
+      "just_now": "Just now"
+    },
+    "alert_feed": {
+      "mark_as_read": "Mark as read",
+      "add_creators_to_start_tracking_viral": "Add creators 到 start tracking 病毒 activity",
+      "no_alerts_yet": "否 alerts yet",
+      "mark_all_read": "Mark 所有 read",
+      "live_alerts": "Live Alerts",
+      "just_now": "Just now"
+    },
+    "tracked_account": {
+      "just_now": "Just now",
+      "scanned": "Scanned {time}",
+      "never_scanned": "Never scanned",
+      "paused": "Paused",
+      "active": "Active"
+    },
+    "score_badge": {
+      "status": {
+        "normal": "Normal",
+        "rising": "Rising",
+        "viral": "病毒",
+        "high_viral": "High 病毒 🔥"
+      },
+      "title": "病毒 Score: {score}/100 — {label}",
+      "aria": "病毒 score {score} out of 100, status {label}"
+    }
+  },
+  "history_page": {
+    "copy": "Copy",
+    "use_again": "使用 again",
+    "browse_tools": "Browse 工具",
+    "use_any_tool_and_your_results": "使用 任何 tool 和 您的 results 将 appear here.",
+    "no_generations_yet": "否 generations yet",
+    "your_last_50_ai_generated_results": "您的 last 50 AI-generated results.",
+    "generation_history": "Generation History",
+    "meta_title": "Generation History | 病毒Highlight",
+    "meta_description": "查看 您的 recent AI 内容 generations.",
+    "just_now": "Just now",
+    "more_results": "+{count, plural, one {# 更多 result} other {# 更多 results}}"
+  },
+  "tools_carousel": {
+    "pro": "专业版"
+  },
+  "saved_inspiration_page": {
+    "remove_from_saved": "Remove 从 saved",
+    "open_original": "Open original"
+  },
+  "favorite_button": {
+    "add_to_favorites": "Add 到 favorites",
+    "remove_from_favorites": "Remove 从 favorites"
+  },
+  "theme_toggle": {
+    "switch_to_dark_mode": "Switch 到 dark mode",
+    "switch_to_light_mode": "Switch 到 light mode"
+  },
+  "dashboard_ui": {
+    "my_account_stats": {
+      "eng_rate": "Eng. Rate"
+    },
+    "video_analysis": {
+      "ai_badge": "AI"
+    }
+  }
+}
