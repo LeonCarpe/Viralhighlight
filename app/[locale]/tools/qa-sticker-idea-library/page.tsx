@@ -1,13 +1,12 @@
 import { getToolMetadata } from '@/lib/seo'
 import { Metadata } from 'next'
-import { useLocale } from 'next-intl'
 import ToolPageLayout from '@/components/tools/ToolPageLayout'
+import { getGenericToolCopy } from '@/lib/tools/generic-copy'
 import VideoIdeasForm from '@/components/tools/forms/VideoIdeasForm'
 import { toolRegistry } from '@/lib/tools/registry'
-import { setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server'
 
 export const dynamic = 'force-static'
-
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const params = await props.params;
@@ -20,18 +19,11 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
 }
 
 export default async function GeneratedToolPage(props: { params: Promise<{ locale: string }> }) {
-    const params = await props.params;
+    const { locale } = await props.params
 
-    const {
-        locale
-    } = params;
-
-    setRequestLocale(locale);
+    setRequestLocale(locale)
     const tool = toolRegistry['qa-sticker-idea-library']
-
-    const examples = ['"Secret to viral videos..."', '"3 mistakes you are making..."']
-    const faq = [{ q: "How does it work?", a: "AI generates custom assets based on your input." }]
-    const seoText = "Generates highly specific q&a sticker idea library assets for your niche. Use our free tool to skyrocket your reach."
+    const { examples, faq, seoText } = await getGenericToolCopy(locale, tool ?? 'qa-sticker-idea-library', 'basic')
 
     return (
         <ToolPageLayout

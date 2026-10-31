@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState, useMemo } from 'react'
 import { Copy, Check, Hash } from 'lucide-react'
 import { cn, copyToClipboard } from '@/lib/utils'
@@ -11,6 +12,7 @@ export function HashtagResultsView({
     results: string[]
     locale: string
 }) {
+    const tx = useTranslations('tool_results.hashtag')
     // Parse the strict output into manageable objects
     const parsedTags = useMemo(() => {
         return results.map(item => {
@@ -49,11 +51,11 @@ export function HashtagResultsView({
 
     const getTierLabel = (tier: string) => {
         switch (tier) {
-            case 'mega': return locale === 'es' ? 'Alcance Masivo (+1M)' : 'Massive Reach (1M+)'
-            case 'large': return locale === 'es' ? 'Alta Frecuencia (100K-1M)' : 'High Frequency (100K-1M)'
-            case 'medium': return locale === 'es' ? 'Alcance Medio (10K-100K)' : 'Medium Reach (10K-100K)'
-            case 'niche': return locale === 'es' ? 'Nicho / Específicos (<10K)' : 'Niche Specific (<10K)'
-            default: return locale === 'es' ? 'Otros' : 'Other'
+            case 'mega': return tx('massive_reach_1m')
+            case 'large': return tx('high_frequency_100k_1m')
+            case 'medium': return tx('medium_reach_10k_100k')
+            case 'niche': return tx('niche_specific_10k')
+            default: return tx('other')
         }
     }
 
@@ -86,10 +88,10 @@ export function HashtagResultsView({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
                 <div className="flex flex-col">
                     <span className="text-sm font-semibold text-slate-900">
-                        {locale === 'es' ? 'Hashtags seleccionados' : 'Selected hashtags'}
+                        {tx('selected_hashtags')}
                     </span>
                     <span className="text-xs text-slate-500">
-                        {selected.length} / {parsedTags.length} {locale === 'es' ? 'etiquetas activas' : 'active tags'}
+                        {selected.length} / {parsedTags.length} {tx('active_tags')}
                     </span>
                 </div>
 
@@ -99,8 +101,8 @@ export function HashtagResultsView({
                         className="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors px-2 py-1"
                     >
                         {selected.length === parsedTags.length
-                            ? (locale === 'es' ? 'Deseleccionar todo' : 'Deselect all')
-                            : (locale === 'es' ? 'Seleccionar todo' : 'Select all')}
+                            ? (tx('deselect_all'))
+                            : (tx('select_all'))}
                     </button>
                     <button
                         onClick={handleCopy}
@@ -109,8 +111,8 @@ export function HashtagResultsView({
                     >
                         {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                         {copied
-                            ? (locale === 'es' ? '¡Copiados!' : 'Copied!')
-                            : (locale === 'es' ? 'Copiar seleccionados' : 'Copy selected')}
+                            ? (tx('copied'))
+                            : (tx('copy_selected'))}
                     </button>
                 </div>
             </div>
@@ -152,9 +154,7 @@ export function HashtagResultsView({
 
             <div className="mt-4 border-t border-slate-100 pt-4">
                 <p className="text-xs text-slate-500 text-center">
-                    {locale === 'es'
-                        ? '💡 Mezclar diferentes niveles de popularidad ayuda a rankear en hashtags pequeños y competir en los grandes.'
-                        : '💡 Mixing different popularity tiers helps you rank on smaller tags while competing for the big ones.'}
+                    {tx('mixing_different_popularity_tiers_helps_you')}
                 </p>
             </div>
         </div>

@@ -3,6 +3,8 @@ import { getAllTools, getToolProcessor } from '@/lib/tools/registry'
 import { readFile } from 'fs/promises'
 import path from 'path'
 import { viralLibraryDB } from '@/lib/data/viral-library-db'
+import { LOCALE_ENGLISH_NAMES, toLocale } from '@/lib/i18n/locales'
+import { getServerTranslator } from '@/lib/i18n/messages'
 
 export interface GenerateOptions {
     toolSlug: string
@@ -136,12 +138,14 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
 
 async function generateContentOnce(options: GenerateOptions): Promise<GenerateResult> {
     const { toolSlug, input, locale, userPlan = 'free' } = options
+    const outputLanguage = LOCALE_ENGLISH_NAMES[toLocale(locale)]
+    const t = await getServerTranslator(toLocale(locale), 'api_errors')
     console.log(`[AI] Starting generation for ${toolSlug}...`)
 
     try {
         if (!process.env.GROQ_API_KEY) {
             console.error('[AI] CRITICAL: GROQ_API_KEY is missing')
-            return { items: [], error: 'API Configuration Error' }
+            return { items: [], error: t('generation_failed') }
         }
 
         const groq = new OpenAI({
@@ -157,7 +161,7 @@ async function generateContentOnce(options: GenerateOptions): Promise<GenerateRe
 
         if (!tool) {
             console.error(`[AI] Tool not found for slug: ${toolSlug}`)
-            return { items: [], error: 'Tool not found' }
+            return { items: [], error: t('tool_not_found') }
         }
 
         // Validate input (inputSchema is optional)
@@ -165,7 +169,7 @@ async function generateContentOnce(options: GenerateOptions): Promise<GenerateRe
             const parsed = tool.inputSchema.safeParse(input)
             if (!parsed.success) {
                 console.error(`[AI] Invalid input for tool ${toolSlug}:`, parsed.error)
-                return { items: [], error: 'Invalid input' }
+                return { items: [], error: t('invalid_input') }
             }
         }
 
@@ -173,7 +177,7 @@ async function generateContentOnce(options: GenerateOptions): Promise<GenerateRe
         const processor = await getToolProcessor(toolSlug)
         if (!processor || !processor.buildPrompt) {
             console.error(`[AI] Missing processor logic for ${toolSlug}`)
-            return { items: [], error: 'Tool logic not initialized' }
+            return { items: [], error: t('generation_failed') }
         }
 
         const contextBase = input.niche || input.topic || ''
@@ -183,7 +187,7 @@ async function generateContentOnce(options: GenerateOptions): Promise<GenerateRe
         const basePrompt = processor.buildPrompt(input, locale, context)
         if (!basePrompt) {
             console.error('[AI] Prompt builder returned empty string')
-            return { items: [], error: 'Failed to build prompt' }
+            return { items: [], error: t('generation_failed') }
         }
 
         // Append optional advanced fields (goal + extra_context) from the form
@@ -224,7 +228,7 @@ CRITICAL DIRECTIVES:
 2. PUNCHY & RELENTLESS: Use short, impactful sentences. Avoid flowery language.
 3. CONCRETE DATA: Use exact numbers, timeframes, and results. Specificity breeds authority.
 4. AVOID REASONING BLOCKS: Do not output any <think> or reasoning blocks. Output only the requested content.
-5. LOCALIZATION: Write with native flair in the requested language (${locale}). Avoid formal or robotic translations.
+5. LOCALIZATION: Write all output in ${outputLanguage}, with native flair. Avoid formal or robotic translations. Keep hashtags, brand names and @handles as they are.
 6. NO FABRICATED DATA: Never invent statistics, percentages, follower counts, or claims about real accounts. If a number is needed and not provided, use a placeholder like [X] and label it as an estimate.
 
 Return only the requested content. No conversational filler.`,
@@ -256,10 +260,7 @@ Return only the requested content. No conversational filler.`,
             return {
                 items: [],
                 retryable: true,
-                error:
-                    locale === 'es'
-                        ? 'El servicio de IA está experimentando problemas. Por favor, inténtalo de nuevo en unos momentos.'
-                        : 'The AI service is currently experiencing issues. Please try again in a few moments.',
+                error: t('ai_unavailable'),
             }
         }
 
@@ -273,17 +274,13 @@ Return only the requested content. No conversational filler.`,
 
         if (items.length === 0) {
             console.warn('[AI] Parser returned 0 items. Raw output:', rawOutput.substring(0, 200))
-            return { items: [], error: 'Format parsing failed' }
+            return { items: [], error: t('generation_failed') }
         }
 
         return { items, modelUsed: modelToUse }
     } catch (error: any) {
         console.error('[AI] Exception in generateContent:', error)
         // Return a generic error to the client so we don't expose model names or internal provider errors
-        const errorMsg =
-            locale === 'es'
-                ? 'El servicio de IA está experimentando problemas o está sobrecargado. Por favor, inténtalo de nuevo en unos momentos.'
-                : 'The AI service is currently experiencing issues or is overloaded. Please try again in a few moments.'
-        return { items: [], error: errorMsg, retryable: true }
+        return { items: [], error: t('ai_overloaded'), retryable: true }
     }
 }

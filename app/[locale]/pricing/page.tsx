@@ -11,6 +11,7 @@ import { useRouter, useParams } from 'next/navigation'
 import { toast } from 'sonner'
 
 export default function PricingPage() {
+    const tx = useTranslations('pricing_page')
     const t = useTranslations('pricing')
     const { data: session } = useSession()
     const router = useRouter()
@@ -45,7 +46,7 @@ export default function PricingPage() {
             }
         } catch (error) {
             console.error(error)
-            toast.error(locale === 'es' ? 'Error al procesar el pago' : 'Failed to process payment')
+            toast.error(tx('failed_to_process_payment'))
         } finally {
             setLoading(false)
         }
@@ -58,12 +59,10 @@ export default function PricingPage() {
                 <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:py-24">
                     <div className="text-center">
                         <h1 className="text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-6xl text-balance">
-                            {locale === 'es' ? 'Precios Sencillos' : 'Simple Pricing'}
+                            {tx('simple_pricing')}
                         </h1>
                         <p className="mx-auto mt-6 max-w-2xl text-xl text-zinc-500 text-balance">
-                            {locale === 'es'
-                                ? 'Elige el plan que mejor se adapte a tus necesidades de creación.'
-                                : 'Choose the plan that best fits your content creation needs.'}
+                            {tx('choose_the_plan_that_best_fits')}
                         </p>
                     </div>
 
@@ -76,27 +75,25 @@ export default function PricingPage() {
                                 </div>
 
                                 <h3 className="mt-4 text-xl font-bold text-zinc-900">
-                                    {locale === 'es' ? 'Versión Gratis' : 'Free Version'}
+                                    {tx('free_version')}
                                 </h3>
 
                                 <div className="mt-4 flex items-baseline gap-1">
                                     <span className="text-4xl font-black tracking-tight text-zinc-900">0€</span>
                                     <span className="text-sm font-medium text-zinc-600">
-                                        {locale === 'es' ? 'para siempre' : 'forever'}
+                                        {tx('forever')}
                                     </span>
                                 </div>
 
                                 <p className="mt-6 text-sm text-zinc-500 leading-relaxed">
-                                    {locale === 'es'
-                                        ? 'Perfecto para probar nuestras herramientas y empezar a crecer.'
-                                        : 'Perfect for trying our tools and starting to grow.'}
+                                    {tx('perfect_for_trying_our_tools_and')}
                                 </p>
 
                                 <ul className="mt-8 space-y-3 flex-grow">
                                     {[
-                                        locale === 'es' ? '50 Créditos mensuales' : '50 Monthly credits',
-                                        locale === 'es' ? 'Acceso a todas las herramientas' : 'Access to all tools',
-                                        locale === 'es' ? 'Soporte estándar' : 'Standard support',
+                                        tx('n50_monthly_credits'),
+                                        tx('access_to_all_tools'),
+                                        tx('standard_support'),
                                     ].map((feature) => (
                                         <li key={feature} className="flex items-start gap-3">
                                             <Check className="h-5 w-5 flex-shrink-0 text-zinc-600" />
@@ -110,7 +107,7 @@ export default function PricingPage() {
                                 href={`/${locale ?? 'en'}/signup`}
                                 className="mt-10 flex w-full items-center justify-center rounded-2xl border border-zinc-200 py-3.5 text-sm font-bold text-zinc-900 transition-all hover:bg-zinc-50 active:scale-[0.98]"
                             >
-                                {locale === 'es' ? 'Empezar gratis' : 'Start for free'}
+                                {tx('start_for_free')}
                             </Link>
                         </div>
 
@@ -118,7 +115,7 @@ export default function PricingPage() {
                         <div className="relative flex flex-col overflow-hidden rounded-3xl border-2 border-brand-600 bg-white p-8 shadow-2xl shadow-brand-100/50 transition-all md:scale-105 z-10">
                             <div className="absolute top-4 right-4">
                                 <span className="rounded-full bg-brand-600 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-white">
-                                    {locale === 'es' ? 'Popular' : 'Popular'}
+                                    {tx('popular')}
                                 </span>
                             </div>
 
@@ -128,28 +125,26 @@ export default function PricingPage() {
                                 </div>
 
                                 <h3 className="mt-4 text-xl font-bold text-zinc-900">
-                                    1,000 {locale === 'es' ? 'Créditos' : 'Credits'}
+                                    1,000 {tx('credits')}
                                 </h3>
 
                                 <div className="mt-4 flex items-baseline gap-1">
                                     <span className="text-4xl font-black tracking-tight text-zinc-900">2,99€</span>
                                     <span className="text-sm font-medium text-zinc-600">
-                                        {locale === 'es' ? 'pago único' : 'one-time'}
+                                        {tx('one_time')}
                                     </span>
                                 </div>
 
                                 <p className="mt-6 text-sm text-zinc-500 leading-relaxed">
-                                    {locale === 'es'
-                                        ? 'Ideal para creadores que necesitan un impulso extra para sus redes sociales.'
-                                        : 'Perfect for creators who need an extra boost for their social media.'}
+                                    {tx('perfect_for_creators_who_need_an')}
                                 </p>
 
                                 <ul className="mt-8 space-y-3">
                                     {[
-                                        locale === 'es' ? '1,000 Créditos inmediatos' : '1,000 Immediate credits',
-                                        locale === 'es' ? 'Válido para todas las herramientas' : 'Valid for all tools',
-                                        locale === 'es' ? 'Sin caducidad' : 'Never expires',
-                                        locale === 'es' ? 'Soporte prioritario' : 'Priority support',
+                                        tx('n1_000_immediate_credits'),
+                                        tx('valid_for_all_tools'),
+                                        tx('never_expires'),
+                                        tx('priority_support'),
                                     ].map((feature) => (
                                         <li key={feature} className="flex items-start gap-3">
                                             <Check className="h-5 w-5 flex-shrink-0 text-brand-600" />
@@ -168,16 +163,14 @@ export default function PricingPage() {
                                     <Loader2 className="h-4 w-4 animate-spin" />
                                 ) : (
                                     <>
-                                        {locale === 'es' ? 'Comprar ahora' : 'Buy Now'}
+                                        {tx('buy_now')}
                                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                                     </>
                                 )}
                             </button>
 
                             <p className="mt-4 text-center text-[10px] text-zinc-600">
-                                {locale === 'es'
-                                    ? 'Pago seguro procesado por Stripe'
-                                    : 'Secure payment processed by Stripe'}
+                                {tx('secure_payment_processed_by_stripe')}
                             </p>
                         </div>
                     </div>

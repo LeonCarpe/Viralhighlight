@@ -5,6 +5,8 @@ import Footer from '@/components/Footer'
 import { blogPosts, getLocalizedPost } from '@/lib/blog/posts'
 import { BreadcrumbListJsonLd } from '@/components/JsonLd'
 import { Clock, ArrowRight } from 'lucide-react'
+import { LOCALE_TAGS, alternateLanguages, toLocale } from '@/lib/i18n/locales'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const params = await props.params
@@ -12,13 +14,13 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     const { locale } = params
 
     const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+    const t = await getTranslations({ locale, namespace: 'blog' })
     return {
-        title: 'Blog — Social Media Growth Strategies & Tips | ViralHighlight',
-        description:
-            'Guides, strategies, and tips for growing on TikTok, Instagram, and YouTube. Hook writing, hashtag strategy, content planning, and more.',
+        title: t('meta_title'),
+        description: t('meta_description'),
         alternates: {
             canonical: `${BASE_URL}/${locale}/blog`,
-            languages: { en: `${BASE_URL}/en/blog`, es: `${BASE_URL}/es/blog` },
+            languages: alternateLanguages(BASE_URL, '/blog'),
         },
     }
 }
@@ -28,7 +30,9 @@ export default async function BlogPage(props: { params: Promise<{ locale: string
 
     const { locale } = params
 
-    const isEs = locale === 'es'
+    setRequestLocale(locale)
+    const t = await getTranslations('blog')
+    const dateTag = LOCALE_TAGS[toLocale(locale)]
     const featured = getLocalizedPost(blogPosts[0], locale)
     const rest = blogPosts.slice(1).map(p => getLocalizedPost(p, locale))
 
@@ -38,7 +42,7 @@ export default async function BlogPage(props: { params: Promise<{ locale: string
         <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
             <BreadcrumbListJsonLd
                 items={[
-                    { name: isEs ? 'Inicio' : 'Home', url: `${BASE_URL}/${locale}` },
+                    { name: t('home'), url: `${BASE_URL}/${locale}` },
                     { name: 'Blog', url: `${BASE_URL}/${locale}/blog` },
                 ]}
             />
@@ -48,14 +52,12 @@ export default async function BlogPage(props: { params: Promise<{ locale: string
                 <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 py-16">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6">
                         <div className="max-w-2xl">
-                            <p className="text-sm font-bold uppercase tracking-widest text-brand-600 mb-3">Blog</p>
+                            <p className="text-sm font-bold uppercase tracking-widest text-brand-600 mb-3">{t('eyebrow')}</p>
                             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-                                {isEs ? 'Crece más rápido en redes sociales' : 'Grow faster on social media'}
+                                {t('heading')}
                             </h1>
                             <p className="mt-4 text-xl text-slate-600 dark:text-slate-400">
-                                {isEs
-                                    ? 'Estrategias probadas para creadores de TikTok, Instagram y YouTube.'
-                                    : 'Proven strategies for TikTok, Instagram, and YouTube creators.'}
+                                {t('subheading')}
                             </p>
                         </div>
                     </div>
@@ -84,10 +86,10 @@ export default async function BlogPage(props: { params: Promise<{ locale: string
                             <p className="mt-3 text-slate-500 dark:text-slate-400 line-clamp-3">{featured.excerpt}</p>
                             <div className="mt-6 flex items-center gap-4 text-sm text-slate-400">
                                 <span className="flex items-center gap-1.5">
-                                    <Clock size={14} /> {featured.readTime} {isEs ? 'min de lectura' : 'min read'}
+                                    <Clock size={14} /> {t('min_read', { minutes: featured.readTime })}
                                 </span>
                                 <span>
-                                    {new Date(featured.publishedAt).toLocaleDateString(isEs ? 'es-ES' : 'en-US', {
+                                    {new Date(featured.publishedAt).toLocaleDateString(dateTag, {
                                         month: 'short',
                                         day: 'numeric',
                                         year: 'numeric',
@@ -95,7 +97,7 @@ export default async function BlogPage(props: { params: Promise<{ locale: string
                                 </span>
                             </div>
                             <div className="mt-4 flex items-center gap-1 text-brand-600 font-semibold text-sm">
-                                {isEs ? 'Leer artículo' : 'Read article'}{' '}
+                                {t('read_article')}{' '}
                                 <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform ml-1" />
                             </div>
                         </div>
@@ -128,10 +130,10 @@ export default async function BlogPage(props: { params: Promise<{ locale: string
                                     </p>
                                     <div className="mt-4 flex items-center gap-3 text-xs text-slate-400">
                                         <span className="flex items-center gap-1">
-                                            <Clock size={12} /> {post.readTime} min
+                                            <Clock size={12} /> {t('minutes_short', { minutes: post.readTime })}
                                         </span>
                                         <span>
-                                            {new Date(post.publishedAt).toLocaleDateString(isEs ? 'es-ES' : 'en-US', {
+                                            {new Date(post.publishedAt).toLocaleDateString(dateTag, {
                                                 month: 'short',
                                                 day: 'numeric',
                                                 year: 'numeric',

@@ -1,9 +1,10 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { title, description, hashtags, topic, niche, platform = 'tiktok' } = input
     const concept = [title || topic || niche, description, hashtags && `Hashtags: ${hashtags}`]
         .filter(Boolean)
         .join(' | ')
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.'
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformBenchmarks = {
         tiktok: 'TikTok: Viral threshold = 10x-100x follower count views. Hook drives first 3 seconds. Retention >70% triggers FYP push. Share rate >0.1% = algorithm boost.',

@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 import { Sparkles, Download, Target, TrendingUp, AlertTriangle } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -39,6 +40,7 @@ function parsePredictorAnalysis(raw: string): VideoPredictorData {
 }
 
 export function VideoPredictorResultsView({ results, locale }: { results: string[], locale: string }) {
+    const tx = useTranslations('tool_results.video_predictor')
     const report = useMemo(() => parsePredictorAnalysis(results[0] || ''), [results])
 
     const handleDownload = () => {
@@ -82,10 +84,10 @@ export function VideoPredictorResultsView({ results, locale }: { results: string
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div>
                     <h3 className="text-lg font-bold text-slate-900 border-l-4 border-cyan-500 pl-3">
-                        {locale === 'es' ? 'Pronóstico de Rendimiento' : 'Performance Forecast'}
+                        {tx('performance_forecast')}
                     </h3>
                     <p className="text-sm text-slate-500 mt-1 ml-4">
-                        {locale === 'es' ? 'Potencial antes de publicar.' : 'Estimated potential before hitting publish.'}
+                        {tx('estimated_potential_before_hitting_publish')}
                     </p>
                 </div>
                 <button
@@ -93,7 +95,7 @@ export function VideoPredictorResultsView({ results, locale }: { results: string
                     className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 transition"
                 >
                     <Download className="h-4 w-4" />
-                    {locale === 'es' ? 'Descargar Reporte' : 'Download Report'}
+                    {tx('download_report')}
                 </button>
             </div>
 
@@ -102,7 +104,7 @@ export function VideoPredictorResultsView({ results, locale }: { results: string
                 <div className={cn("col-span-1 rounded-2xl border p-6 flex flex-col items-center justify-center text-center shadow-sm", scoreTheme)}>
                     {getScoreIcon(report.score)}
                     <h4 className="text-sm font-bold uppercase tracking-wide opacity-80 mt-2 mb-1">
-                        {locale === 'es' ? 'Viral Score' : 'Viral Score'}
+                        {tx('viral_score')}
                     </h4>
                     <div className="text-5xl font-black tabular-nums">
                         {report.score}<span className="text-2xl opacity-50">%</span>
@@ -113,7 +115,7 @@ export function VideoPredictorResultsView({ results, locale }: { results: string
                 <div className="col-span-1 md:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                     <h4 className="flex items-center gap-2 font-bold text-slate-800 text-sm uppercase tracking-wide mb-3">
                         <Target className="h-4 w-4 text-cyan-500" />
-                        {locale === 'es' ? 'Análisis del Algoritmo' : 'Algorithm Analysis'}
+                        {tx('algorithm_analysis')}
                     </h4>
                     <p className="text-slate-600 text-sm leading-relaxed">
                         {report.analysis}
@@ -125,7 +127,7 @@ export function VideoPredictorResultsView({ results, locale }: { results: string
             <div className="rounded-xl border border-cyan-200 bg-cyan-50/50 p-6 shadow-sm">
                 <h4 className="flex items-center gap-2 font-bold text-cyan-800 text-sm uppercase tracking-wide mb-4">
                     <Sparkles className="h-4 w-4" />
-                    {locale === 'es' ? 'Cómo Subir Tu Puntuación' : 'How To Increase Your Score'}
+                    {tx('how_to_increase_your_score')}
                 </h4>
                 <div className="grid gap-3">
                     {report.suggestions.map((sug, i) => (

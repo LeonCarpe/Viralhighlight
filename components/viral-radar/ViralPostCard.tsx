@@ -1,5 +1,8 @@
 'use client'
 
+import { formatTimeAgo } from '@/lib/i18n/relative-time'
+
+import { useTranslations, useLocale } from 'next-intl'
 import { useState } from 'react'
 import { ExternalLink, ChevronDown, ChevronUp, Eye, Heart, MessageCircle, Share2, Bookmark, Zap, TrendingUp } from 'lucide-react'
 import type { ViralPost } from '@/lib/viral-radar/types'
@@ -25,10 +28,10 @@ const platformLabels: Record<string, string> = {
 }
 
 const velocityConfig = {
-    slow: { label: 'Slow Growth', color: 'text-slate-400', icon: '📉' },
-    normal: { label: 'Normal Growth', color: 'text-blue-500', icon: '📊' },
-    fast: { label: 'Fast Growth', color: 'text-amber-500', icon: '⚡' },
-    explosive: { label: 'Explosive Growth', color: 'text-rose-500', icon: '🚀' },
+    slow: { labelKey: 'growth_slow', color: 'text-slate-400', icon: '📉' },
+    normal: { labelKey: 'growth_normal', color: 'text-blue-500', icon: '📊' },
+    fast: { labelKey: 'growth_fast', color: 'text-amber-500', icon: '⚡' },
+    explosive: { labelKey: 'growth_explosive', color: 'text-rose-500', icon: '🚀' },
 }
 
 function formatNumber(n: number): string {
@@ -37,14 +40,10 @@ function formatNumber(n: number): string {
     return n.toString()
 }
 
-function timeAgo(iso: string): string {
-    const diff = (Date.now() - new Date(iso).getTime()) / 1000
-    if (diff < 3600) return `${Math.floor(diff / 60)}m ago`
-    if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`
-    return `${Math.floor(diff / 86400)}d ago`
-}
 
 export default function ViralPostCard({ viralPost, onAnalyzeClick }: Props) {
+    const locale = useLocale()
+    const tx = useTranslations('viral_radar_ui.post_card')
     const [showInsight, setShowInsight] = useState(false)
     const { post, account, viralScore, viralStatus, viewsMultiplier, engagementMultiplier, growthVelocity, aiInsight, detectedAt } = viralPost
     const velocity = velocityConfig[growthVelocity]
@@ -59,7 +58,7 @@ export default function ViralPostCard({ viralPost, onAnalyzeClick }: Props) {
                     {post.thumbnailUrl ? (
                         <img
                             src={post.thumbnailUrl}
-                            alt="Post thumbnail"
+                            alt={tx('post_thumbnail')}
                             className="w-full h-full object-cover"
                         />
                     ) : (
@@ -79,7 +78,7 @@ export default function ViralPostCard({ viralPost, onAnalyzeClick }: Props) {
                                     </span>
                                     <span className="text-xs text-slate-500 font-medium">{account.handle}</span>
                                 </div>
-                                <p className="text-xs text-slate-400 mt-0.5">Detected {timeAgo(detectedAt)}</p>
+                                <p className="text-xs text-slate-400 mt-0.5">{tx('detected')} {formatTimeAgo(detectedAt, locale, tx('just_now'), 2 * 60_000)}</p>
                             </div>
                         </div>
                         <a
@@ -87,7 +86,7 @@ export default function ViralPostCard({ viralPost, onAnalyzeClick }: Props) {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex-shrink-0 p-1.5 text-slate-400 hover:text-brand-600 transition-colors"
-                            aria-label="Open post"
+                            aria-label={tx('open_post')}
                         >
                             <ExternalLink className="w-4 h-4" />
                         </a>
@@ -113,14 +112,14 @@ export default function ViralPostCard({ viralPost, onAnalyzeClick }: Props) {
             <div className="px-5 pb-4 flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 text-xs font-semibold bg-brand-50 text-brand-700 px-2.5 py-1 rounded-full border border-brand-100">
                     <TrendingUp className="w-3.5 h-3.5" />
-                    {viewsMultiplier.toFixed(1)}× views
+                    {tx('views_multiplier', { value: viewsMultiplier.toFixed(1) })}
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-100">
                     <Zap className="w-3.5 h-3.5" />
-                    {engagementMultiplier.toFixed(1)}× engagement
+                    {tx('engagement_multiplier', { value: engagementMultiplier.toFixed(1) })}
                 </span>
                 <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-50 border border-slate-100 ${velocity.color}`}>
-                    {velocity.icon} {velocity.label}
+                    {velocity.icon} {tx(velocity.labelKey)}
                 </span>
             </div>
 
@@ -146,17 +145,17 @@ export default function ViralPostCard({ viralPost, onAnalyzeClick }: Props) {
                         className="w-full flex items-center justify-between px-5 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-50/50 transition-colors"
                     >
                         <span className="flex items-center gap-2">
-                            <span className="text-base">✨</span> AI Insight
+                            <span className="text-base">✨</span> {tx('ai_insight')}
                         </span>
                         {showInsight ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                     </button>
 
                     {showInsight && (
                         <div className="px-5 pb-5 space-y-3">
-                            <InsightBlock title="Hook Analysis" content={aiInsight.hookBreakdown} emoji="🪝" />
-                            <InsightBlock title="Content Structure" content={aiInsight.contentStructure} emoji="📐" />
-                            <InsightBlock title="Storytelling Pattern" content={aiInsight.storytellingPattern} emoji="📖" />
-                            <InsightBlock title="Why it went viral" content={aiInsight.whyViral} emoji="🔥" />
+                            <InsightBlock title={tx('hook_analysis')} content={aiInsight.hookBreakdown} emoji="🪝" />
+                            <InsightBlock title={tx('content_structure')} content={aiInsight.contentStructure} emoji="📐" />
+                            <InsightBlock title={tx('storytelling_pattern')} content={aiInsight.storytellingPattern} emoji="📖" />
+                            <InsightBlock title={tx('why_it_went_viral')} content={aiInsight.whyViral} emoji="🔥" />
                         </div>
                     )}
                 </div>
@@ -166,7 +165,7 @@ export default function ViralPostCard({ viralPost, onAnalyzeClick }: Props) {
                         onClick={() => onAnalyzeClick(viralPost.id)}
                         className="text-sm font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1.5"
                     >
-                        <span>✨</span> Generate AI Insight
+                        <span>✨</span> {tx('generate_ai_insight')}
                     </button>
                 </div>
             ) : null}

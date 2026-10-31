@@ -5,7 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useCreditStore } from '@/lib/credits/credit-store'
 import { Zap, AlertTriangle } from 'lucide-react'
 import Link from 'next/link'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 interface CreditInfo {
     remaining: number
@@ -17,6 +17,7 @@ interface CreditInfo {
 export default function CreditsBadge() {
     const { data: session } = useSession()
     const locale = useLocale()
+    const tx = useTranslations('credits_badge')
     const { credits, fetchCredits } = useCreditStore()
 
     useEffect(() => {
@@ -42,10 +43,10 @@ export default function CreditsBadge() {
                     ) : (
                         <Zap className="w-4 h-4 text-brand-500" />
                     )}
-                    {locale === 'es' ? 'Créditos' : 'Credits'}
+                    {tx('credits')}
                 </div>
                 <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${isPro ? 'bg-brand-100 text-brand-700' : 'bg-slate-100 text-slate-600'}`}>
-                    {isPro ? 'Pro' : 'Free'}
+                    {isPro ? tx('plan_pro') : tx('plan_free')}
                 </span>
             </div>
 
@@ -66,21 +67,19 @@ export default function CreditsBadge() {
                         href={`/${locale}/pricing`}
                         className="text-xs font-semibold text-brand-600 hover:text-brand-700 underline underline-offset-2"
                     >
-                        {locale === 'es' ? 'Mejorar plan' : 'Upgrade'}
+                        {tx('upgrade')}
                     </Link>
                 )}
             </div>
 
             {isEmpty && (
                 <p className={`mt-2 text-xs ${isEmpty ? 'text-red-600' : 'text-amber-600'}`}>
-                    {locale === 'es'
-                        ? 'Sin créditos. Mejora tu plan para continuar.'
-                        : 'No credits left. Upgrade to keep generating.'}
+                    {tx('no_credits_left_upgrade_to_keep')}
                 </p>
             )}
             {isLow && !isEmpty && (
                 <p className="mt-2 text-xs text-amber-600">
-                    {locale === 'es' ? '¡Quedan pocos créditos!' : 'Running low on credits!'}
+                    {tx('running_low_on_credits')}
                 </p>
             )}
         </div>

@@ -1,6 +1,7 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche } = input;
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     return `${lang} You are a creator niche strategy expert who has helped 500+ creators find and dominate profitable micro-niches. You understand what makes a niche truly ownable versus oversaturated.
 

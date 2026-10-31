@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { X, Zap, TrendingUp, Layers } from 'lucide-react'
@@ -7,6 +8,7 @@ import { X, Zap, TrendingUp, Layers } from 'lucide-react'
 const KEY = 'vhl_onboarding_done'
 
 export default function OnboardingModal({ locale }: { locale: string }) {
+    const tx = useTranslations('onboarding_modal')
     const [open, setOpen] = useState(false)
 
     useEffect(() => {
@@ -20,7 +22,6 @@ export default function OnboardingModal({ locale }: { locale: string }) {
 
     if (!open) return null
 
-    const isEs = locale === 'es'
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
@@ -28,15 +29,15 @@ export default function OnboardingModal({ locale }: { locale: string }) {
                 <div className="flex items-start justify-between p-6 pb-4">
                     <div>
                         <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                            {isEs ? 'Bienvenido a ViralHighlight' : 'Welcome to ViralHighlight'}
+                            {tx('welcome_to_viralhighlight')}
                         </h2>
                         <p className="mt-1 text-sm text-zinc-500">
-                            {isEs ? 'Todo lo que necesitas para empezar' : 'Everything you need to get started'}
+                            {tx('everything_you_need_to_get_started')}
                         </p>
                     </div>
                     <button
                         onClick={dismiss}
-                        aria-label="Close"
+                        aria-label={tx('close')}
                         className="ml-4 rounded-lg p-1 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
                     >
                         <X className="h-5 w-5" />
@@ -50,12 +51,10 @@ export default function OnboardingModal({ locale }: { locale: string }) {
                         </div>
                         <div>
                             <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
-                                {isEs ? 'Herramientas IA de contenido' : 'AI content tools'}
+                                {tx('ai_content_tools')}
                             </p>
                             <p className="text-xs text-zinc-500">
-                                {isEs
-                                    ? 'Genera hooks, guiones, ideas de vídeo y más en segundos.'
-                                    : 'Generate hooks, scripts, video ideas and more in seconds.'}
+                                {tx('generate_hooks_scripts_video_ideas_and')}
                             </p>
                         </div>
                     </div>
@@ -66,12 +65,10 @@ export default function OnboardingModal({ locale }: { locale: string }) {
                         </div>
                         <div>
                             <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
-                                {isEs ? '50 créditos gratis al mes' : '50 free credits every month'}
+                                {tx('n50_free_credits_every_month')}
                             </p>
                             <p className="text-xs text-zinc-500">
-                                {isEs
-                                    ? 'Cada herramienta usa 4–20 créditos. Se recargan cada mes.'
-                                    : 'Each tool uses 4–20 credits. Credits reset monthly.'}
+                                {tx('each_tool_uses_4_20_credits')}
                             </p>
                         </div>
                     </div>
@@ -82,12 +79,10 @@ export default function OnboardingModal({ locale }: { locale: string }) {
                         </div>
                         <div>
                             <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
-                                {isEs ? 'Biblioteca viral' : 'Viral Library'}
+                                {tx('viral_library')}
                             </p>
                             <p className="text-xs text-zinc-500">
-                                {isEs
-                                    ? 'Explora patrones virales probados de los mejores posts.'
-                                    : 'Explore proven viral patterns from top posts.'}
+                                {tx('explore_proven_viral_patterns_from_top')}
                             </p>
                         </div>
                     </div>
@@ -98,12 +93,10 @@ export default function OnboardingModal({ locale }: { locale: string }) {
                         </div>
                         <div>
                             <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
-                                {isEs ? 'Historial de generaciones' : 'Generation history'}
+                                {tx('generation_history')}
                             </p>
                             <p className="text-xs text-zinc-500">
-                                {isEs
-                                    ? 'Accede a todo lo que has generado desde tu dashboard.'
-                                    : 'Access everything you\'ve generated from your dashboard.'}
+                                {tx('access_everything_you_ve_generated_from')}
                             </p>
                         </div>
                     </div>
@@ -115,13 +108,13 @@ export default function OnboardingModal({ locale }: { locale: string }) {
                         onClick={dismiss}
                         className="btn-primary flex-1 justify-center py-2.5 text-sm"
                     >
-                        {isEs ? 'Empezar a crear' : 'Start creating'}
+                        {tx('start_creating')}
                     </Link>
                     <button
                         onClick={dismiss}
                         className="rounded-xl border border-zinc-200 px-4 py-2.5 text-sm text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
                     >
-                        {isEs ? 'Luego' : 'Maybe later'}
+                        {tx('maybe_later')}
                     </button>
                 </div>
             </div>

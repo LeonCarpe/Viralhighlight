@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useTranslations, useLocale } from 'next-intl'
+import { useTranslations} from 'next-intl'
 import { Loader2 } from 'lucide-react'
 
 export default function TitleGeneratorForm({
@@ -12,8 +12,8 @@ export default function TitleGeneratorForm({
     loading: boolean
 }) {
     const t = useTranslations('tool_page')
-    const locale = useLocale()
 
+    const tx = useTranslations('tool_forms.title_generator')
     const [topic, setTopic] = useState('')
     const [platform, setPlatform] = useState('youtube')
     const [tone, setTone] = useState('engaging')
@@ -30,7 +30,7 @@ export default function TitleGeneratorForm({
             {/* Search Input */}
             <div>
                 <label htmlFor="topic" className="block text-sm font-semibold text-slate-700 mb-2">
-                    {locale === 'es' ? 'Tema o palabra clave del vídeo' : 'Video topic or keyword'}
+                    {tx('video_topic_or_keyword')}
                 </label>
                 <div className="relative">
                     <input
@@ -40,9 +40,7 @@ export default function TitleGeneratorForm({
                         value={topic}
                         onChange={e => setTopic(e.target.value)}
                         placeholder={
-                            locale === 'es'
-                                ? 'ej. perder peso, inversiones, cómo cocinar sushi...'
-                                : 'e.g. lose weight, index funds, how to make sushi...'
+                            tx('e_g_lose_weight_index_funds')
                         }
                         className="input-field shadow-sm"
                         required
@@ -87,7 +85,7 @@ export default function TitleGeneratorForm({
                 {/* Tone/Format */}
                 <div className="space-y-2">
                     <label htmlFor="tone" className="block text-sm font-semibold text-slate-700">
-                        {locale === 'es' ? 'Tono' : 'Tone'}
+                        {tx('tone')}
                     </label>
                     <div className="relative border border-slate-200 rounded-xl overflow-hidden shadow-sm focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20 transition-all bg-white hover:border-slate-300">
                         <select
@@ -99,12 +97,12 @@ export default function TitleGeneratorForm({
                             disabled={loading}
                         >
                             <option value="engaging">
-                                {locale === 'es' ? 'Atractivo / Clickbait' : 'Engaging / Clickable'}
+                                {tx('engaging_clickable')}
                             </option>
-                            <option value="curiosity">{locale === 'es' ? 'Curiosidad' : 'Curiosity-inducing'}</option>
-                            <option value="educational">{locale === 'es' ? 'Educativo' : 'Educational'}</option>
+                            <option value="curiosity">{tx('curiosity_inducing')}</option>
+                            <option value="educational">{tx('educational')}</option>
                             <option value="storytelling">
-                                {locale === 'es' ? 'Historia personal' : 'Storytelling'}
+                                {tx('storytelling')}
                             </option>
                         </select>
                         <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
@@ -123,9 +121,9 @@ export default function TitleGeneratorForm({
                 {/* Target Audience (Takes full width) */}
                 <div className="space-y-2 sm:col-span-2">
                     <label htmlFor="target" className="block text-sm font-semibold text-slate-700">
-                        {locale === 'es' ? 'Público objetivo' : 'Target audience'}{' '}
+                        {tx('target_audience')}{' '}
                         <span className="text-slate-400 font-normal">
-                            {locale === 'es' ? '(Opcional)' : '(Optional)'}
+                            {tx('optional')}
                         </span>
                     </label>
                     <div className="relative">
@@ -136,9 +134,7 @@ export default function TitleGeneratorForm({
                             value={target}
                             onChange={e => setTarget(e.target.value)}
                             placeholder={
-                                locale === 'es'
-                                    ? 'ej. principiantes, madres, gente en sus 20s...'
-                                    : 'e.g. beginners, moms, people in their 20s...'
+                                tx('e_g_beginners_moms_people_in')
                             }
                             className="input-field shadow-sm bg-white"
                             disabled={loading}

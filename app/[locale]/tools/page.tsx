@@ -1,6 +1,6 @@
 import { use } from "react";
 import Link from 'next/link'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Metadata } from 'next'
 import { toolList } from '@/lib/tools/registry'
@@ -13,6 +13,7 @@ import { getCreditCost } from '@/lib/credits/config'
 import { FavoriteButton } from '@/components/tools/FavoriteButton'
 import { ToolFavoritesSection } from '@/components/tools/ToolFavoritesSection'
 import { BreadcrumbListJsonLd } from '@/components/JsonLd'
+import { alternateLanguages } from '@/lib/i18n/locales'
 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
@@ -30,11 +31,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
         description: t('subtitle'),
         alternates: {
             canonical: `${BASE_URL}/${locale}/tools`,
-            languages: {
-                en: `${BASE_URL}/en/tools`,
-                es: `${BASE_URL}/es/tools`,
-                'x-default': `${BASE_URL}/en/tools`,
-            },
+            languages: alternateLanguages(BASE_URL, '/tools'),
         },
     }
 }
@@ -50,14 +47,15 @@ export default function ToolsPage(props: { params: Promise<{ locale: string }> }
     const t = useTranslations('tools')
     const tPage = useTranslations('tools_page')
     const tCommon = useTranslations('common')
+    const tx = useTranslations('breadcrumbs')
 
     const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
     return (
         <div className="min-h-screen bg-white">
             <BreadcrumbListJsonLd items={[
-                { name: locale === 'es' ? 'Inicio' : 'Home', url: `${BASE_URL}/${locale}` },
-                { name: locale === 'es' ? 'Herramientas' : 'Tools', url: `${BASE_URL}/${locale}/tools` },
+                { name: tx('home'), url: `${BASE_URL}/${locale}` },
+                { name: tx('tools'), url: `${BASE_URL}/${locale}/tools` },
             ]} />
             <Navbar />
             <section className="border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white px-4 py-12 text-center sm:px-6">
@@ -91,9 +89,7 @@ export default function ToolsPage(props: { params: Promise<{ locale: string }> }
                                     </p>
                                     <div className="mt-4 flex items-center justify-between">
                                         <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 border border-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
-                                            ⚡ {creditCost} {creditCost === 1
-                                                ? (locale === 'es' ? 'crédito' : 'credit')
-                                                : (locale === 'es' ? 'créditos' : 'credits')}
+                                            ⚡ {tCommon('credit_count', { count: creditCost })}
                                         </span>
                                         <div className="flex items-center gap-1 text-sm font-semibold text-brand-600">
                                             {tCommon('use_free')}

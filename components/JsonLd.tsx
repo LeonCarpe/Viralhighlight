@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl'
+import { LOCALES, LOCALE_TAGS, toLocale } from '@/lib/i18n/locales'
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 const LOGO_URL = `${BASE_URL}/img/Logo.png`
 
@@ -43,7 +45,7 @@ export function SoftwareApplicationJsonLd() {
         applicationCategory: 'SocialNetworkingApplication',
         operatingSystem: 'Any (web-based)',
         description: 'AI-powered content creation platform for social media creators. Generate hooks, scripts, captions, hashtags, video ideas, and bios for TikTok, Instagram, and YouTube — free plan available.',
-        inLanguage: ['en', 'es'],
+        inLanguage: LOCALES.map(locale => LOCALE_TAGS[locale]),
         isAccessibleForFree: true,
         featureList: [
             'AI Hook Generator — 15 viral hook frameworks',
@@ -104,13 +106,13 @@ export function WebApplicationJsonLd({ name, description, url, featureList }: {
         url,
         applicationCategory: 'UtilityApplication',
         operatingSystem: 'Any',
-        inLanguage: ['en', 'es'],
+        inLanguage: LOCALES.map(locale => LOCALE_TAGS[locale]),
         isAccessibleForFree: true,
         featureList: featureList ?? [
             'AI-powered content generation',
             'Supports TikTok, Instagram, and YouTube',
             'Free plan with 50 monthly credits',
-            'Available in English and Spanish',
+            `Available in ${LOCALES.length} languages`,
             'Copy results with one click',
         ],
         offers: [
@@ -193,26 +195,20 @@ export function HowToJsonLd({ toolName, toolDescription, locale = 'en' }: {
     toolDescription: string
     locale?: string
 }) {
-    const isEs = locale === 'es'
+    const t = useTranslations('howto')
+    const steps = ['niche', 'platform', 'generate', 'copy'] as const
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'HowTo',
-        name: isEs ? `Cómo usar ${toolName}` : `How to use ${toolName}`,
+        name: t('name', { tool: toolName }),
         description: toolDescription,
-        inLanguage: locale,
-        step: isEs
-            ? [
-                { '@type': 'HowToStep', position: 1, name: 'Describe tu nicho', text: 'Escribe el nicho o tema de tu contenido, como fitness, finanzas o viajes.' },
-                { '@type': 'HowToStep', position: 2, name: 'Elige tu plataforma', text: 'Selecciona la red social: TikTok, Instagram, YouTube u otra.' },
-                { '@type': 'HowToStep', position: 3, name: 'Genera con IA', text: 'Haz clic en Generar para obtener resultados personalizados con inteligencia artificial en segundos.' },
-                { '@type': 'HowToStep', position: 4, name: 'Copia y usa', text: 'Copia el resultado que más te guste y úsalo en tu próxima publicación o vídeo.' },
-            ]
-            : [
-                { '@type': 'HowToStep', position: 1, name: 'Describe your niche', text: 'Enter your content niche or topic, such as fitness, finance, or travel.' },
-                { '@type': 'HowToStep', position: 2, name: 'Choose your platform', text: 'Select your social network: TikTok, Instagram, YouTube, or another.' },
-                { '@type': 'HowToStep', position: 3, name: 'Generate with AI', text: 'Click Generate to receive AI-powered personalized results in seconds.' },
-                { '@type': 'HowToStep', position: 4, name: 'Copy and use', text: 'Copy your favorite result and use it in your next post or video.' },
-            ],
+        inLanguage: LOCALE_TAGS[toLocale(locale)],
+        step: steps.map((step, i) => ({
+            '@type': 'HowToStep',
+            position: i + 1,
+            name: t(`steps.${step}.name`),
+            text: t(`steps.${step}.text`),
+        })),
         tool: {
             '@type': 'HowToTool',
             name: 'ViralHighlight',
@@ -242,7 +238,7 @@ export function ArticleJsonLd({ title, description, publishedAt, url, locale }: 
         description,
         datePublished: publishedAt,
         dateModified: publishedAt,
-        inLanguage: locale,
+        inLanguage: LOCALE_TAGS[toLocale(locale)],
         mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': url,

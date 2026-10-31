@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState, useEffect } from 'react'
 import { Heart } from 'lucide-react'
 
@@ -10,6 +11,7 @@ function readFavorites(): string[] {
 }
 
 export function FavoriteButton({ slug }: { slug: string }) {
+    const tx = useTranslations('favorite_button')
     const [isFav, setIsFav] = useState(false)
 
     useEffect(() => {
@@ -30,7 +32,7 @@ export function FavoriteButton({ slug }: { slug: string }) {
     return (
         <button
             onClick={toggle}
-            aria-label={isFav ? 'Remove from favorites' : 'Add to favorites'}
+            aria-label={isFav ? tx('remove_from_favorites') : tx('add_to_favorites')}
             className={`absolute top-3 right-3 z-10 rounded-full p-1.5 transition-all ${
                 isFav
                     ? 'text-rose-500'

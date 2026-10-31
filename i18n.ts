@@ -1,15 +1,15 @@
 import { notFound } from 'next/navigation'
 import { getRequestConfig } from 'next-intl/server'
-
-const locales = ['en', 'es']
+import { DEFAULT_LOCALE, isLocale } from '@/lib/i18n/locales'
+import { loadMessages } from '@/lib/i18n/messages'
 
 export default getRequestConfig(async ({ requestLocale }) => {
-    const locale = (await requestLocale) ?? 'en'
-    if (!locales.includes(locale)) notFound()
+    const locale = (await requestLocale) ?? DEFAULT_LOCALE
+    if (!isLocale(locale)) notFound()
 
     return {
         locale,
-        messages: (await import(`./messages/${locale}.json`)).default,
+        messages: await loadMessages(locale),
         onError: (error) => {
             if (error.code !== 'MISSING_MESSAGE') console.error(error)
         },

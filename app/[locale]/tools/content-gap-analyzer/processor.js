@@ -1,6 +1,7 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'tiktok' } = input;
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     return `${lang} You are a content gap intelligence analyst who identifies the growth opportunities that turn unknown creators into category leaders. You see what most creators miss: the specific topics and angles that audiences are hungry for but nobody is serving well.
 

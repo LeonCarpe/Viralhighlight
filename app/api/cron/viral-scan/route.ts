@@ -119,7 +119,8 @@ export async function GET(req: NextRequest) {
                                 accountName: account.handle ?? account.id,
                                 platform: account.platform,
                                 score: scoring.score,
-                                description,
+                                views: Number(post.views),
+                                multiplier: scoring.viewsMultiplier,
                             }).catch(err => console.error('[cron] email failed:', err))
                         }
                     }

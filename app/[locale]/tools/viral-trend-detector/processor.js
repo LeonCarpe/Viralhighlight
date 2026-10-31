@@ -1,8 +1,9 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 // Ideas are built only from recent viral posts supplied in the context (the route refuses to run without them).
 // No live trend data, lifecycle stages or scores are produced, because nothing in the input measures them.
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'tiktok' } = input
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.'
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     return `${lang} You generate content format and hook ideas for creators, grounded only in the reference posts below.
 

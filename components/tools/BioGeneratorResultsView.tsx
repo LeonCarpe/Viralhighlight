@@ -1,10 +1,12 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Copy, Check, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export function BioGeneratorResultsView({ results, locale }: { results: string[], locale: string }) {
+    const tx = useTranslations('tool_results.bio_generator')
     const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
 
     const handleCopy = (text: string, index: number) => {
@@ -18,12 +20,10 @@ export function BioGeneratorResultsView({ results, locale }: { results: string[]
             <div className="rounded-2xl border border-brand-200 bg-gradient-to-r from-brand-50 to-white p-5 shadow-sm">
                 <h3 className="text-lg font-bold text-brand-900 border-l-4 border-brand-500 pl-3 flex items-center gap-2">
                     <Sparkles className="h-5 w-5 text-brand-500" />
-                    {locale === 'es' ? 'Tus Biografías Estan Listas' : 'Your Bios Are Ready'}
+                    {tx('your_bios_are_ready')}
                 </h3>
                 <p className="text-sm text-brand-700 mt-1 ml-4">
-                    {locale === 'es'
-                        ? 'Copia la que más te guste y pégala en tu perfil social.'
-                        : 'Copy the one you like most and paste it into your social profile.'}
+                    {tx('copy_the_one_you_like_most')}
                 </p>
             </div>
 
@@ -50,12 +50,12 @@ export function BioGeneratorResultsView({ results, locale }: { results: string[]
                                 {copiedIndex === i ? (
                                     <>
                                         <Check className="h-3.5 w-3.5" />
-                                        {locale === 'es' ? 'Copiado' : 'Copied'}
+                                        {tx('copied')}
                                     </>
                                 ) : (
                                     <>
                                         <Copy className="h-3.5 w-3.5" />
-                                        {locale === 'es' ? 'Copiar' : 'Copy'}
+                                        {tx('copy')}
                                     </>
                                 )}
                             </button>
@@ -65,7 +65,7 @@ export function BioGeneratorResultsView({ results, locale }: { results: string[]
 
                 {results.length === 0 && (
                     <div className="md:col-span-2 rounded-xl border border-slate-200 border-dashed p-8 text-center text-slate-500 bg-white">
-                        {locale === 'es' ? 'Genera biografías para ver los resultados aquí.' : 'Generate bios to see the output here.'}
+                        {tx('generate_bios_to_see_the_output')}
                     </div>
                 )}
             </div>

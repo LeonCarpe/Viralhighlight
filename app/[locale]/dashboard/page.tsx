@@ -12,14 +12,16 @@ import { ArrowRight, Zap } from 'lucide-react'
 import OnboardingModal from '@/components/OnboardingModal'
 import { CreditsCard } from '@/components/dashboard/CreditsCard'
 
-export const metadata: Metadata = {
-    title: 'Dashboard — ViralHighlight',
-    description: 'Your AI generator dashboard.',
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const { locale } = await props.params
+    const t = await getTranslations({ locale, namespace: 'dashboard_page' })
+    return { title: t('meta_title'), description: t('meta_description') }
 }
 
 export default async function DashboardPage(props: { params: Promise<{ locale: string }> }) {
     const params = await props.params;
     const { locale } = params
+    const tx = await getTranslations({ locale, namespace: 'dashboard_page' })
     const [t, session, tTools] = await Promise.all([
         getTranslations('dashboard'),
         getServerSession(authOptions),
@@ -80,7 +82,7 @@ export default async function DashboardPage(props: { params: Promise<{ locale: s
                                         {tTools(`${key}.description` as any)}
                                     </p>
                                     <div className="mt-4 flex items-center gap-1 text-sm font-bold text-brand-600 opacity-0 group-hover:opacity-100 transition-opacity">
-                                        {locale === 'es' ? 'Usar ahora' : 'Use Now'}
+                                        {tx('use_now')}
                                         <ArrowRight className="h-4 w-4" />
                                     </div>
                                 </Link>

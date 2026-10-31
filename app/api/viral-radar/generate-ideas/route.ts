@@ -5,6 +5,8 @@ import { checkAndDeductCredits } from '@/lib/credits/service'
 import { InferenceClient } from '@huggingface/inference'
 import { getModelForPlan } from '@/lib/ai/generate'
 import { sql } from '@/lib/db'
+import { LOCALE_ENGLISH_NAMES, toLocale } from '@/lib/i18n/locales'
+import { buildFallbackIdeas } from '@/lib/i18n/fallback-ideas'
 
 const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
 
@@ -26,7 +28,7 @@ export interface ContentIdea {
  *     viralReasoning?: string
  *     niche?: string
  *     platform?: string
- *     locale?: 'en' | 'es'
+ *     locale?: Locale (any of LOCALES)
  *   }
  *
  * Cost: 1 credit
@@ -75,7 +77,7 @@ export async function POST(req: NextRequest) {
             locale?: string
         }
 
-        const lang = locale === 'es' ? 'Spanish' : 'English'
+        const lang = LOCALE_ENGLISH_NAMES[toLocale(locale)]
         const structureStr = structure.length ? structure.join(' → ') : 'Hook → Content → CTA'
         const elementsStr = viralElements.length ? viralElements.join(', ') : 'engaging hook, clear value'
 
@@ -90,7 +92,7 @@ Viral elements: ${elementsStr}
 Niche: ${niche}
 Platform: ${platform}
 
-Generate ${locale === 'es' ? 'in Spanish' : 'in English'} 5-7 new content ideas using the SAME viral structure. Each idea must be fresh and original.
+Generate in ${lang} 5-7 new content ideas using the SAME viral structure. Each idea must be fresh and original.
 
 Return ONLY valid JSON array:
 [
@@ -126,10 +128,10 @@ Return ONLY valid JSON array:
                     ideas = JSON.parse(match[0]) as ContentIdea[]
                 }
             } catch {
-                ideas = buildFallbackIdeas(hookText, niche, locale)
+                ideas = await buildFallbackIdeas('library', fallbackTopic(hookText, niche), locale, 3)
             }
         } else {
-            ideas = buildFallbackIdeas(hookText, niche, locale)
+            ideas = await buildFallbackIdeas('library', fallbackTopic(hookText, niche), locale, 3)
         }
 
         return NextResponse.json({
@@ -142,36 +144,8 @@ Return ONLY valid JSON array:
     }
 }
 
-function buildFallbackIdeas(hookText: string, niche: string, locale: string): ContentIdea[] {
-    const isEs = locale === 'es'
-    // When niche is the generic default, extract a topic hint from the hookText
-    const topic = niche !== 'general'
-        ? niche
-        : hookText.slice(0, 50).replace(/#\w+/g, '').replace(/[^\w\sáéíóúñ]/g, '').trim() || (isEs ? 'este tema' : 'this topic')
-    return [
-        {
-            title: isEs ? `La verdad que nadie te dice sobre ${topic}` : `The truth nobody tells you about ${topic}`,
-            hook: isEs ? `Todo el mundo habla de esto, pero nadie te dice la verdad sobre ${topic}...` : `Everyone talks about ${topic}, but nobody tells you the real truth...`,
-            script_outline: isEs
-                ? ['Hook de curiosidad', 'El problema real', 'La verdad oculta', 'Cómo aplicarlo', 'CTA']
-                : ['Curiosity hook', 'The real problem', 'The hidden truth', 'How to apply it', 'CTA'],
-            content_angle: isEs ? 'Revelación contraria a la creencia popular' : 'Counter-narrative to popular belief',
-        },
-        {
-            title: isEs ? `3 errores que te frenan en ${topic}` : `3 mistakes holding you back in ${topic}`,
-            hook: isEs ? `Cometí estos 3 errores con ${topic} antes de aprender la lección...` : `I made these 3 mistakes with ${topic} before I learned the lesson...`,
-            script_outline: isEs
-                ? ['Hook personal', 'Error #1', 'Error #2', 'Error #3', 'La solución', 'CTA']
-                : ['Personal hook', 'Mistake #1', 'Mistake #2', 'Mistake #3', 'The fix', 'CTA'],
-            content_angle: isEs ? 'Aprendizaje por error personal' : 'Learning through personal mistakes',
-        },
-        {
-            title: isEs ? `Cómo cambié mi enfoque en ${topic} en 30 días` : `How I changed my approach to ${topic} in 30 days`,
-            hook: isEs ? `Hace 30 días decidí cambiar completamente cómo hago ${topic}...` : `30 days ago I decided to completely change how I approach ${topic}...`,
-            script_outline: isEs
-                ? ['Hook de transformación', 'El problema inicial', 'El cambio clave', 'Resultados', 'Próximos pasos', 'CTA']
-                : ['Transformation hook', 'The initial problem', 'The key change', 'Results', 'Next steps', 'CTA'],
-            content_angle: isEs ? 'Historia de transformación personal' : 'Personal transformation story',
-        },
-    ]
+// When niche is the generic default, extract a topic hint from the hookText
+function fallbackTopic(hookText: string, niche: string): string | null {
+    if (niche !== 'general') return niche
+    return hookText.slice(0, 50).replace(/#\w+/g, '').replace(/[^\p{L}\p{N}\s]/gu, '').trim() || null
 }

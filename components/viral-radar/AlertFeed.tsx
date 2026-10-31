@@ -1,5 +1,8 @@
 'use client'
 
+import { useLocale, useTranslations } from 'next-intl'
+import { formatTimeAgo } from '@/lib/i18n/relative-time'
+
 import { Bell, TrendingUp, Zap, Flame, Check } from 'lucide-react'
 import type { ViralAlert } from '@/lib/viral-radar/types'
 
@@ -36,17 +39,12 @@ const alertConfig: Record<ViralAlert['type'], { icon: React.ReactNode; bg: strin
     },
 }
 
-function timeAgo(iso: string): string {
-    const diff = (Date.now() - new Date(iso).getTime()) / 1000
-    if (diff < 120) return 'Just now'
-    if (diff < 3600) return `${Math.floor(diff / 60)}m ago`
-    if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`
-    return `${Math.floor(diff / 86400)}d ago`
-}
 
 const unreadCount = (alerts: ViralAlert[]) => alerts.filter(a => !a.isRead).length
 
 export default function AlertFeed({ alerts, onMarkRead, onMarkAllRead }: Props) {
+    const tx = useTranslations('viral_radar_ui.alert_feed')
+    const locale = useLocale()
     const unread = unreadCount(alerts)
 
     return (
@@ -55,7 +53,7 @@ export default function AlertFeed({ alerts, onMarkRead, onMarkAllRead }: Props) 
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
                 <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
                     <Bell className="w-4.5 h-4.5 text-brand-500" />
-                    Live Alerts
+                    {tx('live_alerts')}
                     {unread > 0 && (
                         <span className="inline-flex items-center justify-center w-5 h-5 bg-rose-500 text-white text-[10px] font-black rounded-full">
                             {unread}
@@ -67,7 +65,7 @@ export default function AlertFeed({ alerts, onMarkRead, onMarkAllRead }: Props) 
                         onClick={onMarkAllRead}
                         className="text-xs font-bold text-brand-600 hover:text-brand-700"
                     >
-                        Mark all read
+                        {tx('mark_all_read')}
                     </button>
                 )}
             </div>
@@ -79,8 +77,8 @@ export default function AlertFeed({ alerts, onMarkRead, onMarkAllRead }: Props) 
                         <div className="w-12 h-12 bg-slate-100 rounded-2xl flex items-center justify-center mb-3">
                             <Bell className="w-6 h-6 text-slate-300" />
                         </div>
-                        <p className="text-sm font-semibold text-slate-500">No alerts yet</p>
-                        <p className="text-xs text-slate-400 mt-1">Add creators to start tracking viral activity</p>
+                        <p className="text-sm font-semibold text-slate-500">{tx('no_alerts_yet')}</p>
+                        <p className="text-xs text-slate-400 mt-1">{tx('add_creators_to_start_tracking_viral')}</p>
                     </div>
                 ) : (
                     alerts.map(alert => {
@@ -99,7 +97,7 @@ export default function AlertFeed({ alerts, onMarkRead, onMarkAllRead }: Props) 
                                 <div className="flex-1 min-w-0">
                                     <p className="text-sm font-bold text-slate-900 leading-snug">{alert.title}</p>
                                     <p className="text-xs text-slate-500 mt-0.5 line-clamp-2">{alert.description}</p>
-                                    <p className="text-[10px] text-slate-400 mt-1">{timeAgo(alert.createdAt)}</p>
+                                    <p className="text-[10px] text-slate-400 mt-1">{formatTimeAgo(alert.createdAt, locale, tx('just_now'), 2 * 60_000)}</p>
                                 </div>
 
                                 {/* Mark Read */}
@@ -107,7 +105,7 @@ export default function AlertFeed({ alerts, onMarkRead, onMarkAllRead }: Props) 
                                     <button
                                         onClick={() => onMarkRead(alert.id)}
                                         className="flex-shrink-0 p-1.5 text-slate-300 hover:text-brand-500 transition-colors rounded-lg hover:bg-brand-50"
-                                        aria-label="Mark as read"
+                                        aria-label={tx('mark_as_read')}
                                     >
                                         <Check className="w-3.5 h-3.5" />
                                     </button>

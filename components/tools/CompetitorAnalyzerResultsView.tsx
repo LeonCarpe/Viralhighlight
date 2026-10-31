@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 import { Sparkles, Download, Sword } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -40,6 +41,7 @@ function parseCompetitorAnalysis(raw: string): CompetitorAnalysisData {
 }
 
 export function CompetitorAnalyzerResultsView({ results, locale }: { results: string[], locale: string }) {
+    const tx = useTranslations('tool_results.competitor_analyzer')
     const report = useMemo(() => parseCompetitorAnalysis(results[0] || ''), [results])
 
     const handleDownload = () => {
@@ -65,10 +67,10 @@ export function CompetitorAnalyzerResultsView({ results, locale }: { results: st
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div>
                     <h3 className="text-lg font-bold text-slate-900 border-l-4 border-orange-500 pl-3">
-                        {locale === 'es' ? 'Desglose Estratégico' : 'Strategic Breakdown'}
+                        {tx('strategic_breakdown')}
                     </h3>
                     <p className="text-sm text-slate-500 mt-1 ml-4">
-                        {locale === 'es' ? 'Cómo tu perfil se posiciona frente a la competencia.' : 'How your profile holds up against the competition.'}
+                        {tx('how_your_profile_holds_up_against')}
                     </p>
                 </div>
                 <button
@@ -76,16 +78,16 @@ export function CompetitorAnalyzerResultsView({ results, locale }: { results: st
                     className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 transition"
                 >
                     <Download className="h-4 w-4" />
-                    {locale === 'es' ? 'Descargar Análisis' : 'Download Analysis'}
+                    {tx('download_analysis')}
                 </button>
             </div>
 
             {/* Comparison Table */}
             <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
                 <div className="bg-slate-50 border-b border-slate-200 p-4 grid grid-cols-3 gap-2">
-                    <div className="font-bold text-xs uppercase tracking-wide text-slate-500">Metric</div>
-                    <div className="font-bold text-xs uppercase tracking-wide text-brand-600 flex items-center justify-center bg-brand-100/50 py-1 rounded w-full">You</div>
-                    <div className="font-bold text-xs uppercase tracking-wide text-orange-600 flex items-center justify-center bg-orange-100/50 py-1 rounded w-full">Competitor</div>
+                    <div className="font-bold text-xs uppercase tracking-wide text-slate-500">{tx('metric')}</div>
+                    <div className="font-bold text-xs uppercase tracking-wide text-brand-600 flex items-center justify-center bg-brand-100/50 py-1 rounded w-full">{tx('you')}</div>
+                    <div className="font-bold text-xs uppercase tracking-wide text-orange-600 flex items-center justify-center bg-orange-100/50 py-1 rounded w-full">{tx('competitor')}</div>
                 </div>
 
                 <div className="divide-y divide-slate-100">
@@ -102,7 +104,7 @@ export function CompetitorAnalyzerResultsView({ results, locale }: { results: st
                             </div>
                         </div>
                     )) : (
-                        <div className="p-4 text-center text-sm text-slate-500">No comparison data captured. Please regenerate.</div>
+                        <div className="p-4 text-center text-sm text-slate-500">{tx('no_comparison_data')}</div>
                     )}
                 </div>
             </div>
@@ -111,7 +113,7 @@ export function CompetitorAnalyzerResultsView({ results, locale }: { results: st
             <div className="rounded-xl border border-orange-200 bg-orange-50/50 p-6 shadow-sm">
                 <h4 className="flex items-center gap-2 font-bold text-orange-800 text-sm uppercase tracking-wide mb-4">
                     <Sword className="h-4 w-4" />
-                    {locale === 'es' ? 'Cómo Cerrar El Gap' : 'How To Close The Gap'}
+                    {tx('how_to_close_the_gap')}
                 </h4>
                 <div className="grid gap-3">
                     {report.actions.map((act, i) => (

@@ -6,6 +6,8 @@ import { viralLibraryDB } from '@/lib/data/viral-library-db'
 import { checkAndDeductCredits } from '@/lib/credits/service'
 import { InferenceClient } from '@huggingface/inference'
 import { getModelForPlan } from '@/lib/ai/generate'
+import { LOCALE_ENGLISH_NAMES, LOCALE_TAGS, toLocale } from '@/lib/i18n/locales'
+import { getServerTranslator } from '@/lib/i18n/messages'
 
 const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
 
@@ -55,35 +57,10 @@ export async function POST(req: NextRequest) {
 
     const plan = (session.user as { plan?: string }).plan ?? 'free'
     const model = getModelForPlan(plan)
-    const isSpanish = locale === 'es'
+    const lang = toLocale(locale)
+    const numberTag = LOCALE_TAGS[lang]
 
-    const prompt = isSpanish
-        ? `Analiza el rendimiento de esta cuenta de ${account.platform} y genera un diagnóstico con acciones concretas.
-
-DATOS DE LA CUENTA:
-- Plataforma: ${account.platform}
-- Handle: @${account.handle}
-- Nicho: ${account.niche || 'general'}
-- Seguidores: ${userFollowers.toLocaleString()}
-- Vistas promedio: ${userViews.toLocaleString()}
-- Engagement rate promedio: ${userER.toFixed(2)}%
-
-BENCHMARK DEL NICHO (cuentas virales):
-- Engagement rate promedio viral: ${avgViralER}%
-- Tipos de hook más usados por virales: ${topHookTypes.join(', ')}
-- Formatos que más funcionan: ${topFormats.join(', ')}
-- Creadores virales de referencia: ${topCreators.join(', ')}
-
-Genera un análisis en este formato JSON exacto:
-{
-  "diagnosis": "2-3 frases sobre el estado actual de la cuenta comparado con los virales del nicho",
-  "strengths": ["fortaleza 1", "fortaleza 2"],
-  "gaps": ["área de mejora 1", "área de mejora 2"],
-  "actions": ["acción concreta y específica 1", "acción concreta y específica 2", "acción concreta y específica 3"],
-  "hookRecommendations": ["hook específico para probar 1", "hook específico para probar 2"]
-}
-Responde SOLO con el JSON.`
-        : `Analyze the performance of this ${account.platform} account and generate a diagnosis with concrete actions.
+    const prompt = `Write every text value in ${LOCALE_ENGLISH_NAMES[lang]}. Analyze the performance of this ${account.platform} account and generate a diagnosis with concrete actions.
 
 ACCOUNT DATA:
 - Platform: ${account.platform}
@@ -130,37 +107,27 @@ Respond ONLY with JSON.`
     } catch (err) {
         console.error('[my-accounts/analyze]', err)
         const erDiff = userER - avgViralER
+        const t = await getServerTranslator(lang, 'viral_radar.account_fallback')
+        const niche = account.niche || null
         return NextResponse.json({
             analysis: {
-                diagnosis: isSpanish
-                    ? `Tu cuenta tiene un engagement rate de ${userER.toFixed(1)}%, ${erDiff >= 0 ? 'por encima' : 'por debajo'} del benchmark viral del nicho (${avgViralER}%). Con ${userFollowers.toLocaleString()} seguidores, hay margen de crecimiento.`
-                    : `Your account has a ${userER.toFixed(1)}% engagement rate, ${erDiff >= 0 ? 'above' : 'below'} the niche viral benchmark (${avgViralER}%). With ${userFollowers.toLocaleString()} followers, there is room for growth.`,
-                strengths: isSpanish
-                    ? ['Presencia activa en la plataforma', 'Nicho definido con datos de benchmark disponibles']
-                    : ['Active presence on the platform', 'Defined niche with available benchmark data'],
-                gaps: isSpanish
-                    ? ['Optimizar tipo de hooks usados', 'Probar formatos de alta viralidad del nicho']
-                    : ['Optimize hook types used', 'Test high-virality formats from the niche'],
-                actions: isSpanish
-                    ? [
-                        `Prueba hooks de tipo "${topHookTypes[0]}" — dominan el nicho con ${avgViralER}%+ ER`,
-                        `Cambia al formato "${topFormats[0]}" en tu próximo video`,
-                        `Estudia el contenido de ${topCreators[0]} para identificar patrones replicables`,
-                    ]
-                    : [
-                        `Try "${topHookTypes[0]}" hook types — they dominate the niche with ${avgViralER}%+ ER`,
-                        `Switch to "${topFormats[0]}" format in your next video`,
-                        `Study ${topCreators[0]}'s content to identify replicable patterns`,
-                    ],
-                hookRecommendations: isSpanish
-                    ? [
-                        `"Nadie en ${account.niche || 'tu nicho'} habla de esto..."`,
-                        `"El error que el 90% comete en ${account.niche || 'esto'}..."`,
-                    ]
-                    : [
-                        `"Nobody in ${account.niche || 'your niche'} talks about this..."`,
-                        `"The mistake 90% make in ${account.niche || 'this'}..."`,
-                    ],
+                diagnosis: t('diagnosis', {
+                    er: userER.toFixed(1),
+                    position: erDiff >= 0 ? 'above' : 'below',
+                    benchmark: avgViralER,
+                    followers: userFollowers.toLocaleString(numberTag),
+                }),
+                strengths: [t('strength_1'), t('strength_2')],
+                gaps: [t('gap_1'), t('gap_2')],
+                actions: [
+                    t('action_1', { hookType: topHookTypes[0] ?? '', benchmark: avgViralER }),
+                    t('action_2', { format: topFormats[0] ?? '' }),
+                    t('action_3', { creator: topCreators[0] ?? '' }),
+                ],
+                hookRecommendations: [
+                    t('hook_1', { niche: niche ?? t('default_niche') }),
+                    t('hook_2', { niche: niche ?? t('default_topic') }),
+                ],
             },
             benchmarkER: avgViralER,
             modelUsed: model,

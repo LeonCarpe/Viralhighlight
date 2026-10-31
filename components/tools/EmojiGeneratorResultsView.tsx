@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 
 export function EmojiGeneratorResultsView({ results, locale }: { results: string[], locale: string }) {
+    const tx = useTranslations('tool_results.emoji_generator')
     const t = useTranslations('tool_page.emoji_generator')
     const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
 
@@ -45,7 +46,7 @@ export function EmojiGeneratorResultsView({ results, locale }: { results: string
                                     ? "bg-amber-100 text-amber-700"
                                     : "bg-slate-100 text-slate-500 hover:bg-amber-50 hover:text-amber-600"
                             )}
-                            title={locale === 'es' ? 'Copiar' : 'Copy'}
+                            title={tx('copy')}
                         >
                             {copiedIndex === i ? (
                                 <Check className="h-4 w-4" />

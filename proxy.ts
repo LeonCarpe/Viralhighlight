@@ -1,10 +1,11 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import createIntlMiddleware from 'next-intl/middleware'
 import { getToken } from 'next-auth/jwt'
+import { DEFAULT_LOCALE, LOCALES, LOCALE_PREFIX, stripLocale } from '@/lib/i18n/locales'
 
 const intlMiddleware = createIntlMiddleware({
-    locales: ['en', 'es'],
-    defaultLocale: 'en',
+    locales: LOCALES,
+    defaultLocale: DEFAULT_LOCALE,
     localePrefix: 'always',
 })
 
@@ -12,22 +13,22 @@ const intlMiddleware = createIntlMiddleware({
 const LOGIN_REQUIRED_PREFIXES = ['/dashboard', '/viral-library']
 
 function requiresLogin(pathname: string): boolean {
-    const p = pathname.replace(/^\/(en|es)/, '')
+    const p = stripLocale(pathname)
     return LOGIN_REQUIRED_PREFIXES.some(prefix => p.startsWith(prefix))
 }
 
 function isAuthPage(pathname: string): boolean {
-    const p = pathname.replace(/^\/(en|es)/, '')
+    const p = stripLocale(pathname)
     return p.startsWith('/login') || p.startsWith('/signup') || p.startsWith('/dashboard')
 }
 
 // Viral Radar is disabled in production: its pages and APIs answer 404
-const VIRAL_RADAR_PATH = /^(\/(en|es))?\/(dashboard\/viral-radar|api\/viral-radar)(\/|$)/
+const VIRAL_RADAR_PATH = /^\/(dashboard\/viral-radar|api\/viral-radar)(\/|$)/
 
 export async function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl
 
-    if (VIRAL_RADAR_PATH.test(pathname)) {
+    if (VIRAL_RADAR_PATH.test(stripLocale(pathname))) {
         return new NextResponse(null, { status: 404 })
     }
 
@@ -49,7 +50,7 @@ export async function proxy(request: NextRequest) {
     })
 
     if (!token) {
-        const locale = pathname.startsWith('/es') ? 'es' : 'en'
+        const locale = LOCALE_PREFIX.exec(pathname)?.[1] ?? DEFAULT_LOCALE
         const loginUrl = new URL(`/${locale}/login`, request.url)
         loginUrl.searchParams.set('callbackUrl', pathname)
         return NextResponse.redirect(loginUrl)

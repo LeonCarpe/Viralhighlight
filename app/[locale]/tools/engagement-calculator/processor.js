@@ -1,5 +1,6 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale) => {
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
     const { followers, likes, comments, shares = 0, views, platform = 'instagram' } = input;
 
     const f = parseFloat(followers) || 0;

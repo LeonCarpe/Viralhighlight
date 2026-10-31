@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Link2, Layers, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -58,7 +58,7 @@ export default function ViralVideoAnalyzerForm({
     onSubmit: (data: Record<string, string>) => void
     loading: boolean
 }) {
-    const locale = useLocale()
+    const tx = useTranslations('tool_forms.viral_video_analyzer')
     const [url, setUrl] = useState('')
     const [niche, setNiche] = useState('')
 
@@ -83,7 +83,7 @@ export default function ViralVideoAnalyzerForm({
             <div>
                 <label htmlFor="video-url" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <Link2 className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'URL del vídeo' : 'Video URL'}
+                    {tx('video_url')}
                     <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -118,16 +118,14 @@ export default function ViralVideoAnalyzerForm({
                 {urlValid && platform.id && (
                     <div className={cn('mt-2 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold', platform.color)}>
                         {platform.icon}
-                        {platform.label} Video
+                        {tx('platform_video', { platform: platform.label })}
                     </div>
                 )}
 
                 {urlTouched && !urlValid && (
                     <p className="mt-1.5 text-xs text-red-500 flex items-center gap-1">
                         <AlertCircle className="h-3 w-3" />
-                        {locale === 'es'
-                            ? 'Introduce una URL válida de vídeo (TikTok, Instagram, YouTube)'
-                            : 'Enter a valid video URL (TikTok, Instagram, YouTube)'}
+                        {tx('enter_a_valid_video_url_tiktok')}
                     </p>
                 )}
             </div>
@@ -136,14 +134,14 @@ export default function ViralVideoAnalyzerForm({
             <div>
                 <label htmlFor="niche" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <Layers className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'Nicho (opcional)' : 'Niche (optional)'}
+                    {tx('niche_optional')}
                 </label>
                 <input
                     id="niche"
                     type="text"
                     value={niche}
                     onChange={e => setNiche(e.target.value)}
-                    placeholder={locale === 'es' ? 'Ej: fitness, estilo de vida, negocio...' : 'e.g. fitness, lifestyle, business...'}
+                    placeholder={tx('e_g_fitness_lifestyle_business')}
                     className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15 transition-all"
                 />
             </div>
@@ -159,15 +157,13 @@ export default function ViralVideoAnalyzerForm({
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                         </svg>
-                        {locale === 'es' ? 'Analizando...' : 'Analyzing...'}
+                        {tx('analyzing')}
                     </>
-                ) : locale === 'es' ? 'Analizar Vídeo 🚀' : 'Analyze Video 🚀'}
+                ) : tx('analyze_video')}
             </button>
 
             <p className="text-center text-xs text-slate-400">
-                {locale === 'es'
-                    ? 'Pega cualquier vídeo público para destripar por qué es viral.'
-                    : 'Paste any public video to break down why it went viral.'}
+                {tx('paste_any_public_video_to_break')}
             </p>
         </form>
     )

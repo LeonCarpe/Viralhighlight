@@ -3,12 +3,14 @@ import bcrypt from 'bcryptjs'
 import { sql } from '@/lib/db'
 import { z } from 'zod'
 import { sendWelcomeEmail } from '@/lib/email'
+import { DEFAULT_LOCALE, LOCALES } from '@/lib/i18n/locales'
+import { getServerTranslator } from '@/lib/i18n/messages'
 
 const schema = z.object({
     email: z.string().email(),
     password: z.string().min(8),
     name: z.string().min(1).max(100),
-    locale: z.enum(['en', 'es']).default('en'),
+    locale: z.enum(LOCALES).default(DEFAULT_LOCALE),
 })
 
 export async function POST(request: NextRequest) {
@@ -24,7 +26,8 @@ export async function POST(request: NextRequest) {
 
     const existing = await sql`SELECT id FROM users WHERE email = ${email} LIMIT 1`
     if (existing.length > 0) {
-        return NextResponse.json({ error: 'Email already in use' }, { status: 409 })
+        const t = await getServerTranslator(locale, 'api_errors')
+        return NextResponse.json({ error: t('email_in_use') }, { status: 409 })
     }
 
     const passwordHash = await bcrypt.hash(password, 12)

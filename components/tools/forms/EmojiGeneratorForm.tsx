@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Target, Sparkles } from 'lucide-react'
 
 export function EmojiGeneratorForm({
@@ -11,7 +11,7 @@ export function EmojiGeneratorForm({
     onSubmit: (data: Record<string, string>) => void
     loading: boolean
 }) {
-    const locale = useLocale()
+    const tx = useTranslations('tool_forms.emoji_generator')
     const [niche, setNiche] = useState('')
     const [style, setStyle] = useState('')
 
@@ -32,7 +32,7 @@ export function EmojiGeneratorForm({
             <div>
                 <label htmlFor="niche" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <Target className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'Nicho o Tema' : 'Niche or Topic'}
+                    {tx('niche_or_topic')}
                     <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -40,7 +40,7 @@ export function EmojiGeneratorForm({
                     type="text"
                     value={niche}
                     onChange={e => setNiche(e.target.value)}
-                    placeholder={locale === 'es' ? 'Ej: Fitness, Fotografía, Viajes...' : 'e.g. Fitness, Photography, Travel...'}
+                    placeholder={tx('e_g_fitness_photography_travel')}
                     required
                     autoComplete="off"
                     maxLength={100}
@@ -52,14 +52,14 @@ export function EmojiGeneratorForm({
             <div>
                 <label htmlFor="style" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <Sparkles className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'Estilo o Vibe (Opcional)' : 'Style or Vibe (Optional)'}
+                    {tx('style_or_vibe_optional')}
                 </label>
                 <input
                     id="style"
                     type="text"
                     value={style}
                     onChange={e => setStyle(e.target.value)}
-                    placeholder={locale === 'es' ? 'Ej: Aesthetic, corporativo, divertido...' : 'e.g. Aesthetic, corporate, funny...'}
+                    placeholder={tx('e_g_aesthetic_corporate_funny')}
                     className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/15 transition-all"
                 />
             </div>
@@ -75,9 +75,9 @@ export function EmojiGeneratorForm({
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                         </svg>
-                        {locale === 'es' ? 'Buscando Emojis...' : 'Finding Emojis...'}
+                        {tx('finding_emojis')}
                     </>
-                ) : locale === 'es' ? 'Generar Emojis ✨' : 'Generate Emojis ✨'}
+                ) : tx('generate_emojis')}
             </button>
         </form>
     )

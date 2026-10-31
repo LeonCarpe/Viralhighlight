@@ -48,6 +48,7 @@ function PlatformIcon({ platform }: { platform: string }) {
 }
 
 export default function MyAccountStats() {
+    const tx = useTranslations('dashboard_ui.my_account_stats')
     const t = useTranslations('viral_radar')
     const [accounts, setAccounts] = useState<OwnAccount[]>([])
     const [loading, setLoading] = useState(true)
@@ -327,7 +328,7 @@ export default function MyAccountStats() {
                                         </div>
                                         <div className="bg-slate-50 rounded-xl p-3 text-center">
                                             <p className="text-base font-black text-slate-900">{er}%</p>
-                                            <p className="text-[10px] text-slate-500 font-medium mt-0.5">Eng. Rate</p>
+                                            <p className="text-[10px] text-slate-500 font-medium mt-0.5">{tx('eng_rate')}</p>
                                         </div>
                                     </div>
                                 </div>

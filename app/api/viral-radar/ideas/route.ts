@@ -5,6 +5,8 @@ import { checkAndDeductCredits } from '@/lib/credits/service'
 import { InferenceClient } from '@huggingface/inference'
 import { getModelForPlan } from '@/lib/ai/generate'
 import { sql } from '@/lib/db'
+import { LOCALE_ENGLISH_NAMES, toLocale } from '@/lib/i18n/locales'
+import { buildFallbackIdeas } from '@/lib/i18n/fallback-ideas'
 
 const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
 
@@ -29,7 +31,7 @@ export interface ContentIdea {
  *     viralReasoning?: string
  *     niche?: string
  *     platform?: string
- *     locale?: 'en' | 'es'
+ *     locale?: Locale (any of LOCALES)
  *   }
  *
  * Cost: 1 credit
@@ -75,7 +77,7 @@ export async function POST(req: NextRequest) {
             locale?: string
         }
 
-        const lang = locale === 'es' ? 'Spanish' : 'English'
+        const lang = LOCALE_ENGLISH_NAMES[toLocale(locale)]
         const structureStr = structure.length ? structure.join(' → ') : 'Hook → Content → CTA'
         const elementsStr = viralElements.length ? viralElements.join(', ') : 'strong hook, clear value'
 
@@ -124,10 +126,10 @@ Return ONLY a valid JSON array:
                     ideas = JSON.parse(match[0]) as ContentIdea[]
                 }
             } catch {
-                ideas = buildFallback(hookText, niche, platform, locale)
+                ideas = await buildFallbackIdeas('radar', niche, locale, 5)
             }
         } else {
-            ideas = buildFallback(hookText, niche, platform, locale)
+            ideas = await buildFallbackIdeas('radar', niche, locale, 5)
         }
 
         return NextResponse.json({
@@ -138,60 +140,4 @@ Return ONLY a valid JSON array:
         console.error('[/api/viral-radar/ideas]', err)
         return NextResponse.json({ error: 'Idea generation failed' }, { status: 500 })
     }
-}
-
-function buildFallback(hookText: string, niche: string, platform: string, locale: string): ContentIdea[] {
-    const es = locale === 'es'
-    return [
-        {
-            title: es ? `La verdad que nadie dice sobre ${niche}` : `The truth nobody tells you about ${niche}`,
-            hook: es
-                ? `Todo el mundo habla de ${niche}, pero nadie te dice esto...`
-                : `Everyone's talking about ${niche}, but nobody tells you this...`,
-            script_outline: es
-                ? ['Hook de curiosidad', 'El problema real', 'La revelación', 'Ejemplo práctico', 'CTA']
-                : ['Curiosity hook', 'The real problem', 'The reveal', 'Practical example', 'CTA'],
-            content_angle: es ? 'Contranarración a la creencia popular' : 'Counter-narrative to popular belief',
-        },
-        {
-            title: es ? `3 errores que frenan tu ${niche}` : `3 mistakes killing your ${niche} growth`,
-            hook: es
-                ? `Cometí estos 3 errores en ${niche} antes de entender cómo funciona de verdad.`
-                : `I made these 3 ${niche} mistakes before I understood how it actually works.`,
-            script_outline: es
-                ? ['Hook personal', 'Error #1', 'Error #2', 'Error #3', 'La solución', 'CTA']
-                : ['Personal hook', 'Mistake #1', 'Mistake #2', 'Mistake #3', 'The fix', 'CTA'],
-            content_angle: es ? 'Aprendizaje por errores propios' : 'Learning through personal failures',
-        },
-        {
-            title: es ? `Cómo transformé mi ${niche} en 30 días` : `How I transformed my ${niche} in 30 days`,
-            hook: es
-                ? `Hace 30 días decidí cambiar completamente mi enfoque en ${niche}. Esto fue lo que aprendí.`
-                : `30 days ago I completely changed my ${niche} approach. Here's what I learned.`,
-            script_outline: es
-                ? ['Hook de transformación', 'Estado inicial', 'El cambio clave', 'Resultados', 'Tus próximos pasos', 'CTA']
-                : ['Transformation hook', 'Starting point', 'The key shift', 'Results', 'Your next steps', 'CTA'],
-            content_angle: es ? 'Historia de transformación personal' : 'Personal transformation story',
-        },
-        {
-            title: es ? `Lo que los expertos de ${niche} no comparten` : `What ${niche} experts don't share publicly`,
-            hook: es
-                ? `Después de estudiar a los mejores en ${niche}, encontré el patrón que todos ocultan.`
-                : `After studying the top ${niche} creators, I found the pattern they all hide.`,
-            script_outline: es
-                ? ['Hook de secreto', 'El patrón oculto', 'Por qué no lo comparten', 'Cómo aplicarlo', 'CTA']
-                : ['Secret hook', 'The hidden pattern', 'Why they hide it', 'How to apply it', 'CTA'],
-            content_angle: es ? 'Información privilegiada' : 'Insider knowledge reveal',
-        },
-        {
-            title: es ? `El método de ${niche} que nadie usa` : `The ${niche} method nobody uses`,
-            hook: es
-                ? `Hay una estrategia en ${niche} que funciona increíblemente bien y casi nadie la conoce.`
-                : `There's a ${niche} strategy that works incredibly well and almost nobody knows about it.`,
-            script_outline: es
-                ? ['Hook de rareza', 'El método', 'Por qué funciona', 'Demostración', 'CTA']
-                : ['Rarity hook', 'The method', 'Why it works', 'Demonstration', 'CTA'],
-            content_angle: es ? 'Estrategia no convencional' : 'Unconventional strategy',
-        },
-    ]
 }

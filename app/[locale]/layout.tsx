@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages, setRequestLocale } from 'next-intl/server'
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
+import { LOCALES, LOCALE_TAGS, toLocale } from '@/lib/i18n/locales'
 import { OrganizationJsonLd } from '@/components/JsonLd'
 import { AnalyticsProvider } from '@/components/analytics-provider'
 import SessionProvider from '@/components/SessionProvider'
@@ -17,69 +18,64 @@ import { Toaster } from 'sonner'
 import '../globals.css'
 
 const inter = Inter({
-    subsets: ['latin'],
+    subsets: ['latin', 'latin-ext', 'cyrillic'],
     display: 'swap',
     variable: '--font-inter',
 })
 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
-export const metadata: Metadata = {
-    title: {
-        default: 'ViralHighlight — AI Tools for Social Media Creators',
-        template: '%s | ViralHighlight',
-    },
-    description: 'Hook generators, hashtag tools, bio builders and more. Free AI-powered tools for TikTok, Instagram and YouTube creators.',
-    metadataBase: new URL(BASE_URL),
-    other: {
-        'google-adsense-account': 'ca-pub-3265650064843635',
-    },
-    openGraph: {
-        type: 'website',
-        siteName: 'ViralHighlight',
-    },
-    twitter: {
-        card: 'summary_large_image',
-    },
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const { locale } = await props.params
+    const t = await getTranslations({ locale, namespace: 'seo' })
+    return {
+        title: {
+            default: t('default_title'),
+            template: '%s | ViralHighlight',
+        },
+        description: t('default_description'),
+        metadataBase: new URL(BASE_URL),
+        other: {
+            'google-adsense-account': 'ca-pub-3265650064843635',
+        },
+        openGraph: {
+            type: 'website',
+            siteName: 'ViralHighlight',
+        },
+        twitter: {
+            card: 'summary_large_image',
+        },
+    }
 }
 
 export function generateStaticParams() {
-    return [{ locale: 'en' }, { locale: 'es' }]
+    return LOCALES.map(locale => ({ locale }))
 }
 
-export default async function LocaleLayout(
-    props: {
-        children: React.ReactNode
-        params: Promise<{ locale: string }>
-    }
-) {
-    const params = await props.params;
+export default async function LocaleLayout(props: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+    const params = await props.params
 
-    const {
-        locale
-    } = params;
+    const { locale } = params
 
-    const {
-        children
-    } = props;
+    const { children } = props
 
     setRequestLocale(locale)
     const messages = await getMessages()
 
     return (
-        <html lang={locale} className={inter.variable} suppressHydrationWarning>
+        <html lang={LOCALE_TAGS[toLocale(locale)]} className={inter.variable} suppressHydrationWarning>
             <body className={inter.className}>
                 <ThemeProvider>
-                <OrganizationJsonLd />
-                <SessionProvider>
-                    <NextIntlClientProvider messages={messages}>
-                        <SurveyModal />
-                        <AnalyticsProvider>
-                            {children}
-                            <Toaster position="top-right" richColors />
-                        </AnalyticsProvider>
-                    </NextIntlClientProvider>
-                </SessionProvider>
+                    <OrganizationJsonLd />
+                    <SessionProvider>
+                        <NextIntlClientProvider messages={messages}>
+                            <SurveyModal />
+                            <AnalyticsProvider>
+                                {children}
+                                <Toaster position="top-right" richColors />
+                            </AnalyticsProvider>
+                        </NextIntlClientProvider>
+                    </SessionProvider>
                 </ThemeProvider>
                 <Analytics />
                 <SpeedInsights />

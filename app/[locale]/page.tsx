@@ -1,5 +1,5 @@
 import { use } from 'react'
-import { useTranslations, useLocale } from 'next-intl'
+import { useTranslations} from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Metadata } from 'next'
 import Link from 'next/link'
@@ -12,6 +12,7 @@ import { ToolIcon } from '@/components/tools/ToolIcon'
 import { SoftwareApplicationJsonLd } from '@/components/JsonLd'
 import ToolsCarousel, { type CarouselTool } from '@/components/ToolsCarousel'
 import DiagonalLines from '@/components/DiagonalLines'
+import { alternateLanguages } from '@/lib/i18n/locales'
 
 export const revalidate = 86400 // ISR: regenerate every 24 hours (cached at edge, on-demand refresh available)
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
@@ -20,13 +21,12 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     const params = await props.params
 
     const { locale } = params
+    const tx = await getTranslations({ locale, namespace: 'home_meta' })
 
     const t = await getTranslations({ locale, namespace: 'hero' })
 
     const title =
-        locale === 'es'
-            ? 'ViralHighlight — Herramientas de IA para creadores'
-            : 'ViralHighlight — AI Tools for Social Media Creators'
+        tx('viralhighlight_ai_tools_for_social_media')
     const description = t('subtitle')
 
     return {
@@ -34,7 +34,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
         description,
         alternates: {
             canonical: `${BASE_URL}/${locale}`,
-            languages: { en: `${BASE_URL}/en`, es: `${BASE_URL}/es` },
+            languages: alternateLanguages(BASE_URL, ''),
         },
         openGraph: {
             title,
@@ -45,30 +45,6 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
 }
 
 const platforms = ['TikTok', 'Instagram', 'YouTube', 'Twitter / X', 'LinkedIn', 'Pinterest']
-
-const stats = [
-    { value: '20+', label: 'AI-powered tools' },
-    { value: '<3s', label: 'Generation time' },
-    { value: '6', label: 'Platforms supported' },
-    { value: '100%', label: 'Free to start' },
-]
-
-const featurePillars = [
-    {
-        icon: <TrendingUp className="h-5 w-5 text-violet-600" />,
-        title: 'Trend Discovery',
-        desc: 'Our AI scans viral posts from top creators every day to surface the formats, hooks, and topics that are growing before they peak. Stay ahead.',
-        color: 'bg-violet-50',
-        href: '/dashboard/trend-discovery',
-    },
-    {
-        icon: <Sparkles className="h-5 w-5 text-amber-600" />,
-        title: '20 AI Content Tools',
-        desc: 'Hook generators, caption writers, script builders, hashtag pickers, and more. Every tool built specifically for social media.',
-        color: 'bg-amber-50',
-        href: '/tools',
-    },
-]
 
 export default function HomePage(props: { params: Promise<{ locale: string }> }) {
     const params = use(props.params)
@@ -542,7 +518,7 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
                 <section className="section bg-zinc-50">
                     <div className="container-lg">
                         <div className="section-header">
-                            <p className="section-label">Why creators choose us</p>
+                            <p className="section-label">{t('why_section.label')}</p>
                             <h2 className="section-title">{t('why_section.title')}</h2>
                         </div>
                         <div className="grid gap-5 md:grid-cols-3">

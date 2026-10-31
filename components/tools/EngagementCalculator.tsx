@@ -1,15 +1,15 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Instagram, Youtube, Users, Eye, Heart, MessageCircle, Share2, Activity } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 type Platform = 'instagram' | 'tiktok' | 'youtube'
 
 export function EngagementCalculator() {
-    const locale = useLocale()
 
+    const tx = useTranslations('engagement_calculator')
     const [platform, setPlatform] = useState<Platform>('instagram')
     const [followers, setFollowers] = useState<string>('')
     const [views, setViews] = useState<string>('')
@@ -51,24 +51,24 @@ export function EngagementCalculator() {
         if (rate > 100 && (valFollowers === 0 && valViews === 0)) rate = 0
 
         // Labels
-        let label = { es: 'Necesita mejorar', en: 'Needs Improvement', color: 'text-red-600', bg: 'bg-red-50', border: 'border-red-200' }
+        let label = { key: 'needs_improvement', color: 'text-red-600', bg: 'bg-red-50', border: 'border-red-200' }
 
         if (isViewBased) {
             // View based benchmarks (usually higher since views > followers logically)
-            if (rate > 15) label = { es: '¡Viral!', en: 'Viral!', color: 'text-fuchsia-600', bg: 'bg-fuchsia-50', border: 'border-fuchsia-200' }
-            else if (rate >= 8) label = { es: 'Excelente', en: 'Excellent', color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-200' }
-            else if (rate >= 4) label = { es: 'Bueno', en: 'Good', color: 'text-emerald-500', bg: 'bg-emerald-50', border: 'border-emerald-200' }
-            else if (rate >= 2) label = { es: 'Promedio', en: 'Average', color: 'text-blue-500', bg: 'bg-blue-50', border: 'border-blue-200' }
+            if (rate > 15) label = { key: 'rating_viral', color: 'text-fuchsia-600', bg: 'bg-fuchsia-50', border: 'border-fuchsia-200' }
+            else if (rate >= 8) label = { key: 'rating_excellent', color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-200' }
+            else if (rate >= 4) label = { key: 'rating_good', color: 'text-emerald-500', bg: 'bg-emerald-50', border: 'border-emerald-200' }
+            else if (rate >= 2) label = { key: 'rating_average', color: 'text-blue-500', bg: 'bg-blue-50', border: 'border-blue-200' }
         } else {
             // Follower based benchmarks
-            if (rate > 6) label = { es: '¡Viral!', en: 'Viral!', color: 'text-fuchsia-600', bg: 'bg-fuchsia-50', border: 'border-fuchsia-200' }
-            else if (rate >= 3.5) label = { es: 'Excelente', en: 'Excellent', color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-200' }
-            else if (rate >= 2) label = { es: 'Bueno', en: 'Good', color: 'text-emerald-500', bg: 'bg-emerald-50', border: 'border-emerald-200' }
-            else if (rate >= 1) label = { es: 'Promedio', en: 'Average', color: 'text-blue-500', bg: 'bg-blue-50', border: 'border-blue-200' }
+            if (rate > 6) label = { key: 'rating_viral', color: 'text-fuchsia-600', bg: 'bg-fuchsia-50', border: 'border-fuchsia-200' }
+            else if (rate >= 3.5) label = { key: 'rating_excellent', color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-200' }
+            else if (rate >= 2) label = { key: 'rating_good', color: 'text-emerald-500', bg: 'bg-emerald-50', border: 'border-emerald-200' }
+            else if (rate >= 1) label = { key: 'rating_average', color: 'text-blue-500', bg: 'bg-blue-50', border: 'border-blue-200' }
         }
 
         if (rate === 0 && valLikes === 0 && valComments === 0) {
-            label = { es: 'Esperando datos...', en: 'Waiting for data...', color: 'text-slate-500', bg: 'bg-slate-50', border: 'border-slate-200' }
+            label = { key: 'waiting_for_data', color: 'text-slate-500', bg: 'bg-slate-50', border: 'border-slate-200' }
         }
 
         const totalEngagement = valLikes + valComments + valShares
@@ -93,7 +93,7 @@ export function EngagementCalculator() {
                     {/* Platform */}
                     <div>
                         <label className="mb-2 block text-sm font-semibold text-slate-900">
-                            {locale === 'es' ? 'Elige la plataforma' : 'Select platform'}
+                            {tx('select_platform')}
                         </label>
                         <div className="grid grid-cols-3 gap-2">
                             <button
@@ -145,7 +145,7 @@ export function EngagementCalculator() {
                             <div>
                                 <label htmlFor="calc-followers" className="mb-1 block text-xs font-semibold text-slate-700 flex items-center gap-1.5">
                                     <Users className="w-3.5 h-3.5 text-slate-400" />
-                                    {locale === 'es' ? 'Seguidores' : 'Followers'}
+                                    {tx('followers')}
                                 </label>
                                 <input
                                     id="calc-followers"
@@ -159,7 +159,7 @@ export function EngagementCalculator() {
                             <div>
                                 <label htmlFor="calc-views" className="mb-1 block text-xs font-semibold text-slate-700 flex items-center gap-1.5">
                                     <Eye className="w-3.5 h-3.5 text-slate-400" />
-                                    {locale === 'es' ? 'Visitas (Views)' : 'Views'}
+                                    {tx('views')}
                                 </label>
                                 <input
                                     id="calc-views"
@@ -178,7 +178,7 @@ export function EngagementCalculator() {
                         {/* Engagement Metrics */}
                         <div className="pt-2 border-t border-slate-100">
                             <p className="mb-3 block text-xs font-bold text-slate-400 uppercase tracking-wider">
-                                {locale === 'es' ? 'Métricas de Interacción' : 'Interaction Metrics'}
+                                {tx('interaction_metrics')}
                             </p>
 
                             <div className="space-y-3">
@@ -188,10 +188,10 @@ export function EngagementCalculator() {
                                     </div>
                                     <input
                                         type="text" inputMode="numeric"
-                                        aria-label="Likes"
+                                        aria-label={tx('likes')}
                                         value={likes}
                                         onChange={(e) => setLikes(e.target.value)}
-                                        placeholder={locale === 'es' ? 'Likes / Me Gusta' : 'Likes'}
+                                        placeholder={tx('likes')}
                                         className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20"
                                     />
                                 </div>
@@ -202,10 +202,10 @@ export function EngagementCalculator() {
                                     </div>
                                     <input
                                         type="text" inputMode="numeric"
-                                        aria-label={locale === 'es' ? 'Comentarios' : 'Comments'}
+                                        aria-label={tx('comments')}
                                         value={comments}
                                         onChange={(e) => setComments(e.target.value)}
-                                        placeholder={locale === 'es' ? 'Comentarios' : 'Comments'}
+                                        placeholder={tx('comments')}
                                         className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                                     />
                                 </div>
@@ -216,10 +216,10 @@ export function EngagementCalculator() {
                                     </div>
                                     <input
                                         type="text" inputMode="numeric"
-                                        aria-label={locale === 'es' ? 'Compartidos / Guardados' : 'Shares / Saves'}
+                                        aria-label={tx('shares_saves')}
                                         value={shares}
                                         onChange={(e) => setShares(e.target.value)}
-                                        placeholder={locale === 'es' ? 'Compartidos / Guardados' : 'Shares / Saves'}
+                                        placeholder={tx('shares_saves')}
                                         className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                                     />
                                 </div>
@@ -243,7 +243,7 @@ export function EngagementCalculator() {
                         </div>
 
                         <h2 className="text-white/60 text-sm font-bold uppercase tracking-widest mb-2">
-                            {locale === 'es' ? 'Tasa de Engagement' : 'Engagement Rate'}
+                            {tx('engagement_rate')}
                         </h2>
 
                         <div className="flex items-baseline gap-1 mb-6">
@@ -261,19 +261,19 @@ export function EngagementCalculator() {
                         )}>
                             <div className="w-2 h-2 rounded-full bg-current animate-pulse"></div>
                             <span className="font-bold text-sm tracking-wide">
-                                {locale === 'es' ? calculation.label.es : calculation.label.en}
+                                {tx(`rating.${calculation.label.key}`)}
                             </span>
                         </div>
 
                         {calculation.isImpossible && (
                             <div className="mt-6 flex items-center gap-2 rounded-xl border border-red-400/40 bg-red-500/20 px-4 py-2.5 text-sm font-semibold text-red-300">
-                                ⚠️ {locale === 'es' ? 'Las interacciones no pueden superar las visualizaciones' : 'Interactions cannot exceed views'}
+                                ⚠️ {tx('interactions_cannot_exceed_views')}
                             </div>
                         )}
                         <p className="text-sm text-slate-400 mt-6 max-w-sm">
                             {calculation.isViewBased
-                                ? (locale === 'es' ? 'Calculado basado en visualizaciones. Las vistas determinan el éxito en algoritmos de For You / Shorts.' : 'Calculated against view count. Views determine success in For You / Shorts algorithms.')
-                                : (locale === 'es' ? 'Calculado basado en tus seguidores. Representa la lealtad promedio de tu audiencia base.' : 'Calculated against follower base. Represents average loyalty of your core audience.')
+                                ? (tx('calculated_against_view_count_views_determine'))
+                                : (tx('calculated_against_follower_base_represents_average'))
                             }
                         </p>
                     </div>

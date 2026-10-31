@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import {
     X, Eye, Heart, MessageCircle, Share2, Bookmark, BookmarkCheck,
@@ -35,6 +36,7 @@ interface Props {
 }
 
 export default function PostDetailModal({ post, saved, onSave, onClose }: Props) {
+    const tx = useTranslations('viral_library.post_modal')
     const [niche, setNiche] = useState('')
     const [loading, setLoading] = useState(false)
     const [ideas, setIdeas] = useState<GeneratedIdeas | null>(null)
@@ -59,12 +61,12 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                 body: JSON.stringify({ postId: post.id, userNiche: niche }),
             })
             if (!res.ok) {
-                setIdeasError(ideasErrorMessage(res.status))
+                setIdeasError(ideasErrorMessage(tx, res.status))
                 return
             }
             setIdeas(await res.json())
         } catch {
-            setIdeasError(ideasErrorMessage())
+            setIdeasError(ideasErrorMessage(tx))
         } finally {
             setLoading(false)
         }
@@ -82,7 +84,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
             onClick={e => { if (e.target === e.currentTarget) onClose() }}
             role="dialog"
             aria-modal="true"
-            aria-label="Viral post details"
+            aria-label={tx('viral_post_details')}
         >
             <div className="bg-white w-full sm:max-w-2xl sm:rounded-3xl rounded-t-3xl max-h-[95vh] overflow-y-auto shadow-2xl">
                 {/* Header */}
@@ -96,7 +98,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                             {post.viralityScore}/100
                         </span>
                     </div>
-                    <button onClick={onClose} className="p-2 rounded-xl hover:bg-slate-100 text-slate-500 transition-colors" aria-label="Close">
+                    <button onClick={onClose} className="p-2 rounded-xl hover:bg-slate-100 text-slate-500 transition-colors" aria-label={tx('close')}>
                         <X className="w-5 h-5" />
                     </button>
                 </div>
@@ -126,10 +128,10 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                     {/* Stats row */}
                     <div className="grid grid-cols-5 gap-2">
                         {[
-                            { icon: <Eye className="w-4 h-4 text-slate-400" />, label: 'Views', value: formatNum(post.views) },
-                            { icon: <Heart className="w-4 h-4 text-rose-400" />, label: 'Likes', value: formatNum(post.likes) },
-                            { icon: <MessageCircle className="w-4 h-4 text-blue-400" />, label: 'Comments', value: formatNum(post.comments) },
-                            { icon: <Share2 className="w-4 h-4 text-emerald-400" />, label: 'Shares', value: formatNum(post.shares) },
+                            { icon: <Eye className="w-4 h-4 text-slate-400" />, label: tx('views'), value: formatNum(post.views) },
+                            { icon: <Heart className="w-4 h-4 text-rose-400" />, label: tx('likes'), value: formatNum(post.likes) },
+                            { icon: <MessageCircle className="w-4 h-4 text-blue-400" />, label: tx('comments'), value: formatNum(post.comments) },
+                            { icon: <Share2 className="w-4 h-4 text-emerald-400" />, label: tx('shares'), value: formatNum(post.shares) },
                             { icon: <Bookmark className="w-4 h-4 text-purple-400" />, label: 'ER', value: `${post.engagementRate.toFixed(1)}%` },
                         ].map(({ icon, label, value }) => (
                             <div key={label} className="bg-slate-50 rounded-xl border border-slate-100 p-2 flex flex-col items-center">
@@ -143,7 +145,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                     {/* Pattern tags */}
                     <div>
                         <p className="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mb-2">
-                            <Tag className="w-3 h-3" /> Pattern Tags
+                            <Tag className="w-3 h-3" /> {tx('pattern_tags')}
                         </p>
                         <div className="flex flex-wrap gap-1.5">
                             {post.patternTags.map(tag => (
@@ -157,7 +159,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                     {/* Hook Breakdown */}
                     <div className="bg-amber-50 rounded-2xl border border-amber-100 p-4">
                         <p className="text-xs font-black uppercase tracking-wider text-amber-600 flex items-center gap-1.5 mb-2">
-                            <Zap className="w-3.5 h-3.5" /> Hook Breakdown ({post.hookType})
+                            <Zap className="w-3.5 h-3.5" /> {tx('hook_breakdown', { type: post.hookType })}
                         </p>
                         <p className="text-sm text-amber-900 leading-relaxed">{post.hookBreakdown}</p>
                     </div>
@@ -165,7 +167,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                     {/* Content Structure */}
                     <div className="bg-blue-50 rounded-2xl border border-blue-100 p-4">
                         <p className="text-xs font-black uppercase tracking-wider text-blue-600 flex items-center gap-1.5 mb-2">
-                            <PlayCircle className="w-3.5 h-3.5" /> Content Structure
+                            <PlayCircle className="w-3.5 h-3.5" /> {tx('content_structure')}
                         </p>
                         <pre className="text-xs text-blue-900 leading-relaxed whitespace-pre-wrap font-sans">{post.contentStructure}</pre>
                     </div>
@@ -173,14 +175,14 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                     {/* Why it worked */}
                     <div className="bg-emerald-50 rounded-2xl border border-emerald-100 p-4">
                         <p className="text-xs font-black uppercase tracking-wider text-emerald-600 flex items-center gap-1.5 mb-2">
-                            <Sparkles className="w-3.5 h-3.5" /> Why It Went Viral
+                            <Sparkles className="w-3.5 h-3.5" /> {tx('why_it_went_viral')}
                         </p>
                         <p className="text-sm text-emerald-900 leading-relaxed">{post.whyItWorked}</p>
                     </div>
 
                     {/* Retention drivers */}
                     <div>
-                        <p className="text-xs font-black uppercase tracking-wider text-slate-400 mb-2">Retention Drivers</p>
+                        <p className="text-xs font-black uppercase tracking-wider text-slate-400 mb-2">{tx('retention_drivers')}</p>
                         <ul className="space-y-1">
                             {post.retentionDrivers.map((d, i) => (
                                 <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
@@ -195,14 +197,14 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                     <div className="bg-gradient-to-br from-brand-50 to-purple-50 rounded-2xl border border-brand-100 p-4">
                         <p className="text-sm font-black text-slate-900 flex items-center gap-2 mb-1">
                             <Sparkles className="w-4 h-4 text-brand-500" />
-                            Generate Ideas for Your Niche
+                            {tx('generate_ideas_for_your_niche')}
                         </p>
-                        <p className="text-xs text-slate-500 mb-3">Adapt this viral format to your content niche</p>
+                        <p className="text-xs text-slate-500 mb-3">{tx('adapt_this_viral_format_to_your')}</p>
 
                         <div className="flex gap-2 mb-3">
                             <input
                                 type="text"
-                                placeholder="Your niche (e.g. fitness, cooking, finance)"
+                                placeholder={tx('your_niche_e_g_fitness_cooking')}
                                 value={niche}
                                 onChange={e => setNiche(e.target.value)}
                                 onKeyDown={e => { if (e.key === 'Enter') generateIdeas() }}
@@ -214,7 +216,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                                 disabled={loading || !niche.trim()}
                                 className="px-4 py-2 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-sm font-bold rounded-xl transition-colors"
                             >
-                                {loading ? '...' : 'Generate'}
+                                {loading ? '...' : tx('generate')}
                             </button>
                         </div>
 
@@ -224,7 +226,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                             <div className="space-y-4 mt-4">
                                 {/* Hook ideas */}
                                 <div>
-                                    <p className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">5 Hook Ideas</p>
+                                    <p className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">{tx('n5_hook_ideas')}</p>
                                     <ul className="space-y-2">
                                         {ideas.hooks.map((hook, i) => (
                                             <li key={i} className="flex items-start gap-2 bg-white rounded-xl border border-slate-100 p-3">
@@ -233,7 +235,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                                                 <button
                                                     onClick={() => copyText(hook, i)}
                                                     className="flex-shrink-0 p-1 rounded text-slate-300 hover:text-brand-500 transition-colors"
-                                                    aria-label="Copy hook"
+                                                    aria-label={tx('copy_hook')}
                                                 >
                                                     {copiedIdx === i ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                                                 </button>
@@ -244,7 +246,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
 
                                 {/* Video ideas */}
                                 <div>
-                                    <p className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">3 Video Ideas</p>
+                                    <p className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">{tx('n3_video_ideas')}</p>
                                     <ul className="space-y-2">
                                         {ideas.videoIdeas.map((idea, i) => (
                                             <li key={i} className="flex items-start gap-2 bg-white rounded-xl border border-slate-100 p-3">
@@ -253,7 +255,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                                                 <button
                                                     onClick={() => copyText(idea, 100 + i)}
                                                     className="flex-shrink-0 p-1 rounded text-slate-300 hover:text-brand-500 transition-colors"
-                                                    aria-label="Copy idea"
+                                                    aria-label={tx('copy_idea')}
                                                 >
                                                     {copiedIdx === 100 + i ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                                                 </button>
@@ -268,7 +270,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                                         onClick={() => setShowScript(s => !s)}
                                         className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-500 mb-2 hover:text-slate-700 transition-colors"
                                     >
-                                        Adapted Script Outline
+                                        {tx('adapted_script_outline')}
                                         {showScript ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
                                     </button>
                                     {showScript && (
@@ -277,7 +279,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                                             <button
                                                 onClick={() => copyText(ideas.adaptedScript, 999)}
                                                 className="absolute top-2 right-2 p-1 rounded text-slate-300 hover:text-brand-500 transition-colors"
-                                                aria-label="Copy script"
+                                                aria-label={tx('copy_script')}
                                             >
                                                 {copiedIdx === 999 ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                                             </button>
@@ -295,7 +297,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                             className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm transition-colors ${saved ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-100'}`}
                         >
                             {saved ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
-                            {saved ? 'Saved' : 'Save Post'}
+                            {saved ? tx('saved') : tx('save_post')}
                         </button>
                         <a
                             href={post.url}
@@ -304,7 +306,7 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
                             className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
                         >
                             <ExternalLink className="w-4 h-4" />
-                            View Original
+                            {tx('view_original')}
                         </a>
                     </div>
                 </div>
@@ -313,8 +315,8 @@ export default function PostDetailModal({ post, saved, onSave, onClose }: Props)
     )
 }
 
-function ideasErrorMessage(status?: number): string {
-    if (status === 401) return 'Sign in to generate ideas.'
-    if (status === 429) return 'Not enough credits. Upgrade to Pro or buy a credit pack.'
-    return 'Failed to generate ideas. Please try again.'
+function ideasErrorMessage(tx: (key: string) => string, status?: number): string {
+    if (status === 401) return tx('sign_in_to_generate_ideas')
+    if (status === 429) return tx('not_enough_credits_upgrade_to_pro')
+    return tx('failed_to_generate_ideas_please_try')
 }

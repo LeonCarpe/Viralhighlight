@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Instagram, Youtube } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -12,7 +12,7 @@ export default function NicheFinderForm({
     onSubmit: (data: Record<string, string>) => void
     loading: boolean
 }) {
-    const locale = useLocale()
+    const tx = useTranslations('tool_forms.niche_finder')
     const [topic, setTopic] = useState('')
     const [platform, setPlatform] = useState('tiktok')
 
@@ -26,7 +26,7 @@ export default function NicheFinderForm({
         <form onSubmit={handleSubmit} className="space-y-6">
             <div>
                 <label htmlFor="topic" className="mb-2 block text-sm font-semibold text-slate-900">
-                    {locale === 'es' ? '¿Cuál es tu interés general?' : 'What is your general interest?'}
+                    {tx('what_is_your_general_interest')}
                     <span className="ml-1 text-red-500">*</span>
                 </label>
                 <input
@@ -34,20 +34,18 @@ export default function NicheFinderForm({
                     type="text"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    placeholder={locale === 'es' ? 'Ej: fitness, finanzas, cocina, tecnología...' : 'e.g. fitness, finance, cooking, tech...'}
+                    placeholder={tx('e_g_fitness_finance_cooking_tech')}
                     className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10 transition-all"
                     required
                 />
                 <p className="mt-1.5 text-xs text-slate-400">
-                    {locale === 'es'
-                        ? 'Cuanto más específico seas, mejores resultados obtendrás.'
-                        : 'The more specific you are, the better the results.'}
+                    {tx('the_more_specific_you_are_the')}
                 </p>
             </div>
 
             <div>
                 <label className="mb-2 block text-sm font-semibold text-slate-900">
-                    {locale === 'es' ? 'Plataforma objetivo' : 'Target platform'}
+                    {tx('target_platform')}
                 </label>
                 <div className="grid grid-cols-3 gap-3">
                     {[
@@ -88,10 +86,10 @@ export default function NicheFinderForm({
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
-                        {locale === 'es' ? 'Analizando nichos...' : 'Analyzing niches...'}
+                        {tx('analyzing_niches')}
                     </>
                 ) : (
-                    locale === 'es' ? 'Encontrar mi nicho ideal 🎯' : 'Find my perfect niche 🎯'
+                    tx('find_my_perfect_niche')
                 )}
             </button>
         </form>

@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 
 export function CharacterCounterClient() {
     const locale = useLocale()
+    const tx = useTranslations('character_counter_client')
     const [text, setText] = useState('')
     const [copied, setCopied] = useState(false)
 
@@ -72,7 +73,7 @@ export function CharacterCounterClient() {
                                 )}
                             >
                                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                                {copied ? (locale === 'es' ? 'Copiado' : 'Copied') : t('copy_button')}
+                                {copied ? (tx('copied')) : t('copy_button')}
                             </button>
                         </div>
                     </div>

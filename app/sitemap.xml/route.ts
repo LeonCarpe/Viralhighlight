@@ -2,12 +2,13 @@ import { readdirSync } from 'fs'
 import path from 'path'
 import { coreToolRegistry } from '@/lib/tools/registry'
 import { seoToolRegistry } from '@/lib/tools/seo_registry'
+import { blogPosts } from '@/lib/blog/posts'
+import { DEFAULT_LOCALE, LOCALES, LOCALE_TAGS } from '@/lib/i18n/locales'
 
 // Static generation — sitemap is rebuilt at deploy time, not on every request
 export const dynamic = 'force-static'
 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
-const LOCALES = ['en', 'es'] as const
 // Reflects when we last updated the site structure (canonical + www consolidation)
 const CORE_LASTMOD = '2026-05-22'
 // SEO variant tools have stable content — lower crawl priority
@@ -51,9 +52,9 @@ function urlEntries(pagePath: string, changefreq: string, priority: number, last
     const escapedPath = escapeXml(pagePath)
     return LOCALES.map(currentLoc => {
         const alternates = LOCALES.map(
-            loc => `    <xhtml:link rel="alternate" hreflang="${loc}" href="${BASE_URL}/${loc}${escapedPath}"/>`
+            loc => `    <xhtml:link rel="alternate" hreflang="${LOCALE_TAGS[loc]}" href="${BASE_URL}/${loc}${escapedPath}"/>`
         ).join('\n')
-        const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${escapedPath}"/>`
+        const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/${DEFAULT_LOCALE}${escapedPath}"/>`
 
         return [
             '  <url>',
@@ -92,6 +93,10 @@ export async function GET() {
         const priority = isCore ? 0.8 : 0.5
         const lastmod = isCore ? CORE_LASTMOD : SEO_TOOL_LASTMOD
         entries.push(urlEntries(`/tools/${slug}`, 'monthly', priority, lastmod))
+    }
+
+    for (const post of blogPosts) {
+        entries.push(urlEntries(`/blog/${post.slug}`, 'yearly', 0.6, post.publishedAt))
     }
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>

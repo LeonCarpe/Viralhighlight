@@ -1,5 +1,7 @@
 import OpenAI from 'openai'
 import { getModelForPlan } from '@/lib/ai/generate'
+import { LOCALE_ENGLISH_NAMES, toLocale } from '@/lib/i18n/locales'
+import { getServerTranslator } from '@/lib/i18n/messages'
 
 export type HookType =
     | 'curiosity'
@@ -35,7 +37,7 @@ export async function detectHook(
 
     // Analyse the opening — first 300 chars ≈ 3–5 seconds of speech
     const opening = text.slice(0, 300)
-    const langNote = locale === 'es' ? ' Respond in Spanish.' : ' Respond in English.'
+    const langNote = ` Respond in ${LOCALE_ENGLISH_NAMES[toLocale(locale)]}.`
 
     const prompt = `You are a viral content analyst. Analyze this video opening:\n\n"${opening}"\n\nIdentify:\n1. The hook text (first 1-2 sentences that grab attention)\n2. Hook type: one of [curiosity, question, bold_statement, list, story, emotional, contrarian, transformation]\n3. Hook strength score: 0-10 (10 = extremely compelling)\n4. Brief explanation (1 sentence)\n\nReturn ONLY valid JSON, no other text:\n{"hook_text":"...","hook_type":"...","hook_strength_score":8,"hook_explanation":"..."}`
 
@@ -67,9 +69,9 @@ export async function detectHook(
 }
 
 /** Deterministic fallback when AI is unavailable */
-function buildFallback(caption: string, locale?: string): HookAnalysis {
+async function buildFallback(caption: string, locale?: string): Promise<HookAnalysis> {
     const opening = caption.slice(0, 120)
-    const es = locale === 'es' || /[áéíóúñ¡¿ü]/i.test(caption)
+    const t = await getServerTranslator(toLocale(locale), 'analysis.hook_explanations')
     let hook_type: HookType = 'bold_statement'
 
     if (opening.includes('?')) hook_type = 'question'
@@ -87,21 +89,10 @@ function buildFallback(caption: string, locale?: string): HookAnalysis {
     if (opening.length > 60) hook_strength_score = Math.max(hook_strength_score, 6)
     if (hook_type === 'contrarian' || hook_type === 'emotional') hook_strength_score = 8
 
-    const explanations: Record<HookType, [string, string]> = {
-        question:       ['Genera curiosidad inmediata con una pregunta que el espectador quiere responder.', 'Generates immediate curiosity with a question the viewer wants to answer.'],
-        contrarian:     ['Rompe expectativas con una idea que va contra la creencia común.', 'Breaks expectations with an idea that goes against common belief.'],
-        list:           ['El formato de lista promete valor concreto y fácil de consumir.', 'List format promises concrete, easy-to-consume value.'],
-        story:          ['La narrativa personal crea conexión emocional desde el primer segundo.', 'Personal narrative creates emotional connection from the first second.'],
-        transformation: ['El arco de transformación genera aspiración y curiosidad sobre el resultado.', 'Transformation arc generates aspiration and curiosity about the outcome.'],
-        curiosity:      ['Plantea un escenario que activa la curiosidad y mantiene al espectador enganchado.', 'Sets up a scenario that activates curiosity and keeps the viewer hooked.'],
-        bold_statement: ['Declaración directa que captura atención y establece autoridad de inmediato.', 'Direct statement that captures attention and establishes authority immediately.'],
-        emotional:      ['Apela a la emoción del espectador creando una conexión inmediata.', 'Appeals to the viewer\'s emotion creating an immediate connection.'],
-    }
-
     return {
         hook_text: opening.split('\n')[0].slice(0, 100),
         hook_type,
         hook_strength_score,
-        hook_explanation: es ? explanations[hook_type][0] : explanations[hook_type][1],
+        hook_explanation: t(hook_type),
     }
 }

@@ -1,10 +1,12 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Copy, Check, AtSign } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export function UsernameGeneratorResultsView({ results, locale }: { results: string[], locale: string }) {
+    const tx = useTranslations('tool_results.username_generator')
     const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
 
     const handleCopy = (text: string, index: number) => {
@@ -18,12 +20,10 @@ export function UsernameGeneratorResultsView({ results, locale }: { results: str
             <div className="rounded-2xl border border-brand-200 bg-gradient-to-r from-emerald-50 to-teal-50/30 p-5 shadow-sm">
                 <h3 className="text-lg font-bold text-emerald-900 border-l-4 border-emerald-500 pl-3 flex items-center gap-2">
                     <AtSign className="h-5 w-5 text-emerald-600" />
-                    {locale === 'es' ? 'Ideas de Usuario Generadas' : 'Username Ideas Generated'}
+                    {tx('username_ideas_generated')}
                 </h3>
                 <p className="text-sm text-emerald-700 mt-1 ml-4">
-                    {locale === 'es'
-                        ? 'Copia los nombres que más te gusten y verifica si están disponibles.'
-                        : 'Copy the names you like most and check their availability.'}
+                    {tx('copy_the_names_you_like_most')}
                 </p>
             </div>
 
@@ -45,7 +45,7 @@ export function UsernameGeneratorResultsView({ results, locale }: { results: str
                                     ? "bg-emerald-100 text-emerald-700"
                                     : "bg-slate-100 text-slate-500 hover:bg-emerald-50 hover:text-emerald-600"
                             )}
-                            title={locale === 'es' ? 'Copiar' : 'Copy'}
+                            title={tx('copy')}
                         >
                             {copiedIndex === i ? (
                                 <Check className="h-4 w-4" />
@@ -58,7 +58,7 @@ export function UsernameGeneratorResultsView({ results, locale }: { results: str
 
                 {results.length === 0 && (
                     <div className="sm:col-span-2 rounded-xl border border-slate-200 border-dashed p-8 text-center text-slate-500 bg-white">
-                        {locale === 'es' ? 'Genera usuarios para ver los resultados aquí.' : 'Generate usernames to see the output here.'}
+                        {tx('generate_usernames_to_see_the_output')}
                     </div>
                 )}
             </div>

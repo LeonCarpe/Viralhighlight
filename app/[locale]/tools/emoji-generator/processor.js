@@ -1,6 +1,7 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'instagram', tone = 'fun' } = input;
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformEmojiRules = {
         instagram: 'Instagram: 2-5 emojis per caption is optimal. Use emojis as visual rhythm markers and paragraph separators, not as sentence fillers. Emojis at the START of a line increase stop rate. Fire 🔥, lightning ⚡, and crystal ball 🔮 perform well for ${niche} content. Avoid: clapping hands (overused), meaningless hearts after every sentence.',

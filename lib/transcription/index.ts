@@ -1,6 +1,7 @@
 import OpenAI from 'openai'
 import { getModelForPlan } from '@/lib/ai/generate'
 import { fetchYouTubeDescription } from '@/lib/social/youtube'
+import { DEFAULT_LOCALE, LOCALE_ENGLISH_NAMES, isLocale, toLocale } from '@/lib/i18n/locales'
 
 function isCdnVideoUrl(url: string): boolean {
     if (!url) return false
@@ -221,7 +222,8 @@ async function sendToWhisper(
     formData.append('file', new Blob([buffer], { type: mimeType }), filename)
     formData.append('model', 'whisper-large-v3-turbo')
     formData.append('response_format', 'text')
-    if (locale === 'es') formData.append('language', 'es')
+    // Hint Whisper with the viewer's language (ISO 639-1 codes match our locale codes)
+    if (isLocale(locale) && locale !== DEFAULT_LOCALE) formData.append('language', locale)
 
     const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
         method: 'POST',
@@ -310,10 +312,8 @@ async function aiExpandScript(spokenWords: string, platform: string, plan?: stri
     if (hasExcessiveRepetition(spokenWords)) return null
     if (!process.env.GROQ_API_KEY) return spokenWords
 
-    const es = locale === 'es' || /[áéíóúñ¡¿ü]/i.test(spokenWords)
-    const prompt = es
-        ? `Este es el guión hablado de un reel:\n\n"${spokenWords.slice(0, 800)}"\n\nConviértelo en un guión de actuación limpio. Escríbelo en texto plano (sin títulos, sin Markdown, sin asteriscos). Conserva las palabras del original y añade indicaciones de tono entre corchetes cuando ayuden, por ejemplo [pausa], [énfasis], [tono directo]. No añadas frases que no estén en el original. Solo el guión.`
-        : `This is the spoken script of a reel:\n\n"${spokenWords.slice(0, 800)}"\n\nConvert it into a clean acting script. Write it as plain text (no headers, no Markdown, no asterisks). Keep the original words and add tone cues in brackets where helpful, e.g. [pause], [emphasis], [direct tone]. Do not add phrases not in the original. Script only.`
+    const cueLanguage = LOCALE_ENGLISH_NAMES[toLocale(locale)]
+    const prompt = `This is the spoken script of a reel:\n\n"${spokenWords.slice(0, 800)}"\n\nConvert it into a clean acting script. Write it as plain text (no headers, no Markdown, no asterisks). Keep the original words in their original language and add tone cues in brackets (written in ${cueLanguage}) where helpful, e.g. [pause], [emphasis], [direct tone]. Do not add phrases not in the original. Script only.`
 
     try {
         const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
@@ -333,10 +333,7 @@ async function aiExpandScript(spokenWords: string, platform: string, plan?: stri
 async function aiEstimateScript(caption: string, platform: string, plan?: string, locale?: string): Promise<string | null> {
     if (!process.env.GROQ_API_KEY || !caption.trim()) return null
 
-    const es = locale === 'es' || /[áéíóúñ¡¿ü]/i.test(caption)
-    const prompt = es
-        ? `Reel de Instagram con esta descripción: "${caption.slice(0, 400)}"\n\nEscribe el guión verbal estimado (120-180 palabras):\n- Primera persona, tono conversacional\n- Empieza con un gancho que refleje el tema específico de la descripción\n- Usa los conceptos, productos o ideas concretas de la descripción\n- NO uses "Hola a todos" ni fórmulas genéricas\n- Solo el guión, sin explicaciones`
-        : `Instagram reel with this caption: "${caption.slice(0, 400)}"\n\nWrite the estimated verbal script (120-180 words):\n- First person, conversational tone\n- Open with a hook specific to the caption topic\n- Use the exact concepts, products, or ideas from the caption\n- Do NOT use "Hey everyone" or generic openers\n- Script only, no explanations`
+    const prompt = `Write in ${LOCALE_ENGLISH_NAMES[toLocale(locale)]}. Instagram reel with this caption: "${caption.slice(0, 400)}"\n\nWrite the estimated verbal script (120-180 words):\n- First person, conversational tone\n- Open with a hook specific to the caption topic\n- Use the exact concepts, products, or ideas from the caption\n- Do NOT use "Hey everyone" or generic openers\n- Script only, no explanations`
 
     try {
         const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
@@ -391,13 +388,10 @@ export async function describeVideoVisually(
 
         if (imageContents.length === 0) return null
 
-        const es = locale === 'es'
         const frameInfo = imageContents.length > 1
-            ? (es ? `Estos son ${imageContents.length} frames extraídos a lo largo del vídeo. ` : `These are ${imageContents.length} frames extracted throughout the video. `)
+            ? `These are ${imageContents.length} frames extracted throughout the video. `
             : ''
-        const prompt = es
-            ? `${frameInfo}Eres coach de contenido viral. Analiza estos frames y escribe 2-4 frases en texto plano (sin Markdown, sin asteriscos, sin títulos, sin listas con guiones) para guiar a alguien a recrear este vídeo: qué ocurre y por qué engancha, qué energía transmite, qué elementos visuales o textos en pantalla son clave.`
-            : `${frameInfo}You are a viral content coach. Analyze these frames and write 2-4 plain text sentences (no Markdown, no asterisks, no headers, no bullet points or dashes) to guide someone to recreate this video: what happens and why it hooks, what energy it conveys, what key visual elements or on-screen text to include.`
+        const prompt = `${frameInfo}You are a viral content coach. Analyze these frames and write 2-4 plain text sentences in ${LOCALE_ENGLISH_NAMES[toLocale(locale)]} (no Markdown, no asterisks, no headers, no bullet points or dashes) to guide someone to recreate this video: what happens and why it hooks, what energy it conveys, what key visual elements or on-screen text to include.`
 
         const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
         const completion = await groq.chat.completions.create({

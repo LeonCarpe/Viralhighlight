@@ -1,10 +1,11 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 // The route checks video_url is a public TikTok/YouTube video and passes its title and author.
 // The model sees only that metadata, so the analysis is built from it and niche patterns.
 // Output uses the tags ViralVideoAnalyzerResultsView parses (HOOK, STRUCTURE, DURATION, TIP).
 // parseOutput returns [] when those sections are empty, so generate.ts fails and the credits are refunded.
 export const buildPrompt = (input, locale, context) => {
     const { video_url, video_title, video_author, niche, platform = 'tiktok' } = input
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.'
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformMechanics = {
         tiktok: 'TikTok: retention in the first seconds, loop cohesion, shares, caption keywords for search.',

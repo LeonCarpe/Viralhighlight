@@ -10,6 +10,7 @@ interface FormProps {
 }
 
 export default function UsernameForm({ onSubmit, loading }: FormProps) {
+    const tx = useTranslations('tool_forms.username')
     const t = useTranslations('tool_page')
     const tP = useTranslations('platforms')
     const tN = useTranslations('niches')
@@ -26,12 +27,12 @@ export default function UsernameForm({ onSubmit, loading }: FormProps) {
     }
 
     const styleOptions = [
-        { value: '', label: 'Any style' },
-        { value: 'short and punchy', label: 'Short & punchy' },
-        { value: 'playful and fun', label: 'Playful & fun' },
-        { value: 'professional', label: 'Professional' },
-        { value: 'aesthetic and minimal', label: 'Aesthetic & minimal' },
-        { value: 'with numbers', label: 'With numbers' },
+        { value: '', label: tx('any_style') },
+        { value: 'short and punchy', label: tx('short_punchy') },
+        { value: 'playful and fun', label: tx('playful_fun') },
+        { value: 'professional', label: tx('professional') },
+        { value: 'aesthetic and minimal', label: tx('aesthetic_minimal') },
+        { value: 'with numbers', label: tx('with_numbers') },
     ]
 
     return (

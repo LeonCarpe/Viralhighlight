@@ -23,6 +23,7 @@ const PLATFORM_STYLES: Record<ScrapedVideo['platform'], { label: string; bg: str
 }
 
 export default function SavedInspirationPage() {
+    const tx = useTranslations('saved_inspiration_page')
     const t = useTranslations('saved_inspiration_home')
     const tCommon = useTranslations()
     const [savedIds, setSavedIds] = useState<Set<string>>(new Set())
@@ -166,14 +167,14 @@ export default function SavedInspirationPage() {
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     className="p-1.5 rounded-lg text-slate-300 hover:text-slate-600 hover:bg-slate-100 transition-colors"
-                                                    aria-label="Open original"
+                                                    aria-label={tx('open_original')}
                                                 >
                                                     <ExternalLink className="w-3.5 h-3.5" />
                                                 </a>
                                                 <button
                                                     onClick={() => unsave(post.id)}
                                                     className="p-1.5 rounded-lg text-slate-300 hover:text-rose-500 hover:bg-rose-50 transition-colors"
-                                                    aria-label="Remove from saved"
+                                                    aria-label={tx('remove_from_saved')}
                                                 >
                                                     <Trash2 className="w-3.5 h-3.5" />
                                                 </button>

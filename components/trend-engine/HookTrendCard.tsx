@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Copy, Check, ChevronRight, Users, Eye, Zap } from 'lucide-react'
 import TrendScoreBadge from './TrendScoreBadge'
@@ -23,6 +24,7 @@ interface Props {
 }
 
 export default function HookTrendCard({ trend, onGenerateIdeas }: Props) {
+    const tx = useTranslations('trend_ui.hook_card')
     const [copiedIdx, setCopiedIdx] = useState<number | null>(null)
 
     function copy(text: string, idx: number) {
@@ -37,7 +39,7 @@ export default function HookTrendCard({ trend, onGenerateIdeas }: Props) {
             <div className="px-5 pt-5 pb-4 border-b border-slate-50">
                 <div className="flex items-start justify-between gap-3 mb-3">
                     <div className="flex-1 min-w-0">
-                        <p className="text-xs font-black uppercase tracking-wider text-slate-400 mb-1">Hook Pattern</p>
+                        <p className="text-xs font-black uppercase tracking-wider text-slate-400 mb-1">{tx('hook_pattern')}</p>
                         <h3 className="text-sm font-bold text-slate-900 leading-snug">{trend.template}</h3>
                     </div>
                     <TrendScoreBadge score={trend.trendScore} status={trend.status} size="sm" />
@@ -50,23 +52,23 @@ export default function HookTrendCard({ trend, onGenerateIdeas }: Props) {
                 <div className="px-4 py-3 flex flex-col items-center">
                     <Eye className="w-3.5 h-3.5 text-slate-400 mb-1" />
                     <span className="text-sm font-bold text-slate-800">{formatNum(trend.totalViews)}</span>
-                    <span className="text-[10px] text-slate-400">Total Views</span>
+                    <span className="text-[10px] text-slate-400">{tx('total_views')}</span>
                 </div>
                 <div className="px-4 py-3 flex flex-col items-center">
                     <Users className="w-3.5 h-3.5 text-slate-400 mb-1" />
                     <span className="text-sm font-bold text-slate-800">{trend.postCount}</span>
-                    <span className="text-[10px] text-slate-400">Posts</span>
+                    <span className="text-[10px] text-slate-400">{tx('posts')}</span>
                 </div>
                 <div className="px-4 py-3 flex flex-col items-center">
                     <Zap className="w-3.5 h-3.5 text-amber-400 mb-1" />
                     <span className="text-sm font-bold text-slate-800">{trend.avgEngagementRate}%</span>
-                    <span className="text-[10px] text-slate-400">Avg ER</span>
+                    <span className="text-[10px] text-slate-400">{tx('avg_er')}</span>
                 </div>
             </div>
 
             {/* Hook examples — click to copy */}
             <div className="p-4 space-y-2">
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-2">Examples — Click to Copy</p>
+                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-2">{tx('examples_click_to_copy')}</p>
                 {trend.examples.map((ex, i) => (
                     <button
                         key={i}
@@ -96,13 +98,13 @@ export default function HookTrendCard({ trend, onGenerateIdeas }: Props) {
             {/* Growth + CTA */}
             <div className="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
                 <span className="text-xs text-emerald-600 font-bold flex items-center gap-1">
-                    ↑ {trend.growthRate}% growth
+                    {tx('growth_rate', { rate: trend.growthRate })}
                 </span>
                 <button
                     onClick={() => onGenerateIdeas(trend)}
                     className="flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700 transition-colors"
                 >
-                    Generate ideas <ChevronRight className="w-3.5 h-3.5" />
+                    {tx('generate_ideas')} <ChevronRight className="w-3.5 h-3.5" />
                 </button>
             </div>
         </div>

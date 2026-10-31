@@ -63,6 +63,7 @@ export default async function NichePage(
 
     const t = await getTranslations('library_categories');
     const navT = await getTranslations('nav');
+    const tx = await getTranslations('viral_library.niche_page');
 
     // Load data
     const dataPath = path.join(process.cwd(), 'lib/data', config.datasetFile);
@@ -76,7 +77,7 @@ export default async function NichePage(
 
         if (config.groupKey === 'flat') {
             items = data;
-            nicheName = 'Frameworks';
+            nicheName = tx('frameworks');
         } else {
             // Find the niche by slug
             nicheData = data.find((item: any) =>
@@ -116,7 +117,7 @@ export default async function NichePage(
                         Viral {nicheName} {categoryTitle}
                     </h1>
                     <p className="text-xl text-gray-600 max-w-2xl leading-relaxed">
-                        A curated list of high-performing {categoryTitle.toLowerCase()} for the {nicheName} niche. Use these to boost your viral potential.
+                        {tx('intro', { category: categoryTitle.toLowerCase(), niche: nicheName })}
                     </p>
                 </div>
 
@@ -129,12 +130,12 @@ export default async function NichePage(
                             {category === 'hooks' && (
                                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                                     <div className="flex-1">
-                                        <span className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 block">Topic: {item.topic}</span>
+                                        <span className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 block">{tx('topic', { topic: item.topic })}</span>
                                         <p className="text-2xl font-bold text-black leading-tight">"{item.hook}"</p>
                                     </div>
                                     <button className="flex items-center gap-2 px-6 py-3 bg-gray-50 hover:bg-black hover:text-white rounded-full transition-all text-sm font-bold self-start md:self-center">
                                         <Copy className="w-4 h-4" />
-                                        Copy hook
+                                        {tx('copy_hook')}
                                     </button>
                                 </div>
                             )}
@@ -164,7 +165,7 @@ export default async function NichePage(
                                 <div className="flex flex-col gap-6">
                                     <h3 className="text-2xl font-bold text-black">{item.structureName}</h3>
                                     <div className="bg-gray-50 rounded-2xl p-6">
-                                        <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">Content Flow</p>
+                                        <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">{tx('content_flow')}</p>
                                         <ul className="space-y-3">
                                             {item.contentFlow.map((step: string, sIdx: number) => (
                                                 <li key={sIdx} className="flex gap-3 text-gray-700">
@@ -174,7 +175,7 @@ export default async function NichePage(
                                             ))}
                                         </ul>
                                     </div>
-                                    <p className="text-gray-500 italic"><span className="font-bold not-italic text-black mr-2">CTA:</span>{item.ctaExample}</p>
+                                    <p className="text-gray-500 italic"><span className="font-bold not-italic text-black mr-2">{tx('cta_label')}</span>{item.ctaExample}</p>
                                 </div>
                             )}
 
@@ -198,23 +199,23 @@ export default async function NichePage(
 
                 <div className="mt-24 p-12 bg-white border border-gray-100 rounded-[2.5rem] text-center relative overflow-hidden shadow-sm">
                     <h2 className="text-3xl font-bold mb-6 tracking-tight text-black">
-                        Automate your {nicheName} strategy
+                        {tx('automate', { niche: nicheName })}
                     </h2>
                     <p className="text-gray-600 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
-                        Stop guessing. Use our AI tools to generate tailored content exactly for your brand.
+                        {tx('stop_guessing_use_our_ai_tools')}
                     </p>
                     <div className="flex flex-col sm:flex-row justify-center gap-4">
                         <Link
                             href={`/${locale}/tools`}
                             className="inline-flex items-center justify-center bg-black text-white px-10 py-5 rounded-full font-bold hover:bg-gray-800 transition-all"
                         >
-                            All AI Tools
+                            {tx('all_ai_tools')}
                         </Link>
                         <Link
                             href={`/${locale}/tools/hook-generator`}
                             className="inline-flex items-center justify-center bg-white border border-gray-200 text-black px-10 py-5 rounded-full font-bold hover:border-black transition-all"
                         >
-                            Generate Custom Hooks
+                            {tx('generate_custom_hooks')}
                         </Link>
                     </div>
                 </div>

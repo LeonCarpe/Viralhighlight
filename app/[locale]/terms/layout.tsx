@@ -1,4 +1,6 @@
+import { getTranslations } from 'next-intl/server'
 import { Metadata } from 'next'
+import { alternateLanguages } from '@/lib/i18n/locales'
 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
@@ -8,18 +10,15 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     const {
         locale
     } = params;
+    const tx = await getTranslations({ locale, namespace: 'legal.terms_page' })
 
-    const title = locale === 'es' ? 'Términos de Servicio | ViralHighlight' : 'Terms of Service | ViralHighlight'
+    const title = tx('terms_of_service_viralhighlight')
 
     return {
         title,
         alternates: {
             canonical: `${BASE_URL}/${locale}/terms`,
-            languages: {
-                en: `${BASE_URL}/en/terms`,
-                es: `${BASE_URL}/es/terms`,
-                'x-default': `${BASE_URL}/en/terms`,
-            },
+            languages: alternateLanguages(BASE_URL, '/terms'),
         },
     }
 }

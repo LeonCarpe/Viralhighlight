@@ -65,6 +65,7 @@ function StructureStep({ step, index }: { step: string; index: number }) {
 }
 
 export default function VideoAnalysisPanel({ post, onClose }: Props) {
+    const tx = useTranslations('dashboard_ui.video_analysis')
     const t = useTranslations('viral_radar')
     const locale = useLocale()
 
@@ -411,7 +412,7 @@ export default function VideoAnalysisPanel({ post, onClose }: Props) {
                                                 {transcriptData.visual_description && !transcriptData.spoken_words ? (
                                                     <span className="text-[9px] bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full font-bold">👁️ Vision AI</span>
                                                 ) : transcriptData.source === 'ai_estimated' ? (
-                                                    <span className="text-[9px] bg-brand-100 text-brand-600 px-1.5 py-0.5 rounded-full font-bold">IA</span>
+                                                    <span className="text-[9px] bg-brand-100 text-brand-600 px-1.5 py-0.5 rounded-full font-bold">{tx('ai_badge')}</span>
                                                 ) : null}
                                             </div>
                                             <CopyButton text={transcriptData.estimated_script} />

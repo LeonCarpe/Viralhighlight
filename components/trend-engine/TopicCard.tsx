@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { ChevronRight, TrendingUp, Hash, Eye } from 'lucide-react'
 import TrendScoreBadge from './TrendScoreBadge'
 import type { TopicTrend } from '@/lib/trend-engine/types'
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export default function TopicCard({ trend, onGenerateIdeas }: Props) {
+    const tx = useTranslations('trend_ui.topic_card')
     return (
         <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
             {/* Header */}
@@ -32,23 +34,23 @@ export default function TopicCard({ trend, onGenerateIdeas }: Props) {
                 <div className="px-3 py-3 flex flex-col items-center">
                     <Eye className="w-3.5 h-3.5 text-slate-400 mb-1" />
                     <span className="text-xs font-bold text-slate-800">{formatNum(trend.totalViews)}</span>
-                    <span className="text-[10px] text-slate-400">Views</span>
+                    <span className="text-[10px] text-slate-400">{tx('views')}</span>
                 </div>
                 <div className="px-3 py-3 flex flex-col items-center">
                     <span className="text-sm font-bold text-slate-800 mb-1">{trend.postCount}</span>
-                    <span className="text-[10px] text-slate-400">Posts</span>
+                    <span className="text-[10px] text-slate-400">{tx('posts')}</span>
                 </div>
                 <div className="px-3 py-3 flex flex-col items-center">
                     <TrendingUp className="w-3.5 h-3.5 text-emerald-500 mb-1" />
                     <span className="text-xs font-bold text-emerald-600">+{trend.growthRate}%</span>
-                    <span className="text-[10px] text-slate-400">Growth</span>
+                    <span className="text-[10px] text-slate-400">{tx('growth')}</span>
                 </div>
             </div>
 
             {/* Hashtag cloud */}
             <div className="p-4">
                 <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 flex items-center gap-1 mb-2">
-                    <Hash className="w-3 h-3" /> Trending Tags
+                    <Hash className="w-3 h-3" /> {tx('trending_tags')}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                     {trend.relatedHashtags.slice(0, 8).map(tag => (
@@ -62,7 +64,7 @@ export default function TopicCard({ trend, onGenerateIdeas }: Props) {
             {/* ER + growth bar */}
             <div className="px-4 pb-4">
                 <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
-                    <span>Avg Engagement Rate</span>
+                    <span>{tx('avg_engagement_rate')}</span>
                     <span className="text-slate-700">{trend.avgEngagementRate}%</span>
                 </div>
                 <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -84,7 +86,7 @@ export default function TopicCard({ trend, onGenerateIdeas }: Props) {
                     onClick={() => onGenerateIdeas(trend)}
                     className="flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700 transition-colors flex-shrink-0"
                 >
-                    Generate ideas <ChevronRight className="w-3.5 h-3.5" />
+                    {tx('generate_ideas')} <ChevronRight className="w-3.5 h-3.5" />
                 </button>
             </div>
         </div>

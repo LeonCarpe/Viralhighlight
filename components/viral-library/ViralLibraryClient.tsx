@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState, useMemo, useCallback, useEffect } from 'react'
 import { Search, SlidersHorizontal, TrendingUp, Clock, BarChart2, Zap, X, Flame, ChevronRight, BookmarkCheck } from 'lucide-react'
 import { viralLibraryDB, type ScrapedVideo, type ContentCategory, type HookType } from '@/lib/data/viral-library-db'
@@ -10,10 +11,10 @@ const PLATFORMS = ['all', 'tiktok', 'instagram', 'youtube'] as const
 const CATEGORIES: (ContentCategory | 'all')[] = ['all', 'education', 'motivation', 'storytelling', 'tutorial', 'entertainment']
 const HOOK_TYPES: (HookType | 'all')[] = ['all', 'curiosity', 'negative', 'story', 'listicle', 'bold-claim', 'emotional', 'transformation']
 const SORT_OPTIONS = [
-    { value: 'viral_score', label: 'Viral Score' },
-    { value: 'views', label: 'Most Views' },
-    { value: 'recent', label: 'Most Recent' },
-    { value: 'engagement', label: 'Engagement Rate' },
+    { value: 'viral_score', labelKey: 'sort_viral_score' },
+    { value: 'views', labelKey: 'sort_most_views' },
+    { value: 'recent', labelKey: 'sort_most_recent' },
+    { value: 'engagement', labelKey: 'sort_engagement_rate' },
 ]
 
 const SAVED_KEY = 'vhl_saved_posts'
@@ -65,6 +66,7 @@ function getTopHooks() {
 }
 
 export default function ViralLibraryClient() {
+    const tx = useTranslations('viral_library.client')
     const [search, setSearch] = useState('')
     const [platform, setPlatform] = useState<(typeof PLATFORMS)[number]>('all')
     const [category, setCategory] = useState<ContentCategory | 'all'>('all')
@@ -139,10 +141,10 @@ export default function ViralLibraryClient() {
             <section className="bg-slate-900 text-white py-8 px-4 sm:px-6">
                 <div className="mx-auto max-w-6xl grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
                     {[
-                        { label: 'Viral Posts', value: viralLibraryDB.length.toString() },
-                        { label: 'Total Views', value: formatNum(totalViews) },
-                        { label: 'Platforms', value: '3' },
-                        { label: 'Niches Covered', value: String(new Set(viralLibraryDB.map(v => v.niche)).size) },
+                        { label: tx('viral_posts'), value: viralLibraryDB.length.toString() },
+                        { label: tx('total_views'), value: formatNum(totalViews) },
+                        { label: tx('platforms'), value: '3' },
+                        { label: tx('niches_covered'), value: String(new Set(viralLibraryDB.map(v => v.niche)).size) },
                     ].map(({ label, value }) => (
                         <div key={label}>
                             <p className="text-2xl font-black text-white">{value}</p>
@@ -160,7 +162,7 @@ export default function ViralLibraryClient() {
                             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                             <input
                                 type="text"
-                                placeholder="Search hooks, niches, formats..."
+                                placeholder={tx('search_hooks_niches_formats')}
                                 value={search}
                                 onChange={e => setSearch(e.target.value)}
                                 className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 focus:bg-white"
@@ -177,7 +179,7 @@ export default function ViralLibraryClient() {
                             onChange={e => setSort(e.target.value)}
                             className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-400 appearance-none pr-8"
                         >
-                            {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+                            {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{tx(o.labelKey)}</option>)}
                         </select>
 
                         <button
@@ -185,14 +187,14 @@ export default function ViralLibraryClient() {
                             className={`flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold border transition-colors ${showFilters || hasActiveFilters ? 'bg-brand-600 text-white border-brand-600' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}`}
                         >
                             <SlidersHorizontal className="w-4 h-4" />
-                            <span className="hidden sm:inline">Filters</span>
+                            <span className="hidden sm:inline">{tx('filters')}</span>
                             {hasActiveFilters && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
                         </button>
 
                         <button
                             onClick={() => setShowSavedOnly(s => !s)}
                             className={`flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold border transition-colors ${showSavedOnly ? 'bg-brand-600 text-white border-brand-600' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}`}
-                            title="Show saved only"
+                            title={tx('show_saved_only')}
                         >
                             <BookmarkCheck className="w-4 h-4" />
                             {savedIds.size > 0 && <span className="text-xs">{savedIds.size}</span>}
@@ -255,7 +257,7 @@ export default function ViralLibraryClient() {
 
                                 {hasActiveFilters && (
                                     <button onClick={clearFilters} className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 transition-colors">
-                                        <X className="w-3 h-3" /> Clear filters
+                                        <X className="w-3 h-3" /> {tx('clear_filters')}
                                     </button>
                                 )}
                             </div>
@@ -273,9 +275,9 @@ export default function ViralLibraryClient() {
                             <div>
                                 <div className="flex items-center gap-2 mb-1">
                                     <Flame className="w-5 h-5 text-orange-500" />
-                                    <h2 className="text-xl font-extrabold text-slate-900">Trending Viral Posts</h2>
+                                    <h2 className="text-xl font-extrabold text-slate-900">{tx('trending_viral_posts')}</h2>
                                 </div>
-                                <p className="text-sm text-slate-500">Highest viral score in the database</p>
+                                <p className="text-sm text-slate-500">{tx('highest_viral_score_in_the_database')}</p>
                             </div>
                         </div>
                         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -297,9 +299,9 @@ export default function ViralLibraryClient() {
                     <section>
                         <div className="flex items-center gap-2 mb-1">
                             <Clock className="w-5 h-5 text-blue-500" />
-                            <h2 className="text-xl font-extrabold text-slate-900">Recently Detected</h2>
+                            <h2 className="text-xl font-extrabold text-slate-900">{tx('recently_detected')}</h2>
                         </div>
-                        <p className="text-sm text-slate-500 mb-6">Latest viral posts added to the library</p>
+                        <p className="text-sm text-slate-500 mb-6">{tx('latest_viral_posts_added_to_the')}</p>
                         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             {recentlyDetected.map(post => (
                                 <LibraryCard
@@ -319,9 +321,9 @@ export default function ViralLibraryClient() {
                     <section>
                         <div className="flex items-center gap-2 mb-1">
                             <BarChart2 className="w-5 h-5 text-emerald-500" />
-                            <h2 className="text-xl font-extrabold text-slate-900">Trending Formats</h2>
+                            <h2 className="text-xl font-extrabold text-slate-900">{tx('trending_formats')}</h2>
                         </div>
-                        <p className="text-sm text-slate-500 mb-6">Content formats ranked by average viral score</p>
+                        <p className="text-sm text-slate-500 mb-6">{tx('content_formats_ranked_by_average_viral')}</p>
                         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                             {trendingFormats.map(({ format, count, avgScore, totalViews }) => (
                                 <div key={format} className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm hover:shadow-md transition-shadow">
@@ -333,7 +335,7 @@ export default function ViralLibraryClient() {
                                     </div>
                                     <div className="flex items-center gap-3 text-xs text-slate-500">
                                         <span><span className="font-bold text-slate-700">{count}</span> posts</span>
-                                        <span><span className="font-bold text-slate-700">{formatNum(totalViews)}</span> total views</span>
+                                        <span>{tx.rich('total_views_rich', { views: formatNum(totalViews), b: chunks => <span className="font-bold text-slate-700">{chunks}</span> })}</span>
                                     </div>
                                     <div className="mt-3 h-1.5 bg-slate-100 rounded-full overflow-hidden">
                                         <div className="h-full bg-gradient-to-r from-brand-400 to-brand-600 rounded-full" style={{ width: `${avgScore}%` }} />
@@ -349,9 +351,9 @@ export default function ViralLibraryClient() {
                     <section>
                         <div className="flex items-center gap-2 mb-1">
                             <Zap className="w-5 h-5 text-purple-500" />
-                            <h2 className="text-xl font-extrabold text-slate-900">Trending Hooks</h2>
+                            <h2 className="text-xl font-extrabold text-slate-900">{tx('trending_hooks')}</h2>
                         </div>
-                        <p className="text-sm text-slate-500 mb-6">Top-performing hooks — click to copy</p>
+                        <p className="text-sm text-slate-500 mb-6">{tx('top_performing_hooks_click_to_copy')}</p>
                         <div className="grid gap-2 sm:grid-cols-2">
                             {topHooks.map(({ hookText, hookType: ht, score, niche: n, id }) => (
                                 <button
@@ -373,7 +375,7 @@ export default function ViralLibraryClient() {
                                             <Flame className="w-2.5 h-2.5" />{score}
                                         </span>
                                         {copied === id ? (
-                                            <span className="text-[10px] text-emerald-600 font-bold">Copied!</span>
+                                            <span className="text-[10px] text-emerald-600 font-bold">{tx('copied')}</span>
                                         ) : (
                                             <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand-400 transition-colors" />
                                         )}
@@ -391,7 +393,7 @@ export default function ViralLibraryClient() {
                             <div className="flex items-center gap-2 mb-1">
                                 <TrendingUp className="w-5 h-5 text-brand-500" />
                                 <h2 className="text-xl font-extrabold text-slate-900">
-                                    {showSavedOnly ? 'Saved Posts' : hasActiveFilters ? 'Search Results' : 'Full Library'}
+                                    {showSavedOnly ? tx('saved_posts') : hasActiveFilters ? tx('search_results') : tx('full_library')}
                                 </h2>
                             </div>
                             <p className="text-sm text-slate-500">{filtered.length} posts</p>
@@ -401,11 +403,11 @@ export default function ViralLibraryClient() {
                     {filtered.length === 0 ? (
                         <div className="text-center py-20 bg-slate-50 rounded-3xl border border-dashed border-slate-200">
                             <Search className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-                            <p className="text-lg font-bold text-slate-900">No posts found</p>
-                            <p className="text-slate-500 mt-1 text-sm">Try adjusting your filters or search.</p>
+                            <p className="text-lg font-bold text-slate-900">{tx('no_posts_found')}</p>
+                            <p className="text-slate-500 mt-1 text-sm">{tx('try_adjusting_your_filters_or_search')}</p>
                             {hasActiveFilters && (
                                 <button onClick={clearFilters} className="mt-4 px-4 py-2 bg-brand-600 text-white rounded-xl text-sm font-bold hover:bg-brand-700 transition-colors">
-                                    Clear filters
+                                    {tx('clear_filters')}
                                 </button>
                             )}
                         </div>

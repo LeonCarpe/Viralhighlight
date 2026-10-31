@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Link2, Layers, Film, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -58,7 +58,7 @@ export default function ProfileAnalyzerForm({
     onSubmit: (data: Record<string, string>) => void
     loading: boolean
 }) {
-    const locale = useLocale()
+    const tx = useTranslations('tool_forms.profile_analyzer')
     const [url, setUrl] = useState('')
     const [niche, setNiche] = useState('')
     const [contentType, setContentType] = useState('')
@@ -87,7 +87,7 @@ export default function ProfileAnalyzerForm({
             <div>
                 <label htmlFor="profile-url" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <Link2 className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'URL del perfil' : 'Profile URL'}
+                    {tx('profile_url')}
                     <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -131,9 +131,7 @@ export default function ProfileAnalyzerForm({
                 {urlTouched && !urlValid && (
                     <p className="mt-1.5 text-xs text-red-500 flex items-center gap-1">
                         <AlertCircle className="h-3 w-3" />
-                        {locale === 'es'
-                            ? 'Introduce una URL de TikTok, Instagram o YouTube'
-                            : 'Enter a TikTok, Instagram or YouTube URL'}
+                        {tx('enter_a_tiktok_instagram_or_youtube')}
                     </p>
                 )}
             </div>
@@ -142,7 +140,7 @@ export default function ProfileAnalyzerForm({
             <div>
                 <label htmlFor="niche" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <Layers className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'Tu nicho / temática' : 'Your niche / topic'}
+                    {tx('your_niche_topic')}
                     <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -150,7 +148,7 @@ export default function ProfileAnalyzerForm({
                     type="text"
                     value={niche}
                     onChange={e => setNiche(e.target.value)}
-                    placeholder={locale === 'es' ? 'Ej: fitness, recetas veganas, finanzas...' : 'e.g. fitness, vegan recipes, finance...'}
+                    placeholder={tx('e_g_fitness_vegan_recipes_finance')}
                     required
                     className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15 transition-all"
                 />
@@ -160,7 +158,7 @@ export default function ProfileAnalyzerForm({
             <div>
                 <label htmlFor="content-type" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <Film className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'Tipo de contenido (opcional)' : 'Content type (optional)'}
+                    {tx('content_type_optional')}
                 </label>
                 <select
                     id="content-type"
@@ -168,11 +166,11 @@ export default function ProfileAnalyzerForm({
                     onChange={e => setContentType(e.target.value)}
                     className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15 transition-all bg-white"
                 >
-                    <option value="">{locale === 'es' ? '— Selecciona tipo —' : '— Select type —'}</option>
-                    <option value="short-video">{locale === 'es' ? 'Vídeo corto (Reels / Shorts / TikToks)' : 'Short video (Reels / Shorts / TikToks)'}</option>
-                    <option value="long-video">{locale === 'es' ? 'Vídeo largo (YouTube)' : 'Long video (YouTube)'}</option>
-                    <option value="photos">{locale === 'es' ? 'Fotos / Carruseles' : 'Photos / Carousels'}</option>
-                    <option value="mixed">{locale === 'es' ? 'Mixto' : 'Mixed'}</option>
+                    <option value="">{tx('select_type')}</option>
+                    <option value="short-video">{tx('short_video_reels_shorts_tiktoks')}</option>
+                    <option value="long-video">{tx('long_video_youtube')}</option>
+                    <option value="photos">{tx('photos_carousels')}</option>
+                    <option value="mixed">{tx('mixed')}</option>
                 </select>
             </div>
 
@@ -187,15 +185,13 @@ export default function ProfileAnalyzerForm({
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                         </svg>
-                        {locale === 'es' ? 'Analizando perfil...' : 'Analyzing profile...'}
+                        {tx('analyzing_profile')}
                     </>
-                ) : locale === 'es' ? 'Analizar perfil 🔍' : 'Analyze profile 🔍'}
+                ) : tx('analyze_profile')}
             </button>
 
             <p className="text-center text-xs text-slate-400">
-                {locale === 'es'
-                    ? 'Funciona con perfiles públicos de TikTok, Instagram y YouTube'
-                    : 'Works with public TikTok, Instagram & YouTube profiles'}
+                {tx('works_with_public_tiktok_instagram_youtube')}
             </p>
         </form>
     )

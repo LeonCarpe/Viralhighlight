@@ -30,6 +30,7 @@ function PlatformIcon({ platform }: { platform: string }) {
 
 export default function ViralRadarPage() {
     const locale = useLocale()
+    const tx = useTranslations('viral_radar_page')
     const t = useTranslations('viral_radar')
     const { data: session } = useSession()
     const isPro = (session?.user as { plan?: string } | null)?.plan === 'pro'
@@ -60,7 +61,7 @@ export default function ViralRadarPage() {
                     const posts: any[] = postsData.posts ?? []
                     const notifs: ViralNotifItem[] = posts.map(vp => ({
                         id: vp.id,
-                        title: `${vp.viralStatus === 'high_viral' ? '🔥 High Viral' : '📈 Viral'} — ${vp.account?.handle ?? vp.post?.accountId ?? ''}`,
+                        title: tx(vp.viralStatus === 'high_viral' ? 'alert_title_high_viral' : 'alert_title_viral', { account: vp.account?.handle ?? vp.post?.accountId ?? '' }),
                         message: (vp.post?.caption ?? '').slice(0, 150),
                         videoUrl: vp.post?.postUrl ?? '#',
                         timestamp: vp.detectedAt ?? new Date().toISOString(),
@@ -124,15 +125,13 @@ export default function ViralRadarPage() {
                         <div className="mx-auto max-w-7xl flex items-center justify-between gap-4">
                             <p className="text-sm font-medium text-amber-800 flex items-center gap-2">
                                 <Zap className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                                {locale === 'es'
-                                    ? 'Necesitas plan Pro para rastrear cuentas y recibir alertas en tiempo real.'
-                                    : 'Upgrade to Pro to track accounts and receive real-time viral alerts.'}
+                                {tx('upgrade_to_pro_to_track_accounts')}
                             </p>
                             <Link
                                 href={`/${locale}/pricing`}
                                 className="flex-shrink-0 text-xs font-bold bg-amber-600 text-white px-3 py-1.5 rounded-lg hover:bg-amber-700 transition-colors"
                             >
-                                {locale === 'es' ? 'Ver planes' : 'See plans'}
+                                {tx('see_plans')}
                             </Link>
                         </div>
                     </div>
@@ -143,18 +142,16 @@ export default function ViralRadarPage() {
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-800/50 text-brand-200 text-xs font-bold uppercase tracking-wider mb-3 border border-brand-700/50">
                             <Shield className="w-3.5 h-3.5" />
-                            {locale === 'es' ? 'Análisis Viral' : 'Viral Analysis'}
+                            {tx('viral_analysis')}
                         </div>
                         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-1">
                             Viral Radar{' '}
                             <span className="text-brand-400">
-                                {locale === 'es' ? '— Analiza cualquier cuenta' : '— Analyze any account'}
+                                {tx('analyze_any_account')}
                             </span>
                         </h1>
                         <p className="text-brand-100/80 text-base max-w-xl">
-                            {locale === 'es'
-                                ? 'Busca cualquier cuenta, descubre sus posts virales y extrae el script de cualquier vídeo para replicarlo.'
-                                : 'Search any account, discover their viral posts, and extract the script from any video to replicate it.'}
+                            {tx('search_any_account_discover_their_viral')}
                         </p>
                     </div>
                 </div>
@@ -173,11 +170,11 @@ export default function ViralRadarPage() {
                             <div className="flex items-center gap-2">
                                 <Target className="w-5 h-5 text-brand-500" />
                                 <span className="font-bold text-slate-900">
-                                    {locale === 'es' ? 'Cuentas rastreadas' : 'Tracked accounts'}
+                                    {tx('tracked_accounts')}
                                 </span>
                                 {activeTrackers > 0 && (
                                     <span className="text-xs font-black bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">
-                                        {activeTrackers} {locale === 'es' ? 'activas' : 'active'}
+                                        {activeTrackers} {tx('active')}
                                     </span>
                                 )}
                             </div>
@@ -188,8 +185,8 @@ export default function ViralRadarPage() {
                             <div className="px-6 pb-6 border-t border-slate-100">
                                 <div className="flex items-center justify-between py-4">
                                     <p className="text-sm text-slate-500">
-                                        {accounts.length} {locale === 'es' ? 'total' : 'total'} ·{' '}
-                                        {activeTrackers} {locale === 'es' ? 'activas' : 'active'}
+                                        {accounts.length} {tx('total')} ·{' '}
+                                        {activeTrackers} {tx('active')}
                                     </p>
                                     {isPro && (
                                         <button
@@ -197,7 +194,7 @@ export default function ViralRadarPage() {
                                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 transition-colors"
                                         >
                                             <Plus className="w-4 h-4" />
-                                            {locale === 'es' ? 'Añadir' : 'Add tracker'}
+                                            {tx('add_tracker')}
                                         </button>
                                     )}
                                 </div>
@@ -210,12 +207,12 @@ export default function ViralRadarPage() {
                                     <div className="text-center py-8">
                                         <Target className="w-8 h-8 text-slate-300 mx-auto mb-2" />
                                         <p className="text-sm font-bold text-slate-700">
-                                            {locale === 'es' ? 'Sin rastreadores aún' : 'No trackers yet'}
+                                            {tx('no_trackers_yet')}
                                         </p>
                                         <p className="text-xs text-slate-500 mt-1">
                                             {isPro
-                                                ? (locale === 'es' ? 'Añade cuentas para rastrear sus virales.' : 'Add accounts to track their viral posts.')
-                                                : (locale === 'es' ? 'Requiere plan Pro.' : 'Requires Pro plan.')}
+                                                ? (tx('add_accounts_to_track_their_viral'))
+                                                : (tx('requires_pro_plan'))}
                                         </p>
                                     </div>
                                 ) : (
@@ -242,7 +239,7 @@ export default function ViralRadarPage() {
                                                 <button
                                                     onClick={() => removeTracker(account.id)}
                                                     className="opacity-0 group-hover:opacity-100 p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-md transition-all flex-shrink-0"
-                                                    title={locale === 'es' ? 'Eliminar rastreador' : 'Remove tracker'}
+                                                    title={tx('remove_tracker')}
                                                 >
                                                     <Trash2 className="w-4 h-4" />
                                                 </button>
@@ -255,18 +252,16 @@ export default function ViralRadarPage() {
                                     <div className="mt-4 bg-gradient-to-br from-brand-600 to-indigo-700 rounded-2xl p-5 text-white">
                                         <Flame className="w-5 h-5 text-brand-200 mb-2" />
                                         <p className="font-bold text-sm mb-1">
-                                            {locale === 'es' ? 'Alertas virales en tiempo real' : 'Real-time viral alerts'}
+                                            {tx('real_time_viral_alerts')}
                                         </p>
                                         <p className="text-brand-100 text-xs mb-3 leading-relaxed">
-                                            {locale === 'es'
-                                                ? 'Rastrea cuentas y recibe alertas por email cuando suban contenido viral.'
-                                                : 'Track accounts and get email alerts the moment they post viral content.'}
+                                            {tx('track_accounts_and_get_email_alerts')}
                                         </p>
                                         <Link
                                             href={`/${locale}/pricing`}
                                             className="block w-full py-2.5 px-4 bg-white text-brand-700 font-bold text-sm rounded-xl hover:bg-brand-50 transition-colors text-center"
                                         >
-                                            {locale === 'es' ? 'Actualizar a Pro' : 'Upgrade to Pro'}
+                                            {tx('upgrade_to_pro')}
                                         </Link>
                                     </div>
                                 )}
@@ -284,7 +279,7 @@ export default function ViralRadarPage() {
                                 <div className="flex items-center gap-2">
                                     <Activity className="w-5 h-5 text-rose-500" />
                                     <span className="font-bold text-slate-900">
-                                        {locale === 'es' ? 'Alertas recientes' : 'Recent alerts'}
+                                        {tx('recent_alerts')}
                                     </span>
                                     {unreadAlerts > 0 && (
                                         <span className="text-xs font-black bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">
@@ -298,7 +293,7 @@ export default function ViralRadarPage() {
                                             onClick={e => { e.stopPropagation(); setNotifications(p => p.map(n => ({ ...n, isRead: true }))) }}
                                             className="text-xs font-bold text-brand-600 hover:text-brand-800"
                                         >
-                                            {locale === 'es' ? 'Marcar leídas' : 'Mark all read'}
+                                            {tx('mark_all_read')}
                                         </button>
                                     )}
                                     <span className="text-slate-400 text-sm">{showAlerts ? '▲' : '▼'}</span>
@@ -329,7 +324,7 @@ export default function ViralRadarPage() {
                     <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8">
                         <div className="flex items-center justify-between mb-6">
                             <h2 className="text-xl font-extrabold text-slate-900">
-                                {locale === 'es' ? 'Añadir rastreador' : 'Add tracker'}
+                                {tx('add_tracker_2')}
                             </h2>
                             <button
                                 onClick={() => { setShowModal(false); setFormError('') }}
@@ -342,7 +337,7 @@ export default function ViralRadarPage() {
                         <form onSubmit={addTracker} className="space-y-4">
                             <div>
                                 <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide">
-                                    {locale === 'es' ? 'Plataforma' : 'Platform'}
+                                    {tx('platform')}
                                 </label>
                                 <select
                                     value={form.platform}
@@ -357,7 +352,7 @@ export default function ViralRadarPage() {
 
                             <div>
                                 <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide">
-                                    {locale === 'es' ? 'Usuario' : 'Handle'}
+                                    {tx('handle')}
                                 </label>
                                 <input
                                     type="text"
@@ -379,7 +374,7 @@ export default function ViralRadarPage() {
                                     onClick={() => { setShowModal(false); setFormError('') }}
                                     className="flex-1 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-600 hover:bg-slate-50 transition-colors"
                                 >
-                                    {locale === 'es' ? 'Cancelar' : 'Cancel'}
+                                    {tx('cancel')}
                                 </button>
                                 <button
                                     type="submit"
@@ -387,8 +382,8 @@ export default function ViralRadarPage() {
                                     className="flex-1 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 transition-colors disabled:opacity-60"
                                 >
                                     {submitting
-                                        ? (locale === 'es' ? 'Añadiendo…' : 'Adding…')
-                                        : (locale === 'es' ? 'Añadir' : 'Add')}
+                                        ? (tx('adding'))
+                                        : (tx('add'))}
                                 </button>
                             </div>
                         </form>

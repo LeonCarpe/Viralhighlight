@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import Image from 'next/image'
 import { Eye, Heart, MessageCircle, Share2, Bookmark, BookmarkCheck, Flame, PlayCircle, Clock, ExternalLink } from 'lucide-react'
@@ -33,6 +34,7 @@ interface Props {
 }
 
 export default function LibraryCard({ post, saved, onSave, onClick }: Props) {
+    const tx = useTranslations('viral_library.card')
     const [imgError, setImgError] = useState(false)
     const platform = PLATFORM_STYLES[post.platform]
 
@@ -123,13 +125,13 @@ export default function LibraryCard({ post, saved, onSave, onClick }: Props) {
                 {/* Footer */}
                 <div className="flex items-center justify-between pt-1">
                     <span className="text-[11px] text-slate-400 font-medium">
-                        ER: <span className="text-slate-700 font-bold">{post.engagementRate.toFixed(1)}%</span>
+                        {tx.rich('engagement_rate', { rate: post.engagementRate.toFixed(1), b: chunks => <span className="text-slate-700 font-bold">{chunks}</span> })}
                     </span>
                     <div className="flex items-center gap-2">
                         <button
                             onClick={e => { e.stopPropagation(); onSave(post) }}
                             className={`p-1.5 rounded-lg transition-colors ${saved ? 'text-brand-600 bg-brand-50' : 'text-slate-300 hover:text-brand-500 hover:bg-brand-50'}`}
-                            aria-label={saved ? 'Unsave' : 'Save'}
+                            aria-label={saved ? tx('unsave') : tx('save')}
                         >
                             {saved ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
                         </button>
@@ -139,7 +141,7 @@ export default function LibraryCard({ post, saved, onSave, onClick }: Props) {
                             rel="noopener noreferrer"
                             onClick={e => e.stopPropagation()}
                             className="p-1.5 rounded-lg text-slate-300 hover:text-slate-600 hover:bg-slate-100 transition-colors"
-                            aria-label="Open original"
+                            aria-label={tx('open_original')}
                         >
                             <ExternalLink className="w-4 h-4" />
                         </a>
