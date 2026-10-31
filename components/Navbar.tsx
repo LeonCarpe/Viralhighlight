@@ -3,25 +3,21 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
-import { usePathname } from 'next/navigation'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { Menu, X, ChevronDown, LogOut, LayoutDashboard, History, BookOpen } from 'lucide-react'
 import { useSession, signOut } from 'next-auth/react'
 import ThemeToggle from '@/components/ThemeToggle'
+import LanguageMenu from '@/components/LanguageMenu'
 
 export default function Navbar() {
     const t = useTranslations('nav')
     const locale = useLocale()
-    const pathname = usePathname()
+    const tx = useTranslations('navbar')
     const { data: session, status } = useSession()
     const [mobileOpen, setMobileOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
     const [userMenuOpen, setUserMenuOpen] = useState(false)
     const userMenuRef = useRef<HTMLDivElement>(null)
-
-    const otherLocale = locale === 'en' ? 'es' : 'en'
-    const otherLocaleLabel = locale === 'en' ? 'ES' : 'EN'
-    const otherLocalePath = pathname.replace(/^\/(en|es)/, `/${otherLocale}`) || `/${otherLocale}`
 
     const closeMobile = useCallback(() => setMobileOpen(false), [])
 
@@ -72,12 +68,12 @@ export default function Navbar() {
 
             <nav
                 className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6"
-                aria-label="Main navigation"
+                aria-label={tx('main_navigation')}
             >
                 {/* Logo */}
                 <Link
                     href={`/${locale}`}
-                    aria-label="ViralHighlight home"
+                    aria-label={tx('home_link')}
                     className="flex items-end gap-2.5 transition-opacity hover:opacity-85"
                 >
                     <span className="text-[30px] font-bold leading-none tracking-tight text-zinc-950 dark:text-zinc-50">
@@ -106,7 +102,7 @@ export default function Navbar() {
                         href={`/${locale}/blog`}
                         className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
                     >
-                        Blog
+                        {t('blog')}
                     </Link>
                     <Link
                         href={`/${locale}/pricing`}
@@ -119,12 +115,7 @@ export default function Navbar() {
                 {/* Right side */}
                 <div className="hidden items-center gap-2 md:flex">
                     <ThemeToggle />
-                    <Link
-                        href={otherLocalePath}
-                        className="rounded-md px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
-                    >
-                        {otherLocaleLabel}
-                    </Link>
+                    <LanguageMenu />
 
                     {status === 'loading' ? (
                         <div className="h-8 w-24 rounded-lg bg-zinc-100 animate-pulse" />
@@ -171,7 +162,7 @@ export default function Navbar() {
                                         className="flex items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors dark:text-zinc-300 dark:hover:bg-zinc-800"
                                     >
                                         <History className="h-4 w-4 text-zinc-500" />
-                                        {locale === 'es' ? 'Historial' : 'History'}
+                                        {tx('history')}
                                     </Link>
                                     <Link
                                         href={`/${locale}/blog`}
@@ -179,7 +170,7 @@ export default function Navbar() {
                                         className="flex items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors dark:text-zinc-300 dark:hover:bg-zinc-800"
                                     >
                                         <BookOpen className="h-4 w-4 text-zinc-500" />
-                                        Blog
+                                        {t('blog')}
                                     </Link>
                                     <button
                                         onClick={() => {
@@ -189,7 +180,7 @@ export default function Navbar() {
                                         className="flex w-full items-center gap-2.5 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50 transition-colors border-t border-zinc-100 mt-1 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:border-zinc-800"
                                     >
                                         <LogOut className="h-4 w-4 text-zinc-500" />
-                                        {locale === 'es' ? 'Cerrar sesión' : 'Sign out'}
+                                        {tx('sign_out')}
                                     </button>
                                 </div>
                             )}
@@ -214,7 +205,7 @@ export default function Navbar() {
                 <button
                     className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 md:hidden dark:text-zinc-300 dark:hover:bg-zinc-800"
                     onClick={() => setMobileOpen(!mobileOpen)}
-                    aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                    aria-label={mobileOpen ? tx('close_menu') : tx('open_menu')}
                     aria-expanded={mobileOpen}
                     aria-controls="mobile-menu"
                 >
@@ -233,13 +224,13 @@ export default function Navbar() {
                     className="border-t border-zinc-100 bg-white px-4 pb-5 pt-3 md:hidden dark:border-zinc-800 dark:bg-zinc-950"
                     role="dialog"
                     aria-modal="true"
-                    aria-label="Mobile navigation"
+                    aria-label={tx('mobile_navigation')}
                 >
                     <div className="flex flex-col gap-0.5">
                         {[
                             { href: `/${locale}/tools`, label: t('tools') },
                             { href: `/${locale}/pricing`, label: t('pricing') },
-                            { href: `/${locale}/blog`, label: 'Blog' },
+                            { href: `/${locale}/blog`, label: t('blog') },
                         ].map(link => (
                             <Link
                                 key={link.href}
@@ -263,7 +254,7 @@ export default function Navbar() {
                                         <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
                                             {firstName}
                                         </p>
-                                        <p className="text-xs text-zinc-600">{isPro ? 'Pro' : 'Free'}</p>
+                                        <p className="text-xs text-zinc-600">{isPro ? tx('plan_pro') : tx('plan_free')}</p>
                                     </div>
                                 </div>
                                 <Link
@@ -280,7 +271,7 @@ export default function Navbar() {
                                     }}
                                     className="w-full rounded-xl border border-zinc-200 py-2.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-600 dark:hover:bg-zinc-800"
                                 >
-                                    {locale === 'es' ? 'Cerrar sesión' : 'Sign out'}
+                                    {tx('sign_out')}
                                 </button>
                             </>
                         ) : (
@@ -301,13 +292,7 @@ export default function Navbar() {
                                 </Link>
                             </>
                         )}
-                        <Link
-                            href={otherLocalePath}
-                            className="text-center text-xs font-medium text-zinc-600 transition-colors hover:text-zinc-600"
-                            onClick={closeMobile}
-                        >
-                            {t('switch_to')} {otherLocaleLabel}
-                        </Link>
+                        <LanguageMenu variant="mobile" onNavigate={closeMobile} />
                     </div>
                 </div>
             )}

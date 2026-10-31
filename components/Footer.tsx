@@ -11,11 +11,11 @@ export default function Footer() {
             heading: t('platform'),
             links: [
                 { href: `/${locale}/tools`, label: t('tools') },
-                { href: `/${locale}/dashboard`, label: 'Dashboard' },
+                { href: `/${locale}/dashboard`, label: t('dashboard') },
             ],
         },
         {
-            heading: 'More',
+            heading: t('more'),
             links: [
                 { href: `/${locale}/pricing`, label: t('pricing') },
                 { href: `/${locale}/tools`, label: t('tools') },
@@ -30,11 +30,9 @@ export default function Footer() {
             ],
         },
         {
-            heading: 'Contact',
+            heading: t('contact_heading'),
             links: [
                 { href: 'mailto:hola@viralhighlight.com', label: t('contact'), external: true },
-                { href: '/en', label: 'EN' },
-                { href: '/es', label: 'ES' },
             ],
         },
     ]
@@ -49,7 +47,7 @@ export default function Footer() {
                     <div className="col-span-2 sm:col-span-1">
                         <Link
                             href={`/${locale}`}
-                            aria-label="ViralHighlight home"
+                            aria-label={t('home_link')}
                             className="flex items-end gap-1.5 transition-opacity hover:opacity-80"
                         >
                             <span className="text-base font-bold leading-none tracking-tight text-zinc-950 dark:text-zinc-50">
@@ -85,6 +83,7 @@ export default function Footer() {
                         </div>
                     ))}
                 </div>
+                </nav>
 
                 <div className="mt-6 border-t border-zinc-200 pt-4 dark:border-zinc-800">
                     <p className="text-center text-[11px] text-zinc-600">&copy; {new Date().getFullYear()} ViralHighlight. {t('rights')}</p>
