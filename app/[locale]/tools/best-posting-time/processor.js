@@ -1,10 +1,10 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
     const { niche, platform = 'instagram', location = 'Global' } = input;
 
-    const dayNames = locale === 'es'
-        ? 'Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo'
-        : 'Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday';
+    // Day names stay in English: the results view parses and localizes them
+    const dayNames = 'Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday';
 
     const platformNotes = {
         tiktok: 'TikTok: First 1-2 hours determine FYP push. Peak windows: 6-10am, 12-3pm, 7-11pm local time. Tuesday-Thursday see highest FYP push rates.',
@@ -29,7 +29,7 @@ Output EXACTLY 7 lines, one per optimal time slot, in this format:
 DayName|HH:MM|Brief reason this specific time works for the ${niche} niche audience
 
 Rules:
-- DayName must be one of: ${dayNames}
+- DayName must be one of (always in English): ${dayNames}
 - HH:MM must be 24-hour format (e.g. 07:30, 19:00)
 - Reason should be 1 sentence specific to this niche and platform
 - Output ONLY the 7 lines — no intro text, no headers, no extra explanation`;

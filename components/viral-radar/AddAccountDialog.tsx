@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { X, Plus, Loader2, CheckCircle } from 'lucide-react'
 import type { Platform, TrackedAccount } from '@/lib/viral-radar/types'
@@ -25,6 +26,7 @@ const profileUrlBase: Record<Platform, string> = {
 }
 
 export default function AddAccountDialog({ isOpen, onClose, onAdd }: Props) {
+    const tx = useTranslations('viral_radar_ui.add_account')
     const [platform, setPlatform] = useState<Platform>('tiktok')
     const [handle, setHandle] = useState('')
     const [displayName, setDisplayName] = useState('')
@@ -64,7 +66,7 @@ export default function AddAccountDialog({ isOpen, onClose, onAdd }: Props) {
             onAdd(data.account)
             handleClose()
         } catch (err: unknown) {
-            setError(err instanceof Error ? err.message : 'Something went wrong')
+            setError(err instanceof Error ? err.message : tx('something_went_wrong'))
         } finally {
             setLoading(false)
         }
@@ -92,13 +94,13 @@ export default function AddAccountDialog({ isOpen, onClose, onAdd }: Props) {
                 <div className="bg-gradient-to-r from-brand-600 to-accent-600 p-6">
                     <div className="flex items-center justify-between">
                         <div>
-                            <h2 id="add-account-title" className="text-xl font-extrabold text-white">Track a Creator</h2>
-                            <p className="text-brand-100/80 text-sm mt-1">Add a social media account to monitor</p>
+                            <h2 id="add-account-title" className="text-xl font-extrabold text-white">{tx('track_a_creator')}</h2>
+                            <p className="text-brand-100/80 text-sm mt-1">{tx('add_a_social_media_account_to')}</p>
                         </div>
                         <button
                             onClick={handleClose}
                             className="p-2 rounded-xl text-white/60 hover:text-white hover:bg-white/10 transition-colors"
-                            aria-label="Close dialog"
+                            aria-label={tx('close_dialog')}
                         >
                             <X className="w-5 h-5" />
                         </button>
@@ -108,7 +110,7 @@ export default function AddAccountDialog({ isOpen, onClose, onAdd }: Props) {
                 <form onSubmit={handleSubmit} className="p-6 space-y-5">
                     {/* Platform Selector */}
                     <div>
-                        <label className="block text-sm font-bold text-slate-700 mb-2">Platform</label>
+                        <label className="block text-sm font-bold text-slate-700 mb-2">{tx('platform')}</label>
                         <div className="grid grid-cols-4 gap-2">
                             {platforms.map(p => (
                                 <button
@@ -134,7 +136,7 @@ export default function AddAccountDialog({ isOpen, onClose, onAdd }: Props) {
                     {/* Handle */}
                     <div>
                         <label htmlFor="handle" className="block text-sm font-bold text-slate-700 mb-2">
-                            Username / Handle <span className="text-rose-500">*</span>
+                            {tx('username_handle')} <span className="text-rose-500">*</span>
                         </label>
                         <input
                             id="handle"
@@ -151,14 +153,14 @@ export default function AddAccountDialog({ isOpen, onClose, onAdd }: Props) {
                     {/* Display Name */}
                     <div>
                         <label htmlFor="displayName" className="block text-sm font-bold text-slate-700 mb-2">
-                            Display Name
+                            {tx('display_name')}
                         </label>
                         <input
                             id="displayName"
                             type="text"
                             value={displayName}
                             onChange={e => setDisplayName(e.target.value)}
-                            placeholder="e.g. Gary Vaynerchuk"
+                            placeholder={tx('e_g_gary_vaynerchuk')}
                             maxLength={150}
                             className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent"
                         />
@@ -167,7 +169,7 @@ export default function AddAccountDialog({ isOpen, onClose, onAdd }: Props) {
                     {/* Followers (optional) */}
                     <div>
                         <label htmlFor="followers" className="block text-sm font-bold text-slate-700 mb-2">
-                            Followers <span className="text-slate-400 font-normal">(optional)</span>
+                            {tx('followers')} <span className="text-slate-400 font-normal">{tx('optional')}</span>
                         </label>
                         <input
                             id="followers"
@@ -194,7 +196,7 @@ export default function AddAccountDialog({ isOpen, onClose, onAdd }: Props) {
                             onClick={handleClose}
                             className="flex-1 px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
                         >
-                            Cancel
+                            {tx('cancel')}
                         </button>
                         <button
                             type="submit"
@@ -204,12 +206,12 @@ export default function AddAccountDialog({ isOpen, onClose, onAdd }: Props) {
                             {loading ? (
                                 <>
                                     <Loader2 className="w-4 h-4 animate-spin" />
-                                    Adding...
+                                    {tx('adding')}
                                 </>
                             ) : (
                                 <>
                                     <Plus className="w-4 h-4" />
-                                    Start Tracking
+                                    {tx('start_tracking')}
                                 </>
                             )}
                         </button>

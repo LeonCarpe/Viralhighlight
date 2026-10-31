@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Target, Flag } from 'lucide-react'
 
 export default function CtaGeneratorForm({
@@ -11,7 +11,7 @@ export default function CtaGeneratorForm({
     onSubmit: (data: Record<string, any>) => void
     loading: boolean
 }) {
-    const locale = useLocale()
+    const tx = useTranslations('tool_forms.cta_generator')
     const [niche, setNiche] = useState('')
     const [goal, setGoal] = useState('')
 
@@ -35,7 +35,7 @@ export default function CtaGeneratorForm({
                     className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700"
                 >
                     <Target className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'Nicho o Tema' : 'Niche or Topic'}
+                    {tx('niche_or_topic')}
                     <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -44,7 +44,7 @@ export default function CtaGeneratorForm({
                     value={niche}
                     onChange={e => setNiche(e.target.value)}
                     placeholder={
-                        locale === 'es' ? 'Ej: Fitness, Finanzas, Moda...' : 'e.g. Fitness, Finance, Fashion...'
+                        tx('e_g_fitness_finance_fashion')
                     }
                     required
                     autoComplete="off"
@@ -57,9 +57,7 @@ export default function CtaGeneratorForm({
             <div>
                 <label htmlFor="goal" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <Flag className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es'
-                        ? 'Objetivo (Engagement, Suscripciones, Clics...)'
-                        : 'Goal (Engagement, Subscribers, Clicks...)'}
+                    {tx('goal_engagement_subscribers_clicks')}
                     <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -68,9 +66,7 @@ export default function CtaGeneratorForm({
                     value={goal}
                     onChange={e => setGoal(e.target.value)}
                     placeholder={
-                        locale === 'es'
-                            ? 'Ej: Que me sigan, que visiten mi web...'
-                            : 'e.g. Follow me, visit my website...'
+                        tx('e_g_follow_me_visit_my')
                     }
                     required
                     className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/15 transition-all"
@@ -99,19 +95,15 @@ export default function CtaGeneratorForm({
                                 d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                             />
                         </svg>
-                        {locale === 'es' ? 'Generando...' : 'Generating...'}
+                        {tx('generating')}
                     </>
-                ) : locale === 'es' ? (
-                    'Generar CTA ✨'
                 ) : (
-                    'Generate CTAs ✨'
+                    tx('generate_ctas')
                 )}
             </button>
             {!canSubmit && (
                 <p className="text-xs text-slate-500">
-                    {locale === 'es'
-                        ? 'Completa el nicho y el objetivo para generar.'
-                        : 'Fill in the niche and goal to generate.'}
+                    {tx('fill_in_the_niche_and_goal')}
                 </p>
             )}
         </form>

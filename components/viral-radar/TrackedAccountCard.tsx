@@ -1,5 +1,8 @@
 'use client'
 
+import { useLocale, useTranslations } from 'next-intl'
+import { formatTimeAgo } from '@/lib/i18n/relative-time'
+
 import { Trash2, RefreshCw, ExternalLink, CheckCircle, PauseCircle } from 'lucide-react'
 import type { TrackedAccount } from '@/lib/viral-radar/types'
 
@@ -23,16 +26,10 @@ function formatFollowers(n?: number): string {
     return n.toString()
 }
 
-function timeAgo(iso?: string): string {
-    if (!iso) return 'Never'
-    const diff = (Date.now() - new Date(iso).getTime()) / 1000
-    if (diff < 120) return 'Just now'
-    if (diff < 3600) return `${Math.floor(diff / 60)}m ago`
-    if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`
-    return `${Math.floor(diff / 86400)}d ago`
-}
 
 export default function TrackedAccountCard({ account, onRemove, onRefresh }: Props) {
+    const tx = useTranslations('viral_radar_ui.tracked_account')
+    const locale = useLocale()
     return (
         <div className={`flex items-center gap-3 p-4 rounded-2xl border transition-all ${account.isActive ? 'border-slate-200 bg-white hover:border-brand-200 hover:shadow-sm' : 'border-slate-100 bg-slate-50 opacity-60'}`}>
             {/* Avatar */}
@@ -58,9 +55,9 @@ export default function TrackedAccountCard({ account, onRemove, onRefresh }: Pro
                 <div className="flex items-center gap-1.5">
                     <p className="text-sm font-bold text-slate-900 truncate">{account.displayName}</p>
                     {account.isActive ? (
-                        <CheckCircle className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" aria-label="Active" />
+                        <CheckCircle className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" aria-label={tx('active')} />
                     ) : (
-                        <PauseCircle className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" aria-label="Paused" />
+                        <PauseCircle className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" aria-label={tx('paused')} />
                     )}
                 </div>
                 <p className="text-xs text-slate-500 truncate">{account.handle}</p>
@@ -70,7 +67,7 @@ export default function TrackedAccountCard({ account, onRemove, onRefresh }: Pro
                     </span>
                     <span className="text-[10px] text-slate-300">·</span>
                     <span className="text-[10px] text-slate-400">
-                        Scanned {timeAgo(account.lastScannedAt)}
+                        {account.lastScannedAt ? tx('scanned', { time: formatTimeAgo(account.lastScannedAt, locale, tx('just_now'), 2 * 60_000) }) : tx('never_scanned')}
                     </span>
                 </div>
             </div>

@@ -1,10 +1,12 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Copy, Check, Megaphone } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export function CtaGeneratorResultsView({ results, locale }: { results: string[], locale: string }) {
+    const tx = useTranslations('tool_results.cta_generator')
     const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
 
     const handleCopy = (text: string, index: number) => {
@@ -18,12 +20,10 @@ export function CtaGeneratorResultsView({ results, locale }: { results: string[]
             <div className="rounded-2xl border border-rose-200 bg-gradient-to-r from-rose-50 to-red-50/50 p-5 shadow-sm">
                 <h3 className="text-lg font-bold text-rose-900 border-l-4 border-rose-500 pl-3 flex items-center gap-2">
                     <Megaphone className="h-5 w-5 text-rose-600" />
-                    {locale === 'es' ? 'Llamados a la Acción' : 'Calls to Action'}
+                    {tx('calls_to_action')}
                 </h3>
                 <p className="text-sm text-rose-700 mt-1 ml-4">
-                    {locale === 'es'
-                        ? 'Copia el CTA que mejor encaje con los objetivos de tu post.'
-                        : 'Copy the CTA that best aligns with your post goals.'}
+                    {tx('copy_the_cta_that_best_aligns')}
                 </p>
             </div>
 
@@ -45,17 +45,17 @@ export function CtaGeneratorResultsView({ results, locale }: { results: string[]
                                     ? "bg-rose-100 text-rose-700"
                                     : "bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-600"
                             )}
-                            title={locale === 'es' ? 'Copiar CTA' : 'Copy CTA'}
+                            title={tx('copy_cta')}
                         >
                             {copiedIndex === i ? (
                                 <>
                                     <Check className="h-3.5 w-3.5" />
-                                    {locale === 'es' ? 'Copiado' : 'Copied'}
+                                    {tx('copied')}
                                 </>
                             ) : (
                                 <>
                                     <Copy className="h-3.5 w-3.5" />
-                                    {locale === 'es' ? 'Copiar' : 'Copy'}
+                                    {tx('copy')}
                                 </>
                             )}
                         </button>
@@ -64,7 +64,7 @@ export function CtaGeneratorResultsView({ results, locale }: { results: string[]
 
                 {results.length === 0 && (
                     <div className="rounded-xl border border-slate-200 border-dashed p-8 text-center text-slate-500 bg-white">
-                        {locale === 'es' ? 'Genera CTAs para ver los resultados aquí.' : 'Generate CTAs to see the output here.'}
+                        {tx('generate_ctas_to_see_the_output')}
                     </div>
                 )}
             </div>

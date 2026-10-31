@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { Heart } from 'lucide-react'
@@ -29,6 +30,7 @@ export function ToolFavoritesSection({
     tools: ToolConfig[]
     locale: string
 }) {
+    const tx = useTranslations('tool_favorites_section')
     const [favSlugs, setFavSlugs] = useState<string[]>([])
 
     const sync = useCallback(() => setFavSlugs(readFavorites()), [])
@@ -48,7 +50,7 @@ export function ToolFavoritesSection({
                 <div className="mb-4 flex items-center gap-2">
                     <Heart className="h-4 w-4 fill-current text-rose-500" />
                     <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                        {locale === 'es' ? 'Favoritos' : 'Favorites'}
+                        {tx('favorites')}
                     </h2>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

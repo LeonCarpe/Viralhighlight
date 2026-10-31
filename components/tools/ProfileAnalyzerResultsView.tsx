@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 import { CheckCircle2, XCircle, Lightbulb, Download } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -33,8 +34,8 @@ function parseReport(raw: string): ReportData {
 
 function ScoreRing({ score }: { score: number }) {
     const color = score >= 70 ? '#22c55e' : score >= 45 ? '#f59e0b' : '#ef4444'
-    const label = score >= 70 ? 'Growing' : score >= 45 ? 'Stagnant' : 'Struggling'
-    const labelEs = score >= 70 ? 'Creciendo' : score >= 45 ? 'Estancado' : 'En dificultades'
+    const tx = useTranslations('tool_results.profile_analyzer')
+    const label = tx(score >= 70 ? 'status_growing' : score >= 45 ? 'status_stagnant' : 'status_struggling')
     const circumference = 2 * Math.PI * 40
     const offset = circumference - (score / 100) * circumference
 
@@ -58,6 +59,7 @@ function ScoreRing({ score }: { score: number }) {
 }
 
 export function ProfileAnalyzerResultsView({ results, locale }: { results: string[], locale: string }) {
+    const tx = useTranslations('tool_results.profile_analyzer')
     const report = useMemo(() => parseReport(results[0] || ''), [results])
 
     const handleDownload = () => {
@@ -88,7 +90,7 @@ export function ProfileAnalyzerResultsView({ results, locale }: { results: strin
                 <ScoreRing score={report.score} />
                 <div className="flex-1 text-center sm:text-left">
                     <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
-                        {locale === 'es' ? 'Veredicto del Consultor' : 'Consultant Verdict'}
+                        {tx('consultant_verdict')}
                     </p>
                     <p className="text-lg font-bold text-slate-900 leading-snug">{report.verdict}</p>
                     <button
@@ -96,7 +98,7 @@ export function ProfileAnalyzerResultsView({ results, locale }: { results: strin
                         className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 transition-all"
                     >
                         <Download className="h-3.5 w-3.5" />
-                        {locale === 'es' ? 'Descargar informe .txt' : 'Download report .txt'}
+                        {tx('download_report_txt')}
                     </button>
                 </div>
             </div>
@@ -107,7 +109,7 @@ export function ProfileAnalyzerResultsView({ results, locale }: { results: strin
                 <div className="rounded-xl border border-green-200 bg-green-50 p-5 space-y-3">
                     <h3 className="flex items-center gap-2 text-sm font-bold text-green-800 uppercase tracking-wider">
                         <CheckCircle2 className="h-4 w-4" />
-                        {locale === 'es' ? 'Fortalezas' : 'Strengths'}
+                        {tx('strengths')}
                     </h3>
                     {report.strengths.map((s, i) => (
                         <div key={i} className="rounded-lg bg-white border border-green-100 p-3 shadow-sm">
@@ -121,7 +123,7 @@ export function ProfileAnalyzerResultsView({ results, locale }: { results: strin
                 <div className="rounded-xl border border-red-200 bg-red-50 p-5 space-y-3">
                     <h3 className="flex items-center gap-2 text-sm font-bold text-red-800 uppercase tracking-wider">
                         <XCircle className="h-4 w-4" />
-                        {locale === 'es' ? 'Debilidades' : 'Weaknesses'}
+                        {tx('weaknesses')}
                     </h3>
                     {report.weaknesses.map((w, i) => (
                         <div key={i} className="rounded-lg bg-white border border-red-100 p-3 shadow-sm">
@@ -136,7 +138,7 @@ export function ProfileAnalyzerResultsView({ results, locale }: { results: strin
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 space-y-3">
                 <h3 className="flex items-center gap-2 text-sm font-bold text-amber-800 uppercase tracking-wider">
                     <Lightbulb className="h-4 w-4" />
-                    {locale === 'es' ? 'Acciones de Crecimiento' : 'Growth Actions'}
+                    {tx('growth_actions')}
                 </h3>
                 <div className="space-y-2">
                     {report.tips.map((tip, i) => (

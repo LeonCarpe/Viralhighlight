@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS users (
     credits_remaining   INT NOT NULL DEFAULT 50,
     credits_used        INT NOT NULL DEFAULT 0,
     credits_reset_at    TIMESTAMPTZ NOT NULL DEFAULT (NOW() + interval '30 days'),
-    locale              TEXT NOT NULL DEFAULT 'en' CHECK (locale IN ('en', 'es')),
+    locale              TEXT NOT NULL DEFAULT 'en' CHECK (locale IN ('en', 'es', 'it', 'pt', 'fr', 'de', 'zh', 'hi', 'ru')),
     created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -84,7 +84,7 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS credits_used INT NOT NULL DEFAULT 0;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS credits_reset_at TIMESTAMPTZ NOT NULL DEFAULT (date_trunc('month', NOW()) + interval '1 month');
 ALTER TABLE usage_log ADD COLUMN IF NOT EXISTS credits_cost INT NOT NULL DEFAULT 0;
 ALTER TABLE usage_log ADD COLUMN IF NOT EXISTS model_used TEXT;
-ALTER TABLE users ADD COLUMN IF NOT EXISTS locale TEXT NOT NULL DEFAULT 'en' CHECK (locale IN ('en', 'es'));
+ALTER TABLE users ADD COLUMN IF NOT EXISTS locale TEXT NOT NULL DEFAULT 'en' CHECK (locale IN ('en', 'es', 'it', 'pt', 'fr', 'de', 'zh', 'hi', 'ru'));
 
 CREATE INDEX IF NOT EXISTS usage_log_user_date_idx ON usage_log(user_id, created_at);
 

@@ -7,6 +7,7 @@ import ViralLibraryClient from '@/components/viral-library/ViralLibraryClient'
 import { ArrowRight, Library, Magnet, Video, Hash, FileText, Calendar, Lock, Zap } from 'lucide-react'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
+import { alternateLanguages } from '@/lib/i18n/locales'
 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
@@ -20,14 +21,10 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     const t = await getTranslations('nav')
     return {
         title: `${t('viral_library')} — ViralHighlight`,
-        description: 'Explore the world\'s best viral social media posts. Search by niche, platform, hook type, and content format. Copy hooks and generate ideas for your own content.',
+        description: (await getTranslations({ locale, namespace: 'library_hub' }))('meta_description'),
         alternates: {
             canonical: `${BASE_URL}/${locale}/viral-library`,
-            languages: {
-                en: `${BASE_URL}/en/viral-library`,
-                es: `${BASE_URL}/es/viral-library`,
-                'x-default': `${BASE_URL}/en/viral-library`,
-            },
+            languages: alternateLanguages(BASE_URL, '/viral-library'),
         },
     }
 }
@@ -36,6 +33,7 @@ export default async function ViralLibraryPage() {
     const t = await getTranslations()
     const th = await getTranslations('library_hub')
     const locale = await getLocale()
+    const tx = await getTranslations({ locale, namespace: 'viral_library_page' })
     const session = await getServerSession(authOptions)
     const isPro = (session?.user as { plan?: string } | null)?.plan === 'pro'
 
@@ -49,19 +47,17 @@ export default async function ViralLibraryPage() {
                             <Lock className="w-8 h-8 text-brand-600" />
                         </div>
                         <h1 className="text-2xl font-extrabold text-slate-900 mb-2">
-                            {locale === 'es' ? 'Biblioteca Viral — Solo Pro' : 'Viral Library — Pro Only'}
+                            {tx('viral_library_pro_only')}
                         </h1>
                         <p className="text-slate-500 text-sm mb-6 leading-relaxed">
-                            {locale === 'es'
-                                ? 'Accede a la base de datos de los mejores contenidos virales. Disponible solo para usuarios Pro.'
-                                : 'Access the database of the best viral content. Available only for Pro subscribers.'}
+                            {tx('access_the_database_of_the_best')}
                         </p>
                         <Link
                             href={`/${locale}/pricing`}
                             className="inline-flex items-center gap-2 px-6 py-3 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition-colors shadow-md w-full justify-center"
                         >
                             <Zap className="w-4 h-4" />
-                            {locale === 'es' ? 'Ver planes Pro' : 'See Pro plans'}
+                            {tx('see_pro_plans')}
                         </Link>
                     </div>
                 </div>
@@ -90,7 +86,7 @@ export default async function ViralLibraryPage() {
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75" />
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-400" />
                         </span>
-                        Live Intelligence Database
+                        {th('live_badge')}
                     </div>
                     <h1 className="text-4xl font-extrabold sm:text-5xl tracking-tight">
                         {t('nav.viral_library')}
@@ -109,7 +105,7 @@ export default async function ViralLibraryPage() {
                 <div className="mx-auto max-w-6xl">
                     <div className="flex items-center gap-3 mb-6">
                         <Library className="w-5 h-5 text-brand-500" />
-                        <h2 className="text-xl font-extrabold text-slate-900">Content Libraries</h2>
+                        <h2 className="text-xl font-extrabold text-slate-900">{th('content_libraries')}</h2>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                         {staticCategories.map(cat => (

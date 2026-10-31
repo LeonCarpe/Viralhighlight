@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Target, Users, LayoutList } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -12,7 +12,7 @@ export default function ContentGapAnalyzerForm({
     onSubmit: (data: Record<string, string>) => void
     loading: boolean
 }) {
-    const locale = useLocale()
+    const tx = useTranslations('tool_forms.content_gap_analyzer')
     const [niche, setNiche] = useState('')
     const [targetAudience, setTargetAudience] = useState('')
     const [platform, setPlatform] = useState<'tiktok' | 'instagram' | 'youtube'>('tiktok')
@@ -36,7 +36,7 @@ export default function ContentGapAnalyzerForm({
             <div>
                 <label htmlFor="niche" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <Target className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'Tu Nicho Principal' : 'Your Main Niche'}
+                    {tx('your_main_niche')}
                     <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -44,7 +44,7 @@ export default function ContentGapAnalyzerForm({
                     type="text"
                     value={niche}
                     onChange={e => setNiche(e.target.value)}
-                    placeholder={locale === 'es' ? 'Ej: Finanzas personales, Fitness para principiantes...' : 'e.g. Personal finance, Beginner fitness...'}
+                    placeholder={tx('e_g_personal_finance_beginner_fitness')}
                     required
                     autoComplete="off"
                     className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15 transition-all"
@@ -55,14 +55,14 @@ export default function ContentGapAnalyzerForm({
             <div>
                 <label htmlFor="targetAudience" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <Users className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'Público Objetivo (Opcional)' : 'Target Audience (Optional)'}
+                    {tx('target_audience_optional')}
                 </label>
                 <input
                     id="targetAudience"
                     type="text"
                     value={targetAudience}
                     onChange={e => setTargetAudience(e.target.value)}
-                    placeholder={locale === 'es' ? 'Ej: Emprendedores, Madres jóvenes...' : 'e.g. Entrepreneurs, Young mothers...'}
+                    placeholder={tx('e_g_entrepreneurs_young_mothers')}
                     autoComplete="off"
                     className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15 transition-all"
                 />
@@ -72,7 +72,7 @@ export default function ContentGapAnalyzerForm({
             <div>
                 <label className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <LayoutList className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'Plataforma para el Análisis' : 'Target Platform'}
+                    {tx('target_platform')}
                 </label>
                 <div className="grid grid-cols-3 gap-3">
                     <button
@@ -125,14 +125,12 @@ export default function ContentGapAnalyzerForm({
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                         </svg>
-                        {locale === 'es' ? 'Analizando Nicho...' : 'Analyzing Niche...'}
+                        {tx('analyzing_niche')}
                     </>
-                ) : locale === 'es' ? 'Encontrar Oportunidades 🔍' : 'Find Opportunities 🔍'}
+                ) : tx('find_opportunities')}
             </button>
             <p className="text-center text-xs text-slate-400">
-                {locale === 'es'
-                    ? 'Descubre qué busca la gente y los demás creadores no están cubriendo.'
-                    : 'Discover what people are searching for that other creators are ignoring.'}
+                {tx('discover_what_people_are_searching_for')}
             </p>
         </form>
     )

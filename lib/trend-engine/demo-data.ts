@@ -2,7 +2,8 @@
 // Importing at module level avoids recomputing on every request.
 import { viralLibraryDB } from '@/lib/data/viral-library-db'
 import { analyzeContent } from './analyzer'
-import { getHookText, getFormatText, getTopicText, getNamedTrendText, type Locale } from './translations'
+import { getServerTranslator, type ServerTranslator } from '@/lib/i18n/messages'
+import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/locales'
 import type { TrendReport } from './types'
 
 let _cached: TrendReport | null = null
@@ -15,33 +16,53 @@ function getBaseReport(): TrendReport {
     return _cached
 }
 
-function localizeReport(report: TrendReport, locale: Locale): TrendReport {
+// Display copy lives in messages under trend_engine.*; the analyzer's English stays as fallback
+function localizeReport(report: TrendReport, t: ServerTranslator): TrendReport {
+    const text = (group: string, id: string, field: string, fallback: string) => {
+        const key = `${group}.${id}.${field}`
+        const value = t(key)
+        return value === `trend_engine.${key}` ? fallback : value
+    }
     return {
         ...report,
-        hookTrends: report.hookTrends.map(h => {
-            const tx = getHookText(h.id, locale)
-            return tx ? { ...h, template: tx.template, description: tx.description, whyItWorks: tx.whyItWorks } : h
-        }),
-        formatTrends: report.formatTrends.map(f => {
-            const tx = getFormatText(f.id, locale)
-            return tx ? { ...f, name: tx.name, description: tx.description, whyItWorks: tx.whyItWorks } : f
-        }),
-        topicTrends: report.topicTrends.map(t => {
-            const tx = getTopicText(t.id, locale)
-            return tx ? { ...t, topic: tx.topic, description: tx.description } : t
-        }),
-        overallTrends: report.overallTrends.map(ot => {
-            const tx = getNamedTrendText(ot.id, locale)
-            return tx ? { ...ot, name: tx.name, description: tx.description, whyEmerging: tx.whyEmerging, actionableInsight: tx.actionableInsight } : ot
-        }),
+        hookTrends: report.hookTrends.map(h => ({
+            ...h,
+            template: text('hooks', h.id, 'template', h.template),
+            description: text('hooks', h.id, 'description', h.description),
+            whyItWorks: text('hooks', h.id, 'whyItWorks', h.whyItWorks),
+        })),
+        formatTrends: report.formatTrends.map(f => ({
+            ...f,
+            name: text('formats', f.id, 'name', f.name),
+            description: text('formats', f.id, 'description', f.description),
+            whyItWorks: text('formats', f.id, 'whyItWorks', f.whyItWorks),
+        })),
+        topicTrends: report.topicTrends.map(tp => ({
+            ...tp,
+            topic: text('topics', tp.id, 'topic', tp.topic),
+            description: text('topics', tp.id, 'description', tp.description),
+        })),
+        overallTrends: report.overallTrends.map(ot => ({
+            ...ot,
+            name: text('named_trends', ot.id, 'name', ot.name),
+            description: text('named_trends', ot.id, 'description', ot.description),
+            whyEmerging: text('named_trends', ot.id, 'whyEmerging', ot.whyEmerging),
+            actionableInsight: text('named_trends', ot.id, 'actionableInsight', ot.actionableInsight),
+        })),
     }
 }
 
-export function getTrendReport(locale: Locale = 'en'): TrendReport {
+// English report, used by API routes and as the computation base
+export function getTrendReport(): TrendReport {
+    return getBaseReport()
+}
+
+export async function getLocalizedTrendReport(locale: Locale): Promise<TrendReport> {
     const base = getBaseReport()
-    if (locale === 'en') return base
-    if (!_localizedCache[locale]) {
-        _localizedCache[locale] = localizeReport(base, locale)
-    }
-    return _localizedCache[locale]!
+    if (locale === DEFAULT_LOCALE) return base
+    const cached = _localizedCache[locale]
+    if (cached) return cached
+    const localized = localizeReport(base, await getServerTranslator(locale, 'trend_engine'))
+    _localizedCache[locale] = localized
+    return localized
 }

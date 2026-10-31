@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 import { TrendingUp, Target, Lightbulb, Zap } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -33,9 +34,9 @@ function parseNiche(raw: string): NicheData {
 }
 
 const competitionConfig = {
-    Low: { label: 'Low Competition', labelEs: 'Baja Competencia', color: 'text-green-700', bg: 'bg-green-50', border: 'border-green-200', dot: 'bg-green-500' },
-    Medium: { label: 'Medium', labelEs: 'Media', color: 'text-amber-700', bg: 'bg-amber-50', border: 'border-amber-200', dot: 'bg-amber-400' },
-    High: { label: 'High', labelEs: 'Alta', color: 'text-red-700', bg: 'bg-red-50', border: 'border-red-200', dot: 'bg-red-500' },
+    Low: { labelKey: 'competition_low', color: 'text-green-700', bg: 'bg-green-50', border: 'border-green-200', dot: 'bg-green-500' },
+    Medium: { labelKey: 'competition_medium', color: 'text-amber-700', bg: 'bg-amber-50', border: 'border-amber-200', dot: 'bg-amber-400' },
+    High: { labelKey: 'competition_high', color: 'text-red-700', bg: 'bg-red-50', border: 'border-red-200', dot: 'bg-red-500' },
 }
 
 function TrendBar({ score }: { score: number }) {
@@ -60,6 +61,7 @@ function TrendBar({ score }: { score: number }) {
 }
 
 export function NicheFinderResultsView({ results, locale }: { results: string[], locale: string }) {
+    const tx = useTranslations('tool_results.niche_finder')
     const niches = useMemo(() => results.map(parseNiche).filter(n => n.name), [results])
 
     // Sort: Low competition first, then by trend score desc
@@ -77,9 +79,7 @@ export function NicheFinderResultsView({ results, locale }: { results: string[],
             <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
                 <Target className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-600" />
                 <p className="text-sm text-amber-900 leading-relaxed">
-                    {locale === 'es'
-                        ? 'Nichos ordenados por menor competencia primero. Los marcados en verde son los más oportunos para empezar hoy.'
-                        : 'Niches sorted by lowest competition first. Green ones are the best opportunities to start today.'}
+                    {tx('niches_sorted_by_lowest_competition_first')}
                 </p>
             </div>
 
@@ -99,7 +99,7 @@ export function NicheFinderResultsView({ results, locale }: { results: string[],
                             {isTopPick && (
                                 <div className="absolute -top-2.5 left-4 flex items-center gap-1 rounded-full bg-green-500 px-3 py-0.5 text-xs font-bold text-white shadow-sm">
                                     <Zap className="h-3 w-3" />
-                                    {locale === 'es' ? 'Mejor oportunidad' : 'Best opportunity'}
+                                    {tx('best_opportunity')}
                                 </div>
                             )}
 
@@ -114,7 +114,7 @@ export function NicheFinderResultsView({ results, locale }: { results: string[],
                                     comp.bg, comp.border, comp.color
                                 )}>
                                     <div className={cn("h-1.5 w-1.5 rounded-full", comp.dot)} />
-                                    {locale === 'es' ? comp.labelEs : comp.label}
+                                    {tx(comp.labelKey)}
                                 </div>
                             </div>
 
@@ -123,7 +123,7 @@ export function NicheFinderResultsView({ results, locale }: { results: string[],
                                 <div>
                                     <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1">
                                         <TrendingUp className="h-3 w-3" />
-                                        {locale === 'es' ? 'Tendencia' : 'Trend Score'}
+                                        {tx('trend_score')}
                                     </p>
                                     <TrendBar score={niche.trend} />
                                 </div>
@@ -132,7 +132,7 @@ export function NicheFinderResultsView({ results, locale }: { results: string[],
                                 <div>
                                     <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1">
                                         <Lightbulb className="h-3 w-3" />
-                                        {locale === 'es' ? 'Idea de contenido' : 'Content Idea'}
+                                        {tx('content_idea')}
                                     </p>
                                     <p className="text-sm text-slate-700 leading-snug">{niche.idea}</p>
                                 </div>

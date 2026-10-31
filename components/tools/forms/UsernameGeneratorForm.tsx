@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { User, Target, Sparkles, LayoutList } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -12,7 +12,7 @@ export default function UsernameGeneratorForm({
     onSubmit: (data: Record<string, string>) => void
     loading: boolean
 }) {
-    const locale = useLocale()
+    const tx = useTranslations('tool_forms.username_generator')
     const [name, setName] = useState('')
     const [niche, setNiche] = useState('')
     const [style, setStyle] = useState('')
@@ -37,7 +37,7 @@ export default function UsernameGeneratorForm({
             <div>
                 <label htmlFor="name" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <User className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'Nombre o Palabra Clave' : 'Name or Keyword'}
+                    {tx('name_or_keyword')}
                     <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -45,7 +45,7 @@ export default function UsernameGeneratorForm({
                     type="text"
                     value={name}
                     onChange={e => setName(e.target.value)}
-                    placeholder={locale === 'es' ? 'Ej: Alex, fitness, vlog...' : 'e.g. Alex, fitness, vlog...'}
+                    placeholder={tx('e_g_alex_fitness_vlog')}
                     required
                     autoComplete="off"
                     maxLength={100}
@@ -58,14 +58,14 @@ export default function UsernameGeneratorForm({
                 <div>
                     <label htmlFor="niche" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                         <Target className="h-3.5 w-3.5 text-slate-400" />
-                        {locale === 'es' ? 'Nicho / Industria' : 'Niche / Industry'}
+                        {tx('niche_industry')}
                     </label>
                     <input
                         id="niche"
                         type="text"
                         value={niche}
                         onChange={e => setNiche(e.target.value)}
-                        placeholder={locale === 'es' ? 'Ej: Belleza, Gaming, Tech...' : 'e.g. Beauty, Gaming, Tech...'}
+                        placeholder={tx('e_g_beauty_gaming_tech')}
                         className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15 transition-all"
                     />
                 </div>
@@ -74,14 +74,14 @@ export default function UsernameGeneratorForm({
                 <div>
                     <label htmlFor="style" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                         <Sparkles className="h-3.5 w-3.5 text-slate-400" />
-                        {locale === 'es' ? 'Estilo o Longitud' : 'Style or Length'}
+                        {tx('style_or_length')}
                     </label>
                     <input
                         id="style"
                         type="text"
                         value={style}
                         onChange={e => setStyle(e.target.value)}
-                        placeholder={locale === 'es' ? 'Ej: Corto, profesional, aesthtetic...' : 'e.g. Short, professional, aesthetic...'}
+                        placeholder={tx('e_g_short_professional_aesthetic')}
                         className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15 transition-all"
                     />
                 </div>
@@ -91,7 +91,7 @@ export default function UsernameGeneratorForm({
             <div>
                 <label className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <LayoutList className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'Plataforma Principal' : 'Primary Platform'}
+                    {tx('primary_platform')}
                 </label>
                 <div className="grid grid-cols-3 gap-3">
                     <button
@@ -144,9 +144,9 @@ export default function UsernameGeneratorForm({
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                         </svg>
-                        {locale === 'es' ? 'Creando Usuarios...' : 'Creating Usernames...'}
+                        {tx('creating_usernames')}
                     </>
-                ) : locale === 'es' ? 'Generar Opciones ✨' : 'Generate Ideas ✨'}
+                ) : tx('generate_ideas')}
             </button>
         </form>
     )

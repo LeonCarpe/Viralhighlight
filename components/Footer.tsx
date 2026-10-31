@@ -31,18 +31,17 @@ export default function Footer() {
         },
         {
             heading: t('contact_heading'),
-            links: [
-                { href: 'mailto:hola@viralhighlight.com', label: t('contact'), external: true },
-            ],
+            links: [{ href: 'mailto:hola@viralhighlight.com', label: t('contact'), external: true }],
         },
     ]
 
     return (
-        <footer className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950" role="contentinfo">
+        <footer
+            className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950"
+            role="contentinfo"
+        >
             <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-
                 <div className="grid grid-cols-2 gap-6 sm:grid-cols-5">
-
                     {/* Brand */}
                     <div className="col-span-2 sm:col-span-1">
                         <Link
@@ -68,14 +67,26 @@ export default function Footer() {
                     {/* 4 link columns */}
                     {cols.map(col => (
                         <div key={col.heading}>
-                            <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-600">{col.heading}</p>
+                            <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-600">
+                                {col.heading}
+                            </p>
                             <ul className="flex flex-col gap-1.5">
                                 {col.links.map(link => (
                                     <li key={link.href}>
                                         {'external' in link && link.external ? (
-                                            <a href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-600 dark:hover:text-zinc-200">{link.label}</a>
+                                            <a
+                                                href={link.href}
+                                                className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-600 dark:hover:text-zinc-200"
+                                            >
+                                                {link.label}
+                                            </a>
                                         ) : (
-                                            <Link href={link.href} className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-600 dark:hover:text-zinc-200">{link.label}</Link>
+                                            <Link
+                                                href={link.href}
+                                                className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-600 dark:hover:text-zinc-200"
+                                            >
+                                                {link.label}
+                                            </Link>
                                         )}
                                     </li>
                                 ))}
@@ -85,10 +96,12 @@ export default function Footer() {
                 </div>
 
                 <div className="mt-6 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-                    <p className="text-center text-[11px] text-zinc-600">&copy; {new Date().getFullYear()} ViralHighlight. {t('rights')}</p>
+                    <p className="text-center text-[11px] text-zinc-600">
+                        &copy; {new Date().getFullYear()} ViralHighlight. {t('rights')}
+                    </p>
                     <p className="mt-1 text-center text-[11px] text-zinc-500 dark:text-zinc-500">
                         {t.rich('made_by', {
-                            link: (chunks) => (
+                            link: chunks => (
                                 <a
                                     href="https://leoncarpe.com"
                                     target="_blank"
@@ -101,7 +114,6 @@ export default function Footer() {
                         })}
                     </p>
                 </div>
-
             </div>
         </footer>
     )

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import {
     X, Zap, BarChart2, TrendingUp, Eye, Users,
     Sparkles, Copy, Check, ChevronDown, ChevronUp, Lightbulb
@@ -77,6 +78,7 @@ interface Props {
 }
 
 export default function TrendDetailModal({ trend, onClose }: Props) {
+    const tx = useTranslations('trend_ui.detail_modal')
     const [niche, setNiche] = useState('')
     const [loading, setLoading] = useState(false)
     const [ideas, setIdeas] = useState<GeneratedIdeas | null>(null)
@@ -99,12 +101,12 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
                 body: JSON.stringify({ trendId: trend.id, trendType: info.trendType, userNiche: niche }),
             })
             if (!res.ok) {
-                setError(ideasErrorMessage(res.status))
+                setError(ideasErrorMessage(tx, res.status))
                 return
             }
             setIdeas(await res.json())
         } catch {
-            setError(ideasErrorMessage())
+            setError(ideasErrorMessage(tx))
         } finally {
             setLoading(false)
         }
@@ -139,9 +141,9 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
                     {/* Stats */}
                     <div className="grid grid-cols-3 gap-3">
                         {[
-                            { icon: <Eye className="w-4 h-4 text-slate-400" />, label: 'Total Views', value: formatNum(trend.totalViews) },
-                            { icon: <Users className="w-4 h-4 text-slate-400" />, label: 'Posts', value: trend.postCount.toString() },
-                            { icon: <TrendingUp className="w-4 h-4 text-emerald-500" />, label: 'Growth', value: `+${trend.growthRate}%` },
+                            { icon: <Eye className="w-4 h-4 text-slate-400" />, label: tx('total_views'), value: formatNum(trend.totalViews) },
+                            { icon: <Users className="w-4 h-4 text-slate-400" />, label: tx('posts'), value: trend.postCount.toString() },
+                            { icon: <TrendingUp className="w-4 h-4 text-emerald-500" />, label: tx('growth'), value: `+${trend.growthRate}%` },
                         ].map(({ icon, label, value }) => (
                             <div key={label} className="bg-slate-50 rounded-xl border border-slate-100 p-3 flex flex-col items-center text-center">
                                 {icon}
@@ -157,7 +159,7 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
                     {/* Why emerging */}
                     <div className="bg-amber-50 rounded-2xl border border-amber-100 p-4">
                         <p className="text-xs font-black uppercase tracking-wider text-amber-600 flex items-center gap-1.5 mb-2">
-                            <Zap className="w-3.5 h-3.5" /> Why It&apos;s Emerging
+                            <Zap className="w-3.5 h-3.5" /> {tx('why_it_s_emerging')}
                         </p>
                         <p className="text-sm text-amber-900 leading-relaxed">{info.whyEmerging}</p>
                     </div>
@@ -165,7 +167,7 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
                     {/* Actionable insight */}
                     <div className="bg-brand-50 rounded-2xl border border-brand-100 p-4">
                         <p className="text-xs font-black uppercase tracking-wider text-brand-600 flex items-center gap-1.5 mb-2">
-                            <Lightbulb className="w-3.5 h-3.5" /> Your Action
+                            <Lightbulb className="w-3.5 h-3.5" /> {tx('your_action')}
                         </p>
                         <p className="text-sm text-brand-900 leading-relaxed">{info.actionableInsight}</p>
                     </div>
@@ -174,7 +176,7 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
                     {info.hooks.length > 0 && (
                         <div>
                             <p className="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mb-3">
-                                <BarChart2 className="w-3.5 h-3.5" /> Top Performing Hooks
+                                <BarChart2 className="w-3.5 h-3.5" /> {tx('top_performing_hooks')}
                             </p>
                             <div className="space-y-2">
                                 {info.hooks.map((h, i) => (
@@ -197,7 +199,7 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
 
                     {/* Niches */}
                     <div>
-                        <p className="text-xs font-black uppercase tracking-wider text-slate-400 mb-2">Niches Where It Appears</p>
+                        <p className="text-xs font-black uppercase tracking-wider text-slate-400 mb-2">{tx('niches_where_it_appears')}</p>
                         <div className="flex flex-wrap gap-1.5">
                             {trend.niches.map(n => (
                                 <span key={n} className="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full capitalize">{n}</span>
@@ -209,13 +211,13 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
                     <div className="bg-gradient-to-br from-brand-50 to-purple-50 rounded-2xl border border-brand-100 p-4">
                         <p className="text-sm font-black text-slate-900 flex items-center gap-2 mb-1">
                             <Sparkles className="w-4 h-4 text-brand-500" />
-                            Generate Ideas for Your Niche
+                            {tx('generate_ideas_for_your_niche')}
                         </p>
-                        <p className="text-xs text-slate-500 mb-3">Get hooks, video ideas, and a script adapted to your content niche</p>
+                        <p className="text-xs text-slate-500 mb-3">{tx('get_hooks_video_ideas_and_a')}</p>
                         <div className="flex gap-2 mb-3">
                             <input
                                 type="text"
-                                placeholder="Your niche (e.g. fitness, finance, tech)"
+                                placeholder={tx('your_niche_e_g_fitness_finance')}
                                 value={niche}
                                 onChange={e => setNiche(e.target.value)}
                                 onKeyDown={e => { if (e.key === 'Enter') generateIdeas() }}
@@ -227,7 +229,7 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
                                 disabled={loading || !niche.trim()}
                                 className="px-4 py-2 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-sm font-bold rounded-xl transition-colors"
                             >
-                                {loading ? '...' : 'Generate'}
+                                {loading ? '...' : tx('generate')}
                             </button>
                         </div>
 
@@ -237,7 +239,7 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
                             <div className="space-y-4 mt-4">
                                 {/* Hook ideas */}
                                 <div>
-                                    <p className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">5 Hook Ideas</p>
+                                    <p className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">{tx('n5_hook_ideas')}</p>
                                     <ul className="space-y-2">
                                         {ideas.hooks.map((hook, i) => (
                                             <li key={i} className="flex items-start gap-2 bg-white rounded-xl border border-slate-100 p-3">
@@ -253,7 +255,7 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
 
                                 {/* Video ideas */}
                                 <div>
-                                    <p className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">3 Video Ideas</p>
+                                    <p className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">{tx('n3_video_ideas')}</p>
                                     <ul className="space-y-2">
                                         {ideas.videoIdeas.map((idea, i) => (
                                             <li key={i} className="flex items-start gap-2 bg-white rounded-xl border border-slate-100 p-3">
@@ -273,7 +275,7 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
                                         onClick={() => setShowScript(s => !s)}
                                         className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-500 mb-2 hover:text-slate-700"
                                     >
-                                        Script Outline
+                                        {tx('script_outline')}
                                         {showScript ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
                                     </button>
                                     {showScript && (
@@ -294,8 +296,8 @@ export default function TrendDetailModal({ trend, onClose }: Props) {
     )
 }
 
-function ideasErrorMessage(status?: number): string {
-    if (status === 401) return 'Sign in to generate ideas.'
-    if (status === 429) return 'Not enough credits. Upgrade to Pro or buy a credit pack.'
-    return 'Failed to generate ideas. Please try again.'
+function ideasErrorMessage(tx: (key: string) => string, status?: number): string {
+    if (status === 401) return tx('sign_in_to_generate_ideas')
+    if (status === 429) return tx('not_enough_credits_upgrade_to_pro')
+    return tx('failed_to_generate_ideas_please_try')
 }

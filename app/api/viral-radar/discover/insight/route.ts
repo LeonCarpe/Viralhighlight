@@ -5,6 +5,8 @@ import { viralLibraryDB } from '@/lib/data/viral-library-db'
 import { checkAndDeductCredits } from '@/lib/credits/service'
 import { InferenceClient } from '@huggingface/inference'
 import { getModelForPlan } from '@/lib/ai/generate'
+import { LOCALE_ENGLISH_NAMES, toLocale } from '@/lib/i18n/locales'
+import { getServerTranslator } from '@/lib/i18n/messages'
 
 const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
 
@@ -37,30 +39,11 @@ export async function POST(req: NextRequest) {
     const topCreators = Array.from(new Set(sample.map(v => v.creatorUsername))).slice(0, 3)
     const exampleHooks = sample.slice(0, 3).map(v => `"${v.hookText}"`)
 
-    const isSpanish = locale === 'es'
+    const lang = toLocale(locale)
     const plan = (session.user as { plan?: string }).plan ?? 'free'
     const model = getModelForPlan(plan)
 
-    const prompt = isSpanish
-        ? `Analiza los datos de tendencias virales del nicho "${niche}" y genera un informe de inteligencia conciso.
-
-Datos disponibles:
-- Tipos de hooks más usados: ${hookTypes.join(', ')}
-- Formatos de contenido: ${formats.join(', ')}
-- Engagement rate promedio: ${avgER}%
-- Creadores más virales: ${topCreators.join(', ')}
-- Hooks de ejemplo: ${exampleHooks.join('; ')}
-
-Genera un informe en JSON con este formato exacto:
-{
-  "summary": "2-3 frases sobre el estado del nicho",
-  "topHookTypes": ["tipo1", "tipo2", "tipo3"],
-  "bestFormats": ["formato1", "formato2"],
-  "keyInsight": "La estrategia más importante para este nicho en 1-2 frases",
-  "actionPlan": ["acción concreta 1", "acción concreta 2", "acción concreta 3"]
-}
-Responde SOLO con el JSON, sin texto adicional.`
-        : `Analyze viral trend data for the "${niche}" niche and generate a concise intelligence report.
+    const prompt = `Write every text value in ${LOCALE_ENGLISH_NAMES[lang]}. Analyze viral trend data for the "${niche}" niche and generate a concise intelligence report.
 
 Available data:
 - Most used hook types: ${hookTypes.join(', ')}
@@ -100,19 +83,14 @@ Respond ONLY with JSON, no extra text.`
     } catch (err) {
         console.error('[discover/insight]', err)
         // Fallback insight
+        const t = await getServerTranslator(lang, 'viral_radar.insight_fallback')
         return NextResponse.json({
             insight: {
-                summary: isSpanish
-                    ? `El nicho de ${niche} muestra señales activas con ${avgER}% de engagement promedio.`
-                    : `The ${niche} niche shows active signals with ${avgER}% average engagement.`,
+                summary: t('summary', { niche, er: avgER }),
                 topHookTypes: hookTypes.slice(0, 3),
                 bestFormats: formats.slice(0, 2),
-                keyInsight: isSpanish
-                    ? `Enfócate en hooks de tipo "${hookTypes[0]}" para maximizar el alcance.`
-                    : `Focus on "${hookTypes[0]}" hook types to maximize reach.`,
-                actionPlan: isSpanish
-                    ? ['Usa hooks de confesión personal', 'Añade restricción de tiempo o número', 'Termina con pregunta en comentarios']
-                    : ['Use personal confession hooks', 'Add time or number constraints', 'End with comment question'],
+                keyInsight: t('key_insight', { hookType: hookTypes[0] ?? '' }),
+                actionPlan: [t('action_1'), t('action_2'), t('action_3')],
             },
             niche,
             modelUsed: model,

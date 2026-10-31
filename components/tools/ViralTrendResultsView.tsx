@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import { Lightbulb, Copy, Check, Hash, Video, Layers } from 'lucide-react'
 
@@ -28,24 +29,21 @@ function parseTrend(raw: string): TrendItem {
 const typeConfig = {
     video_idea: {
         icon: Video,
-        label: 'Video Idea',
-        labelEs: 'Idea de Vídeo',
+        labelKey: 'type_video_idea',
         color: 'text-blue-600',
         bg: 'bg-blue-50',
         border: 'border-blue-200',
     },
     hashtag: {
         icon: Hash,
-        label: 'Hashtag',
-        labelEs: 'Hashtag',
+        labelKey: 'type_hashtag',
         color: 'text-purple-600',
         bg: 'bg-purple-50',
         border: 'border-purple-200',
     },
     format: {
         icon: Layers,
-        label: 'Format',
-        labelEs: 'Formato',
+        labelKey: 'type_format',
         color: 'text-emerald-600',
         bg: 'bg-emerald-50',
         border: 'border-emerald-200',
@@ -53,6 +51,7 @@ const typeConfig = {
 }
 
 export function ViralTrendResultsView({ results, locale }: { results: string[]; locale: string }) {
+    const tx = useTranslations('tool_results.viral_trend')
     const [copied, setCopied] = useState<number | null>(null)
 
     const ideas = useMemo(() => results.map(parseTrend).filter(t => t.title), [results])
@@ -68,9 +67,7 @@ export function ViralTrendResultsView({ results, locale }: { results: string[]; 
         <div className="space-y-4">
             <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700">
                 <Lightbulb className="h-4 w-4" />
-                {locale === 'es'
-                    ? `${ideas.length} ideas basadas en posts virales recientes de nuestra base de datos`
-                    : `${ideas.length} ideas based on recent viral posts from our database`}
+                {tx('ideas_based_on_recent_viral_posts', { ideas_count: ideas.length })}
             </div>
 
             <div className="space-y-3">
@@ -89,7 +86,7 @@ export function ViralTrendResultsView({ results, locale }: { results: string[]; 
                                         className={`mt-0.5 flex-shrink-0 flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-bold ${cfg.bg} ${cfg.border} ${cfg.color}`}
                                     >
                                         <IconComp className="h-3 w-3" />
-                                        {locale === 'es' ? cfg.labelEs : cfg.label}
+                                        {tx(cfg.labelKey)}
                                     </div>
 
                                     <div className="flex-1 min-w-0">
@@ -116,12 +113,8 @@ export function ViralTrendResultsView({ results, locale }: { results: string[]; 
                                         <Copy className="h-3.5 w-3.5" />
                                     )}
                                     {copied === i
-                                        ? locale === 'es'
-                                            ? '¡Copiado!'
-                                            : 'Copied!'
-                                        : locale === 'es'
-                                          ? 'Copiar'
-                                          : 'Copy'}
+                                        ? tx('copied')
+                                        : tx('copy')}
                                 </button>
                             </div>
 
@@ -129,7 +122,7 @@ export function ViralTrendResultsView({ results, locale }: { results: string[]; 
                                 {item.source && (
                                     <p className="text-xs text-slate-400">
                                         <span className="font-semibold uppercase tracking-wider">
-                                            {locale === 'es' ? 'Basado en' : 'Based on'}:{' '}
+                                            {tx('based_on')}:{' '}
                                         </span>
                                         {item.source}
                                     </p>

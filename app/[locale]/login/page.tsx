@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
 import { useTranslations } from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { LoginForm } from '@/components/auth/LoginForm'
 
-export const metadata: Metadata = {
-    title: 'Log in',
-    robots: { index: false, follow: false },
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const { locale } = await props.params
+    const t = await getTranslations({ locale, namespace: 'auth' })
+    return { title: t('login_meta_title'), robots: { index: false, follow: false } }
 }
 
 export default function LoginPage() {

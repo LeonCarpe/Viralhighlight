@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { ChevronRight, Eye, TrendingUp, BarChart2 } from 'lucide-react'
 import TrendScoreBadge from './TrendScoreBadge'
 import type { FormatTrend } from '@/lib/trend-engine/types'
@@ -17,6 +18,7 @@ interface Props {
 }
 
 export default function FormatTrendCard({ trend, rank, onGenerateIdeas }: Props) {
+    const tx = useTranslations('trend_ui.format_card')
     return (
         <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
             {/* Header */}
@@ -36,7 +38,7 @@ export default function FormatTrendCard({ trend, rank, onGenerateIdeas }: Props)
             {/* Score bar */}
             <div className="px-5 pb-4">
                 <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
-                    <span>Trend Strength</span>
+                    <span>{tx('trend_strength')}</span>
                     <span className="text-slate-700">{trend.trendScore}/100</span>
                 </div>
                 <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -52,24 +54,24 @@ export default function FormatTrendCard({ trend, rank, onGenerateIdeas }: Props)
                 <div className="px-3 py-3 flex flex-col items-center">
                     <Eye className="w-3.5 h-3.5 text-slate-400 mb-1" />
                     <span className="text-xs font-bold text-slate-800">{formatNum(trend.totalViews)}</span>
-                    <span className="text-[10px] text-slate-400">Views</span>
+                    <span className="text-[10px] text-slate-400">{tx('views')}</span>
                 </div>
                 <div className="px-3 py-3 flex flex-col items-center">
                     <BarChart2 className="w-3.5 h-3.5 text-slate-400 mb-1" />
                     <span className="text-xs font-bold text-slate-800">{trend.postCount}</span>
-                    <span className="text-[10px] text-slate-400">Posts</span>
+                    <span className="text-[10px] text-slate-400">{tx('posts')}</span>
                 </div>
                 <div className="px-3 py-3 flex flex-col items-center">
                     <TrendingUp className="w-3.5 h-3.5 text-emerald-500 mb-1" />
                     <span className="text-xs font-bold text-emerald-600">+{trend.growthRate}%</span>
-                    <span className="text-[10px] text-slate-400">Growth</span>
+                    <span className="text-[10px] text-slate-400">{tx('growth')}</span>
                 </div>
             </div>
 
             {/* Example hooks */}
             {trend.exampleHooks.length > 0 && (
                 <div className="p-4">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-2">Example Hooks</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-2">{tx('example_hooks')}</p>
                     <ul className="space-y-1.5">
                         {trend.exampleHooks.slice(0, 2).map((h, i) => (
                             <li key={i} className="flex items-start gap-1.5 text-xs text-slate-600">
@@ -83,7 +85,7 @@ export default function FormatTrendCard({ trend, rank, onGenerateIdeas }: Props)
 
             {/* Why it works */}
             <div className="mx-4 mb-4 bg-emerald-50 border border-emerald-100 rounded-xl p-3">
-                <p className="text-[10px] font-black uppercase tracking-wider text-emerald-600 mb-1">Why it works</p>
+                <p className="text-[10px] font-black uppercase tracking-wider text-emerald-600 mb-1">{tx('why_it_works')}</p>
                 <p className="text-xs text-emerald-900 leading-relaxed line-clamp-3">{trend.whyItWorks}</p>
             </div>
 
@@ -98,7 +100,7 @@ export default function FormatTrendCard({ trend, rank, onGenerateIdeas }: Props)
                     onClick={() => onGenerateIdeas(trend)}
                     className="flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700 flex-shrink-0 transition-colors"
                 >
-                    Generate ideas <ChevronRight className="w-3.5 h-3.5" />
+                    {tx('generate_ideas')} <ChevronRight className="w-3.5 h-3.5" />
                 </button>
             </div>
         </div>

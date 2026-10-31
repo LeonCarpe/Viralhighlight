@@ -1,6 +1,7 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'instagram' } = input;
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformStrategy = {
         instagram: 'Instagram 2026: Use 3-5 targeted hashtags in caption. Mix mega (1M+), large (100K-1M), medium (10K-100K), and niche (<10K) tags. Relevance beats volume.',

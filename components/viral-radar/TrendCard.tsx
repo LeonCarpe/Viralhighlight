@@ -1,3 +1,5 @@
+import { formatTimeAgo } from '@/lib/i18n/relative-time'
+import { useLocale, useTranslations } from 'next-intl'
 import { TrendingUp, Clock, Users } from 'lucide-react'
 import type { EmergingTrend } from '@/lib/viral-radar/types'
 import ViralScoreBadge from './ViralScoreBadge'
@@ -13,14 +15,10 @@ const platformIcons: Record<string, string> = {
     twitter: '🐦',
 }
 
-function timeAgo(iso: string): string {
-    const diff = (Date.now() - new Date(iso).getTime()) / 1000
-    if (diff < 3600) return `${Math.floor(diff / 60)}m ago`
-    if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`
-    return `${Math.floor(diff / 86400)}d ago`
-}
 
 export default function TrendCard({ trend }: Props) {
+    const tx = useTranslations('viral_radar_ui.trend_card')
+    const locale = useLocale()
     const scoreStatus = trend.avgViralScore >= 85 ? 'high_viral' : trend.avgViralScore >= 70 ? 'viral' : trend.avgViralScore >= 45 ? 'rising' : 'normal'
 
     return (
@@ -32,10 +30,10 @@ export default function TrendCard({ trend }: Props) {
                         {trend.isActive && (
                             <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">
                                 <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                                ACTIVE
+                                {tx('active')}
                             </span>
                         )}
-                        <span className="text-[10px] text-slate-400">Last seen {timeAgo(trend.lastSeenAt)}</span>
+                        <span className="text-[10px] text-slate-400">{tx('last_seen', { time: formatTimeAgo(trend.lastSeenAt, locale, tx('just_now'), 2 * 60_000) })}</span>
                     </div>
                     <h3 className="text-sm font-bold text-slate-900 leading-snug">{trend.name}</h3>
                     <p className="text-xs text-slate-500 mt-1 line-clamp-2">{trend.description}</p>
@@ -46,11 +44,11 @@ export default function TrendCard({ trend }: Props) {
             {/* Pattern Details */}
             <div className="space-y-2 mb-4">
                 <div className="bg-brand-50 rounded-xl p-3">
-                    <p className="text-[10px] font-bold text-brand-600 uppercase tracking-wide mb-1">Common Hook</p>
+                    <p className="text-[10px] font-bold text-brand-600 uppercase tracking-wide mb-1">{tx('common_hook')}</p>
                     <p className="text-xs text-brand-800 italic">{trend.commonHook}</p>
                 </div>
                 <div className="bg-slate-50 rounded-xl p-3">
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">Format</p>
+                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">{tx('format')}</p>
                     <p className="text-xs text-slate-700">{trend.contentFormat}</p>
                 </div>
             </div>
@@ -59,11 +57,11 @@ export default function TrendCard({ trend }: Props) {
             <div className="flex items-center gap-4 text-xs text-slate-500 mb-4">
                 <span className="flex items-center gap-1">
                     <TrendingUp className="w-3.5 h-3.5 text-brand-500" />
-                    <strong className="text-slate-700">{trend.postCount}</strong> viral posts
+                    {tx.rich('viral_posts', { count: trend.postCount, b: chunks => <strong className="text-slate-700">{chunks}</strong> })}
                 </span>
                 <span className="flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5 text-slate-400" />
-                    Since {timeAgo(trend.firstDetectedAt)}
+                    {tx('since', { time: formatTimeAgo(trend.firstDetectedAt, locale, tx('just_now'), 2 * 60_000) })}
                 </span>
                 <span className="flex items-center gap-1">
                     <Users className="w-3.5 h-3.5 text-slate-400" />

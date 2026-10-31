@@ -1,6 +1,7 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'tiktok', tone = 'entertaining', target = 'general audience' } = input;
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformIdeaRules = {
         tiktok: 'TikTok: Must be filmable in under 60 seconds with a phone. Hook must stop the scroll in 1.5 seconds. Ideas that use a trending audio format get 3x the organic push. Duet-able or Stitch-able concepts double distribution potential. Comment bait (asks for a simple 1-word response) drives algorithmic amplification.',

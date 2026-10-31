@@ -45,6 +45,7 @@ export default async function CategoryPage(props: { params: Promise<{ locale: st
     const params = await props.params
 
     const { locale, category } = params
+    const tx = await getTranslations({ locale, namespace: 'viral_library.category_page' })
 
     const config = CATEGORIES[category]
     if (!config) notFound()
@@ -113,16 +114,16 @@ export default async function CategoryPage(props: { params: Promise<{ locale: st
                 <div className="mt-24 p-12 bg-black rounded-[2.5rem] text-center text-white relative overflow-hidden">
                     <div className="relative z-10">
                         <h2 className="text-3xl font-bold mb-6 italic tracking-tight">
-                            Need custom {categoryTitle.toLowerCase()}?
+                            {tx('need_custom', { category: categoryTitle.toLowerCase() })}
                         </h2>
                         <p className="text-gray-400 text-lg mb-10 max-w-xl mx-auto">
-                            Our AI tools can generate thousands of unique options tailored specifically to your content.
+                            {tx('our_ai_tools_can_generate_thousands')}
                         </p>
                         <Link
                             href={`/${locale}/tools`}
                             className="inline-block bg-white text-black px-10 py-5 rounded-full font-bold hover:bg-gray-100 transition-all hover:scale-105"
                         >
-                            Explore AI Tools
+                            {tx('explore_ai_tools')}
                         </Link>
                     </div>
                 </div>

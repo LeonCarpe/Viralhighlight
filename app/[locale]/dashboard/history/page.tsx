@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server'
 import { Metadata } from 'next'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
@@ -8,10 +9,12 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
 import { Clock, Sparkles, Copy, ExternalLink } from 'lucide-react'
+import { formatTimeAgo } from '@/lib/i18n/relative-time'
 
-export const metadata: Metadata = {
-    title: 'Generation History | ViralHighlight',
-    description: 'View your recent AI content generations.',
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const { locale } = await props.params
+    const t = await getTranslations({ locale, namespace: 'history_page' })
+    return { title: t('meta_title'), description: t('meta_description') }
 }
 
 interface HistoryEntry {
@@ -28,15 +31,6 @@ function formatToolName(slug: string): string {
     return slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
 }
 
-function timeAgo(dateStr: string): string {
-    const diff = Date.now() - new Date(dateStr).getTime()
-    const mins = Math.floor(diff / 60000)
-    if (mins < 1) return 'Just now'
-    if (mins < 60) return `${mins}m ago`
-    const hours = Math.floor(mins / 60)
-    if (hours < 24) return `${hours}h ago`
-    return `${Math.floor(hours / 24)}d ago`
-}
 
 const getHistory = unstable_cache(
     async (userId: string) => {
@@ -59,6 +53,7 @@ export default async function HistoryPage(props: { params: Promise<{ locale: str
     const {
         locale
     } = params;
+    const tx = await getTranslations({ locale, namespace: 'history_page' })
 
     const session = await getServerSession(authOptions)
     if (!session?.user?.id) redirect(`/${locale}/login`)
@@ -76,17 +71,17 @@ export default async function HistoryPage(props: { params: Promise<{ locale: str
             <main className="flex-grow">
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 py-12">
                     <div className="mb-8">
-                        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Generation History</h1>
-                        <p className="mt-2 text-slate-500 dark:text-slate-400">Your last 50 AI-generated results.</p>
+                        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">{tx('generation_history')}</h1>
+                        <p className="mt-2 text-slate-500 dark:text-slate-400">{tx('your_last_50_ai_generated_results')}</p>
                     </div>
 
                     {history.length === 0 ? (
                         <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-16 text-center">
                             <Sparkles className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600 mb-4" />
-                            <h2 className="text-lg font-bold text-slate-700 dark:text-slate-300">No generations yet</h2>
-                            <p className="mt-2 text-sm text-slate-400">Use any tool and your results will appear here.</p>
+                            <h2 className="text-lg font-bold text-slate-700 dark:text-slate-300">{tx('no_generations_yet')}</h2>
+                            <p className="mt-2 text-sm text-slate-400">{tx('use_any_tool_and_your_results')}</p>
                             <Link href={`/${locale}/tools`} className="btn-primary mt-6 inline-flex">
-                                Browse Tools
+                                {tx('browse_tools')}
                             </Link>
                         </div>
                     ) : (
@@ -107,7 +102,7 @@ export default async function HistoryPage(props: { params: Promise<{ locale: str
                                                         {formatToolName(entry.tool_slug)}
                                                     </span>
                                                     <span className="text-xs text-slate-400 flex items-center gap-1">
-                                                        <Clock size={11} /> {timeAgo(entry.created_at)}
+                                                        <Clock size={11} /> {formatTimeAgo(entry.created_at, locale, tx('just_now'))}
                                                     </span>
                                                     <span className="text-xs text-slate-400">{entry.credits_used} credit{entry.credits_used !== 1 ? 's' : ''}</span>
                                                 </div>
@@ -121,7 +116,7 @@ export default async function HistoryPage(props: { params: Promise<{ locale: str
                                                 href={`/${locale}/tools/${entry.tool_slug}`}
                                                 className="flex items-center gap-1 text-xs text-slate-400 hover:text-brand-600 transition-colors shrink-0"
                                             >
-                                                Use again <ExternalLink size={11} />
+                                                {tx('use_again')} <ExternalLink size={11} />
                                             </Link>
                                         </div>
 
@@ -132,14 +127,14 @@ export default async function HistoryPage(props: { params: Promise<{ locale: str
                                                     <button
                                                         onClick={() => navigator.clipboard.writeText(result)}
                                                         className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0 text-slate-400 hover:text-brand-600"
-                                                        title="Copy"
+                                                        title={tx('copy')}
                                                     >
                                                         <Copy size={13} />
                                                     </button>
                                                 </div>
                                             ))}
                                             {entry.results.length > 3 && (
-                                                <p className="text-xs text-slate-400 pl-4">+{entry.results.length - 3} more results</p>
+                                                <p className="text-xs text-slate-400 pl-4">{tx('more_results', { count: entry.results.length - 3 })}</p>
                                             )}
                                         </div>
                                     </div>

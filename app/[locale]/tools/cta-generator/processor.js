@@ -1,6 +1,7 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'instagram', tone = 'engaging' } = input;
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformCtaIntel = {
         instagram: 'Instagram CTA psychology: Saves are the MOST valuable action (saves = Explore page push). Ask for saves with a specific reason: "Save this for when you finally start [specific goal]." Comments drive immediate reach — ask a specific question with a 1-word answer (reduces friction: "Type YES if..." or "Comment your [niche metric] below"). Shares to Stories amplify reach. Follow CTAs perform best BEFORE the value delivery (create expectation), not after.',

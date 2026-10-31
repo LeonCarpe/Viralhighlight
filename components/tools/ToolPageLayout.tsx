@@ -45,6 +45,7 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
     const tTools = useTranslations('tools')
     const locale = useLocale()
 
+    const tx = useTranslations('tool_page_layout')
     const pathname = usePathname()
 
     const { updateRemaining } = useCreditStore()
@@ -94,33 +95,27 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
 
             if (res.status === 401) {
                 setError(
-                    locale === 'es'
-                        ? 'Debes iniciar sesión para usar esta herramienta.'
-                        : 'Please sign in to use this tool.'
+                    tx('please_sign_in_to_use_this')
                 )
                 return
             }
 
             if (data.error === 'guest_limit_reached') {
                 setError(
-                    locale === 'es'
-                        ? 'Has alcanzado el límite de 2 usos gratuitos al día. Regístrate gratis para obtener 50 créditos mensuales.'
-                        : 'You have reached the 2 free daily uses limit. Sign up for free to get 50 monthly credits.'
+                    tx('you_have_reached_the_2_free')
                 )
                 return
             }
 
             if (res.status === 429 || data.error === 'insufficient_credits') {
                 setError(
-                    locale === 'es'
-                        ? 'Sin créditos disponibles. Mejora tu plan para continuar generando.'
-                        : 'No credits left. Upgrade your plan to keep generating.'
+                    tx('no_credits_left_upgrade_your_plan')
                 )
                 return
             }
 
             if (!res.ok || data.error) {
-                const errorMsg = data.details || data.error || t('error_generic')
+                const errorMsg = data.message || data.details || data.error || t('error_generic')
                 setError(errorMsg)
                 if (data.stack) {
                     console.error('AI Generation Stack Trace:', data.stack)
@@ -133,7 +128,7 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
             }
 
             setResults(data.items || [])
-            toast.success(locale === 'es' ? '¡Generación completada!' : 'Generation successful!')
+            toast.success(tx('generation_successful'))
         } catch {
             setError(t('error_generic'))
         } finally {
@@ -163,8 +158,8 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
             />
             <BreadcrumbListJsonLd
                 items={[
-                    { name: locale === 'es' ? 'Inicio' : 'Home', url: `${BASE_URL}/${locale}` },
-                    { name: locale === 'es' ? 'Herramientas' : 'Tools', url: `${BASE_URL}/${locale}/tools` },
+                    { name: tx('home'), url: `${BASE_URL}/${locale}` },
+                    { name: tx('tools'), url: `${BASE_URL}/${locale}/tools` },
                     { name: toolName, url: `${BASE_URL}/${locale}/tools/${resolvedTool.slug}` },
                 ]}
             />
@@ -288,14 +283,10 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                                     <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 border border-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-brand-950 dark:border-brand-900 dark:text-brand-400">
                                         ⚡ {getCreditCost(tool.slug)}{' '}
                                         {getCreditCost(tool.slug) === 1
-                                            ? locale === 'es'
-                                                ? 'crédito'
-                                                : 'credit'
-                                            : locale === 'es'
-                                              ? 'créditos'
-                                              : 'credits'}
+                                            ? tx('credit')
+                                            : tx('credits')}
                                     </span>
-                                    {locale === 'es' ? 'por generación' : 'per generation'}
+                                    {tx('per_generation')}
                                 </p>
                             )}
 
@@ -362,7 +353,7 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                                             }
                                             className="mt-2 block font-semibold underline underline-offset-2 hover:text-red-900"
                                         >
-                                            {locale === 'es' ? 'Reintentar' : 'Try again'}
+                                            {tx('try_again')}
                                         </button>
                                     )}
                                 </div>
@@ -371,7 +362,7 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
 
                         {/* Loading skeleton */}
                         {loading && (
-                            <div className="space-y-4 animate-pulse" aria-label="Loading results" aria-busy="true">
+                            <div className="space-y-4 animate-pulse" aria-label={tx('loading_results')} aria-busy="true">
                                 {[1, 2, 3, 4, 5].map(i => (
                                     <div
                                         key={i}

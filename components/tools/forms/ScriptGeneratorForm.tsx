@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useTranslations, useLocale } from 'next-intl'
+import { useTranslations} from 'next-intl'
 import { Loader2 } from 'lucide-react'
 
 export default function ScriptGeneratorForm({
@@ -12,8 +12,8 @@ export default function ScriptGeneratorForm({
     loading: boolean
 }) {
     const t = useTranslations('tool_page')
-    const locale = useLocale()
 
+    const tx = useTranslations('tool_forms.script_generator')
     const [topic, setTopic] = useState('')
     const [hook, setHook] = useState('')
     const [platform, setPlatform] = useState('tiktok')
@@ -31,7 +31,7 @@ export default function ScriptGeneratorForm({
             {/* Topic Input */}
             <div>
                 <label htmlFor="topic" className="block text-sm font-semibold text-slate-700 mb-2">
-                    {locale === 'es' ? 'Tema o idea del vídeo' : 'Video topic or idea'}{' '}
+                    {tx('video_topic_or_idea')}{' '}
                     <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -41,9 +41,7 @@ export default function ScriptGeneratorForm({
                         value={topic}
                         onChange={e => setTopic(e.target.value)}
                         placeholder={
-                            locale === 'es'
-                                ? 'ej. cómo empezar a hacer ejercicio sin ir al gimnasio...'
-                                : 'e.g. how to start working out without a gym...'
+                            tx('e_g_how_to_start_working')
                         }
                         className="input-field resize-none shadow-sm min-h-[100px]"
                         required
@@ -57,9 +55,9 @@ export default function ScriptGeneratorForm({
                 {/* Optional Hook (Takes full width) */}
                 <div className="space-y-2 sm:col-span-2">
                     <label htmlFor="hook" className="block text-sm font-semibold text-slate-700">
-                        {locale === 'es' ? 'Gancho inicial' : 'Starting hook'}{' '}
+                        {tx('starting_hook')}{' '}
                         <span className="text-slate-400 font-normal">
-                            {locale === 'es' ? '(Opcional)' : '(Optional)'}
+                            {tx('optional')}
                         </span>
                     </label>
                     <div className="relative">
@@ -70,9 +68,7 @@ export default function ScriptGeneratorForm({
                             value={hook}
                             onChange={e => setHook(e.target.value)}
                             placeholder={
-                                locale === 'es'
-                                    ? 'ej. No cometas este error de novato...'
-                                    : 'e.g. Stop making this beginner mistake...'
+                                tx('e_g_stop_making_this_beginner')
                             }
                             className="input-field shadow-sm bg-white"
                             disabled={loading}
@@ -114,7 +110,7 @@ export default function ScriptGeneratorForm({
                 {/* Tone */}
                 <div className="space-y-2">
                     <label htmlFor="tone" className="block text-sm font-semibold text-slate-700">
-                        {locale === 'es' ? 'Tono' : 'Tone'}
+                        {tx('tone')}
                     </label>
                     <div className="relative border border-slate-200 rounded-xl overflow-hidden shadow-sm focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20 transition-all bg-white hover:border-slate-300">
                         <select
@@ -125,12 +121,12 @@ export default function ScriptGeneratorForm({
                             className="w-full appearance-none bg-transparent px-4 py-3 text-sm font-medium text-slate-900 focus:outline-none cursor-pointer disabled:opacity-50"
                             disabled={loading}
                         >
-                            <option value="engaging">{locale === 'es' ? 'Atractivo' : 'Engaging'}</option>
-                            <option value="educational">{locale === 'es' ? 'Educativo' : 'Educational'}</option>
-                            <option value="entertaining">{locale === 'es' ? 'Entretenido' : 'Entertaining'}</option>
-                            <option value="inspirational">{locale === 'es' ? 'Inspiracional' : 'Inspirational'}</option>
+                            <option value="engaging">{tx('engaging')}</option>
+                            <option value="educational">{tx('educational')}</option>
+                            <option value="entertaining">{tx('entertaining')}</option>
+                            <option value="inspirational">{tx('inspirational')}</option>
                             <option value="conversational">
-                                {locale === 'es' ? 'Conversacional' : 'Conversational'}
+                                {tx('conversational')}
                             </option>
                         </select>
                         <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
@@ -149,9 +145,9 @@ export default function ScriptGeneratorForm({
                 {/* Target Audience */}
                 <div className="space-y-2 sm:col-span-2">
                     <label htmlFor="target" className="block text-sm font-semibold text-slate-700">
-                        {locale === 'es' ? 'Público objetivo' : 'Target audience'}{' '}
+                        {tx('target_audience')}{' '}
                         <span className="text-slate-400 font-normal">
-                            {locale === 'es' ? '(Opcional)' : '(Optional)'}
+                            {tx('optional')}
                         </span>
                     </label>
                     <div className="relative">
@@ -162,9 +158,7 @@ export default function ScriptGeneratorForm({
                             value={target}
                             onChange={e => setTarget(e.target.value)}
                             placeholder={
-                                locale === 'es'
-                                    ? 'ej. madres trabajadoras, estudiantes universitarios...'
-                                    : 'e.g. working moms, college students...'
+                                tx('e_g_working_moms_college_students')
                             }
                             className="input-field shadow-sm bg-white"
                             disabled={loading}

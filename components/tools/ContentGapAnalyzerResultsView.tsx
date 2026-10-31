@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 import { Download, Rocket, TrendingUp, Search, Eye } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -26,6 +27,7 @@ function parseGapAnalysis(raw: string): GapIdea[] {
 }
 
 export function ContentGapAnalyzerResultsView({ results, locale }: { results: string[], locale: string }) {
+    const tx = useTranslations('tool_results.content_gap_analyzer')
     const ideas = useMemo(() => parseGapAnalysis(results[0] || ''), [results])
 
     const handleDownload = () => {
@@ -66,10 +68,10 @@ export function ContentGapAnalyzerResultsView({ results, locale }: { results: st
                 <div>
                     <h3 className="text-lg font-bold text-slate-900 border-l-4 border-emerald-500 pl-3 flex items-center gap-2">
                         <Rocket className="h-5 w-5 text-emerald-500" />
-                        {locale === 'es' ? 'Oportunidades Encontradas' : 'Market Opportunities Found'}
+                        {tx('market_opportunities_found')}
                     </h3>
                     <p className="text-sm text-slate-500 mt-1 ml-4">
-                        {locale === 'es' ? 'Ideas con alta demanda y poca competencia en tu nicho.' : 'High-demand ideas with low competition in your niche.'}
+                        {tx('high_demand_ideas_with_low_competition')}
                     </p>
                 </div>
                 <button
@@ -77,7 +79,7 @@ export function ContentGapAnalyzerResultsView({ results, locale }: { results: st
                     className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-600 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 transition"
                 >
                     <Download className="h-4 w-4" />
-                    {locale === 'es' ? 'Guardar Ideas' : 'Save Ideas'}
+                    {tx('save_ideas')}
                 </button>
             </div>
 
@@ -98,7 +100,7 @@ export function ContentGapAnalyzerResultsView({ results, locale }: { results: st
                                     <h4 className="font-bold text-slate-900 text-base">{idea.title}</h4>
                                 </div>
                                 <p className="text-slate-600 text-sm ml-9 leading-relaxed">
-                                    <span className="font-semibold text-slate-800">{locale === 'es' ? 'Por qué funciona:' : 'Why it works:'}</span> {idea.reason}
+                                    <span className="font-semibold text-slate-800">{tx('why_it_works')}</span> {idea.reason}
                                 </p>
                             </div>
 
@@ -110,7 +112,7 @@ export function ContentGapAnalyzerResultsView({ results, locale }: { results: st
                     </div>
                 )) : (
                     <div className="rounded-xl border border-slate-200 border-dashed p-8 text-center text-slate-500 bg-white">
-                        {locale === 'es' ? 'Genera ideas para ver los resultados aquí.' : 'Generate ideas to see the output here.'}
+                        {tx('generate_ideas_to_see_the_output')}
                     </div>
                 )}
             </div>

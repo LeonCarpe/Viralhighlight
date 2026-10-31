@@ -4,6 +4,8 @@ import { authOptions } from '@/lib/auth'
 import { checkAndDeductCredits } from '@/lib/credits/service'
 import { InferenceClient } from '@huggingface/inference'
 import { getModelForPlan } from '@/lib/ai/generate'
+import { LOCALE_ENGLISH_NAMES, toLocale } from '@/lib/i18n/locales'
+import { getServerTranslator } from '@/lib/i18n/messages'
 
 const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
 
@@ -38,30 +40,9 @@ export async function POST(req: NextRequest) {
 
     const plan = (session.user as { plan?: string }).plan ?? 'free'
     const model = getModelForPlan(plan)
-    const isSpanish = locale === 'es'
+    const lang = toLocale(locale)
 
-    const prompt = isSpanish
-        ? `Eres un experto en creación de contenido viral. Analiza este vídeo viral y crea un guión completamente nuevo adaptado al nicho "${userNiche}".
-
-GUIÓN / CONTENIDO COMPLETO DEL VÍDEO ORIGINAL:
-"${videoScript}"
-
-Estructura detectada: ${contentStructure || 'no especificada'}
-Por qué funcionó: ${whyItWorked || 'gancho potente y entrega de valor'}
-${callToAction ? `Call to action original: ${callToAction}` : ''}
-${userContext ? `Contexto del creador: ${userContext}` : ''}
-
-Basándote en el guión real del vídeo (no solo el gancho), crea un nuevo guión adaptado al nicho "${userNiche}" que replique la misma estructura y mecánicas de engagement:
-{
-  "hook": "Primera frase impactante (0-3s) adaptada a ${userNiche}, inspirada en la apertura del vídeo original",
-  "setup": "Configuración y contexto (3-15s) adaptado al nicho",
-  "development": "Desarrollo del contenido principal (15-45s) — adapta los puntos clave del vídeo original a ${userNiche}",
-  "conclusion": "Cierre impactante (45-55s) que refleje el tono del original",
-  "cta": "Call to action final",
-  "adaptationTips": ["tip concreto 1 basado en el vídeo original", "tip 2", "tip 3"]
-}
-Responde SOLO con el JSON.`
-        : `You are a viral content creation expert. Analyze this viral video and create a brand new script adapted to the "${userNiche}" niche.
+    const prompt = `Write every text value in ${LOCALE_ENGLISH_NAMES[lang]}. You are a viral content creation expert. Analyze this viral video and create a brand new script adapted to the "${userNiche}" niche.
 
 FULL VIDEO SCRIPT / CONTENT:
 "${videoScript}"
@@ -103,32 +84,16 @@ Respond ONLY with JSON.`
     } catch (err) {
         console.error('[generate-script]', err)
         // Fallback script
+        const t = await getServerTranslator(lang, 'viral_radar.script_fallback')
+        const values = { niche: userNiche, excerpt: videoScript.slice(0, 80) }
         return NextResponse.json({
             script: {
-                hook: isSpanish
-                    ? `¿Sabías que en ${userNiche} nadie habla de esto?`
-                    : `Did you know nobody in ${userNiche} talks about this?`,
-                setup: isSpanish
-                    ? `Llevo [X tiempo] en ${userNiche} y descubrí algo que cambió todo.`
-                    : `I've been in ${userNiche} for [X time] and discovered something that changed everything.`,
-                development: isSpanish
-                    ? `[Adapta el contenido del vídeo original: "${videoScript.slice(0, 80)}..." a tu experiencia en ${userNiche}]`
-                    : `[Adapt the original video's content: "${videoScript.slice(0, 80)}..." to your experience in ${userNiche}]`,
-                conclusion: isSpanish
-                    ? `Si aplicas esto en ${userNiche}, los resultados te sorprenderán.`
-                    : `If you apply this in ${userNiche}, the results will surprise you.`,
-                cta: callToAction || (isSpanish ? '¿Te ha pasado algo similar? Cuéntame en comentarios.' : 'Has this happened to you? Tell me in the comments.'),
-                adaptationTips: isSpanish
-                    ? [
-                        `Usa el gancho original pero cambia el contexto a ${userNiche}`,
-                        'Añade datos o cifras específicas de tu nicho para aumentar credibilidad',
-                        'Mantén el formato de estructura original — es la clave del éxito viral',
-                    ]
-                    : [
-                        `Use the original hook but change the context to ${userNiche}`,
-                        'Add specific data or numbers from your niche to increase credibility',
-                        'Keep the original structure format — it\'s the key to viral success',
-                    ],
+                hook: t('hook', values),
+                setup: t('setup', values),
+                development: t('development', values),
+                conclusion: t('conclusion', values),
+                cta: callToAction || t('cta'),
+                adaptationTips: [t('tip_1', values), t('tip_2'), t('tip_3')],
             },
             modelUsed: model,
         })

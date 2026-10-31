@@ -1,6 +1,7 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'instagram', tone = 'engaging', target = 'general audience' } = input;
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformCapRules = {
         instagram: 'Instagram: Max 2,200 chars but only first 125 show before "more" tap. The hook MUST earn the tap. Use strategic line breaks — single-sentence lines are 3x more readable on mobile. End with a save or share CTA (saves trigger Explore push). 2-4 targeted hashtags at the end.',

@@ -1,4 +1,6 @@
 import { Resend } from 'resend'
+import { LOCALE_TAGS, toLocale } from '@/lib/i18n/locales'
+import { getServerTranslator } from '@/lib/i18n/messages'
 
 const FROM = 'ViralHighlight <info@viralhighlight.com>'
 
@@ -9,44 +11,24 @@ function getResend() {
 
 // ─── Welcome Email ────────────────────────────────────────────────────────────
 
-const welcomeCopy = {
-    en: {
-        subject: 'Welcome to ViralHighlight 🚀',
-        greeting: (name: string) => `Welcome, ${name}! 👋`,
-        body: 'Your free account is ready. Start using our AI tools right now — no setup needed.',
-        planTitle: 'Your free plan includes:',
-        features: [
-            '50 AI credits per month',
-            'Hook, caption & hashtag generators',
-            'Video ideas & title generator',
-            'Bio generator & character counter',
-            'English & Spanish support',
-        ],
-        cta: 'Start creating →',
-        ctaUrl: 'https://viralhighlight.com/en/tools',
-    },
-    es: {
-        subject: 'Bienvenido a ViralHighlight 🚀',
-        greeting: (name: string) => `¡Bienvenido, ${name}! 👋`,
-        body: 'Tu cuenta gratuita está lista. Empieza a usar nuestras herramientas de IA ahora mismo — sin configuración.',
-        planTitle: 'Tu plan gratuito incluye:',
-        features: [
-            '50 créditos de IA al mes',
-            'Generadores de hooks, captions y hashtags',
-            'Generador de ideas y títulos de vídeo',
-            'Generador de bio y contador de caracteres',
-            'Soporte en inglés y español',
-        ],
-        cta: 'Empieza a crear →',
-        ctaUrl: 'https://viralhighlight.com/es/tools',
-    },
-}
+const WELCOME_FEATURES = ['credits', 'generators', 'ideas', 'bio', 'languages'] as const
 
 export async function sendWelcomeEmail(to: string, name: string, locale = 'en') {
     const resend = getResend()
     if (!resend) return
 
-    const copy = welcomeCopy[locale as 'en' | 'es'] ?? welcomeCopy.en
+    const lang = toLocale(locale)
+    const t = await getServerTranslator(lang, 'emails.welcome')
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+    const copy = {
+        subject: t('subject'),
+        greeting: t('greeting', { name }),
+        body: t('body'),
+        planTitle: t('plan_title'),
+        features: WELCOME_FEATURES.map(f => t(`features.${f}`)),
+        cta: t('cta'),
+        ctaUrl: `${appUrl}/${lang}/tools`,
+    }
 
     return resend.emails.send({
         from: FROM,
@@ -74,7 +56,7 @@ export async function sendWelcomeEmail(to: string, name: string, locale = 'en') 
           <tr>
             <td style="padding:40px;">
               <h2 style="margin:0 0 12px;color:#0f172a;font-size:22px;font-weight:700;">
-                ${copy.greeting(name)}
+                ${copy.greeting}
               </h2>
               <p style="margin:0 0 20px;color:#475569;font-size:15px;line-height:1.6;">
                 ${copy.body}
@@ -119,30 +101,32 @@ export async function sendWelcomeEmail(to: string, name: string, locale = 'en') 
 
 // ─── Credits Low Email ────────────────────────────────────────────────────────
 
-export async function sendCreditsLowEmail(to: string, name: string, remaining: number) {
+export async function sendCreditsLowEmail(to: string, name: string, remaining: number, locale = 'en') {
     const resend = getResend()
     if (!resend) return
 
-    const firstName = name?.split(' ')[0] || 'there'
+    const lang = toLocale(locale)
+    const t = await getServerTranslator(lang, 'emails')
+    const firstName = name?.split(' ')[0] || t('fallback_name')
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
     return resend.emails.send({
         from: FROM,
         to,
-        subject: `You have ${remaining} credit${remaining === 1 ? '' : 's'} left — upgrade to keep creating`,
+        subject: t('credits_low.subject', { count: remaining }),
         html: `<!DOCTYPE html>
 <html><head><meta charset="utf-8"/></head>
 <body style="margin:0;padding:40px 20px;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
   <div style="max-width:560px;margin:0 auto;background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
     <div style="background:linear-gradient(135deg,#f59e0b,#ef4444);padding:32px;text-align:center;">
       <p style="color:white;margin:0;font-size:40px;">⚡</p>
-      <h1 style="color:white;margin:8px 0 0;font-size:22px;font-weight:800;">Running low on credits</h1>
+      <h1 style="color:white;margin:8px 0 0;font-size:22px;font-weight:800;">${t('credits_low.title')}</h1>
     </div>
     <div style="padding:40px 32px;">
-      <p style="color:#475569;line-height:1.7;margin:0 0 24px;">Hey ${firstName}, you have <strong style="color:#ef4444;">${remaining} credit${remaining === 1 ? '' : 's'}</strong> remaining.</p>
-      <p style="color:#475569;line-height:1.7;margin:0 0 32px;">Upgrade to <strong>Pro</strong> for 1,000 credits/month + access to premium analytics tools.</p>
+      <p style="color:#475569;line-height:1.7;margin:0 0 24px;">${t.markup('credits_low.body', { name: firstName, count: remaining, strong: chunks => `<strong style="color:#ef4444;">${chunks}</strong>` })}</p>
+      <p style="color:#475569;line-height:1.7;margin:0 0 32px;">${t.markup('credits_low.upgrade', { strong: chunks => `<strong>${chunks}</strong>` })}</p>
       <div style="text-align:center;">
-        <a href="${appUrl}/en/pricing" style="display:inline-block;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;text-decoration:none;padding:14px 32px;border-radius:10px;font-weight:700;font-size:15px;">Upgrade to Pro →</a>
+        <a href="${appUrl}/${lang}/pricing" style="display:inline-block;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;text-decoration:none;padding:14px 32px;border-radius:10px;font-weight:700;font-size:15px;">${t('credits_low.cta')}</a>
       </div>
     </div>
   </div>
@@ -152,36 +136,38 @@ export async function sendCreditsLowEmail(to: string, name: string, remaining: n
 
 // ─── Upgrade Confirmation Email ───────────────────────────────────────────────
 
-export async function sendUpgradeConfirmationEmail(to: string, name: string) {
+export async function sendUpgradeConfirmationEmail(to: string, name: string, locale = 'en') {
     const resend = getResend()
     if (!resend) return
 
-    const firstName = name?.split(' ')[0] || 'there'
+    const lang = toLocale(locale)
+    const t = await getServerTranslator(lang, 'emails')
+    const firstName = name?.split(' ')[0] || t('fallback_name')
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
     return resend.emails.send({
         from: FROM,
         to,
-        subject: `You're now Pro! Welcome to 1,000 credits/month 🎉`,
+        subject: t('upgrade.subject'),
         html: `<!DOCTYPE html>
 <html><head><meta charset="utf-8"/></head>
 <body style="margin:0;padding:40px 20px;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
   <div style="max-width:560px;margin:0 auto;background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
     <div style="background:linear-gradient(135deg,#6366f1,#8b5cf6);padding:40px 32px;text-align:center;">
       <p style="color:white;margin:0;font-size:48px;">🎉</p>
-      <h1 style="color:white;margin:8px 0 0;font-size:26px;font-weight:800;">Welcome to Pro!</h1>
+      <h1 style="color:white;margin:8px 0 0;font-size:26px;font-weight:800;">${t('upgrade.title')}</h1>
     </div>
     <div style="padding:40px 32px;">
-      <p style="color:#475569;line-height:1.7;margin:0 0 24px;">${firstName}, your account is now <strong style="color:#6366f1;">Pro</strong>. Here's what you unlocked:</p>
+      <p style="color:#475569;line-height:1.7;margin:0 0 24px;">${t.markup('upgrade.body', { name: firstName, strong: chunks => `<strong style="color:#6366f1;">${chunks}</strong>` })}</p>
       <div style="background:#f8fafc;border-radius:12px;padding:24px;margin:0 0 32px;">
-        <p style="margin:0 0 10px;color:#0f172a;">✅ <strong>1,000 credits/month</strong></p>
-        <p style="margin:0 0 10px;color:#0f172a;">✅ <strong>Profile Analyzer</strong></p>
-        <p style="margin:0 0 10px;color:#0f172a;">✅ <strong>Competitor Analyzer</strong></p>
-        <p style="margin:0 0 10px;color:#0f172a;">✅ <strong>Video Predictor</strong></p>
-        <p style="margin:0;color:#0f172a;">✅ <strong>Viral Radar</strong></p>
+        <p style="margin:0 0 10px;color:#0f172a;">✅ <strong>${t('upgrade.feature_credits')}</strong></p>
+        <p style="margin:0 0 10px;color:#0f172a;">✅ <strong>${t('upgrade.feature_profile')}</strong></p>
+        <p style="margin:0 0 10px;color:#0f172a;">✅ <strong>${t('upgrade.feature_competitor')}</strong></p>
+        <p style="margin:0 0 10px;color:#0f172a;">✅ <strong>${t('upgrade.feature_predictor')}</strong></p>
+        <p style="margin:0;color:#0f172a;">✅ <strong>${t('upgrade.feature_radar')}</strong></p>
       </div>
       <div style="text-align:center;">
-        <a href="${appUrl}/en/dashboard" style="display:inline-block;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;text-decoration:none;padding:14px 32px;border-radius:10px;font-weight:700;font-size:15px;">Go to Dashboard →</a>
+        <a href="${appUrl}/${lang}/dashboard" style="display:inline-block;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;text-decoration:none;padding:14px 32px;border-radius:10px;font-weight:700;font-size:15px;">${t('upgrade.cta')}</a>
       </div>
     </div>
   </div>
@@ -190,45 +176,6 @@ export async function sendUpgradeConfirmationEmail(to: string, name: string) {
 }
 
 // ─── Credits Renewed Email ────────────────────────────────────────────────────
-
-const creditsRenewedCopy = {
-    en: {
-        free: {
-            subject: '✨ Your 50 credits have been renewed',
-            title: '✨ Credits Renewed!',
-            body: (name: string) => `Hey ${name}, your <strong>50 free credits</strong> have just been reset. Time to create something viral!`,
-            cta: 'Use your credits →',
-            ctaUrl: 'https://viralhighlight.com/en/tools',
-            upgrade: 'Need more credits? <a href="https://viralhighlight.com/en/pricing" style="color:#6B3FE4;font-weight:700;">Upgrade to Pro</a> for 1,000 credits/month.',
-        },
-        pro: {
-            subject: '✨ Your 1,000 Pro credits have been renewed',
-            title: '✨ Pro Credits Renewed!',
-            body: (name: string) => `Hey ${name}, your <strong>1,000 Pro credits</strong> have just been reset. Keep creating viral content!`,
-            cta: 'Go to Dashboard →',
-            ctaUrl: 'https://viralhighlight.com/en/dashboard',
-            upgrade: '',
-        },
-    },
-    es: {
-        free: {
-            subject: '✨ Tus 50 créditos se han renovado',
-            title: '✨ ¡Créditos renovados!',
-            body: (name: string) => `Hola ${name}, tus <strong>50 créditos gratuitos</strong> acaban de renovarse. ¡Hora de crear algo viral!`,
-            cta: 'Usar mis créditos →',
-            ctaUrl: 'https://viralhighlight.com/es/tools',
-            upgrade: '¿Necesitas más créditos? <a href="https://viralhighlight.com/es/pricing" style="color:#6B3FE4;font-weight:700;">Hazte Pro</a> y consigue 1.000 créditos al mes.',
-        },
-        pro: {
-            subject: '✨ Tus 1.000 créditos Pro se han renovado',
-            title: '✨ ¡Créditos Pro renovados!',
-            body: (name: string) => `Hola ${name}, tus <strong>1.000 créditos Pro</strong> acaban de renovarse. ¡Sigue creando contenido viral!`,
-            cta: 'Ir al Dashboard →',
-            ctaUrl: 'https://viralhighlight.com/es/dashboard',
-            upgrade: '',
-        },
-    },
-}
 
 export async function sendCreditsRenewedEmail(
     to: string,
@@ -239,10 +186,25 @@ export async function sendCreditsRenewedEmail(
     const resend = getResend()
     if (!resend) return
 
-    const firstName = name?.split(' ')[0] || 'there'
-    const lang = (locale === 'es' ? 'es' : 'en') as 'en' | 'es'
-    const copy = creditsRenewedCopy[lang][plan]
-    const credits = plan === 'pro' ? '1,000' : '50'
+    const lang = toLocale(locale)
+    const t = await getServerTranslator(lang, 'emails')
+    const firstName = name?.split(' ')[0] || t('fallback_name')
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+    const amount = plan === 'pro' ? 1000 : 50
+    const credits = new Intl.NumberFormat(LOCALE_TAGS[lang]).format(amount)
+    const strong = (chunks: string) => `<strong>${chunks}</strong>`
+    const copy = {
+        subject: t(`credits_renewed.${plan}.subject`, { credits }),
+        title: t(`credits_renewed.${plan}.title`),
+        body: t.markup(`credits_renewed.${plan}.body`, { name: firstName, credits, strong }),
+        cta: t(`credits_renewed.${plan}.cta`),
+        ctaUrl: plan === 'pro' ? `${appUrl}/${lang}/dashboard` : `${appUrl}/${lang}/tools`,
+        upgrade: plan === 'pro'
+            ? ''
+            : t.markup('credits_renewed.free.upgrade', {
+                link: chunks => `<a href="${appUrl}/${lang}/pricing" style="color:#6B3FE4;font-weight:700;">${chunks}</a>`,
+            }),
+    }
     const gradient = plan === 'pro'
         ? 'linear-gradient(135deg,#6366f1,#8b5cf6)'
         : 'linear-gradient(135deg,#00C8E8,#6B3FE4)'
@@ -266,12 +228,12 @@ export async function sendCreditsRenewedEmail(
         <tr>
           <td style="padding:40px;">
             <p style="margin:0 0 24px;color:#475569;font-size:15px;line-height:1.7;">
-              ${copy.body(firstName)}
+              ${copy.body}
             </p>
             <table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:28px;">
               <tr>
                 <td style="background:#f8fafc;border-radius:12px;padding:20px;text-align:center;">
-                  <p style="margin:0 0 4px;color:#64748b;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Créditos disponibles</p>
+                  <p style="margin:0 0 4px;color:#64748b;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">${t('credits_renewed.available')}</p>
                   <p style="margin:0;font-size:48px;font-weight:800;background:${gradient};-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${credits}</p>
                 </td>
               </tr>
@@ -300,31 +262,6 @@ export async function sendCreditsRenewedEmail(
 
 // ─── Viral Alert Email ────────────────────────────────────────────────────────
 
-const alertCopy = {
-    en: {
-        subject: (account: string) => `🔥 Viral content detected on ${account}`,
-        title: '🔥 Viral Content Detected',
-        intro: (account: string, platform: string) =>
-            `A post from <strong>${account}</strong> on ${platform} is going viral right now.`,
-        scoreLabel: 'Viral Score',
-        descLabel: 'Post summary',
-        cta: 'View in Viral Radar →',
-        ctaUrl: 'https://viralhighlight.com/en/dashboard/viral-radar',
-        footer: "You're receiving this because you track this account in Viral Radar.",
-    },
-    es: {
-        subject: (account: string) => `🔥 Contenido viral detectado en ${account}`,
-        title: '🔥 Contenido Viral Detectado',
-        intro: (account: string, platform: string) =>
-            `Una publicación de <strong>${account}</strong> en ${platform} está siendo viral ahora mismo.`,
-        scoreLabel: 'Puntuación viral',
-        descLabel: 'Resumen del post',
-        cta: 'Ver en Viral Radar →',
-        ctaUrl: 'https://viralhighlight.com/es/dashboard/viral-radar',
-        footer: 'Recibes este email porque sigues esta cuenta en Viral Radar.',
-    },
-}
-
 export async function sendViralAlertEmail({
     to,
     name,
@@ -332,7 +269,8 @@ export async function sendViralAlertEmail({
     accountName,
     platform,
     score,
-    description,
+    views,
+    multiplier,
 }: {
     to: string
     name: string
@@ -340,17 +278,35 @@ export async function sendViralAlertEmail({
     accountName: string
     platform: string
     score: number
-    description: string
+    views: number
+    multiplier: number
 }) {
     const resend = getResend()
     if (!resend) return
 
-    const copy = alertCopy[locale as 'en' | 'es'] ?? alertCopy.en
+    const lang = toLocale(locale)
+    const t = await getServerTranslator(lang, 'emails.viral_alert')
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+    const copy = {
+        subject: t('subject', { account: accountName }),
+        title: t('title'),
+        intro: t.markup('intro', { account: accountName, platform, strong: chunks => `<strong>${chunks}</strong>` }),
+        scoreLabel: t('score_label'),
+        descLabel: t('desc_label'),
+        cta: t('cta'),
+        ctaUrl: `${appUrl}/${lang}/dashboard/viral-radar`,
+        footer: t('footer'),
+    }
+    const description = t('description', {
+        score,
+        views: new Intl.NumberFormat(LOCALE_TAGS[lang]).format(views),
+        multiplier: multiplier.toFixed(1),
+    })
 
     return resend.emails.send({
         from: FROM,
         to,
-        subject: copy.subject(accountName),
+        subject: copy.subject,
         html: `
 <!DOCTYPE html>
 <html>
@@ -371,7 +327,7 @@ export async function sendViralAlertEmail({
           <tr>
             <td style="padding:40px;">
               <p style="margin:0 0 24px;color:#475569;font-size:15px;line-height:1.6;">
-                ${copy.intro(accountName, platform)}
+                ${copy.intro}
               </p>
 
               <!-- Score badge -->

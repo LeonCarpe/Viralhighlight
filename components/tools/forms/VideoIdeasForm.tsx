@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useTranslations, useLocale } from 'next-intl'
+import { useTranslations} from 'next-intl'
 import { Loader2 } from 'lucide-react'
 
 export default function VideoIdeasForm({
@@ -12,8 +12,8 @@ export default function VideoIdeasForm({
     loading: boolean
 }) {
     const t = useTranslations('tool_page')
-    const locale = useLocale()
 
+    const tx = useTranslations('tool_forms.video_ideas')
     const [topic, setTopic] = useState('')
     const [platform, setPlatform] = useState('tiktok')
     const [tone, setTone] = useState('engaging')
@@ -33,7 +33,7 @@ export default function VideoIdeasForm({
             {/* Search Input */}
             <div>
                 <label htmlFor="topic" className="block text-sm font-semibold text-slate-700 mb-2">
-                    {locale === 'es' ? 'Nicho o tema del contenido' : 'Niche or content topic'}
+                    {tx('niche_or_content_topic')}
                 </label>
                 <div className="relative">
                     <input
@@ -43,9 +43,7 @@ export default function VideoIdeasForm({
                         value={topic}
                         onChange={e => setTopic(e.target.value)}
                         placeholder={
-                            locale === 'es'
-                                ? 'ej. coches deportivos, marketing digital, recetas veganas...'
-                                : 'e.g. sports cars, digital marketing, vegan recipes...'
+                            tx('e_g_sports_cars_digital_marketing')
                         }
                         className="input-field shadow-sm"
                         required
@@ -90,7 +88,7 @@ export default function VideoIdeasForm({
                 {/* Tone/Format */}
                 <div className="space-y-2">
                     <label htmlFor="tone" className="block text-sm font-semibold text-slate-700">
-                        {locale === 'es' ? 'Formato / Estilo' : 'Format / Style'}
+                        {tx('format_style')}
                     </label>
                     <div className="relative border border-slate-200 rounded-xl overflow-hidden shadow-sm focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20 transition-all bg-white hover:border-slate-300">
                         <select
@@ -102,14 +100,14 @@ export default function VideoIdeasForm({
                             disabled={loading}
                         >
                             <option value="educational">
-                                {locale === 'es' ? 'Educativo / Valor' : 'Educational / Value'}
+                                {tx('educational_value')}
                             </option>
-                            <option value="entertaining">{locale === 'es' ? 'Entretenimiento' : 'Entertaining'}</option>
+                            <option value="entertaining">{tx('entertaining')}</option>
                             <option value="controversial">
-                                {locale === 'es' ? 'Polemica / Debate' : 'Controversial / Debate'}
+                                {tx('controversial_debate')}
                             </option>
                             <option value="storytelling">
-                                {locale === 'es' ? 'Historia personal' : 'Storytelling'}
+                                {tx('storytelling')}
                             </option>
                         </select>
                         <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
@@ -128,9 +126,9 @@ export default function VideoIdeasForm({
                 {/* Target Audience (Takes full width) */}
                 <div className="space-y-2 sm:col-span-2">
                     <label htmlFor="target" className="block text-sm font-semibold text-slate-700">
-                        {locale === 'es' ? 'Público objetivo' : 'Target audience'}{' '}
+                        {tx('target_audience')}{' '}
                         <span className="text-slate-400 font-normal">
-                            {locale === 'es' ? '(Opcional)' : '(Optional)'}
+                            {tx('optional')}
                         </span>
                     </label>
                     <div className="relative">
@@ -141,9 +139,7 @@ export default function VideoIdeasForm({
                             value={target}
                             onChange={e => setTarget(e.target.value)}
                             placeholder={
-                                locale === 'es'
-                                    ? 'ej. principiantes, compradores, madres...'
-                                    : 'e.g. beginners, buyers, moms...'
+                                tx('e_g_beginners_buyers_moms')
                             }
                             className="input-field shadow-sm bg-white"
                             disabled={loading}

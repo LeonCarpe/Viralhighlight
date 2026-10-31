@@ -1,6 +1,8 @@
 import { fetchAccount, fetchAccountVideos, type SocialPlatform, type SocialPost } from '@/lib/social'
 import { sql } from '@/lib/db'
 import { readVideoMeta } from './video-url'
+import { toLocale } from '@/lib/i18n/locales'
+import { getServerTranslator } from '@/lib/i18n/messages'
 
 // The trend detector only generates from recent viral posts; below this many, it refuses before charging.
 const MIN_TREND_POSTS = 3
@@ -76,27 +78,11 @@ export async function readProfileSummary(profile: ProfileRef): Promise<string | 
     return summarizeProfile(profile.username, posts, account.follower_count)
 }
 
-const MESSAGES = {
-    invalid_video_url: {
-        en: "We couldn't read that video. Use a public TikTok or YouTube link (Instagram isn't supported yet).",
-        es: 'No pudimos leer ese vídeo. Usa un enlace público de TikTok o YouTube (Instagram aún no está soportado).',
-    },
-    profile_not_found: {
-        en: "We couldn't find that public profile. Check the link or username.",
-        es: 'No encontramos ese perfil público. Revisa el enlace o el usuario.',
-    },
-    no_trend_data: {
-        en: "We don't have recent viral posts for this niche yet, so we can't generate trend ideas. Try a broader niche.",
-        es: 'Todavía no tenemos posts virales recientes de este nicho, así que no podemos generar ideas. Prueba con un nicho más amplio.',
-    },
-    unsupported_profile_url: {
-        en: 'Use a profile link from TikTok, Instagram or YouTube.',
-        es: 'Usa un enlace de perfil de TikTok, Instagram o YouTube.',
-    },
-} as const
+type SourceError = 'invalid_video_url' | 'profile_not_found' | 'no_trend_data' | 'unsupported_profile_url'
 
-function fail(error: keyof typeof MESSAGES, locale: string): PreparedInput {
-    return { ok: false, error, message: MESSAGES[error][locale === 'es' ? 'es' : 'en'] }
+async function fail(error: SourceError, locale: string): Promise<PreparedInput> {
+    const t = await getServerTranslator(toLocale(locale), 'api_errors')
+    return { ok: false, error, message: t(error) }
 }
 
 export async function prepareToolInput(

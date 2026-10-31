@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Link2, Layers, AlertCircle, CheckCircle2, User, Users } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -58,7 +58,7 @@ export default function CompetitorAnalyzerForm({
     onSubmit: (data: Record<string, string>) => void
     loading: boolean
 }) {
-    const locale = useLocale()
+    const tx = useTranslations('tool_forms.competitor_analyzer')
     const [yourUrl, setYourUrl] = useState('')
     const [competitorUrl, setCompetitorUrl] = useState('')
     const [niche, setNiche] = useState('')
@@ -97,7 +97,7 @@ export default function CompetitorAnalyzerForm({
                 <div>
                     <label htmlFor="your-url" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                         <User className="h-3.5 w-3.5 text-slate-400" />
-                        {locale === 'es' ? 'Tu Perfil' : 'Your Profile'}
+                        {tx('your_profile')}
                         <span className="text-red-500">*</span>
                     </label>
                     <div className="relative">
@@ -106,7 +106,7 @@ export default function CompetitorAnalyzerForm({
                             type="url"
                             value={yourUrl}
                             onChange={e => setYourUrl(e.target.value)}
-                            placeholder="https://www.instagram.com/tu_cuenta"
+                            placeholder={tx('your_profile_placeholder')}
                             required
                             autoComplete="off"
                             className={cn(
@@ -133,7 +133,7 @@ export default function CompetitorAnalyzerForm({
                 <div>
                     <label htmlFor="competitor-url" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                         <Users className="h-3.5 w-3.5 text-slate-400" />
-                        {locale === 'es' ? 'Perfil del Competidor' : 'Competitor Profile'}
+                        {tx('competitor_profile')}
                         <span className="text-red-500">*</span>
                     </label>
                     <div className="relative">
@@ -142,7 +142,7 @@ export default function CompetitorAnalyzerForm({
                             type="url"
                             value={competitorUrl}
                             onChange={e => setCompetitorUrl(e.target.value)}
-                            placeholder="https://www.instagram.com/competencia"
+                            placeholder={tx('competitor_profile_placeholder')}
                             required
                             autoComplete="off"
                             className={cn(
@@ -172,12 +172,12 @@ export default function CompetitorAnalyzerForm({
                     {samePlatform ? (
                         <div className={cn('inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold', yourPlatform.color)}>
                             {yourPlatform.icon}
-                            {locale === 'es' ? `Comparación detectada en ${yourPlatform.label}` : `${yourPlatform.label} Comparison Detected`}
+                            {tx('comparison_detected', { label: yourPlatform.label })}
                         </div>
                     ) : (
                         <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
                             <AlertCircle className="h-3.5 w-3.5" />
-                            {locale === 'es' ? 'Precaución: Plataformas diferentes (recomendamos comparar la misma)' : 'Warning: Different platforms (we recommend comparing the same)'}
+                            {tx('warning_different_platforms_we_recommend_comparing')}
                         </div>
                     )}
                 </div>
@@ -187,14 +187,14 @@ export default function CompetitorAnalyzerForm({
             <div>
                 <label htmlFor="niche" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                     <Layers className="h-3.5 w-3.5 text-slate-400" />
-                    {locale === 'es' ? 'Nicho (opcional)' : 'Niche (optional)'}
+                    {tx('niche_optional')}
                 </label>
                 <input
                     id="niche"
                     type="text"
                     value={niche}
                     onChange={e => setNiche(e.target.value)}
-                    placeholder={locale === 'es' ? 'Ej: fitness, moda, comedia...' : 'e.g. fitness, beauty, comedy...'}
+                    placeholder={tx('e_g_fitness_beauty_comedy')}
                     className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/15 transition-all"
                 />
             </div>
@@ -210,15 +210,13 @@ export default function CompetitorAnalyzerForm({
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                         </svg>
-                        {locale === 'es' ? 'Analizando Competidor...' : 'Analyzing Competitor...'}
+                        {tx('analyzing_competitor')}
                     </>
-                ) : locale === 'es' ? 'Comparar Perfiles ⚔️' : 'Compare Profiles ⚔️'}
+                ) : tx('compare_profiles')}
             </button>
 
             <p className="text-center text-xs text-slate-400">
-                {locale === 'es'
-                    ? 'Compara 2 perfiles para encontrar gaps de contenido y robar alcance.'
-                    : 'Compare 2 profiles to find content gaps and steal reach.'}
+                {tx('compare_2_profiles_to_find_content')}
             </p>
         </form>
     )

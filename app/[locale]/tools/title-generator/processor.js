@@ -1,6 +1,7 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'youtube', tone = 'click-worthy' } = input;
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformTitleNotes = {
         youtube: 'YouTube: Title is the #1 CTR driver and CTR is the #1 ranking signal. Target 50–60 chars for full mobile visibility. Numbers increase CTR ~36% — specific beats round ("23k" > "20k"). High-converting power words: "Secret", "Actually", "Nobody", "Exact", "Honest", "Finally", "Real". Year brackets [2026] signal freshness. Best structure: [specific outcome] + [counterintuitive element] + [who it\'s for]. A/B test insight: same video, different title can drive 4x different view counts.',

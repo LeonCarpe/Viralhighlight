@@ -6,6 +6,8 @@ import Footer from '@/components/Footer'
 import { getBlogPost, blogPosts, getLocalizedPost } from '@/lib/blog/posts'
 import { Clock, ArrowLeft, ArrowRight } from 'lucide-react'
 import { ArticleJsonLd, BreadcrumbListJsonLd } from '@/components/JsonLd'
+import { LOCALES, LOCALE_TAGS, alternateLanguages, toLocale } from '@/lib/i18n/locales'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 interface Props {
     params: Promise<{ locale: string; slug: string }>
@@ -15,14 +17,13 @@ export const dynamic = 'force-static'
 
 // Module-level cache: avoids re-processing markdown on each re-render during ISR
 const markdownCache = new Map<string, string>()
-function getRenderedContent(slug: string, content: string): string {
-    if (!markdownCache.has(slug)) markdownCache.set(slug, renderMarkdown(content))
-    return markdownCache.get(slug)!
+function getRenderedContent(cacheKey: string, content: string): string {
+    if (!markdownCache.has(cacheKey)) markdownCache.set(cacheKey, renderMarkdown(content))
+    return markdownCache.get(cacheKey)!
 }
 
 export function generateStaticParams() {
-    const locales = ['en', 'es']
-    return locales.flatMap(locale =>
+    return LOCALES.flatMap(locale =>
         blogPosts.map(post => ({ locale, slug: post.slug }))
     )
 }
@@ -38,16 +39,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     const raw = getBlogPost(slug)
     if (!raw) return {}
     const post = getLocalizedPost(raw, locale)
+    const t = await getTranslations({ locale, namespace: 'blog' })
     const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
     return {
-        title: `${post.title} | ViralHighlight Blog`,
+        title: t('post_meta_title', { title: post.title }),
         description: post.excerpt,
         alternates: {
             canonical: `${BASE_URL}/${locale}/blog/${slug}`,
-            languages: {
-                en: `${BASE_URL}/en/blog/${slug}`,
-                es: `${BASE_URL}/es/blog/${slug}`,
-            },
+            languages: alternateLanguages(BASE_URL, `/blog/${slug}`),
         },
         openGraph: {
             title: post.title,
@@ -110,8 +109,9 @@ export default async function BlogPostPage(props: Props) {
 
     const rawPost = getBlogPost(slug)
     if (!rawPost) notFound()
+    setRequestLocale(locale)
     const post = getLocalizedPost(rawPost, locale)
-    const isEs = locale === 'es'
+    const t = await getTranslations('blog')
 
     const postIndex = blogPosts.findIndex(p => p.slug === slug)
     const prev = postIndex > 0 ? getLocalizedPost(blogPosts[postIndex - 1], locale) : null
@@ -129,7 +129,7 @@ export default async function BlogPostPage(props: Props) {
                 locale={locale}
             />
             <BreadcrumbListJsonLd items={[
-                { name: isEs ? 'Inicio' : 'Home', url: `${BASE_URL}/${locale}` },
+                { name: t('home'), url: `${BASE_URL}/${locale}` },
                 { name: 'Blog', url: `${BASE_URL}/${locale}/blog` },
                 { name: post.title, url: `${BASE_URL}/${locale}/blog/${slug}` },
             ]} />
@@ -139,15 +139,15 @@ export default async function BlogPostPage(props: Props) {
                 <div className={`bg-gradient-to-br ${post.coverGradient} py-20`}>
                     <div className="mx-auto max-w-3xl px-4 sm:px-6">
                         <Link href={`/${locale}/blog`} className="inline-flex items-center gap-1.5 text-white/70 hover:text-white text-sm mb-8 transition-colors">
-                            <ArrowLeft size={14} /> {isEs ? 'Volver al Blog' : 'Back to Blog'}
+                            <ArrowLeft size={14} /> {t('back')}
                         </Link>
                         <span className="inline-block text-xs font-bold uppercase tracking-widest text-white/80 bg-white/10 px-3 py-1 rounded-full mb-4">
                             {post.category}
                         </span>
                         <h1 className="text-3xl font-extrabold text-white sm:text-4xl leading-tight">{post.title}</h1>
                         <div className="mt-6 flex items-center gap-4 text-white/70 text-sm">
-                            <span className="flex items-center gap-1.5"><Clock size={14} /> {post.readTime} {isEs ? 'min de lectura' : 'min read'}</span>
-                            <span>{new Date(post.publishedAt).toLocaleDateString(isEs ? 'es-ES' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                            <span className="flex items-center gap-1.5"><Clock size={14} /> {t('min_read', { minutes: post.readTime })}</span>
+                            <span>{new Date(post.publishedAt).toLocaleDateString(LOCALE_TAGS[toLocale(locale)], { month: 'long', day: 'numeric', year: 'numeric' })}</span>
                         </div>
                     </div>
                 </div>
@@ -156,20 +156,20 @@ export default async function BlogPostPage(props: Props) {
                 <div className="mx-auto max-w-3xl px-4 sm:px-6 py-16">
                     <div
                         className="prose-custom"
-                        dangerouslySetInnerHTML={{ __html: getRenderedContent(slug, post.content) }}
+                        dangerouslySetInnerHTML={{ __html: getRenderedContent(`${locale}:${slug}`, post.content) }}
                     />
 
                     {/* Navigation */}
                     <div className="mt-16 grid gap-4 border-t border-slate-200 dark:border-slate-700 pt-12 sm:grid-cols-2">
                         {prev && (
                             <Link href={`/${locale}/blog/${prev.slug}`} className="group flex flex-col gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 hover:border-brand-300 transition-colors">
-                                <span className="text-xs text-slate-400 flex items-center gap-1"><ArrowLeft size={12} /> {isEs ? 'Anterior' : 'Previous'}</span>
+                                <span className="text-xs text-slate-400 flex items-center gap-1"><ArrowLeft size={12} /> {t('previous')}</span>
                                 <span className="font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 transition-colors line-clamp-2 text-sm">{prev.title}</span>
                             </Link>
                         )}
                         {next && (
                             <Link href={`/${locale}/blog/${next.slug}`} className="group flex flex-col gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 hover:border-brand-300 transition-colors sm:text-right sm:items-end">
-                                <span className="text-xs text-slate-400 flex items-center gap-1">{isEs ? 'Siguiente' : 'Next'} <ArrowRight size={12} /></span>
+                                <span className="text-xs text-slate-400 flex items-center gap-1">{t('next')} <ArrowRight size={12} /></span>
                                 <span className="font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 transition-colors line-clamp-2 text-sm">{next.title}</span>
                             </Link>
                         )}

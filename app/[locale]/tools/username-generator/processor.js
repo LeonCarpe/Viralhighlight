@@ -1,6 +1,7 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'instagram' } = input;
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     return `${lang} You are a personal brand naming strategist who has named 300+ creator brands across TikTok, Instagram, and YouTube. You understand what makes a username memorable, discoverable, and brand-scalable vs. what names pigeonhole a creator or are impossible to remember after one viewing.
 

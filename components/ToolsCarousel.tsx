@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useRef, useCallback, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { ToolIcon } from '@/components/tools/ToolIcon'
 
 export interface CarouselTool {
@@ -25,6 +25,7 @@ interface ToolsCarouselProps {
 const SPEED = 0.6 // px per frame at 60 fps
 
 export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProps) {
+    const tx = useTranslations('tools_carousel')
     const containerRef = useRef<HTMLDivElement>(null)
     const pausedRef = useRef(false)
     const isDragging = useRef(false)
@@ -174,7 +175,7 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
                                             {tool.name}
                                         </span>
                                         {tool.isPremium && (
-                                            <span className="badge-premium text-[10px] px-1.5 py-0">PRO</span>
+                                            <span className="badge-premium text-[10px] px-1.5 py-0">{tx('pro')}</span>
                                         )}
                                     </div>
                                 </div>

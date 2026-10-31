@@ -4,20 +4,22 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import TrendDiscoveryClient from '@/components/trend-engine/TrendDiscoveryClient'
-import { getTrendReport } from '@/lib/trend-engine/demo-data'
+import { getLocalizedTrendReport } from '@/lib/trend-engine/demo-data'
+import { LOCALE_TAGS, toLocale } from '@/lib/i18n/locales'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { TrendingUp } from 'lucide-react'
 
-export const metadata: Metadata = {
-    title: 'Trend Discovery Engine — ViralHighlight',
-    description: 'Detect emerging social media trends before they go viral. Analyze hook patterns, content formats, and trending topics across platforms.',
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+    const { locale } = await props.params
+    const t = await getTranslations({ locale, namespace: 'trend_discovery' })
+    return { title: t('meta_title'), description: t('meta_description') }
 }
 
 export default async function TrendDiscoveryPage(props: { params: Promise<{ locale: string }> }) {
     const params = await props.params;
     const { locale } = params
     setRequestLocale(locale)
-    const report = getTrendReport(locale as 'en' | 'es')
+    const report = await getLocalizedTrendReport(toLocale(locale))
     const t = await getTranslations('trend_discovery')
 
     return (
@@ -46,7 +48,7 @@ export default async function TrendDiscoveryPage(props: { params: Promise<{ loca
                         {t('subtitle')}
                     </p>
                     <p className="mt-3 text-xs text-slate-400">
-                        {t('last_analyzed')} {new Date(report.analyzedAt).toLocaleDateString(locale === 'es' ? 'es-ES' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                        {t('last_analyzed')} {new Date(report.analyzedAt).toLocaleDateString(LOCALE_TAGS[toLocale(locale)], { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </p>
                 </div>
             </section>

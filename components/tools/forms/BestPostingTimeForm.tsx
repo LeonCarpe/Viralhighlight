@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useTranslations, useLocale } from 'next-intl'
+import { useTranslations} from 'next-intl'
 import { Instagram, Youtube, HelpCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -13,8 +13,8 @@ export default function BestPostingTimeForm({
     loading: boolean
 }) {
     const t = useTranslations('tool_page.form')
-    const locale = useLocale()
 
+    const tx = useTranslations('tool_forms.best_posting_time')
     const [topic, setTopic] = useState('')
     const [platform, setPlatform] = useState('instagram')
     const [timezone, setTimezone] = useState('')
@@ -121,7 +121,7 @@ export default function BestPostingTimeForm({
                         {t('timezone_detected')}
                     </p>
                     <p className="text-sm text-slate-500 mt-0.5">
-                        {timezone || (locale === 'es' ? 'Detectando...' : 'Detecting...')}
+                        {timezone || (tx('detecting'))}
                     </p>
                     <p className="text-xs text-slate-400 mt-2">
                         {t('timezone_explanation')}

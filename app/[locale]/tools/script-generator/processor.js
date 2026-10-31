@@ -1,6 +1,7 @@
+import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'tiktok', tone = 'engaging', target = 'general audience' } = input;
-    const lang = locale === 'es' ? 'Write everything in Spanish.' : 'Write everything in English.';
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformScriptNotes = {
         tiktok: 'TikTok: 45–75 second sweet spot for virality. The algorithm rewards re-watches — engineer a mid-video reveal at 40–50% that reframes the setup and makes viewers watch again to catch what they missed. Pacing: one idea per sentence, max 10 words each. Every 8–10 seconds, a new micro-revelation or unexpected turn. The hook must physically pause the thumb in 1.5 seconds. Transitions drive retention more than content quality. Never resolve the main tension until the last 10 seconds.',

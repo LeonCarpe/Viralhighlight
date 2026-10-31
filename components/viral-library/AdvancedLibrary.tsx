@@ -1,10 +1,12 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { viralLibraryDB } from '@/lib/data/viral-library-db'
 import { Search, Flame, PlayCircle, Eye, MessageCircle, Heart, Share2, Filter } from 'lucide-react'
 
 export default function AdvancedLibrary() {
+    const tx = useTranslations('viral_library.advanced')
     const [search, setSearch] = useState('')
     const [filterPlatform, setFilterPlatform] = useState('all')
     const [filterNiche, setFilterNiche] = useState('all')
@@ -25,7 +27,7 @@ export default function AdvancedLibrary() {
                     <Search className="absolute left-4 top-3.5 h-5 w-5 text-slate-400" />
                     <input
                         type="text"
-                        placeholder="Search hooks, niches, trends..."
+                        placeholder={tx('search_hooks_niches_trends')}
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         className="w-full pl-12 pr-4 py-3 bg-white border border-slate-200 rounded-2xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all"
@@ -40,7 +42,7 @@ export default function AdvancedLibrary() {
                             value={filterPlatform}
                             onChange={(e) => setFilterPlatform(e.target.value)}
                         >
-                            <option value="all">All Platforms</option>
+                            <option value="all">{tx('all_platforms')}</option>
                             <option value="tiktok">TikTok</option>
                             <option value="instagram">Instagram</option>
                             <option value="youtube">YouTube Shorts</option>
@@ -52,7 +54,7 @@ export default function AdvancedLibrary() {
                         value={filterNiche}
                         onChange={(e) => setFilterNiche(e.target.value)}
                     >
-                        <option value="all">All Niches</option>
+                        <option value="all">{tx('all_niches')}</option>
                         {niches.map(niche => (
                             <option key={niche} value={niche} className="capitalize">{niche}</option>
                         ))}
@@ -106,11 +108,11 @@ export default function AdvancedLibrary() {
 
                         <div className="space-y-3 mb-6">
                             <div>
-                                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Format & Framework</span>
+                                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">{tx('format_framework')}</span>
                                 <p className="text-sm font-medium text-slate-700">{video.format} <span className="text-slate-300 mx-1">•</span> <span className="text-brand-600 capitalize">{video.hookType} hook</span></p>
                             </div>
                             <div>
-                                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Retention Drivers</span>
+                                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">{tx('retention_drivers')}</span>
                                 <div className="flex flex-wrap gap-1.5">
                                     {video.retentionDrivers.map((driver, idx) => (
                                         <span key={idx} className="text-xs font-medium bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md border border-indigo-100">
@@ -124,7 +126,7 @@ export default function AdvancedLibrary() {
                         <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                             <span className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
                                 <PlayCircle className="w-4 h-4" />
-                                {video.durationSeconds}s duration
+                                {tx('duration', { seconds: video.durationSeconds })}
                             </span>
                             <a
                                 href={video.url}
@@ -132,7 +134,7 @@ export default function AdvancedLibrary() {
                                 rel="noopener noreferrer"
                                 className="text-sm font-bold text-brand-600 hover:text-brand-700 flex items-center gap-1 group-hover:underline"
                             >
-                                View Original Content
+                                {tx('view_original_content')}
                             </a>
                         </div>
                     </div>
@@ -141,8 +143,8 @@ export default function AdvancedLibrary() {
                 {filteredData.length === 0 && (
                     <div className="col-span-2 text-center py-20 bg-slate-50 rounded-3xl border border-dashed border-slate-200">
                         <Search className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-                        <h3 className="text-lg font-bold text-slate-900">No videos found</h3>
-                        <p className="text-slate-500 mt-1">Try adjusting your search filters.</p>
+                        <h3 className="text-lg font-bold text-slate-900">{tx('no_videos_found')}</h3>
+                        <p className="text-slate-500 mt-1">{tx('try_adjusting_your_search_filters')}</p>
                     </div>
                 )}
             </div>

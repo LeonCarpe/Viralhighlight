@@ -8,8 +8,9 @@ import { getCreditCost } from '@/lib/credits/config'
 import { prepareToolInput } from '@/lib/tools/source-check'
 import { checkAndDeductCredits, refundCredits } from '@/lib/credits/service'
 import { getModelForPlan } from '@/lib/ai/generate'
+import { DEFAULT_LOCALE, isLocale, type Locale } from '@/lib/i18n/locales'
+import { getServerTranslator } from '@/lib/i18n/messages'
 
-const VALID_LOCALES = ['en', 'es'] as const
 const MAX_BODY_SIZE = 10_000
 const MAX_FIELD_LENGTH = 2_000
 
@@ -65,6 +66,7 @@ function refundGuestUse(ip: string): void {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export async function POST(request: NextRequest) {
+    let requestLocale: Locale = DEFAULT_LOCALE
     try {
         // CSRF protection - Ensure production and localhost are allowed
         const origin = request.headers.get('origin')
@@ -98,9 +100,11 @@ export async function POST(request: NextRequest) {
         if (!toolSlug || !input) {
             return NextResponse.json({ error: 'Missing toolSlug or input' }, { status: 400 })
         }
-        if (!VALID_LOCALES.includes(locale)) {
+        if (!isLocale(locale)) {
             return NextResponse.json({ error: 'Invalid locale' }, { status: 400 })
         }
+        requestLocale = locale
+        const t = await getServerTranslator(locale, 'api_errors')
         if (!/^[a-z0-9-]+$/.test(toolSlug)) {
             return NextResponse.json({ error: 'Invalid tool slug' }, { status: 400 })
         }
@@ -130,7 +134,7 @@ export async function POST(request: NextRequest) {
         if (!session?.user?.id) {
             if (!isGuestAllowedTool) {
                 return NextResponse.json(
-                    { error: 'auth_required', message: 'Please sign in to use this tool.' },
+                    { error: 'auth_required', message: t('auth_required') },
                     { status: 401 }
                 )
             }
@@ -146,10 +150,7 @@ export async function POST(request: NextRequest) {
                 return NextResponse.json(
                     {
                         error: 'guest_limit_reached',
-                        message:
-                            locale === 'es'
-                                ? 'Has alcanzado el límite de 2 usos gratuitos al día. Regístrate gratis para obtener 50 créditos mensuales.'
-                                : 'You have reached the 2 free daily uses limit. Sign up for free to get 50 monthly credits.',
+                        message: t('guest_limit_reached', { limit: GUEST_DAILY_LIMIT }),
                         remaining: 0,
                     },
                     { status: 429 }
@@ -159,7 +160,7 @@ export async function POST(request: NextRequest) {
             // Guest: generate without credit deduction
             const allTools = await getAllTools()
             if (!allTools[toolSlug]) {
-                return NextResponse.json({ error: 'Tool not found' }, { status: 404 })
+                return NextResponse.json({ error: t('tool_not_found') }, { status: 404 })
             }
 
             const guestResult = await generateContent({ toolSlug, input: generationInput, locale, userPlan: 'free' })
@@ -184,7 +185,7 @@ export async function POST(request: NextRequest) {
         const rateCheck = checkRateLimit(userId)
         if (!rateCheck.allowed) {
             return NextResponse.json(
-                { error: 'rate_limit', message: 'Too many requests. Please wait a moment.' },
+                { error: 'rate_limit', message: t('rate_limit') },
                 { status: 429, headers: { 'Retry-After': String(rateCheck.retryAfter) } }
             )
         }
@@ -193,7 +194,7 @@ export async function POST(request: NextRequest) {
 
         const allTools = await getAllTools()
         if (!allTools[toolSlug]) {
-            return NextResponse.json({ error: 'Tool not found' }, { status: 404 })
+            return NextResponse.json({ error: t('tool_not_found') }, { status: 404 })
         }
 
         // Credit check & deduct (atomic)
@@ -206,7 +207,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json(
                 {
                     error: 'insufficient_credits',
-                    message: 'You have run out of credits. Upgrade to Pro for more.',
+                    message: t('insufficient_credits'),
                     remaining,
                     upgradeUrl: `${appUrl}/${locale}/pricing?utm_source=credits_exhausted`,
                 },
@@ -307,7 +308,7 @@ export async function POST(request: NextRequest) {
 
         // Notify user when credits drop to 5 or below (fire-and-forget)
         if (remaining !== undefined && remaining <= 5 && session.user.email) {
-            sendCreditsLowEmail(session.user.email, session.user.name ?? '', remaining).catch((err: unknown) =>
+            sendCreditsLowEmail(session.user.email, session.user.name ?? '', remaining, locale).catch((err: unknown) =>
                 console.error('[Credits] Low-credit email failed:', err)
             )
         }
@@ -318,10 +319,11 @@ export async function POST(request: NextRequest) {
         )
     } catch (error: any) {
         console.error('API Error in /api/tools/generate:', error)
+        const t = await getServerTranslator(requestLocale, 'api_errors')
         return NextResponse.json(
             {
                 error: 'Internal server error',
-                message: 'An unexpected error occurred. Please try again later.',
+                message: t('unexpected'),
             },
             { status: 500 }
         )
