@@ -423,7 +423,7 @@
     "clickbait-title-maker_name": "Créateur de titres accrocheurs",
     "clickbait-title-maker_desc": "Créez des titres irrésistibles qui génèrent des clics et des vues massifs.",
     "trending-hashtag-finder_name": "Finder de hashtags tendances",
-    "trending-hashtag-finder_desc": "Discover the most effective hashtags to maximize your reach.",
+    "trending-hashtag-finder_desc": "Découvrez les hashtags les plus efficaces pour maximiser votre portée.",
     "business-bio-generator_name": "Générateur de bio professionnelle",
     "business-bio-generator_desc": "Rédigez une biographie professionnelle qui convertit les visiteurs en clients.",
     "gaming-idea-generator_name": "Générateur d'idées de jeux",
@@ -558,7 +558,7 @@
     "crypto-trading-content-plan_desc": "Analysez le marché et partagez des prévisions avec une stratégie solide.",
     "30_day_content_challenge": {
       "description": "Défi de contenu en ligne gratuit de 30 jours pour les créateurs de médias sociaux. Générez des idées prêtes à l'emploi en secondes.",
-      "name": "30 Day Content Challenge"
+      "name": "Défi contenu de 30 jours"
     },
     "aesthetic_caption_generator": {
       "description": "Générateur de légendes esthétiques en ligne gratuit pour les créateurs de médias sociaux. Générez des idées prêtes à l'emploi en secondes.",
@@ -566,11 +566,11 @@
     },
     "aesthetic_instagram_captions": {
       "description": "Légendes Instagram esthétiques en ligne gratuites pour les créateurs de médias sociaux. Générez des idées prêtes à l'emploi en secondes.",
-      "name": "Aesthetic Instagram Captions"
+      "name": "Légendes Instagram esthétiques"
     },
     "aesthetic_modeling_usernames": {
       "description": "Noms d'utilisateur de mannequinat esthétiques en ligne gratuits pour les créateurs de médias sociaux. Générez des idées prêtes à l'emploi en secondes.",
-      "name": "Aesthetic Modeling Usernames"
+      "name": "Noms d'utilisateur de mannequinat esthétiques"
     },
     "algorithm_trigger_title_maker": {
       "description": "Créateur de titres de déclenchement d'algorithme en ligne gratuit pour les créateurs de médias sociaux. Générez des idées prêtes à l'emploi en secondes.",
@@ -582,7 +582,7 @@
     },
     "anime_edit_tiktok_captions": {
       "description": "Légendes TikTok pour éditions d'anime en ligne gratuites pour les créateurs de médias sociaux. Générez des idées prêtes à l'emploi en secondes.",
-      "name": "Anime Edit TikTok Captions"
+      "name": "Légendes TikTok pour éditions d'anime"
     },
     "asmr_video_idea_generator": {
       "description": "Générateur d'idées de vidéos ASMR en ligne gratuit pour les créateurs de médias sociaux. Générez des idées prêtes à l'emploi en secondes.",
@@ -715,7 +715,7 @@
       "name": "Idées de comptes TikTok sans visage"
     },
     "faceless_video_ideas": {
-      "description": "Free online faceless video ideas for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne faceless video ideas for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Idées de vidéos sans visage"
     },
     "finance_title_generator": {
@@ -1125,7 +1125,7 @@
       "name": "Questions TikTok pour l'engagement"
     },
     "tiktok_script_generator": {
-      "description": "Free online tiktok script generator for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne tiktok script generator for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Générateur de scripts TikTok"
     },
     "tiktok-video-ideas_desc": {
@@ -1149,171 +1149,171 @@
       "name": "Rédacteur de scripts pour listes top 10"
     },
     "travel_caption_maker": {
-      "description": "Free online travel caption maker for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne travel caption maker for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Créateur de légendes de voyage"
     },
     "travel_instagram_captions": {
-      "description": "Free online travel instagram captions for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne travel instagram captions for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Travel Instagram Captions"
     },
     "trending_tiktok_hashtags_today": {
-      "description": "Free online trending tiktok hashtags today for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne trending tiktok hashtags today for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Trending TikTok Hashtags Today"
     },
     "true_crime_script_outline": {
-      "description": "Free online true crime script outline for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne true crime script outline for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Plan de scénario de crime réel"
     },
     "true_crime_script_template": {
-      "description": "Free online true crime script template for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne true crime script template for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "True Crime Script Template"
     },
     "twitter-bio-ideas_desc": {
-      "description": "Free online twitter bio ideas for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne twitter bio ideas for social media creators. Generate ready-to-use ideas in seconds."
     },
     "twitter-bio-ideas_name": {
       "name": "Twitter Bio Ideas"
     },
     "twitter-caption-generator_desc": {
-      "description": "Free online twitter caption generator for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne twitter caption generator for social media creators. Generate ready-to-use ideas in seconds."
     },
     "twitter-caption-generator_name": {
       "name": "Twitter Caption Generator"
     },
     "twitter-content-calendar_desc": {
-      "description": "Free online twitter content calendar for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne twitter content calendar for social media creators. Generate ready-to-use ideas in seconds."
     },
     "twitter-content-calendar_name": {
       "name": "Twitter Content Calendar"
     },
     "twitter-hashtag-generator_desc": {
-      "description": "Free online twitter hashtag generator for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne twitter hashtag generator for social media creators. Generate ready-to-use ideas in seconds."
     },
     "twitter-hashtag-generator_name": {
       "name": "Twitter Hashtag Generator"
     },
     "twitter-hook-generator_desc": {
-      "description": "Free online twitter hook generator for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne twitter hook generator for social media creators. Generate ready-to-use ideas in seconds."
     },
     "twitter-hook-generator_name": {
       "name": "Twitter Hook Generator"
     },
     "twitter-questions-for-engagement_desc": {
-      "description": "Free online twitter questions for engagement for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne twitter questions for engagement for social media creators. Generate ready-to-use ideas in seconds."
     },
     "twitter-questions-for-engagement_name": {
       "name": "Twitter Questions For Engagement"
     },
     "twitter-username-generator_desc": {
-      "description": "Free online twitter username generator for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne twitter username generator for social media creators. Generate ready-to-use ideas in seconds."
     },
     "twitter-username-generator_name": {
       "name": "Twitter Username Generator"
     },
     "twitter-video-ideas_desc": {
-      "description": "Free online twitter video ideas for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne twitter video ideas for social media creators. Generate ready-to-use ideas in seconds."
     },
     "twitter-video-ideas_name": {
       "name": "Twitter Video Ideas"
     },
     "twitter-video-script-template_desc": {
-      "description": "Free online twitter video script template for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne twitter video script template for social media creators. Generate ready-to-use ideas in seconds."
     },
     "twitter-video-script-template_name": {
       "name": "Twitter Video Script Template"
     },
     "unboxing_video_hooks": {
-      "description": "Free online unboxing video hooks for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne unboxing video hooks for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Accroches vidéo de déballage"
     },
     "viral_hook_generator": {
-      "description": "Free online viral hook generator for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne viral hook generator for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Générateur d'accroches virales"
     },
     "vlog_title_generator": {
-      "description": "Free online vlog title generator for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne vlog title generator for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Générateur de titres vlog"
     },
     "wedding_bio_generator": {
-      "description": "Free online wedding bio generator for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne wedding bio generator for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Générateur de bio pour mariage"
     },
     "wedding_instagram_bio": {
-      "description": "Free online wedding instagram bio for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne wedding instagram bio for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Wedding Instagram Bio"
     },
     "youtube_channel_description_generator": {
-      "description": "Free online youtube channel description generator for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne youtube channel description generator for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Générateur de description de chaîne YouTube"
     },
     "youtube_finance_video_titles": {
-      "description": "Free online youtube finance video titles for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne youtube finance video titles for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "YouTube Finance Video Titles"
     },
     "youtube_shorts_algorithm_titles": {
-      "description": "Free online youtube shorts algorithm titles for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne youtube shorts algorithm titles for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "YouTube Shorts Algorithm Titles"
     },
     "youtube-shorts-bio-ideas_desc": {
-      "description": "Free online youtube shorts bio ideas for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne youtube shorts bio ideas for social media creators. Generate ready-to-use ideas in seconds."
     },
     "youtube-shorts-bio-ideas_name": {
       "name": "YouTube Shorts Bio Ideas"
     },
     "youtube_shorts_clickbait_titles": {
-      "description": "Free online youtube shorts clickbait titles for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne youtube shorts clickbait titles for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "YouTube Shorts Clickbait Titles"
     },
     "youtube-shorts-content-calendar_desc": {
-      "description": "Free online youtube shorts content calendar for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne youtube shorts content calendar for social media creators. Generate ready-to-use ideas in seconds."
     },
     "youtube-shorts-content-calendar_name": {
       "name": "YouTube Shorts Content Calendar"
     },
     "youtube_shorts_content_idea_generator": {
-      "description": "Free online youtube shorts content idea generator for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne youtube shorts content idea generator for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Générateur d'idées de contenu YouTube Shorts"
     },
     "youtube_shorts_content_plan_generator": {
-      "description": "Free online youtube shorts content plan generator for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne youtube shorts content plan generator for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Générateur de plan de contenu YouTube Shorts"
     },
     "youtube_shorts_engagement_generator": {
-      "description": "Free online youtube shorts engagement generator for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne youtube shorts engagement generator for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Générateur d'engagement YouTube Shorts"
     },
     "youtube_shorts_gaming_ideas": {
-      "description": "Free online youtube shorts gaming ideas for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne youtube shorts gaming ideas for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "YouTube Shorts Gaming Ideas"
     },
     "youtube_shorts_motivation_ideas": {
-      "description": "Free online youtube shorts motivation ideas for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne youtube shorts motivation ideas for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "YouTube Shorts Motivation Ideas"
     },
     "youtube-shorts-questions-for-engagement_desc": {
-      "description": "Free online youtube shorts questions for engagement for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne youtube shorts questions for engagement for social media creators. Generate ready-to-use ideas in seconds."
     },
     "youtube-shorts-questions-for-engagement_name": {
       "name": "YouTube Shorts Questions For Engagement"
     },
     "youtube_shorts_script_generator": {
-      "description": "Free online youtube shorts script generator for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne youtube shorts script generator for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "Générateur de scripts YouTube Shorts"
     },
     "youtube-shorts-video-ideas_desc": {
-      "description": "Free online youtube shorts video ideas for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne youtube shorts video ideas for social media creators. Generate ready-to-use ideas in seconds."
     },
     "youtube-shorts-video-ideas_name": {
       "name": "YouTube Shorts Video Ideas"
     },
     "youtube-shorts-video-script-template_desc": {
-      "description": "Free online youtube shorts video script template for social media creators. Generate ready-to-use ideas in seconds."
+      "description": "Gratuit en ligne youtube shorts video script template for social media creators. Generate ready-to-use ideas in seconds."
     },
     "youtube-shorts-video-script-template_name": {
       "name": "YouTube Shorts Video Script Template"
     },
     "youtube_vlog_titles": {
-      "description": "Free online youtube vlog titles for social media creators. Generate ready-to-use ideas in seconds.",
+      "description": "Gratuit en ligne youtube vlog titles for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "YouTube Vlog Titles"
     }
   },
@@ -1407,7 +1407,7 @@
           "a": "It generates 5 unique, varied hooks per use, with different styles and psychological angles."
         },
         {
-          "q": "Is this tool free?",
+          "q": "Cet outil est-il gratuit?",
           "a": "Yes, it's free with a free account. You get 50 credits per month with no credit card required."
         },
         {
@@ -1834,8 +1834,8 @@
     "top_tools": "Top Tools",
     "resources": "Resources",
     "company": "Company",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
     "contact": "Contact",
     "pricing": "Tarification",
     "rights": "All rights reserved.",
@@ -1849,28 +1849,28 @@
   "seo": {
     "site_name": "ViralHighlight",
     "og_locale": "en_US",
-    "default_title": "ViralHighlight — AI Tools for Social Media Creators",
+    "default_title": "ViralHighlight — Outils IA pour les créateurs de médias sociaux",
     "default_description": "Hook generators, hashtag tools, bio builders and more. Free AI-powered tools for TikTok, Instagram and YouTube creators."
   },
   "legal": {
-    "privacy_title": "Privacy Policy",
-    "terms_title": "Terms of Service",
-    "last_updated": "Last updated: March 7, 2026",
-    "privacy_content": "This Privacy Policy describes how ViralHighlight collects, uses, and shares your personal information when you use our AI tools.",
-    "terms_content": "By using ViralHighlight, you agree to these terms of service. Our tools are provided 'as is' for content creation purposes.",
-    "terms_sec1_title": "1. Use of Service",
-    "terms_sec1_desc": "You agree to use our tools responsibly and in compliance with social media platform guidelines.",
-    "terms_sec2_title": "2. AI Content",
-    "terms_sec2_desc": "Content generated by our AI is for your use. While we strive for accuracy, users are responsible for final publication.",
-    "priv_sec1_title": "1. Data Collection",
-    "priv_sec1_desc": "We only collect information necessary to provide our AI services and improve your experience.",
-    "priv_sec2_title": "2. Usage Policy",
-    "priv_sec2_desc": "Your data is never sold to third parties. We use industry-standard encryption to protect your information.",
+    "privacy_title": "Politique de confidentialité",
+    "terms_title": "Conditions d'utilisation",
+    "last_updated": "Dernière mise à jour: 7 mars 2026",
+    "privacy_content": "Cette politique de confidentialité décrit comment ViralHighlight collecte, utilise et partage vos informations personnelles lorsque vous utilisez nos outils IA.",
+    "terms_content": "En utilisant ViralHighlight, vous acceptez ces conditions d'utilisation. Nos outils sont fournis \"tels quels\" à des fins de création de contenu.",
+    "terms_sec1_title": "1. Utilisation du service",
+    "terms_sec1_desc": "Vous acceptez d'utiliser nos outils de manière responsable et en conformité avec les directives des plateformes de médias sociaux.",
+    "terms_sec2_title": "2. Contenu IA",
+    "terms_sec2_desc": "Le contenu généré par notre IA est destiné à votre utilisation. Bien que nous nous efforçions de nous assurer de l'exactitude, les utilisateurs sont responsables de la publication finale.",
+    "priv_sec1_title": "1. Collecte de données",
+    "priv_sec1_desc": "Nous collectons uniquement les informations nécessaires pour fournir nos services IA et améliorer votre expérience.",
+    "priv_sec2_title": "2. Politique d'utilisation",
+    "priv_sec2_desc": "Vos données ne sont jamais vendues à des tiers. Nous utilisons le chiffrement standard de l'industrie pour protéger vos informations.",
     "terms_page": {
       "terms_of_service_viralhighlight": "Terms of Service | ViralHighlight",
       "terms_and_conditions_for_using_viralhighlight": "Terms and conditions for using ViralHighlight, the AI tools platform for social media creators.",
-      "terms_of_service": "Terms of Service",
-      "last_updated_may_30_2026": "Last updated: May 30, 2026",
+      "terms_of_service": "Conditions d'utilisation",
+      "last_updated_may_30_2026": "Dernière mise à jour: 30 mai 2026",
       "n1_acceptance_of_terms": "1. Acceptance of Terms",
       "by_accessing_or_using_viralhighlight_the": "By accessing or using ViralHighlight (\"the Service\"), you confirm that you have read, understood, and agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree, do not use the Service. The Service is not directed at persons under 16 years of age; by registering you declare that you are at least 16 years old.",
       "n2_description_of_service": "2. Description of Service",
@@ -1944,8 +1944,8 @@
     "privacy_page": {
       "privacy_policy_viralhighlight": "Privacy Policy | ViralHighlight",
       "how_viralhighlight_collects_uses_and_protects": "How ViralHighlight collects, uses, and protects your personal data. GDPR and CCPA compliant.",
-      "privacy_policy": "Privacy Policy",
-      "last_updated_may_30_2026": "Last updated: May 30, 2026",
+      "privacy_policy": "Politique de confidentialité",
+      "last_updated_may_30_2026": "Dernière mise à jour: 30 mai 2026",
       "this_privacy_policy_describes_how_viralhighlight": "This Privacy Policy describes how ViralHighlight (\"we\", \"our\") collects, uses, stores, and shares your personal information when you use our platform. We comply with the EU General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA).",
       "n1_data_controller": "1. Data Controller",
       "the_data_controller_responsible_for_your": "The data controller responsible for your personal data within the meaning of the GDPR is ViralHighlight. For any privacy-related queries or to exercise your rights, contact us at:",
@@ -2074,7 +2074,7 @@
     "posts_count": "{count} posts saved"
   },
   "pricing": {
-    "title": "Simple Pricing",
+    "title": "Prix simples",
     "subtitle": "Choose the plan that's right for your growth.",
     "monthly": "Monthly",
     "yearly": "Yearly",
@@ -2083,12 +2083,12 @@
     "free_price": "€0",
     "free_desc": "For getting started.",
     "pro_name": "Pro",
-    "pro_price_monthly": "€49",
-    "pro_price_yearly": "€40",
+    "pro_price_monthly": "49 €",
+    "pro_price_yearly": "40 €",
     "pro_desc": "For serious creators.",
-    "per_month": "/month",
-    "billed_annually": "Billed annually (€{price}/year)",
-    "cta_free": "Start for free",
+    "per_month": "/mois",
+    "billed_annually": "Facturé annuellement ({price} €/an)",
+    "cta_free": "Commencer gratuitement",
     "cta_pro": "Upgrade to Pro",
     "features_free": [
       "50 AI credits per month",
@@ -2160,7 +2160,7 @@
     "field_platform": "Platform",
     "field_handle": "Username (@handle)",
     "field_handle_placeholder": "@username",
-    "btn_cancel": "Cancel",
+    "btn_cancel": "Annuler",
     "btn_adding": "Adding…",
     "btn_add": "Add Tracker",
     "error_add_tracker": "Error adding tracker",
@@ -2222,7 +2222,7 @@
     "script_why_worked_label": "Why It Worked",
     "script_retention_label": "Retention Drivers",
     "script_cta_label": "Call to Action",
-    "script_next_btn": "Next",
+    "script_next_btn": "Suivant",
     "script_step2_title": "Your Niche",
     "script_step2_subtitle": "Tell us your niche and AI will adapt the script for your audience.",
     "script_niche_label": "Your Niche",
@@ -2244,7 +2244,7 @@
     "script_section_cta": "Call to Action",
     "script_tips_label": "Adaptation Tips",
     "script_regenerate": "Regenerate",
-    "script_done": "Done",
+    "script_done": "Terminé",
     "analyzer_title": "Analyze Any Account",
     "analyzer_subtitle": "Enter a username to detect viral videos, extract hooks, and generate content ideas.",
     "analyzer_username_placeholder": "@username or channel name",
@@ -2455,7 +2455,7 @@
     "label": "Simple pricing",
     "title": "Start free. Buy credits when you need more.",
     "description": "No subscription needed. Get 50 free credits every month, or top up with a credits pack whenever you want.",
-    "forever": "forever",
+    "forever": "à jamais",
     "most_popular": "Most popular",
     "per_month": "per month",
     "credits_label": "Credits pack",
@@ -2667,8 +2667,8 @@
     "minutes_short": "{minutes} min",
     "read_article": "Read article",
     "back": "Back to Blog",
-    "previous": "Previous",
-    "next": "Next"
+    "previous": "Précédent",
+    "next": "Suivant"
   },
   "howto": {
     "name": "How to use {tool}",
@@ -3207,7 +3207,7 @@
     "access_everything_you_ve_generated_from": "Access everything you've generated from your dashboard.",
     "start_creating": "Start creating",
     "maybe_later": "Maybe later",
-    "close": "Close"
+    "close": "Fermer"
   },
   "navbar": {
     "history": "History",
@@ -3221,17 +3221,17 @@
     "plan_free": "Free"
   },
   "survey": {
-    "title": "Share your feedback",
-    "question": "How satisfied are you with ViralHighlight?",
-    "opinion": "What do you think about the app? What do you like?",
-    "opinion_placeholder": "Share your thoughts...",
-    "improvements": "What changes or improvements would you like to see?",
-    "improvements_placeholder": "New tools, features, changes...",
-    "later": "Later",
-    "send": "Send",
-    "select_rating": "Please select a rating",
-    "success": "Thank you for your feedback!",
-    "error": "Error sending survey",
+    "title": "Partagez vos commentaires",
+    "question": "Êtes-vous satisfait de ViralHighlight?",
+    "opinion": "Que pensez-vous de l'application? Qu'est-ce que vous aimez?",
+    "opinion_placeholder": "Partagez vos pensées...",
+    "improvements": "Quels changements ou améliorations aimeriez-vous voir?",
+    "improvements_placeholder": "Nouveaux outils, fonctionnalités, modifications...",
+    "later": "Plus tard",
+    "send": "Envoyer",
+    "select_rating": "Veuillez sélectionner une note",
+    "success": "Merci pour vos commentaires!",
+    "error": "Erreur lors de l'envoi du sondage",
     "stars": "{count} of 5 stars"
   },
   "generic_tool_page": {
@@ -3243,11 +3243,11 @@
       ],
       "faq": [
         {
-          "q": "Is this tool free?",
+          "q": "Cet outil est-il gratuit?",
           "a": "Yes, all our basic SEO tools are 100% free to use."
         },
         {
-          "q": "How does it work?",
+          "q": "Comment ça marche?",
           "a": "Our AI analyzes your niche and topic to generate high-performing assets."
         }
       ],
@@ -3260,7 +3260,7 @@
       ],
       "faq": [
         {
-          "q": "How does it work?",
+          "q": "Comment ça marche?",
           "a": "AI generates custom assets based on your input."
         }
       ],
@@ -3279,38 +3279,38 @@
     "viralhighlight_plans_and_pricing_start_for": "ViralHighlight plans and pricing. Start for free today."
   },
   "not_found": {
-    "this_page_does_not_exist": "This page does not exist.",
-    "back_to_home": "Back to home"
+    "this_page_does_not_exist": "Cette page n'existe pas.",
+    "back_to_home": "Retour à l'accueil"
   },
   "breadcrumbs": {
     "home": "Home",
     "tools": "Outils"
   },
   "viral_library_page": {
-    "viral_library_pro_only": "Viral Library — Pro Only",
-    "access_the_database_of_the_best": "Access the database of the best viral content. Available only for Pro subscribers.",
-    "see_pro_plans": "See Pro plans"
+    "viral_library_pro_only": "Bibliothèque virale — Pro uniquement",
+    "access_the_database_of_the_best": "Accédez à la base de données du meilleur contenu viral. Disponible uniquement pour les abonnés Pro.",
+    "see_pro_plans": "Voir les plans Pro"
   },
   "dashboard_page": {
-    "use_now": "Use Now",
+    "use_now": "Utiliser maintenant",
     "meta_title": "Dashboard — ViralHighlight",
-    "meta_description": "Your AI generator dashboard."
+    "meta_description": "Votre tableau de bord de générateur IA."
   },
   "home_meta": {
-    "viralhighlight_ai_tools_for_social_media": "ViralHighlight — AI Tools for Social Media Creators"
+    "viralhighlight_ai_tools_for_social_media": "ViralHighlight — Outils IA pour les créateurs de médias sociaux"
   },
   "pricing_page": {
     "failed_to_process_payment": "Failed to process payment",
-    "simple_pricing": "Simple Pricing",
-    "choose_the_plan_that_best_fits": "Choose the plan that best fits your content creation needs.",
-    "free_version": "Free Version",
-    "forever": "forever",
-    "perfect_for_trying_our_tools_and": "Perfect for trying our tools and starting to grow.",
-    "n50_monthly_credits": "50 Monthly credits",
-    "access_to_all_tools": "Access to all tools",
-    "standard_support": "Standard support",
-    "start_for_free": "Start for free",
-    "popular": "Popular",
+    "simple_pricing": "Prix simples",
+    "choose_the_plan_that_best_fits": "Choisissez le plan qui correspond le mieux à vos besoins de création de contenu.",
+    "free_version": "Version gratuite",
+    "forever": "à jamais",
+    "perfect_for_trying_our_tools_and": "Parfait pour tester nos outils et commencer à grandir.",
+    "n50_monthly_credits": "50 crédits mensuels",
+    "access_to_all_tools": "Accès à tous les outils",
+    "standard_support": "Support standard",
+    "start_for_free": "Commencer gratuitement",
+    "popular": "Populaire",
     "credits": "Credits",
     "one_time": "one-time",
     "perfect_for_creators_who_need_an": "Perfect for creators who need an extra boost for their social media.",
@@ -3343,7 +3343,7 @@
     "add_tracker_2": "Add tracker",
     "platform": "Platform",
     "handle": "Handle",
-    "cancel": "Cancel",
+    "cancel": "Annuler",
     "adding": "Adding…",
     "add": "Add",
     "alert_title_high_viral": "🔥 High Viral — {account}",
@@ -3383,7 +3383,7 @@
       "comments": "Comments",
       "likes": "Likes",
       "views": "Views",
-      "close": "Close",
+      "close": "Fermer",
       "viral_post_details": "Viral post details",
       "hook_breakdown": "Hook Breakdown ({type})"
     },
@@ -3441,7 +3441,7 @@
     },
     "card": {
       "open_original": "Open original",
-      "save": "Save",
+      "save": "Enregistrer",
       "unsave": "Unsave",
       "engagement_rate": "ER: <b>{rate}%</b>"
     },
@@ -3527,7 +3527,7 @@
     "add_account": {
       "start_tracking": "Start Tracking",
       "adding": "Adding...",
-      "cancel": "Cancel",
+      "cancel": "Annuler",
       "optional": "(optional)",
       "followers": "Followers",
       "e_g_gary_vaynerchuk": "e.g. Gary Vaynerchuk",
