@@ -62,62 +62,62 @@
   },
   "library_categories": {
     "hooks": {
-      "title": "Viral Hooks Library",
-      "description": "The world's largest database of scroll-stopping hooks for TikTok and Reels."
+      "title": "Biblioteca de Viral Hooks",
+      "description": "O maior banco de dados de hooks que fazem parar o scroll para TikTok e Reels."
     },
     "ideas": {
-      "title": "Viral Video Ideas",
-      "description": "Proven video concepts that are currently trending in your niche."
+      "title": "Ideias de Vídeos Virais",
+      "description": "Conceitos de vídeos comprovados que estão em tendência no seu nicho."
     },
     "hashtags": {
-      "title": "Viral Hashtag Lists",
-      "description": "Selected hashtags to boost your reach without getting shadowbanned."
+      "title": "Listas de Hashtags Virais",
+      "description": "Hashtags selecionadas para impulsionar seu alcance sem shadowban."
     },
     "structures": {
-      "title": "Video Script Structures",
-      "description": "High-retention frameworks to keep viewers watching till the end."
+      "title": "Estruturas de Script de Vídeo",
+      "description": "Frameworks de alta retenção para manter os visualizadores assistindo até o final."
     },
     "plans": {
-      "title": "Content Plans",
-      "description": "Weekly strategies to maintain consistency and growth on any platform."
+      "title": "Planos de Conteúdo",
+      "description": "Estratégias semanais para manter consistência e crescimento em qualquer plataforma."
     }
   },
   "library_hub": {
-    "hero_description": "Discover the best free resources to go viral. Updated libraries of hooks, ideas, and strategies.",
-    "explore_button": "Explore library",
-    "not_found_title": "Can't find what you're looking for?",
-    "not_found_desc": "Use our AI tools to generate 100% unique and personalized content for your niche.",
-    "live_badge": "Live Intelligence Database",
-    "content_libraries": "Content Libraries",
-    "meta_description": "Explore the world's best viral social media posts. Search by niche, platform, hook type, and content format. Copy hooks and generate ideas for your own content."
+    "hero_description": "Descubra os melhores recursos gratuitos para ficar viral. Bibliotecas atualizadas de hooks, ideias e estratégias.",
+    "explore_button": "Explorar biblioteca",
+    "not_found_title": "Não consegue encontrar o que procura?",
+    "not_found_desc": "Use nossas ferramentas de IA para gerar conteúdo 100% único e personalizado para seu nicho.",
+    "live_badge": "Banco de Dados de Inteligência Ao Vivo",
+    "content_libraries": "Bibliotecas de Conteúdo",
+    "meta_description": "Explore os melhores posts virais de redes sociais do mundo. Pesquise por nicho, plataforma, tipo de hook e formato de conteúdo. Copie hooks e gere ideias para seu próprio conteúdo."
   },
   "hero": {
-    "badge": "🚀 AI-powered creator tools",
-    "title": "Create viral content",
-    "title_highlight": "in seconds",
-    "subtitle": "Hook generators, hashtag tools, bio builders and more. Everything a creator needs to grow faster on TikTok, Instagram and YouTube.",
-    "cta_primary": "Try for free",
-    "cta_secondary": "See all tools",
-    "no_credit_card": "No credit card required"
+    "badge": "🚀 Ferramentas de criador com IA",
+    "title": "Crie conteúdo viral",
+    "title_highlight": "em segundos",
+    "subtitle": "Geradores de hooks, ferramentas de hashtags, construtores de bio e muito mais. Tudo o que um criador precisa para crescer mais rápido no TikTok, Instagram e YouTube.",
+    "cta_primary": "Tente grátis",
+    "cta_secondary": "Ver todas as ferramentas",
+    "no_credit_card": "Cartão de crédito não necessário"
   },
   "stats": {
-    "free_tools": "Free tools",
-    "possible_ideas": "Possible ideas",
-    "to_generate": "To generate"
+    "free_tools": "Ferramentas gratuitas",
+    "possible_ideas": "Ideias possíveis",
+    "to_generate": "Para gerar"
   },
   "why_section": {
-    "title": "Why ViralHighlight?",
-    "fast_title": "Lightning fast",
-    "fast_desc": "Generate 5 hooks, 25 hashtags or video ideas in under 3 seconds.",
-    "viral_title": "Designed to go viral",
-    "viral_desc": "Every prompt is trained on real viral content from TikTok, Instagram and YouTube.",
-    "free_title": "Free to start",
-    "free_desc": "No credit card needed. Generate content from minute one.",
-    "label": "Why creators choose us"
+    "title": "Por que ViralHighlight?",
+    "fast_title": "Rápido como relâmpago",
+    "fast_desc": "Gere 5 hooks, 25 hashtags ou ideias de vídeo em menos de 3 segundos.",
+    "viral_title": "Projetado para ficar viral",
+    "viral_desc": "Cada prompt é treinado em conteúdo viral real do TikTok, Instagram e YouTube.",
+    "free_title": "Gratuito para começar",
+    "free_desc": "Sem cartão de crédito necessário. Gere conteúdo desde o primeiro minuto.",
+    "label": "Por que os criadores nos escolhem"
   },
   "cta_section": {
-    "title": "Ready to create viral content?",
-    "subtitle": "Start free today. No credit card required."
+    "title": "Pronto para criar conteúdo viral?",
+    "subtitle": "Comece grátis hoje. Cartão de crédito não necessário."
   },
   "tools_page": {
     "title": "Todas as ferramentas",
@@ -134,11 +134,11 @@
     "loading": "Carregando…"
   },
   "tool_ui": {
-    "top_pick": "🔥 Top Pick",
-    "high_potential": "🔥 High Potential",
-    "retention_tip": "💡 Based on proven retention patterns.",
+    "top_pick": "🔥 Escolha do Top",
+    "high_potential": "🔥 Alto Potencial",
+    "retention_tip": "💡 Com base em padrões de retenção comprovados.",
     "ready_title": "Pronto para gerar",
-    "ready_desc": "Preencha o formulário à esquerda e clique em gerar para obter resultados prontos para uso alimentados por IA."
+    "ready_desc": "Preencha o formulário à esquerda e clique em gerar para obter resultados prontos para usar, alimentados por IA."
   },
   "tools_section": {
     "title": "Ferramentas poderosas para cada criador",
