@@ -83,7 +83,6 @@ export default function Footer() {
                         </div>
                     ))}
                 </div>
-                </nav>
 
                 <div className="mt-6 border-t border-zinc-200 pt-4 dark:border-zinc-800">
                     <p className="text-center text-[11px] text-zinc-600">&copy; {new Date().getFullYear()} ViralHighlight. {t('rights')}</p>
