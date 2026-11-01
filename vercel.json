@@ -17,6 +17,10 @@
     {
       "path": "/api/cron/sync-global-trends",
       "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/viral-scan",
+      "schedule": "0 */6 * * *"
     }
   ],
   "headers": [
