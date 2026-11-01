@@ -1,0 +1,15 @@
+.next
+node_modules
+.git
+.env.local
+.env.*.local
+*.log
+.DS_Store
+coverage
+dist
+build
+.turbo
+.cache
+instagram-service/node_modules
+instagram-service/.env
+instagram-service/.env.local
