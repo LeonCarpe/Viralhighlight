@@ -6,7 +6,6 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { Menu, X, ChevronDown, LogOut, LayoutDashboard, History, BookOpen } from 'lucide-react'
 import { useSession, signOut } from 'next-auth/react'
-import ThemeToggle from '@/components/ThemeToggle'
 import LanguageMenu from '@/components/LanguageMenu'
 
 export default function Navbar() {
@@ -114,7 +113,6 @@ export default function Navbar() {
 
                 {/* Right side */}
                 <div className="hidden items-center gap-2 md:flex">
-                    <ThemeToggle />
                     <LanguageMenu />
 
                     {status === 'loading' ? (
