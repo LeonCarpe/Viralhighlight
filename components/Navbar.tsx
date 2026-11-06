@@ -252,7 +252,9 @@ export default function Navbar() {
                                         <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
                                             {firstName}
                                         </p>
-                                        <p className="text-xs text-zinc-600">{isPro ? tx('plan_pro') : tx('plan_free')}</p>
+                                        <p className="text-xs text-zinc-600">
+                                            {isPro ? tx('plan_pro') : tx('plan_free')}
+                                        </p>
                                     </div>
                                 </div>
                                 <Link

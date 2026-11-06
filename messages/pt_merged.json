@@ -3609,5 +3609,20 @@
     "video_analysis": {
       "ai_badge": "AI"
     }
+  },
+  "donation": {
+    "title": "Support ViralHighlight",
+    "description": "Help us keep creating the best viral content tools",
+    "donate": "Donate",
+    "custom": "Custom amount",
+    "amount": "Amount in EUR"
+  },
+  "reviews": {
+    "title": "Leave a review",
+    "leaveReview": "Leave a review",
+    "comment": "Your feedback",
+    "sending": "Sending...",
+    "submit": "Submit",
+    "close": "Close"
   }
 }
