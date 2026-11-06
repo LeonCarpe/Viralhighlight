@@ -48,7 +48,7 @@ export function DonateWidget({ onClose }: DonateWidgetProps) {
             <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
                 <div className="flex justify-between items-center mb-4">
                     <h2 className="text-xl font-bold">{t('donate')}</h2>
-                    <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
+                    <button onClick={onClose} className="text-muted hover:text-foreground">
                         <X size={20} />
                     </button>
                 </div>
@@ -60,7 +60,7 @@ export function DonateWidget({ onClose }: DonateWidgetProps) {
                                 key={preset}
                                 onClick={() => handleDonate(preset)}
                                 disabled={loading}
-                                className="py-2 px-4 border-2 border-blue-200 rounded-lg hover:border-blue-600 hover:bg-blue-50 transition disabled:opacity-50"
+                                className="py-2 px-4 border-2 border-brand-200 rounded-lg hover:border-brand-600 hover:bg-brand-50 transition disabled:opacity-50"
                             >
                                 €{preset}
                             </button>
@@ -76,12 +76,12 @@ export function DonateWidget({ onClose }: DonateWidgetProps) {
                                 value={amount}
                                 onChange={e => setAmount(e.target.value ? parseInt(e.target.value) : '')}
                                 placeholder={t('amount')}
-                                className="flex-1 px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-600"
+                                className="flex-1 px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-brand-600"
                             />
                             <button
                                 onClick={() => amount && handleDonate(amount as number)}
                                 disabled={loading || !amount}
-                                className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition"
+                                className="bg-brand-600 text-white px-6 py-2 rounded-lg hover:bg-brand-700 disabled:opacity-50 transition"
                             >
                                 {t('donate')}
                             </button>
@@ -89,7 +89,6 @@ export function DonateWidget({ onClose }: DonateWidgetProps) {
                     </div>
                 </div>
 
-                <script src="https://js.stripe.com/v3/" async></script>
             </div>
         </div>
     )
