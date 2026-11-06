@@ -82,24 +82,16 @@ export function ReviewWidget() {
                         {state === 'fullOpen' && (
                             <div className="space-y-3">
                                 {success ? (
-                                    <div className="text-center py-4 text-emerald-600 font-semibold">
-                                        ¡Gracias!
-                                    </div>
+                                    <div className="text-center py-4 text-emerald-600 font-semibold">¡Gracias!</div>
                                 ) : (
                                     <>
                                         <div className="flex gap-1">
                                             {[1, 2, 3, 4, 5].map(i => (
-                                                <button
-                                                    key={i}
-                                                    onClick={() => setRating(i)}
-                                                    className="transition"
-                                                >
+                                                <button key={i} onClick={() => setRating(i)} className="transition">
                                                     <Star
                                                         size={24}
                                                         className={
-                                                            rating >= i
-                                                                ? 'fill-amber-400 text-amber-400'
-                                                                : 'text-muted'
+                                                            rating >= i ? 'fill-amber-400 text-amber-400' : 'text-muted'
                                                         }
                                                     />
                                                 </button>

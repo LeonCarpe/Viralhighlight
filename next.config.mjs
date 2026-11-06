@@ -25,9 +25,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'placehold.co' },
     ],
   },
-  experimental: {
-    serverComponentsExternalPackages: ['openai', '@neondatabase/serverless'],
-  },
+  serverExternalPackages: ['openai', '@neondatabase/serverless'],
   async redirects() {
     return [
       // Handled at Vercel routing layer (no Edge Function cold start)
