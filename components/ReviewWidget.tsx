@@ -62,18 +62,18 @@ export function ReviewWidget() {
                 {state === 'closed' && (
                     <button
                         onClick={() => setState('expanded')}
-                        className="w-[16px] h-20 bg-blue-600 text-white flex items-center justify-center rounded-l-lg hover:bg-blue-700 transition group"
+                        className="w-[16px] h-20 bg-brand-600 text-white flex items-center justify-center rounded-l-lg hover:bg-brand-700 transition group"
                     >
                         <ChevronRight size={16} className="animate-bounce-h text-white" />
                     </button>
                 )}
 
                 {(state === 'expanded' || state === 'fullOpen') && (
-                    <div className="w-80 bg-white border-l-2 border-blue-600 rounded-none p-4 shadow-lg">
+                    <div className="w-80 bg-white border-l-2 border-brand-600 rounded-none p-4 shadow-lg">
                         {state === 'expanded' && (
                             <button
                                 onClick={() => setState('fullOpen')}
-                                className="w-full text-center text-blue-600 font-semibold hover:text-blue-700 text-sm py-2"
+                                className="w-full text-center text-brand-600 font-semibold hover:text-brand-700 text-sm py-2"
                             >
                                 {t('leaveReview')}
                             </button>
@@ -82,7 +82,7 @@ export function ReviewWidget() {
                         {state === 'fullOpen' && (
                             <div className="space-y-3">
                                 {success ? (
-                                    <div className="text-center py-4 text-green-600 font-semibold">
+                                    <div className="text-center py-4 text-emerald-600 font-semibold">
                                         ¡Gracias!
                                     </div>
                                 ) : (
@@ -98,8 +98,8 @@ export function ReviewWidget() {
                                                         size={24}
                                                         className={
                                                             rating >= i
-                                                                ? 'fill-yellow-400 text-yellow-400'
-                                                                : 'text-gray-300'
+                                                                ? 'fill-amber-400 text-amber-400'
+                                                                : 'text-muted'
                                                         }
                                                     />
                                                 </button>
@@ -110,14 +110,14 @@ export function ReviewWidget() {
                                             value={comment}
                                             onChange={e => setComment(e.target.value)}
                                             placeholder={t('comment')}
-                                            className="w-full p-2 border rounded-lg text-sm focus:ring-2 focus:ring-blue-600 resize-none"
+                                            className="w-full p-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-brand-600 resize-none"
                                             rows={3}
                                         />
 
                                         <button
                                             onClick={handleSubmit}
                                             disabled={loading || rating === 0 || !comment.trim()}
-                                            className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition text-sm"
+                                            className="w-full bg-brand-600 text-white py-2 rounded-lg hover:bg-brand-700 disabled:opacity-50 transition text-sm"
                                         >
                                             {loading ? t('sending') : t('submit')}
                                         </button>

@@ -10,13 +10,13 @@ export function DonationBanner() {
 
     return (
         <>
-            <div className="w-full bg-gradient-to-r from-blue-50 to-purple-50 px-4 py-2 border-b border-blue-200 flex items-center justify-between gap-2">
+            <div className="w-full bg-gradient-to-r from-brand-50 to-accent-300/20 px-4 py-2 border-b border-brand-200 flex items-center justify-between gap-2">
                 <div className="flex-1">
-                    <h3 className="font-medium text-sm text-gray-900">{t('title')}</h3>
+                    <h3 className="font-medium text-sm text-foreground">{t('title')}</h3>
                 </div>
                 <button
                     onClick={() => setShowWidget(true)}
-                    className="bg-blue-600 text-white px-4 py-1 text-sm rounded hover:bg-blue-700 transition whitespace-nowrap"
+                    className="bg-brand-600 text-white px-4 py-1 text-sm rounded hover:bg-brand-700 transition whitespace-nowrap"
                 >
                     {t('donate')}
                 </button>
