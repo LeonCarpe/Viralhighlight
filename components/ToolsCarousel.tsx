@@ -149,11 +149,6 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
                                 onClick={e => {
                                     if (didDrag.current) {
                                         e.preventDefault()
-                                        return
-                                    }
-                                    if (status !== 'authenticated') {
-                                        e.preventDefault()
-                                        router.push(`/${locale}/login?callbackUrl=${encodeURIComponent(tool.href)}`)
                                     }
                                 }}
                                 className={`group flex w-52 shrink-0 flex-col gap-3 rounded-xl border p-4 transition-all duration-200 hover:-translate-y-0.5 ${
