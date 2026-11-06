@@ -34,7 +34,7 @@ export function ReviewWidget() {
     }
 
     return (
-        <div className={`fixed bottom-0 right-4 transition-all ${state === 'closed' ? 'h-16' : 'h-auto max-h-96'}`}>
+        <div className={`fixed bottom-[7%] right-4 transition-all ${state === 'closed' ? 'h-16' : 'h-auto max-h-96'}`}>
             {state === 'closed' && (
                 <button
                     onClick={() => setState('expanded')}

@@ -71,7 +71,9 @@ export default async function LocaleLayout(props: { children: React.ReactNode; p
                         <NextIntlClientProvider messages={messages}>
                             <SurveyModal />
                             <AnalyticsProvider>
+                                <DonationBanner />
                                 {children}
+                                <ReviewWidget />
                                 <Toaster position="top-right" richColors />
                             </AnalyticsProvider>
                         </NextIntlClientProvider>
