@@ -2,7 +2,17 @@
 
 import { useState, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
-import { ChevronUp, Star } from 'lucide-react'
+import { ChevronRight, Star } from 'lucide-react'
+
+const bounceHorizontalStyle = `
+  @keyframes bounce-horizontal {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+  }
+  .animate-bounce-h {
+    animation: bounce-horizontal 1s infinite;
+  }
+`
 
 export function ReviewWidget() {
     const t = useTranslations('reviews')
@@ -10,6 +20,7 @@ export function ReviewWidget() {
     const [rating, setRating] = useState(0)
     const [comment, setComment] = useState('')
     const [loading, setLoading] = useState(false)
+    const [success, setSuccess] = useState(false)
 
     async function handleSubmit() {
         if (rating === 0 || !comment.trim()) return
@@ -22,9 +33,13 @@ export function ReviewWidget() {
                 body: JSON.stringify({ rating, comment }),
             })
             if (res.ok) {
-                setRating(0)
-                setComment('')
-                setState('closed')
+                setSuccess(true)
+                setTimeout(() => {
+                    setRating(0)
+                    setComment('')
+                    setSuccess(false)
+                    setState('closed')
+                }, 3000)
             }
         } catch (err) {
             console.error('Review error:', err)
@@ -33,70 +48,93 @@ export function ReviewWidget() {
         }
     }
 
+    useEffect(() => {
+        if (state === 'expanded') {
+            const timer = setTimeout(() => setState('closed'), 0)
+            return () => clearTimeout(timer)
+        }
+    }, [state])
+
     return (
-        <div className={`fixed bottom-[7%] right-4 transition-all ${state === 'closed' ? 'h-16' : 'h-auto max-h-96'}`}>
-            {state === 'closed' && (
-                <button
-                    onClick={() => setState('expanded')}
-                    className="w-64 bg-blue-600 text-white p-4 rounded-t-lg flex items-center justify-between hover:bg-blue-700 animate-bounce"
-                >
-                    <span>{t('title')}</span>
-                    <ChevronUp size={20} />
-                </button>
-            )}
+        <>
+            <style>{bounceHorizontalStyle}</style>
+            <div className="fixed bottom-[7%] right-0 z-50">
+                {state === 'closed' && (
+                    <button
+                        onClick={() => setState('expanded')}
+                        className="w-[16px] h-20 bg-blue-600 text-white flex items-center justify-center rounded-l-lg hover:bg-blue-700 transition group"
+                    >
+                        <ChevronRight size={16} className="animate-bounce-h text-white" />
+                    </button>
+                )}
 
-            {(state === 'expanded' || state === 'fullOpen') && (
-                <div className="w-64 bg-white border-2 border-blue-600 rounded-t-lg p-4 shadow-lg">
-                    {state === 'expanded' && (
-                        <button
-                            onClick={() => setState('fullOpen')}
-                            className="w-full text-center text-blue-600 font-semibold hover:text-blue-700"
-                        >
-                            {t('leaveReview')}
-                        </button>
-                    )}
+                {(state === 'expanded' || state === 'fullOpen') && (
+                    <div className="w-80 bg-white border-l-2 border-blue-600 rounded-none p-4 shadow-lg">
+                        {state === 'expanded' && (
+                            <button
+                                onClick={() => setState('fullOpen')}
+                                className="w-full text-center text-blue-600 font-semibold hover:text-blue-700 text-sm py-2"
+                            >
+                                {t('leaveReview')}
+                            </button>
+                        )}
 
-                    {state === 'fullOpen' && (
-                        <div className="space-y-3">
-                            <div className="flex gap-1">
-                                {[1, 2, 3, 4, 5].map(i => (
-                                    <button key={i} onClick={() => setRating(i)} className="transition">
-                                        <Star
-                                            size={24}
-                                            className={
-                                                rating >= i ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'
-                                            }
+                        {state === 'fullOpen' && (
+                            <div className="space-y-3">
+                                {success ? (
+                                    <div className="text-center py-4 text-green-600 font-semibold">
+                                        ¡Gracias!
+                                    </div>
+                                ) : (
+                                    <>
+                                        <div className="flex gap-1">
+                                            {[1, 2, 3, 4, 5].map(i => (
+                                                <button
+                                                    key={i}
+                                                    onClick={() => setRating(i)}
+                                                    className="transition"
+                                                >
+                                                    <Star
+                                                        size={24}
+                                                        className={
+                                                            rating >= i
+                                                                ? 'fill-yellow-400 text-yellow-400'
+                                                                : 'text-gray-300'
+                                                        }
+                                                    />
+                                                </button>
+                                            ))}
+                                        </div>
+
+                                        <textarea
+                                            value={comment}
+                                            onChange={e => setComment(e.target.value)}
+                                            placeholder={t('comment')}
+                                            className="w-full p-2 border rounded-lg text-sm focus:ring-2 focus:ring-blue-600 resize-none"
+                                            rows={3}
                                         />
-                                    </button>
-                                ))}
+
+                                        <button
+                                            onClick={handleSubmit}
+                                            disabled={loading || rating === 0 || !comment.trim()}
+                                            className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition text-sm"
+                                        >
+                                            {loading ? t('sending') : t('submit')}
+                                        </button>
+
+                                        <button
+                                            onClick={() => setState('closed')}
+                                            className="w-full text-gray-500 text-xs hover:text-gray-700"
+                                        >
+                                            {t('close')}
+                                        </button>
+                                    </>
+                                )}
                             </div>
-
-                            <textarea
-                                value={comment}
-                                onChange={e => setComment(e.target.value)}
-                                placeholder={t('comment')}
-                                className="w-full p-2 border rounded-lg text-sm focus:ring-2 focus:ring-blue-600 resize-none"
-                                rows={3}
-                            />
-
-                            <button
-                                onClick={handleSubmit}
-                                disabled={loading || rating === 0 || !comment.trim()}
-                                className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition"
-                            >
-                                {loading ? t('sending') : t('submit')}
-                            </button>
-
-                            <button
-                                onClick={() => setState('closed')}
-                                className="w-full text-gray-500 text-sm hover:text-gray-700"
-                            >
-                                {t('close')}
-                            </button>
-                        </div>
-                    )}
-                </div>
-            )}
-        </div>
+                        )}
+                    </div>
+                )}
+            </div>
+        </>
     )
 }
