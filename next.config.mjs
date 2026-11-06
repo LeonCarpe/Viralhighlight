@@ -8,9 +8,6 @@ const withBundleAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === 'tr
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   compress: true,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   images: {
     remotePatterns: [
       // User avatars from Google OAuth
@@ -35,7 +32,7 @@ const nextConfig = {
   async headers() {
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' *.vercel-scripts.com va.vercel-scripts.com *.googletagmanager.com *.google-analytics.com pagead2.googlesyndication.com *.googlesyndication.com fundingchoicesmessages.google.com",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' *.vercel-scripts.com va.vercel-scripts.com *.googletagmanager.com *.google-analytics.com pagead2.googlesyndication.com *.googlesyndication.com fundingchoicesmessages.google.com js.stripe.com",
       "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
       "font-src 'self' fonts.gstatic.com",
       "img-src 'self' data: blob: *.cdninstagram.com *.fbcdn.net *.tiktokcdn.com i.ytimg.com pbs.twimg.com lh3.googleusercontent.com placehold.co *.googlesyndication.com *.doubleclick.net *.google.com",
