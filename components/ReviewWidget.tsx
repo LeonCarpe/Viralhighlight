@@ -63,7 +63,7 @@ export function ReviewWidget() {
 
                 {(state === 'expanded' || state === 'fullOpen') && (
                     <div
-                        className="w-80 bg-white/80 backdrop-blur-md border border-white/20 rounded-xl shadow-lg p-4 transition-all duration-500"
+                        className="w-80 bg-white/80 backdrop-blur-md border border-white/20 rounded-xl shadow-lg p-4 transition-all duration-1000 ease-out"
                         onMouseLeave={() => setState('closed')}
                     >
                         {state === 'expanded' && (
