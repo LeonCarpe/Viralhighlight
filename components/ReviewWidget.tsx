@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
-import { ChevronRight, Star } from 'lucide-react'
+import { ChevronLeft, Star } from 'lucide-react'
 
 const bounceHorizontalStyle = `
   @keyframes bounce-horizontal {
@@ -64,7 +64,7 @@ export function ReviewWidget() {
                         onClick={() => setState('expanded')}
                         className="w-[16px] h-20 bg-brand-600 text-white flex items-center justify-center rounded-l-lg hover:bg-brand-700 transition group"
                     >
-                        <ChevronRight size={16} className="animate-bounce-h text-white" />
+                        <ChevronLeft size={16} className="animate-bounce-h text-white" />
                     </button>
                 )}
 
