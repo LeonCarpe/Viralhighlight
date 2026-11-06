@@ -83,11 +83,7 @@ export default async function LocaleLayout(props: { children: React.ReactNode; p
                 </ThemeProvider>
                 <Analytics />
                 <SpeedInsights />
-                <Script
-                    async
-                    src="https://js.stripe.com/v3/"
-                    strategy="afterInteractive"
-                />
+                <Script async src="https://js.stripe.com/v3/" strategy="afterInteractive" />
                 <Script
                     async
                     src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3265650064843635"
