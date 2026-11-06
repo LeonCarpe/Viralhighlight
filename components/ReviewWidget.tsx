@@ -48,12 +48,6 @@ export function ReviewWidget() {
         }
     }
 
-    useEffect(() => {
-        if (state === 'expanded') {
-            const timer = setTimeout(() => setState('closed'), 0)
-            return () => clearTimeout(timer)
-        }
-    }, [state])
 
     return (
         <>
