@@ -55,15 +55,15 @@ export function ReviewWidget() {
                 {state === 'closed' && (
                     <button
                         onMouseEnter={() => setState('expanded')}
-                        className="w-[16px] h-20 bg-brand-600 text-white flex items-center justify-center rounded-l-lg hover:bg-brand-700 transition group"
+                        className="flex items-center justify-center hover:opacity-80 transition-opacity group"
                     >
-                        <ChevronLeft size={16} className="animate-bounce-h text-white" />
+                        <ChevronLeft size={24} className="animate-bounce-h text-accent-500" />
                     </button>
                 )}
 
                 {(state === 'expanded' || state === 'fullOpen') && (
                     <div
-                        className="w-80 bg-white border border-zinc-200 rounded-xl shadow-card p-4"
+                        className="w-80 bg-white/80 backdrop-blur-md border border-white/20 rounded-xl shadow-lg p-4 transition-all duration-500"
                         onMouseLeave={() => setState('closed')}
                     >
                         {state === 'expanded' && (
