@@ -8,6 +8,8 @@ import { AnalyticsProvider } from '@/components/analytics-provider'
 import SessionProvider from '@/components/SessionProvider'
 import SurveyModal from '@/components/SurveyModal'
 import ThemeProvider from '@/components/ThemeProvider'
+import { DonationBanner } from '@/components/DonationBanner'
+import { ReviewWidget } from '@/components/ReviewWidget'
 // import { Toaster } from 'react-hot-toast'
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — @vercel/analytics v2 types not resolved via subpath exports
