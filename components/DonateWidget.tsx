@@ -58,7 +58,7 @@ export function DonateWidget({ onClose }: DonateWidgetProps) {
                         {PRESETS.map(preset => (
                             <button
                                 key={preset}
-                                onClick={() => handleDonate(preset)}
+                                onClick={() => setAmount(preset)}
                                 disabled={loading}
                                 className="py-2 px-4 border-2 border-brand-200 rounded-lg text-brand-900 font-medium hover:border-brand-600 hover:bg-brand-100 hover:text-brand-950 transition disabled:opacity-50 cursor-pointer"
                             >

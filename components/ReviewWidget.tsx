@@ -61,7 +61,7 @@ export function ReviewWidget() {
             <div className="fixed bottom-[7%] right-0 z-50">
                 {state === 'closed' && (
                     <button
-                        onClick={() => setState('expanded')}
+                        onMouseEnter={() => setState('expanded')}
                         className="w-[16px] h-20 bg-brand-600 text-white flex items-center justify-center rounded-l-lg hover:bg-brand-700 transition group"
                     >
                         <ChevronLeft size={16} className="animate-bounce-h text-white" />
@@ -69,7 +69,7 @@ export function ReviewWidget() {
                 )}
 
                 {(state === 'expanded' || state === 'fullOpen') && (
-                    <div className="w-80 bg-white border-l-2 border-brand-600 rounded-none p-4 shadow-lg">
+                    <div className="w-80 bg-white border-l-2 border-brand-600 rounded-none p-4 shadow-lg" onMouseLeave={() => setState('closed')}>
                         {state === 'expanded' && (
                             <button
                                 onClick={() => setState('fullOpen')}

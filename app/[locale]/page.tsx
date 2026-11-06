@@ -1,5 +1,5 @@
 import { use } from 'react'
-import { useTranslations} from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Metadata } from 'next'
 import Link from 'next/link'
@@ -7,6 +7,7 @@ import { getToolUrl } from '@/lib/utils'
 import { coreToolRegistry } from '@/lib/tools/registry'
 import { ArrowRight, Sparkles, TrendingUp, Zap, CheckCircle, Flame } from 'lucide-react'
 import Navbar from '@/components/Navbar'
+import { DonationBanner } from '@/components/DonationBanner'
 import Footer from '@/components/Footer'
 import { ToolIcon } from '@/components/tools/ToolIcon'
 import { SoftwareApplicationJsonLd } from '@/components/JsonLd'
@@ -25,8 +26,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
 
     const t = await getTranslations({ locale, namespace: 'hero' })
 
-    const title =
-        tx('viralhighlight_ai_tools_for_social_media')
+    const title = tx('viralhighlight_ai_tools_for_social_media')
     const description = t('subtitle')
 
     return {
@@ -74,6 +74,7 @@ export default function HomePage(props: { params: Promise<{ locale: string }> })
         <div className="min-h-screen bg-white">
             <SoftwareApplicationJsonLd />
             <Navbar />
+            <DonationBanner />
 
             <main id="main-content">
                 {/* ══════════════════════════════════════
