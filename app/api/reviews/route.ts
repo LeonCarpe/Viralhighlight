@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
 
         // Send to Telegram
         const telegramUrl = `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`
-        const message = `⭐ ${rating}/5\n\n${comment}`
+        const message = `🎬 ViralHighlight - Nueva Reseña\n\n⭐ ${rating}/5\n\n${comment}`
 
         await fetch(telegramUrl, {
             method: 'POST',
