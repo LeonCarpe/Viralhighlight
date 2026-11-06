@@ -3611,18 +3611,19 @@
     }
   },
   "donation": {
-    "title": "Support ViralHighlight",
-    "description": "Help us keep creating the best viral content tools",
-    "donate": "Donate",
-    "custom": "Custom amount",
-    "amount": "Amount in EUR"
+    "title": "Apoya ViralHighlight",
+    "description": "Apoya ViralHighlight",
+    "donate": "Donar",
+    "custom": "Cantidad personalizada",
+    "amount": "Cantidad en EUR"
   },
   "reviews": {
-    "title": "Leave a review",
-    "leaveReview": "Leave a review",
-    "comment": "Your feedback",
-    "sending": "Sending...",
-    "submit": "Submit",
-    "close": "Close"
+    "title": "Deja una reseña",
+    "leaveReview": "Deja una reseña",
+    "comment": "Tu opinión",
+    "sending": "Enviando...",
+    "submit": "Enviar",
+    "close": "Cerrar",
+    "thanks": "¡Gracias!"
   }
 }

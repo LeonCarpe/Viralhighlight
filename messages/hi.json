@@ -3611,18 +3611,19 @@
     }
   },
   "donation": {
-    "title": "Support ViralHighlight",
-    "description": "Help us keep creating the best viral content tools",
-    "donate": "Donate",
-    "custom": "Custom amount",
-    "amount": "Amount in EUR"
+    "title": "ViralHighlight का समर्थन करें",
+    "description": "ViralHighlight का समर्थन करें",
+    "donate": "दान करें",
+    "custom": "कस्टम राशि",
+    "amount": "राशि (EUR में)"
   },
   "reviews": {
-    "title": "Leave a review",
-    "leaveReview": "Leave a review",
-    "comment": "Your feedback",
-    "sending": "Sending...",
-    "submit": "Submit",
-    "close": "Close"
+    "title": "समीक्षा लिखें",
+    "leaveReview": "समीक्षा लिखें",
+    "comment": "आपकी प्रतिक्रिया",
+    "sending": "भेजा जा रहा है...",
+    "submit": "भेजें",
+    "close": "बंद करें",
+    "thanks": "धन्यवाद!"
   }
 }

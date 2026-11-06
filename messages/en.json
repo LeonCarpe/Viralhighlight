@@ -3612,7 +3612,7 @@
   },
   "donation": {
     "title": "Support ViralHighlight",
-    "description": "Help us keep creating the best viral content tools",
+    "description": "Support ViralHighlight",
     "donate": "Donate",
     "custom": "Custom amount",
     "amount": "Amount in EUR"
@@ -3623,6 +3623,7 @@
     "comment": "Your feedback",
     "sending": "Sending...",
     "submit": "Submit",
-    "close": "Close"
+    "close": "Close",
+    "thanks": "Thank you!"
   }
 }

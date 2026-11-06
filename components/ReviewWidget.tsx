@@ -21,6 +21,7 @@ export function ReviewWidget() {
     const [comment, setComment] = useState('')
     const [loading, setLoading] = useState(false)
     const [success, setSuccess] = useState(false)
+    const isOpen = state !== 'closed'
 
     async function handleSubmit() {
         if (rating === 0 || !comment.trim()) return
@@ -51,25 +52,26 @@ export function ReviewWidget() {
     return (
         <>
             <style>{bounceHorizontalStyle}</style>
-            <div className="fixed bottom-[7%] right-0 z-50">
+            <div className="fixed bottom-[17%] right-0 z-50">
                 {state === 'closed' && (
                     <button
                         onMouseEnter={() => setState('expanded')}
                         className="flex items-center justify-center hover:opacity-80 transition-opacity group"
                     >
-                        <ChevronLeft size={24} className="animate-bounce-h text-accent-500" />
+                        <ChevronLeft size={30} className="animate-bounce-h text-brand-600" />
                     </button>
                 )}
 
-                {(state === 'expanded' || state === 'fullOpen') && (
-                    <div
-                        className="w-80 bg-white/80 backdrop-blur-md border border-white/20 rounded-xl shadow-lg p-4 transition-all duration-1000 ease-out"
-                        onMouseLeave={() => setState('closed')}
-                    >
+                <div
+                    className={`absolute bottom-0 right-0 w-72 bg-white/80 backdrop-blur-md border border-white/20 rounded-xl shadow-lg p-4 transition-transform duration-1000 ease-out ${
+                        isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
+                    }`}
+                    onMouseLeave={() => setState('closed')}
+                >
                         {state === 'expanded' && (
                             <button
                                 onClick={() => setState('fullOpen')}
-                                className="w-full text-center text-brand-600 font-semibold hover:text-brand-700 text-sm py-2"
+                                className="w-full rounded-lg border border-brand-600 bg-white text-brand-600 font-semibold hover:bg-brand-50 text-sm py-2"
                             >
                                 {t('leaveReview')}
                             </button>
@@ -78,7 +80,7 @@ export function ReviewWidget() {
                         {state === 'fullOpen' && (
                             <div className="space-y-3">
                                 {success ? (
-                                    <div className="text-center py-4 text-emerald-600 font-semibold">¡Gracias!</div>
+                                    <div className="text-center py-4 text-emerald-600 font-semibold">{t('thanks')}</div>
                                 ) : (
                                     <>
                                         <div className="flex gap-1">
@@ -120,8 +122,7 @@ export function ReviewWidget() {
                                 )}
                             </div>
                         )}
-                    </div>
-                )}
+                </div>
             </div>
         </>
     )

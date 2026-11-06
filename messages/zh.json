@@ -3611,18 +3611,19 @@
     }
   },
   "donation": {
-    "title": "Support ViralHighlight",
-    "description": "Help us keep creating the best viral content tools",
-    "donate": "Donate",
-    "custom": "Custom amount",
-    "amount": "Amount in EUR"
+    "title": "支持 ViralHighlight",
+    "description": "支持 ViralHighlight",
+    "donate": "捐赠",
+    "custom": "自定义金额",
+    "amount": "金额（欧元）"
   },
   "reviews": {
-    "title": "Leave a review",
-    "leaveReview": "Leave a review",
-    "comment": "Your feedback",
-    "sending": "Sending...",
-    "submit": "Submit",
-    "close": "Close"
+    "title": "写评价",
+    "leaveReview": "写评价",
+    "comment": "您的反馈",
+    "sending": "发送中...",
+    "submit": "提交",
+    "close": "关闭",
+    "thanks": "谢谢！"
   }
 }

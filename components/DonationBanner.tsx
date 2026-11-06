@@ -10,13 +10,13 @@ export function DonationBanner() {
 
     return (
         <>
-            <div className="w-full bg-gray-400 px-4 py-3 border-t border-gray-500 border-b border-gray-500 flex items-center">
-                <h3 className="font-semibold text-sm text-accent-500 flex-1">Support ViralHighlight</h3>
+            <div className="w-full bg-brand-600 px-[20%] py-1.5 flex items-center justify-between">
+                <h3 className="font-semibold text-sm text-white">{t('title')}</h3>
                 <button
                     onClick={() => setShowWidget(true)}
-                    className="bg-accent-500 text-white px-6 py-2 text-sm rounded-lg hover:bg-accent-600 transition whitespace-nowrap font-semibold flex-shrink-0"
+                    className="btn rounded-lg bg-white px-4 py-1 text-xs text-brand-600 hover:bg-zinc-100 whitespace-nowrap flex-shrink-0"
                 >
-                    Donate
+                    {t('donate')}
                 </button>
             </div>
 

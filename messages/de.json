@@ -3753,18 +3753,19 @@
     "pro": "Pro"
   },
   "donation": {
-    "title": "Support ViralHighlight",
-    "description": "Help us keep creating the best viral content tools",
-    "donate": "Donate",
-    "custom": "Custom amount",
-    "amount": "Amount in EUR"
+    "title": "Unterstütze ViralHighlight",
+    "description": "Unterstütze ViralHighlight",
+    "donate": "Spenden",
+    "custom": "Eigener Betrag",
+    "amount": "Betrag in EUR"
   },
   "reviews": {
-    "title": "Leave a review",
-    "leaveReview": "Leave a review",
-    "comment": "Your feedback",
-    "sending": "Sending...",
-    "submit": "Submit",
-    "close": "Close"
+    "title": "Bewertung abgeben",
+    "leaveReview": "Bewertung abgeben",
+    "comment": "Dein Feedback",
+    "sending": "Wird gesendet...",
+    "submit": "Absenden",
+    "close": "Schließen",
+    "thanks": "Danke!"
   }
 }
