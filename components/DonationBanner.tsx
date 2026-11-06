@@ -10,9 +10,9 @@ export function DonationBanner() {
 
     return (
         <>
-            <div className="w-full bg-red-600 px-4 py-3 border-t-4 border-red-800 border-b-4 border-red-800 flex items-center justify-between gap-2">
+            <div className="w-full bg-gray-200 px-4 py-3 border-t border-gray-300 border-b border-gray-300 flex items-center justify-between gap-2">
                 <div className="flex-1">
-                    <h3 className="font-semibold text-sm text-white">{t('title')}</h3>
+                    <h3 className="font-semibold text-sm text-gray-900">{t('title')}</h3>
                 </div>
                 <button
                     onClick={() => setShowWidget(true)}
