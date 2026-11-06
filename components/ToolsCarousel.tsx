@@ -140,16 +140,12 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
                         // Only the middle third is accessible to keyboard/screen readers
                         const isMiddle = !expanded || (i >= tools.length && i < tools.length * 2)
                         return (
-                            <button
+                            <a
                                 key={`${tool.slug}-${i}`}
+                                href={didDrag.current ? '#' : tool.href}
                                 tabIndex={isMiddle ? 0 : -1}
                                 aria-hidden={!isMiddle}
                                 draggable={false}
-                                onClick={e => {
-                                    if (!didDrag.current) {
-                                        router.push(tool.href)
-                                    }
-                                }}
                                 className={`group flex w-52 shrink-0 flex-col gap-3 rounded-xl border p-4 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
                                     dark
                                         ? 'border-white/10 bg-white/5 hover:border-brand-500/50 hover:bg-white/[0.08]'
@@ -178,7 +174,7 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
                                 >
                                     {tool.description}
                                 </p>
-                            </button>
+                            </a>
                         )
                     })}
                 </div>
