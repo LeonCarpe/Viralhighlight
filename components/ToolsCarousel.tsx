@@ -92,7 +92,6 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
         didDrag.current = false
         dragStartX.current = e.clientX
         scrollStartLeft.current = containerRef.current?.scrollLeft ?? 0
-        containerRef.current?.setPointerCapture(e.pointerId)
         if (containerRef.current) containerRef.current.style.cursor = 'grabbing'
     }, [])
 
