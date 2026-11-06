@@ -48,7 +48,6 @@ export function ReviewWidget() {
         }
     }
 
-
     return (
         <>
             <style>{bounceHorizontalStyle}</style>
@@ -63,7 +62,10 @@ export function ReviewWidget() {
                 )}
 
                 {(state === 'expanded' || state === 'fullOpen') && (
-                    <div className="w-80 bg-white border-l-2 border-brand-600 rounded-none p-4 shadow-lg" onMouseLeave={() => setState('closed')}>
+                    <div
+                        className="w-80 bg-white border border-zinc-200 rounded-xl shadow-card p-4"
+                        onMouseLeave={() => setState('closed')}
+                    >
                         {state === 'expanded' && (
                             <button
                                 onClick={() => setState('fullOpen')}
