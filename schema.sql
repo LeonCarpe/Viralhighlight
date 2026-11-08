@@ -20,6 +20,14 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 CREATE INDEX IF NOT EXISTS users_email_idx ON users(email);
+CREATE INDEX IF NOT EXISTS users_last_active_idx ON users(last_active_at);
+
+-- ── Guest usage tracking (IP → 1 lifetime use) ──────────────────────────────
+CREATE TABLE IF NOT EXISTS guest_usage (
+    ip              TEXT PRIMARY KEY,
+    used            BOOLEAN DEFAULT FALSE,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
 
 -- ── Suscripciones ────────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS subscriptions (
@@ -85,6 +93,7 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS credits_reset_at TIMESTAMPTZ NOT NULL
 ALTER TABLE usage_log ADD COLUMN IF NOT EXISTS credits_cost INT NOT NULL DEFAULT 0;
 ALTER TABLE usage_log ADD COLUMN IF NOT EXISTS model_used TEXT;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS locale TEXT NOT NULL DEFAULT 'en' CHECK (locale IN ('en', 'es', 'it', 'pt', 'fr', 'de', 'zh', 'hi', 'ru'));
+ALTER TABLE users ADD COLUMN IF NOT EXISTS last_active_at TIMESTAMPTZ DEFAULT NOW();
 
 CREATE INDEX IF NOT EXISTS usage_log_user_date_idx ON usage_log(user_id, created_at);
 

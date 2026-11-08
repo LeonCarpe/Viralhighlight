@@ -9,3 +9,4 @@ build
 *.log
 skills/
 CLAUDE.md
+.vercel

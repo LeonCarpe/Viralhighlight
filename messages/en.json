@@ -1938,7 +1938,13 @@
       "for_consumers_in_the_european_union": "For consumers in the European Union, the EU Online Dispute Resolution Platform is available at: ",
       "n16_changes_to_terms": "16. Changes to Terms",
       "we_may_update_these_terms_periodically": "We may update these Terms periodically. We will notify you of material changes by email at least 30 days before the effective date. Continued use of the Service after that date constitutes acceptance of the new terms. If you do not agree with the changes, you must cancel your subscription and stop using the Service before the effective date.",
-      "n17_contact": "17. Contact",
+      "n17_account_deletion_policy": "17. Account Deletion Policy",
+      "free_plan_accounts_inactive_for_30": "Free plan accounts inactive for 30 days will be automatically deleted along with all associated data, including generation history and saved content. Pro subscriptions are never deleted due to inactivity.",
+      "inactivity_is_defined_as_no_login": "Inactivity is defined as no login activity, tool usage, or account updates.",
+      "n18_free_tool_usage_limit": "18. Free Tool Usage Limit",
+      "guests_without_an_account_may_use": "Guests without an account may use one free tool generation per IP address (lifetime). After this, guests must sign up or log in to continue using tools.",
+      "this_limit_prevents_abuse_and_ensures": "This limit prevents abuse and ensures fair access to the Service.",
+      "n19_contact": "19. Contact",
       "if_you_have_questions_about_these": "If you have questions about these Terms of Service, contact us at:"
     },
     "privacy_page": {
@@ -2754,7 +2760,7 @@
   },
   "api_errors": {
     "auth_required": "Please sign in to use this tool.",
-    "guest_limit_reached": "You have reached the {limit} free daily uses limit. Sign up for free to get 50 monthly credits.",
+    "guest_limit_reached": "You've used your one free tool. Sign up for free to unlock 50 monthly AI credits.",
     "rate_limit": "Too many requests. Please wait a moment.",
     "insufficient_credits": "You have run out of credits. Upgrade to Pro for more.",
     "invalid_video_url": "We couldn't read that video. Use a public TikTok or YouTube link (Instagram isn't supported yet).",

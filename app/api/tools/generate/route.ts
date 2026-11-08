@@ -34,34 +34,25 @@ function checkRateLimit(userId: string): { allowed: boolean; retryAfter?: number
 }
 
 // ── Guest (unauthenticated) usage ─────────────────────────────────────────────
-// Tools costing 4 credits get 2 free uses per day per IP, no login required.
-// Tracked in-memory; resets at midnight UTC (soft gate, server-restart resets).
-const GUEST_DAILY_LIMIT = 2
+// Tools costing 4 credits get 1 free use lifetime per IP, no login required.
+// Tracked in DB table `guest_usage` — persistent across restarts.
 const GUEST_TOOL_MAX_COST = 4
 
-const guestUsageMap = new Map<string, { count: number }>()
+async function checkGuestLimit(ip: string, { sql }: { sql: any }): Promise<{ allowed: boolean }> {
+    const existing = await sql`
+        SELECT used FROM guest_usage WHERE ip = ${ip} LIMIT 1
+    `.catch(() => [])
 
-function checkGuestLimit(ip: string): { allowed: boolean; remaining: number } {
-    // Key includes the UTC day so it auto-resets each day
-    const dayKey = Math.floor(Date.now() / 86_400_000)
-    const key = `${ip}:${dayKey}`
-    const entry = guestUsageMap.get(key)
-    if (!entry) {
-        guestUsageMap.set(key, { count: 1 })
-        return { allowed: true, remaining: GUEST_DAILY_LIMIT - 1 }
+    if (existing.length === 0) {
+        // First time — mark as used
+        await sql`
+            INSERT INTO guest_usage (ip, used) VALUES (${ip}, true)
+        `.catch(() => null)
+        return { allowed: true }
     }
-    if (entry.count >= GUEST_DAILY_LIMIT) {
-        return { allowed: false, remaining: 0 }
-    }
-    entry.count++
-    return { allowed: true, remaining: GUEST_DAILY_LIMIT - entry.count }
-}
 
-// Failed generations must not consume the guest's daily use
-function refundGuestUse(ip: string): void {
-    const dayKey = Math.floor(Date.now() / 86_400_000)
-    const entry = guestUsageMap.get(`${ip}:${dayKey}`)
-    if (entry && entry.count > 0) entry.count--
+    // IP already used lifetime allowance
+    return { allowed: false }
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -133,25 +124,21 @@ export async function POST(request: NextRequest) {
 
         if (!session?.user?.id) {
             if (!isGuestAllowedTool) {
-                return NextResponse.json(
-                    { error: 'auth_required', message: t('auth_required') },
-                    { status: 401 }
-                )
+                return NextResponse.json({ error: 'auth_required', message: t('auth_required') }, { status: 401 })
             }
 
-            // Guest path: check daily IP limit
+            // Guest path: check lifetime IP limit
             const ip =
                 request.headers.get('x-forwarded-for')?.split(',')[0].trim() ??
                 request.headers.get('x-real-ip') ??
                 'unknown'
 
-            const guestCheck = checkGuestLimit(ip)
+            const guestCheck = await checkGuestLimit(ip, { sql })
             if (!guestCheck.allowed) {
                 return NextResponse.json(
                     {
                         error: 'guest_limit_reached',
-                        message: t('guest_limit_reached', { limit: GUEST_DAILY_LIMIT }),
-                        remaining: 0,
+                        message: t('guest_limit_reached'),
                     },
                     { status: 429 }
                 )
@@ -166,14 +153,13 @@ export async function POST(request: NextRequest) {
             const guestResult = await generateContent({ toolSlug, input: generationInput, locale, userPlan: 'free' })
             if (guestResult.error) {
                 console.error('Guest Generation Error:', guestResult.error)
-                refundGuestUse(ip)
                 return NextResponse.json({ error: guestResult.error }, { status: 500 })
             }
 
-            console.log(`[Guest] tool=${toolSlug} ip=${ip} remaining=${guestCheck.remaining}`)
+            console.log(`[Guest] tool=${toolSlug} ip=${ip}`)
             return NextResponse.json(
-                { items: guestResult.items, remaining: guestCheck.remaining, guest: true },
-                { headers: { 'X-Guest-Uses-Remaining': String(guestCheck.remaining) } }
+                { items: guestResult.items, guest: true },
+                { headers: { 'X-Guest-Uses-Remaining': '0' } }
             )
         }
 

@@ -1938,7 +1938,13 @@
       "for_consumers_in_the_european_union": "Para consumidores de la Unión Europea, la Plataforma de Resolución de Disputas en Línea de la UE está disponible en: ",
       "n16_changes_to_terms": "16. Cambios en los Términos",
       "we_may_update_these_terms_periodically": "Podemos actualizar estos Términos periódicamente. Notificaremos los cambios materiales por email con al menos 30 días de antelación a la fecha de entrada en vigor. El uso continuado del Servicio tras esa fecha constituye la aceptación de los nuevos términos. Si no estás de acuerdo con los cambios, debes cancelar tu suscripción y dejar de usar el Servicio antes de la fecha de entrada en vigor.",
-      "n17_contact": "17. Contacto",
+      "n17_account_deletion_policy": "17. Política de Eliminación de Cuentas",
+      "free_plan_accounts_inactive_for_30": "Las cuentas del plan gratuito inactivas durante 30 días se eliminarán automáticamente junto con todos los datos asociados, incluido el historial de generaciones y contenidos guardados. Las suscripciones Pro nunca se eliminan por inactividad.",
+      "inactivity_is_defined_as_no_login": "La inactividad se define como la ausencia de actividad de inicio de sesión, uso de herramientas o actualizaciones de cuenta.",
+      "n18_free_tool_usage_limit": "18. Límite de Uso de Herramientas Gratuitas",
+      "guests_without_an_account_may_use": "Los usuarios no registrados pueden usar una herramienta gratuita por dirección IP (de por vida). Después de esto, deben registrarse o iniciar sesión para seguir usando las herramientas.",
+      "this_limit_prevents_abuse_and_ensures": "Este límite previene el abuso y garantiza acceso justo al Servicio.",
+      "n19_contact": "19. Contacto",
       "if_you_have_questions_about_these": "Si tienes preguntas sobre estos Términos de Servicio, contacta con nosotros en:"
     },
     "privacy_page": {
@@ -2754,7 +2760,7 @@
   },
   "api_errors": {
     "auth_required": "Debes iniciar sesión para usar esta herramienta.",
-    "guest_limit_reached": "Has alcanzado el límite de {limit} usos gratuitos al día. Regístrate gratis para obtener 50 créditos mensuales.",
+    "guest_limit_reached": "Ya usaste tu herramienta gratis. Regístrate gratis para obtener 50 créditos de IA mensuales.",
     "rate_limit": "Demasiadas solicitudes. Espera un momento.",
     "insufficient_credits": "Te has quedado sin créditos. Hazte Pro para tener más.",
     "invalid_video_url": "No pudimos leer ese vídeo. Usa un enlace público de TikTok o YouTube (Instagram aún no está soportado).",

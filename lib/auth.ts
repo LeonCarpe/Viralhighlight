@@ -72,15 +72,15 @@ export const authOptions: NextAuthOptions = {
                     ;(user as any).stripeCustomerId = existing[0].stripe_customer_id ?? null
                     await sql`
                         UPDATE users
-                        SET name = ${user.name}, avatar_url = ${user.image}, login_count = login_count + 1, updated_at = now()
+                        SET name = ${user.name}, avatar_url = ${user.image}, login_count = login_count + 1, last_active_at = now(), updated_at = now()
                         WHERE id = ${user.id}
                     `
                 }
             } else {
-                // Credentials provider — also increment login count
+                // Credentials provider — also increment login count and update last_active_at
                 await sql`
                     UPDATE users
-                    SET login_count = login_count + 1, updated_at = now()
+                    SET login_count = login_count + 1, last_active_at = now(), updated_at = now()
                     WHERE id = ${user.id}
                 `
             }
