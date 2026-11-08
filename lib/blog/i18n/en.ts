@@ -4,7 +4,8 @@ import type { BlogLocaleCopy } from './types'
 const posts: BlogLocaleCopy = {
     'how-to-write-viral-tiktok-hook': {
         title: 'How to Write a Viral TikTok Hook (10 Templates That Work in 2026)',
-        excerpt: 'The first 1.5 seconds decide everything on TikTok. Learn the 10 hook frameworks used by the top 1% of creators and get plug-and-play templates you can use today.',
+        excerpt:
+            'The first 1.5 seconds decide everything on TikTok. Learn the 10 hook frameworks used by the top 1% of creators and get plug-and-play templates you can use today.',
         category: 'TikTok Growth',
         content: `
 ## Why the First 1.5 Seconds Are Everything
@@ -129,7 +130,8 @@ Use our [Hook Generator](/en/tools/hook-generator) to generate 10 scroll-stoppin
     },
     'best-posting-times-instagram-tiktok-2026': {
         title: 'Best Posting Times for Instagram & TikTok in 2026 (By Niche)',
-        excerpt: 'Posting at the wrong time can cut your reach in half. Here are the exact posting windows that drive the most engagement — broken down by platform and niche.',
+        excerpt:
+            'Posting at the wrong time can cut your reach in half. Here are the exact posting windows that drive the most engagement — broken down by platform and niche.',
         category: 'Strategy',
         content: `
 ## Why Timing Still Matters in 2026
@@ -194,7 +196,8 @@ Use our [Best Posting Time tool](/en/tools/best-posting-time) to get AI-powered 
     },
     'instagram-hashtag-strategy-2026': {
         title: 'Instagram Hashtag Strategy 2026: The Only Guide You Need',
-        excerpt: 'The "30 hashtags" strategy is dead. Here\'s what actually drives reach in 2026, how many hashtags to use, and how to find the ones that work for your niche.',
+        excerpt:
+            'The "30 hashtags" strategy is dead. Here\'s what actually drives reach in 2026, how many hashtags to use, and how to find the ones that work for your niche.',
         category: 'Instagram Growth',
         content: `
 ## The Death of "30 Hashtags"
@@ -255,7 +258,8 @@ Use our [Hashtag Generator](/en/tools/hashtag-generator) to get a tiered mix of 
     },
     'caption-writing-guide-get-more-saves-shares': {
         title: 'How to Write Instagram & TikTok Captions That Get Saves and Shares',
-        excerpt: 'Saves are the #1 engagement signal on Instagram. Shares are the #1 growth driver on TikTok. Here\'s how to write captions that trigger both — with proven templates.',
+        excerpt:
+            "Saves are the #1 engagement signal on Instagram. Shares are the #1 growth driver on TikTok. Here's how to write captions that trigger both — with proven templates.",
         category: 'Content Writing',
         content: `
 ## Why Saves Beat Likes (Instagram)
@@ -317,7 +321,8 @@ Use our [Caption Generator](/en/tools/caption-generator) to write captions optim
     },
     'analyze-competitors-tiktok-instagram': {
         title: 'How to Analyze Your Competitors on TikTok & Instagram (Free Method)',
-        excerpt: 'Your competitors are running experiments for you. Here\'s how to reverse-engineer what\'s working in your niche — without spending a cent on tools.',
+        excerpt:
+            "Your competitors are running experiments for you. Here's how to reverse-engineer what's working in your niche — without spending a cent on tools.",
         category: 'Strategy',
         content: `
 ## Why Competitor Research is the Fastest Growth Shortcut
@@ -380,7 +385,8 @@ The manual method above is free and teaches you to think like an algorithm. Use 
     },
     'youtube-shorts-algorithm-explained-2026': {
         title: 'YouTube Shorts Algorithm Explained: How to Get More Views in 2026',
-        excerpt: 'YouTube Shorts passed 100 billion daily views. Here\'s exactly how the algorithm decides what to push — and the 5 changes you can make today to get more reach.',
+        excerpt:
+            "YouTube Shorts passed 100 billion daily views. Here's exactly how the algorithm decides what to push — and the 5 changes you can make today to get more reach.",
         category: 'YouTube Growth',
         content: `
 ## How the Shorts Algorithm Actually Works
@@ -450,7 +456,8 @@ Use our [YouTube Shorts Video Ideas generator](/en/tools/youtube-shorts-video-id
     },
     'content-calendar-how-to-plan-social-media': {
         title: 'How to Build a 30-Day Social Media Content Calendar (Free Template)',
-        excerpt: 'Consistent posting is the single most reliable growth strategy. Here\'s a proven system to plan 30 days of content in under 2 hours — so you never run out of ideas.',
+        excerpt:
+            "Consistent posting is the single most reliable growth strategy. Here's a proven system to plan 30 days of content in under 2 hours — so you never run out of ideas.",
         category: 'Planning',
         content: `
 ## Why Content Calendars Work (When Most Fail)
@@ -526,7 +533,8 @@ Use our [Video Ideas Generator](/en/tools/video-ideas) to fill your calendar wit
     },
     'social-media-bio-tips-get-more-followers': {
         title: 'How to Write a Social Media Bio That Converts Visitors Into Followers',
-        excerpt: 'Your bio has 5 seconds to convert a profile visitor into a follower. Most bios fail this test. Here\'s the formula used by accounts with 100K+ followers.',
+        excerpt:
+            "Your bio has 5 seconds to convert a profile visitor into a follower. Most bios fail this test. Here's the formula used by accounts with 100K+ followers.",
         category: 'Profile Optimization',
         content: `
 ## The 5-Second Bio Test
@@ -588,7 +596,8 @@ Use our [Bio Generator](/en/tools/bio-generator) to create a high-converting bio
     },
     'ai-tools-content-creation-2026': {
         title: 'How to Use AI to Speed Up Your Content Creation in 2026',
-        excerpt: 'Stop spending hours writing scripts and captions. Discover how top creators use AI to 10x their output without losing their unique voice.',
+        excerpt:
+            'Stop spending hours writing scripts and captions. Discover how top creators use AI to 10x their output without losing their unique voice.',
         category: 'Content Creation',
         content: `
 ## The New Era of Content Creation
@@ -637,7 +646,8 @@ By adopting this workflow, you can easily go from posting twice a week to postin
     },
     'tiktok-vs-instagram-reels-2026': {
         title: 'TikTok vs Instagram Reels: Where Should You Focus in 2026?',
-        excerpt: 'The short-form video landscape has shifted. We break down the algorithm differences between TikTok and Reels, and reveal where you should invest your time.',
+        excerpt:
+            'The short-form video landscape has shifted. We break down the algorithm differences between TikTok and Reels, and reveal where you should invest your time.',
         category: 'Platform Strategy',
         content: `
 ## The Short-Form Video War in 2026
@@ -689,7 +699,8 @@ By understanding the distinct personalities of each algorithm, you can dominate 
     },
     'faceless-channels-guide-2026': {
         title: 'How to Build a Viral Personal Brand Without Showing Your Face',
-        excerpt: 'Faceless channels are dominating TikTok and YouTube. Learn the 3 frameworks to build trust and go viral without ever turning on your camera.',
+        excerpt:
+            'Faceless channels are dominating TikTok and YouTube. Learn the 3 frameworks to build trust and go viral without ever turning on your camera.',
         category: 'Content Creation',
         content: `
 ## The Rise of Faceless Content
@@ -726,7 +737,8 @@ Without a face, your voice and your visual branding have to work twice as hard:
     },
     'youtube-thumbnail-psychology': {
         title: 'The Psychology Behind a 10% CTR YouTube Thumbnail',
-        excerpt: 'A great video with a bad thumbnail will get zero views. We break down the color theory, facial expressions, and text layouts of the most clickable thumbnails.',
+        excerpt:
+            'A great video with a bad thumbnail will get zero views. We break down the color theory, facial expressions, and text layouts of the most clickable thumbnails.',
         category: 'YouTube Growth',
         content: `
 ## The Gateway to Your Video
@@ -771,7 +783,8 @@ The title tells them the topic. The thumbnail text creates a psychological itch 
     },
     'quality-vs-quantity-algorithm-2026': {
         title: 'Stop Posting Daily: Why the 2026 Algorithm Rewards Depth Over Volume',
-        excerpt: 'The "post 3 times a day" advice is officially dead. Discover why platforms are now aggressively suppressing accounts that post low-effort volume content.',
+        excerpt:
+            'The "post 3 times a day" advice is officially dead. Discover why platforms are now aggressively suppressing accounts that post low-effort volume content.',
         category: 'Strategy',
         content: `
 ## The Era of Content Fatigue
@@ -812,7 +825,8 @@ Respect your audience's time, and the algorithm will reward you with unparallele
     },
     'monetize-small-audience-10k-followers': {
         title: 'How to Make $5,000/Month With Under 10,000 Followers',
-        excerpt: 'You don\'t need a million followers to build a full-time income. Learn the exact monetization funnel for micro-influencers and creators.',
+        excerpt:
+            "You don't need a million followers to build a full-time income. Learn the exact monetization funnel for micro-influencers and creators.",
         category: 'Monetization',
         content: `
 ## The Myth of the Million Followers
@@ -852,7 +866,8 @@ When you control the email list, algorithm changes no longer dictate your monthl
     },
     'perfect-tiktok-carousel-anatomy': {
         title: 'The Anatomy of a Viral TikTok Photo Carousel',
-        excerpt: 'Photo carousels on TikTok are currently getting 2.5x more reach than videos. Here is the slide-by-slide formula to keep viewers swiping to the end.',
+        excerpt:
+            'Photo carousels on TikTok are currently getting 2.5x more reach than videos. Here is the slide-by-slide formula to keep viewers swiping to the end.',
         category: 'TikTok Growth',
         content: `
 ## The Carousel Takeover
@@ -901,7 +916,8 @@ By treating a carousel as a storyboard rather than a photo album, you can drasti
     },
     'cuantos-hashtags-usar-instagram-2026': {
         title: 'How Many Hashtags to Use on Instagram in 2026 (Data-Backed Answer)',
-        excerpt: 'The "use 30 hashtags" era is over. We break down exactly how many hashtags Instagram recommends in 2026 and why using fewer, more relevant tags gets you more reach.',
+        excerpt:
+            'The "use 30 hashtags" era is over. We break down exactly how many hashtags Instagram recommends in 2026 and why using fewer, more relevant tags gets you more reach.',
         category: 'Instagram Growth',
         content: `
 ## The question every creator asks
@@ -959,7 +975,8 @@ Manually identifying which mid-niche hashtags have the most traction in your spe
     },
     'hashtags-vs-keywords-algoritmo-instagram': {
         title: 'Hashtags vs Keywords: What Instagram and TikTok Algorithm Prioritizes in 2026',
-        excerpt: 'Should you optimize for hashtags or keywords in your captions? The answer has changed dramatically. Here is what actually moves the needle in 2026.',
+        excerpt:
+            'Should you optimize for hashtags or keywords in your captions? The answer has changed dramatically. Here is what actually moves the needle in 2026.',
         category: 'Strategy',
         content: `
 ## The confusion nobody resolves properly
@@ -1019,7 +1036,8 @@ The keywords feed the search engine; the hashtags categorize the content for dis
     },
     'como-encontrar-hashtags-de-nicho': {
         title: 'How to Find Niche Hashtags to Grow Your Account (Step-by-Step)',
-        excerpt: 'Generic hashtags like #love or #instagood stopped working years ago. Here is the exact process to research niche hashtags that actually get you in front of your ideal audience.',
+        excerpt:
+            'Generic hashtags like #love or #instagood stopped working years ago. Here is the exact process to research niche hashtags that actually get you in front of your ideal audience.',
         category: 'Instagram Growth',
         content: `
 ## Why generic hashtags don't work
@@ -1072,8 +1090,9 @@ Well-researched niche hashtags are one of the few free organic growth channels t
 `,
     },
     'viral-hooks-psychology-2026': {
-        title: 'The Psychology Behind Viral Hooks: Why Your Brain Can\'t Scroll Past',
-        excerpt: 'Science-backed breakdown of why certain hooks stop the scroll and how to engineer them for your content.',
+        title: "The Psychology Behind Viral Hooks: Why Your Brain Can't Scroll Past",
+        excerpt:
+            'Science-backed breakdown of why certain hooks stop the scroll and how to engineer them for your content.',
         category: 'Content Strategy',
         content: `## Why the First 3 Seconds Are Everything
 
@@ -1192,8 +1211,9 @@ Track **Accounts Reached** per post (not impressions). When this grows week-over
 Use our [Profile Analyzer](/en/tools/profile-analyzer) to get a full breakdown of what's working and exactly what to change.`,
     },
     'tiktok-algorithm-2026-guide': {
-        title: 'TikTok Algorithm 2026: The Complete Creator\'s Guide',
-        excerpt: 'A data-driven breakdown of how TikTok distributes content in 2026 and the exact signals that get you on the FYP.',
+        title: "TikTok Algorithm 2026: The Complete Creator's Guide",
+        excerpt:
+            'A data-driven breakdown of how TikTok distributes content in 2026 and the exact signals that get you on the FYP.',
         category: 'Content Strategy',
         content: `## How TikTok's Algorithm Actually Works in 2026
 
@@ -1275,7 +1295,8 @@ Use our [Hook Generator](/en/tools/hook-generator), [Video Ideas Generator](/en/
     },
     'ai-content-authenticity-2026': {
         title: 'AI Content Creation Without Losing Authenticity (2026 Guide)',
-        excerpt: 'Use AI to scale production without sounding robotic. Learn how top creators blend AI tools with genuine voice to stay authentic while working faster.',
+        excerpt:
+            'Use AI to scale production without sounding robotic. Learn how top creators blend AI tools with genuine voice to stay authentic while working faster.',
         category: 'AI & Creation',
         content: `## The Authenticity Paradox
 
@@ -1346,7 +1367,8 @@ The 2026 creator isn't the one using the most AI. It's the one using it smartly�
     },
     'micro-communities-growth-strategy-2026': {
         title: 'Micro-Communities: The New Creator Growth Strategy',
-        excerpt: 'Forget chasing millions. The fastest-growing creators in 2026 are building tight micro-communities that drive lifetime value. Here\'s how.',
+        excerpt:
+            "Forget chasing millions. The fastest-growing creators in 2026 are building tight micro-communities that drive lifetime value. Here's how.",
         category: 'Community Growth',
         content: `## Why Followers Don't Matter Anymore
 
@@ -1417,7 +1439,8 @@ The path is faster and more profitable. And you won't burn out because you're sp
     },
     'cross-platform-content-repurposing-2026': {
         title: 'Cross-Platform Content Repurposing: Maximize Every Idea',
-        excerpt: 'One idea. Five platforms. 10x the reach. Learn the exact frameworks top creators use to repurpose content without sounding repetitive.',
+        excerpt:
+            'One idea. Five platforms. 10x the reach. Learn the exact frameworks top creators use to repurpose content without sounding repetitive.',
         category: 'Content Strategy',
         content: `## The Math: Why Repurposing Wins
 

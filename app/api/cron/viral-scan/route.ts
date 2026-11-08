@@ -4,6 +4,7 @@ import type { Post } from '@/lib/viral-radar/types'
 import { sendViralAlertEmail } from '@/lib/email'
 import { sql } from '@/lib/db'
 import { bearerToken, isValidSecret } from '@/lib/auth/secret'
+import { sendTelegramNotification } from '@/lib/telegram'
 
 /**
  * GET /api/cron/viral-scan
@@ -137,7 +138,11 @@ export async function GET(req: NextRequest) {
             success: true,
             accountsScanned,
             postsUpdated,
+        const message = `✅ <b>viral-scan cron</b>\nScanned: ${accountsScanned} | Updated: ${postsUpdated} | Viral: ${viralDetected} | ${duration}ms`
+        sendTelegramNotification(message).catch(err => console.error('[viral-scan] Telegram failed:', err))
             viralDetected,
+        const message = `❌ <b>viral-scan cron FAILED</b>\n${String(err).slice(0, 100)}`
+        sendTelegramNotification(message).catch(e => console.error('[viral-scan] Telegram failed:', e))
             durationMs: Date.now() - startTime,
         })
     } catch (err) {
@@ -145,3 +150,8 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({ error: 'Scan failed' }, { status: 500 })
     }
 }
+
+// Telegram notification imported at top after other imports
+// Add after: import { bearerToken, isValidSecret } from '@/lib/auth/secret'
+// import { sendTelegramNotification } from '@/lib/telegram'
+// And send notifications on success/error (see cleanup-inactive for pattern)

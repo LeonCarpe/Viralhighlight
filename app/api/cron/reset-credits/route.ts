@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { resetMonthlyCredits } from '@/lib/credits/service'
 import { sendCreditsRenewedEmail } from '@/lib/email'
+import { sendTelegramNotification } from '@/lib/telegram'
 import { bearerToken, isValidSecret } from '@/lib/auth/secret'
 
 export async function GET(request: NextRequest) {
@@ -16,6 +17,9 @@ export async function GET(request: NextRequest) {
         const duration = Date.now() - startTime
 
         console.log(`[cron/reset-credits] Reset complete: ${resetUsers.length} users in ${duration}ms`)
+
+        const message = `✅ <b>reset-credits cron</b>\nReset: ${resetUsers.length} users in ${duration}ms`
+        sendTelegramNotification(message).catch(err => console.error('[reset-credits] Telegram failed:', err))
 
         // Send renewal emails in background — stagger to avoid Resend rate limits
         // (fire-and-forget: don't block the cron response)
@@ -52,6 +56,10 @@ export async function GET(request: NextRequest) {
         const duration = Date.now() - startTime
         const errorMsg = error instanceof Error ? error.message : String(error)
         console.error(`[cron/reset-credits] FAILED after ${duration}ms:`, errorMsg)
+
+        const message = `❌ <b>reset-credits cron FAILED</b>\n${errorMsg.slice(0, 100)}`
+        sendTelegramNotification(message).catch(err => console.error('[reset-credits] Telegram failed:', err))
+
         return NextResponse.json(
             {
                 error: 'Reset failed',
