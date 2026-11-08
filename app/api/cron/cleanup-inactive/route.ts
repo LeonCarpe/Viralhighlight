@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sql } from '@/lib/db'
+import { sendTelegramNotification } from '@/lib/telegram'
 
 const CRON_SECRET = process.env.CRON_SECRET || 'secret'
 const INACTIVE_DAYS = 30
@@ -22,6 +23,9 @@ export async function POST(req: NextRequest) {
         const deleted = result.length
         console.log(`[Cleanup] Deleted ${deleted} inactive free accounts`)
 
+        const message = `✅ <b>cleanup-inactive cron</b>\nDeleted: ${deleted} free accounts (inactive ${INACTIVE_DAYS}+ days)`
+        sendTelegramNotification(message).catch(err => console.error('[Cleanup] Telegram failed:', err))
+
         return NextResponse.json({
             success: true,
             deleted,
@@ -29,6 +33,8 @@ export async function POST(req: NextRequest) {
         })
     } catch (err) {
         console.error('[Cleanup] Error:', err)
+        const message = `❌ <b>cleanup-inactive cron FAILED</b>\n${String(err).slice(0, 100)}`
+        sendTelegramNotification(message).catch(e => console.error('[Cleanup] Telegram failed:', e))
         return NextResponse.json({ error: 'Cleanup failed' }, { status: 500 })
     }
 }
