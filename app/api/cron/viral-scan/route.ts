@@ -138,11 +138,7 @@ export async function GET(req: NextRequest) {
             success: true,
             accountsScanned,
             postsUpdated,
-        const message = `✅ <b>viral-scan cron</b>\nScanned: ${accountsScanned} | Updated: ${postsUpdated} | Viral: ${viralDetected} | ${duration}ms`
-        sendTelegramNotification(message).catch(err => console.error('[viral-scan] Telegram failed:', err))
             viralDetected,
-        const message = `❌ <b>viral-scan cron FAILED</b>\n${String(err).slice(0, 100)}`
-        sendTelegramNotification(message).catch(e => console.error('[viral-scan] Telegram failed:', e))
             durationMs: Date.now() - startTime,
         })
     } catch (err) {

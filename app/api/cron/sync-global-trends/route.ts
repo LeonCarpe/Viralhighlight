@@ -84,15 +84,11 @@ export async function GET(req: NextRequest) {
             `[Cron/GlobalSync] Sync complete. Processed ${accountsProcessed} accounts, ingested ${totalVideosIngested} trends. Duration: ${duration}ms`
         )
 
-        const message = `✅ <b>sync-global-trends cron</b>\nProcessed: ${accountsProcessed} accounts | Ingested: ${totalVideosIngested} videos | ${duration}ms`
-        sendTelegramNotification(message).catch(err => console.error('[sync-global-trends] Telegram failed:', err))
         return NextResponse.json({
             success: true,
             accountsProcessed,
             totalVideosIngested,
             durationMs: duration,
-        const message = `❌ <b>sync-global-trends cron FAILED</b>\n${String(err).slice(0, 100)}`
-        sendTelegramNotification(message).catch(e => console.error('[sync-global-trends] Telegram failed:', e))
         })
     } catch (err: any) {
         console.error('[Cron/GlobalSync] Critical failure:', err)
