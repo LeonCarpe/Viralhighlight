@@ -2754,7 +2754,7 @@
   },
   "api_errors": {
     "auth_required": "Please sign in to use this tool.",
-    "guest_limit_reached": "You have reached the {limit} free daily uses limit. Sign up for free to get 50 monthly credits.",
+    "guest_limit_reached": "您已使用了免费工具。免费注册以获得50个月度AI积分。",
     "rate_limit": "Too many requests. Please wait a moment.",
     "insufficient_credits": "You have run out of credits. Upgrade to Pro for more.",
     "invalid_video_url": "We couldn't read that video. Use a public TikTok or YouTube link (Instagram isn't supported yet).",

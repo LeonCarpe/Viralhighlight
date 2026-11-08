@@ -3133,7 +3133,7 @@
   },
   "api_errors": {
     "auth_required": "Please sign in to Verwende this tool.",
-    "guest_limit_reached": "You have reached the {limit} Kostenlos daily uses limit. Sign up for Kostenlos to get 50 monthly credits.",
+    "guest_limit_reached": "Du hast dein kostenloses Tool verbraucht. Melde dich kostenlos an, um 50 monatliche KI-Credits zu erhalten.",
     "rate_limit": "Too many requests. Please wait a moment.",
     "insufficient_credits": "You have run out of credits. Upgrade to Pro for Mehr.",
     "invalid_video_url": "We couldn't read that video. Use a public TikTok or YouTube link (Instagram isn't supported yet).",
