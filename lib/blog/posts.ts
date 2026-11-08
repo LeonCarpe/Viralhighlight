@@ -61,6 +61,9 @@ export const blogPosts: BlogPost[] = [
     { slug: 'viral-hooks-psychology-2026', readTime: 7, publishedAt: '2026-08-28', coverGradient: 'from-violet-600 to-purple-800' },
     { slug: 'grow-instagram-without-ads-2026', readTime: 8, publishedAt: '2026-09-02', coverGradient: 'from-pink-500 to-rose-700' },
     { slug: 'tiktok-algorithm-2026-guide', readTime: 9, publishedAt: '2026-09-08', coverGradient: 'from-cyan-500 to-blue-700' },
+    { slug: 'ai-content-authenticity-2026', readTime: 8, publishedAt: '2026-11-01', coverGradient: 'from-indigo-500 to-purple-600' },
+    { slug: 'micro-communities-growth-strategy-2026', readTime: 9, publishedAt: '2026-11-05', coverGradient: 'from-orange-500 to-red-600' },
+    { slug: 'cross-platform-content-repurposing-2026', readTime: 10, publishedAt: '2026-11-08', coverGradient: 'from-green-500 to-emerald-600' },
 ]
 
 export function getBlogPost(slug: string): BlogPost | undefined {
