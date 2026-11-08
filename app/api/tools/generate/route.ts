@@ -10,6 +10,7 @@ import { checkAndDeductCredits, refundCredits } from '@/lib/credits/service'
 import { getModelForPlan } from '@/lib/ai/generate'
 import { DEFAULT_LOCALE, isLocale, type Locale } from '@/lib/i18n/locales'
 import { getServerTranslator } from '@/lib/i18n/messages'
+import { sql } from '@/lib/db'
 
 const MAX_BODY_SIZE = 10_000
 const MAX_FIELD_LENGTH = 2_000
@@ -38,7 +39,7 @@ function checkRateLimit(userId: string): { allowed: boolean; retryAfter?: number
 // Tracked in DB table `guest_usage` — persistent across restarts.
 const GUEST_TOOL_MAX_COST = 4
 
-async function checkGuestLimit(ip: string, { sql }: { sql: any }): Promise<{ allowed: boolean }> {
+async function checkGuestLimit(ip: string): Promise<{ allowed: boolean }> {
     const existing = await sql`
         SELECT used FROM guest_usage WHERE ip = ${ip} LIMIT 1
     `.catch(() => [])
@@ -133,7 +134,7 @@ export async function POST(request: NextRequest) {
                 request.headers.get('x-real-ip') ??
                 'unknown'
 
-            const guestCheck = await checkGuestLimit(ip, { sql })
+            const guestCheck = await checkGuestLimit(ip)
             if (!guestCheck.allowed) {
                 return NextResponse.json(
                     {
