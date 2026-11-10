@@ -73,9 +73,11 @@ export async function proxy(request: NextRequest) {
         return new NextResponse('Forbidden', { status: 403 })
     }
 
-    // Rate limit legitimate requests without referrer (except known search engine bots)
-    if (!referrer && !isGoogleBot(userAgent) && !pathname.startsWith('/api/')) {
-        if (!checkRateLimit(ip, false)) {
+    // Rate limit ALL non-search-engine requests (not just referrer-less)
+    // Rate limit by IP + User-Agent combo to prevent X-Forwarded-For spoofing
+    if (!isGoogleBot(userAgent) && !pathname.startsWith('/api/')) {
+        const ipKey = `${ip}:${userAgent.slice(0, 50)}`
+        if (!checkRateLimit(ipKey, false)) {
             return new NextResponse('Too many requests', { status: 429 })
         }
     }
@@ -104,7 +106,10 @@ export async function proxy(request: NextRequest) {
     if (!token) {
         const locale = LOCALE_PREFIX.exec(pathname)?.[1] ?? DEFAULT_LOCALE
         const loginUrl = new URL(`/${locale}/login`, request.url)
-        loginUrl.searchParams.set('callbackUrl', pathname)
+        // Validate callbackUrl is relative (prevent off-site redirects)
+        if (pathname.startsWith('/')) {
+            loginUrl.searchParams.set('callbackUrl', pathname)
+        }
         return NextResponse.redirect(loginUrl)
     }
 
