@@ -1,15 +1,64 @@
+# Build artifacts
 .next
-node_modules
-.git
-.env.local
-.env.*.local
-*.log
-.DS_Store
-coverage
 dist
 build
-.turbo
+out
+
+# Dependencies (Vercel installs fresh)
+node_modules
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
+
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Environment & secrets
+.env.local
+.env.*.local
+.env.development
+.env.test
+
+# Development
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Testing
+.coverage
+coverage
+*.test.ts
+*.test.tsx
+__tests__
+jest.config.js
+
+# Documentation
+*.md
+docs/
+README.md
+
+# IDE & editor files
+.editorconfig
+.prettierignore
+.eslintignore
+.eslintcache
+tsconfig.tsbuildinfo
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+
+# Temporary files
+tmp/
+temp/
 .cache
-instagram-service/node_modules
-instagram-service/.env
-instagram-service/.env.local
+
+# Monorepo / separate services
+instagram-service
