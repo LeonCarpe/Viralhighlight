@@ -305,7 +305,11 @@ export async function POST(request: NextRequest) {
             { headers: { 'X-Credits-Remaining': String(remaining) } }
         )
     } catch (error: any) {
-        console.error('API Error in /api/tools/generate:', error)
+        console.error('API Error in /api/tools/generate:', {
+            message: error?.message,
+            name: error?.name,
+            stack: error?.stack?.split('\n').slice(0, 3).join(' | '),
+        })
         const t = await getServerTranslator(requestLocale, 'api_errors')
         return NextResponse.json(
             {
