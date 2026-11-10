@@ -161,7 +161,9 @@
       "generic": "Es ist etwas schief gelaufen"
     },
     "login_meta_title": "Anmelden",
-    "signup_meta_title": "Registrieren"
+    "signup_meta_title": "Registrieren",
+    "invalid_json": "Ungültiger Anfragetext",
+    "invalid_input": "Ungültige Eingabe. Prüfe deine E-Mail-Adresse, dein Passwort (mind. 8 Zeichen) und deinen Namen."
   },
   "library_categories": {
     "hooks": {
@@ -1452,11 +1454,11 @@
       "target_placeholder": "e.g. beginners, moms, founders...",
       "tone_label": "Tone",
       "platform_label": "Plattform",
-      "niche_label": "What is your Konto about? (Nische)",
+      "niche_label": "Worum geht es in deinem Konto? (Nische)",
       "niche_placeholder": "e.g. Fitness for women in their 30s...",
       "timezone_detected": "Detected Timezone:",
-      "timezone_explanation": "We Verwende your local time to give you accurate suggestions relative to when you Post.",
-      "discover_time_button": "Entdecke my best time ✨",
+      "timezone_explanation": "Wir verwenden deine lokale Zeit, um dir genaue Vorschläge dazu zu geben, wann du posten solltest.",
+      "discover_time_button": "Meine beste Zeit entdecken ✨",
       "generate_button": "Generieren ✨",
       "generating": "Generating...",
       "advanced_label": "Erweitert options",
@@ -1478,27 +1480,27 @@
       "copy_button": "Kopieren text",
       "platform_limits_title": "Plattform Limits",
       "why_it_matters_title": "Why does it matter?",
-      "why_it_matters_desc": "Going over the limit truncates your message. Optimize length so your call to action (CTA) stays visible and does not get hidden under the \"see Mehr\" button."
+      "why_it_matters_desc": "Wird das Limit überschritten, wird deine Nachricht abgeschnitten. Optimiere die Länge, damit dein Call-to-Action (CTA) sichtbar bleibt und nicht hinter dem Button „Mehr anzeigen“ verschwindet."
     },
     "best_posting_time": {
       "event_title": "Post new video (ViralHighlight)",
-      "results_explanation": "These are your optimal posting times based on algorithmic retention and activity within your local timezone. Hinzufügen them to your calendar to stay consistent.",
-      "add_to_calendar": "Hinzufügen to Google Calendar"
+      "results_explanation": "Das sind deine optimalen Posting-Zeiten, basierend auf algorithmischer Retention und Aktivität in deiner lokalen Zeitzone. Füge sie deinem Kalender hinzu, um konstant zu bleiben.",
+      "add_to_calendar": "Zu Google Kalender hinzufügen"
     },
     "emoji_generator": {
       "results_title": "Emoji Recommendations",
-      "results_subtitle": "Kopieren the combination that best fits your content.",
-      "empty_state": "Generieren emojis to see the output here."
+      "results_subtitle": "Kopiere die Kombination, die am besten zu deinem Inhalt passt.",
+      "empty_state": "Generiere Emojis, um das Ergebnis hier zu sehen."
     }
   },
   "home": {
     "page_title": "Kostenlose KI-Tools für Creator | ViralHighlight",
     "meta_description": "Generiere virale Hooks, Hashtags, Video-Ideen und mehr. Kostenlose AI-powered Tools für TikTok, Instagram und YouTube Creator.",
-    "announcement": "AI-powered creator Plattform · 20+ Tools",
+    "announcement": "KI-gestützte Creator-Plattform · 20+ Tools",
     "see_pricing": "See pricing",
     "works_for": "Works for",
     "features_label": "Plattform features",
-    "features_title": "Everything you need to go Viral",
+    "features_title": "Alles, was du brauchst, um viral zu gehen",
     "features_description": "ViralHighlight combines real-time intelligence, AI content generation, and competitor tracking into a single platform.",
     "explore_feature": "Erkunden feature"
   },
@@ -1512,7 +1514,7 @@
     "subtitle": "Überwache Konkurrenten und entdecke virale Trends",
     "alerts_subtitle": "Alerts",
     "autonomous_tracking": "Autonomous Nachverfolgung",
-    "description": "Monitor your competitors, track Nische keywords, and get instant notifications when a Video goes Viral in your space.",
+    "description": "Überwache deine Konkurrenten, verfolge Nischen-Keywords und erhalte sofort Benachrichtigungen, wenn ein Video in deinem Bereich viral geht.",
     "new_tracker": "New Tracker",
     "recent_activity": "Recent Activity",
     "mark_all_read": "Mark all as read",
@@ -1520,7 +1522,7 @@
     "no_alerts": "No new alerts from your trackers.",
     "active_trackers": "Active Trackers",
     "sms_alerts_title": "Want real-time SMS alerts?",
-    "sms_alerts_desc": "Upgrade to Pro to get SMS alerts the second a competitor drops a Viral Video.",
+    "sms_alerts_desc": "Upgrade auf Pro, um SMS-Benachrichtigungen zu erhalten, sobald ein Konkurrent ein virales Video veröffentlicht.",
     "upgrade_now": "Upgrade Now",
     "tracked_accounts": "Nachverfolgung Accounts",
     "viral_posts": "Viral Posts",
@@ -1530,18 +1532,18 @@
     "unread": "unread",
     "high_viral": "high Viral",
     "detected_patterns": "detected patterns",
-    "spotlight_title": "Know when competitors go Viral — before anyone else",
-    "spotlight_description": "Hinzufügen any public Konto and we'll Beobachte it 24/7. The moment a Post breaks 10x their average engagement, you get an Benachrichtigung.",
+    "spotlight_title": "Erfahre, wann Konkurrenten viral gehen – noch vor allen anderen",
+    "spotlight_description": "Füge ein beliebiges öffentliches Konto hinzu und wir beobachten es rund um die Uhr. Sobald ein Beitrag das Zehnfache der durchschnittlichen Interaktion erreicht, erhältst du eine Benachrichtigung.",
     "feature1": "Track TikTok, Instagram, YouTube, and Twitter",
-    "feature2": "Real-time Viral Punktzahl for every Post",
-    "feature3": "Radar alerts straight to your Dashboard",
-    "feature4": "Save Viral posts to your Inspiration Bibliothek",
+    "feature2": "Viral-Score in Echtzeit für jeden Beitrag",
+    "feature3": "Radar-Benachrichtigungen direkt in dein Dashboard",
+    "feature4": "Speichere virale Beiträge in deiner Inspirationsbibliothek",
     "try_button": "Try Viral Radar",
-    "mockup_title": "Viral Radar — Nachverfolgung Accounts",
+    "mockup_title": "Viral Radar – Verfolgte Konten",
     "alert_prefix": "Viral Benachrichtigung: ",
     "alert_desc": "Post reached 10× avg engagement · 2 min ago",
     "analyze_video": "Analyze Video",
-    "no_trackers_yet": "No trackers yet. Hinzufügen one to get started.",
+    "no_trackers_yet": "Noch keine Tracker. Füge einen hinzu, um loszulegen.",
     "add_tracker_title": "Hinzufügen Tracker",
     "field_platform": "Plattform",
     "field_handle": "Benutzername (@handle)",
@@ -1549,7 +1551,7 @@
     "btn_cancel": "Cancel",
     "btn_adding": "Adding…",
     "btn_add": "Hinzufügen Tracker",
-    "error_add_tracker": "Fehler adding tracker",
+    "error_add_tracker": "Fehler beim Hinzufügen des Trackers",
     "delete_alert": "Delete Benachrichtigung",
     "tab_analyze": "Analyze",
     "tab_my_accounts": "My Accounts",
@@ -1558,16 +1560,16 @@
     "tab_feed": "Viral Feed",
     "active": "active",
     "remove_tracker": "Remove tracker",
-    "add_tracker_hint": "Click \"New Tracker\" to start monitoring an Konto.",
+    "add_tracker_hint": "Klicke auf „Neuer Tracker“, um ein Konto zu überwachen.",
     "replicate_script": "Replicate Script",
-    "discover_title": "Entdecke Viral Accounts",
-    "discover_subtitle": "Find the most Viral creators in any Nische — track them and extract their script strategies.",
-    "discover_placeholder": "Fitness, cooking, finance…",
+    "discover_title": "Virale Konten entdecken",
+    "discover_subtitle": "Finde die viralsten Creator in jeder Nische, verfolge sie und analysiere ihre Skript-Strategien.",
+    "discover_placeholder": "Fitness, Kochen, Finanzen…",
     "discover_search_btn": "Search",
-    "discover_no_results": "No Viral creators found for this Nische.",
-    "discover_try_another": "Try a broader term or a different Nische.",
-    "discover_found": "Found {n} Viral creators in \"{Nische}\"",
-    "discover_ai_report": "AI Nische Report (16 credits)",
+    "discover_no_results": "Keine viralen Creator für diese Nische gefunden.",
+    "discover_try_another": "Versuche einen breiteren Begriff oder eine andere Nische.",
+    "discover_found": "{n} virale Creator in „{niche}“ gefunden",
+    "discover_ai_report": "KI-Nischenbericht (16 Credits)",
     "virality_score": "virality Punktzahl",
     "top_hook": "Top Hook",
     "track_account": "Track Konto",
@@ -1578,20 +1580,20 @@
     "insight_key_insight": "Key Einblick",
     "insight_action_plan": "Action Plan",
     "my_accounts_title": "My Accounts",
-    "my_accounts_subtitle": "Hinzufügen your own accounts to get an AI performance diagnosis vs. Viral benchmarks.",
+    "my_accounts_subtitle": "Füge deine eigenen Konten hinzu, um eine KI-Leistungsdiagnose im Vergleich zu viralen Benchmarks zu erhalten.",
     "my_accounts_add_btn": "Hinzufügen Konto",
     "my_accounts_save_btn": "Save Konto",
     "my_accounts_empty": "No accounts added yet.",
-    "my_accounts_empty_sub": "Hinzufügen your first Konto to get an AI Analyse.",
+    "my_accounts_empty_sub": "Füge dein erstes Konto hinzu, um eine KI-Analyse zu erhalten.",
     "field_niche": "Nische",
-    "field_niche_placeholder": "Fitness, cooking, finance…",
+    "field_niche_placeholder": "Fitness, Kochen, Finanzen…",
     "field_followers": "Followers",
     "field_avg_views": "Avg. Views",
     "field_avg_er": "Avg. Engagement Rate",
     "analyze_ai_btn": "AI Analyse (4 credits)",
-    "error_analyze": "Fehler running Analyse. Please try again.",
-    "no_posts_found": "No posts found for this Konto. Check the Benutzername is correct and the Profil is public.",
-    "account_private": "This Konto appears to be private or doesn't exist.",
+    "error_analyze": "Fehler bei der Analyse. Bitte versuche es erneut.",
+    "no_posts_found": "Keine Beiträge für dieses Konto gefunden. Prüfe, ob der Benutzername korrekt und das Profil öffentlich ist.",
+    "account_private": "Dieses Konto ist offenbar privat oder existiert nicht.",
     "ai_diagnosis": "AI Diagnosis",
     "ai_strengths": "Strengths",
     "ai_gaps": "Areas to Improve",
@@ -1600,9 +1602,9 @@
     "metric_followers": "Followers",
     "metric_avg_views": "Avg. Views",
     "script_modal_title": "Replicate Viral Script",
-    "script_step": "Schritt {Schritt} of {total}",
-    "script_step1_title": "Original Video Analyse",
-    "script_step1_subtitle": "Review the Viral breakdown before adapting it to your Nische.",
+    "script_step": "Schritt {step} von {total}",
+    "script_step1_title": "Analyse des Originalvideos",
+    "script_step1_subtitle": "Sieh dir die virale Analyse an, bevor du sie an deine Nische anpasst.",
     "script_hook_label": "Hook",
     "script_structure_label": "Content Struktur",
     "script_why_worked_label": "Why It Worked",
@@ -1610,18 +1612,18 @@
     "script_cta_label": "Call to Action",
     "script_next_btn": "Next",
     "script_step2_title": "Your Nische",
-    "script_step2_subtitle": "Tell us your Nische and AI will adapt the script for your audience.",
+    "script_step2_subtitle": "Nenne uns deine Nische und die KI passt das Skript für dein Publikum an.",
     "script_niche_label": "Your Nische",
-    "script_niche_placeholder": "e.g. Persönlich finance, Fitness for moms, tech reviews…",
+    "script_niche_placeholder": "z. B. Finanzen, Fitness für Mütter, Tech-Reviews…",
     "script_context_label": "Additional Context (optional)",
-    "script_context_placeholder": "Your style, target audience, specific Thema…",
+    "script_context_placeholder": "Dein Stil, deine Zielgruppe, dein spezielles Thema…",
     "script_back_btn": "Back",
-    "script_generate_btn": "Generieren Script (20 credits)",
+    "script_generate_btn": "Skript generieren (20 Credits)",
     "script_generating": "Generating…",
-    "script_error": "Fehler generating script. Please try again.",
-    "insufficient_credits": "Insufficient credits. Please Upgrade your plan.",
+    "script_error": "Fehler beim Generieren des Skripts. Bitte versuche es erneut.",
+    "insufficient_credits": "Nicht genügend Credits. Bitte upgrade deinen Plan.",
     "script_step3_title": "Your Adapted Script",
-    "script_step3_subtitle": "Adapted for {Nische} — Kopieren each Abschnitt to your editor.",
+    "script_step3_subtitle": "Angepasst für {niche} – kopiere jeden Abschnitt in deinen Editor.",
     "script_copy_all": "Kopieren All",
     "script_section_hook": "Hook",
     "script_section_setup": "Setup",
@@ -1631,9 +1633,9 @@
     "script_tips_label": "Adaptation Tipps",
     "script_regenerate": "Regenerate",
     "script_done": "Done",
-    "analyzer_title": "Analyze Any Konto",
-    "analyzer_subtitle": "Enter a Benutzername to detect Viral Videos, extract hooks, and Generieren content Ideen.",
-    "analyzer_username_placeholder": "@Benutzername or channel Name",
+    "analyzer_title": "Beliebiges Konto analysieren",
+    "analyzer_subtitle": "Gib einen Benutzernamen ein, um virale Videos zu erkennen, Hooks zu extrahieren und Content-Ideen zu generieren.",
+    "analyzer_username_placeholder": "@benutzername oder Kanalname",
     "analyzer_btn": "Analyze",
     "analyzer_cost_note": "10 credits · YouTube, TikTok & Instagram use live data",
     "analyzing": "Analyzing…",
@@ -1642,11 +1644,11 @@
     "watch_video": "Beobachte",
     "view_profile": "Ansicht Profil",
     "demo_data": "demo Daten",
-    "viral_videos_found": "Viral Videos found",
-    "no_viral_found": "No Viral Videos detected",
-    "no_viral_hint": "This Konto may not have Viral content yet, or try showing all posts.",
+    "viral_videos_found": "virale Videos gefunden",
+    "no_viral_found": "Keine viralen Videos erkannt",
+    "no_viral_hint": "Dieses Konto hat möglicherweise noch keine viralen Inhalte. Versuche, alle Beiträge anzuzeigen.",
     "show_all_posts": "Show all posts",
-    "show_viral_only": "Show Viral Nur",
+    "show_viral_only": "Nur virale anzeigen",
     "hook_analysis": "Hook Analyse",
     "script_structure": "Script Struktur",
     "viral_elements": "Viral Elemente",
@@ -1657,33 +1659,33 @@
     "transcript": "Transcript",
     "generate_ideas": "Generieren Ideen",
     "content_ideas": "Content Ideen",
-    "use_idea": "Verwende this Idee",
+    "use_idea": "Diese Idee verwenden",
     "credits": "credits",
     "credit": "credit",
     "browse_starting": "Starting…",
     "browse_all_posts": "All posts ({n})",
     "browse_viral_n": "Viral ({n})",
-    "browse_filter_hint": "Click any Post to extract its script",
+    "browse_filter_hint": "Klicke auf einen Beitrag, um sein Skript zu extrahieren",
     "browse_poll_hint": "Usually 30–90s",
-    "browse_scraping": "Analyzing @{Benutzername} on {Plattform}…",
-    "browse_no_viral_batch": "No Viral posts detected in this batch",
+    "browse_scraping": "Analysiere @{username} auf {platform}…",
+    "browse_no_viral_batch": "In diesem Stapel wurden keine viralen Beiträge erkannt",
     "browse_get_script": "Get Script →",
     "browse_yt_hint": "Enter a YouTube channel handle (e.g. @MrBeast). Requires YOUTUBE_API_KEY to be configured.",
-    "browse_apify_hint": "Enter any public {Plattform} Konto to analyze Viral posts.",
+    "browse_apify_hint": "Gib ein beliebiges öffentliches {platform}-Konto ein, um virale Beiträge zu analysieren.",
     "browse_timeout": "The scraper is taking too long (>3 min). Please try again.",
-    "browse_network_error": "Network Fehler. Please try again.",
-    "browse_try_another": "← Try another Konto",
+    "browse_network_error": "Netzwerkfehler. Bitte versuche es erneut.",
+    "browse_try_another": "← Anderes Konto probieren",
     "browse_followers": "followers",
     "browse_avg_views": "Avg Views",
     "browse_avg_er": "Avg ER",
     "browse_posts_count": "Posts",
     "browse_sort_recent": "Recent",
-    "browse_load_more": "Load Mehr posts",
+    "browse_load_more": "Mehr Beiträge laden",
     "browse_loading": "Loading…",
-    "browse_view_text_audio": "Ansicht text, audio & script",
+    "browse_view_text_audio": "Text, Audio & Skript ansehen",
     "browse_post_text": "Post text",
     "browse_spoken_words": "Spoken words",
-    "browse_audio_unavailable": "Audio unavailable — CDN Video not accessible from server",
+    "browse_audio_unavailable": "Audio nicht verfügbar – CDN-Video ist vom Server aus nicht erreichbar",
     "browse_script_acting": "Script / Acting",
     "browse_visual_description": "Visual description",
     "browse_username_placeholder": "@Benutzername",
@@ -1708,55 +1710,55 @@
     "hook_type_contrarian": "contrarian",
     "hook_type_transformation": "Transformation",
     "account_fallback": {
-      "diagnosis": "Your Konto has a {er}% engagement rate, {position, select, above {above} other {below}} the Nische Viral benchmark ({benchmark}%). With {followers} followers, there is room for Wachstum.",
-      "strength_1": "Active presence on the Plattform",
-      "strength_2": "Defined Nische with available benchmark Daten",
-      "gap_1": "Optimize Hook types used",
-      "gap_2": "Test high-virality Formate from the Nische",
-      "action_1": "Try \"{hookType}\" Hook types — they dominate the Nische with {benchmark}%+ ER",
-      "action_2": "Switch to \"{Format}\" Format in your next Video",
+      "diagnosis": "Dein Konto hat eine Engagement-Rate von {er} % und liegt damit {position, select, above {über} other {unter}} dem viralen Benchmark der Nische ({benchmark} %). Mit {followers} Followern gibt es Wachstumspotenzial.",
+      "strength_1": "Aktive Präsenz auf der Plattform",
+      "strength_2": "Definierte Nische mit verfügbaren Benchmark-Daten",
+      "gap_1": "Verwendete Hook-Typen optimieren",
+      "gap_2": "Teste Formate mit hohem Viralitätspotenzial aus der Nische",
+      "action_1": "Probiere „{hookType}“-Hook-Typen aus – sie dominieren die Nische mit {benchmark} %+ ER",
+      "action_2": "Wechsle in deinem nächsten Video zum Format „{format}“",
       "action_3": "Study {creator}'s content to identify replicable patterns",
-      "hook_1": "\"Niemand in {Nische} talks about this...\"",
-      "hook_2": "\"The mistake 90% make in {Nische}...\"",
-      "default_niche": "your Nische",
+      "hook_1": "„Niemand in {niche} spricht darüber...“",
+      "hook_2": "„Der Fehler, den 90 % in {niche} machen...“",
+      "default_niche": "deine Nische",
       "default_topic": "this"
     },
     "script_fallback": {
-      "hook": "Did you know Niemand in {Nische} talks about this?",
-      "setup": "I've been in {Nische} for [X time] and discovered something that changed everything.",
-      "development": "[Adapt the original Video's content: \"{excerpt}...\" to your experience in {Nische}]",
-      "conclusion": "If you apply this in {Nische}, the Ergebnisse will surprise you.",
+      "hook": "Wusstest du, dass niemand in {niche} darüber spricht?",
+      "setup": "Ich bin seit [X Zeit] in {niche} und habe etwas entdeckt, das alles verändert hat.",
+      "development": "[Passe den Inhalt des Originalvideos an: „{excerpt}...“ an deine Erfahrung in {niche}]",
+      "conclusion": "Wenn du das in {niche} anwendest, werden dich die Ergebnisse überraschen.",
       "cta": "Has this happened to you? Tell me in the comments.",
-      "tip_1": "Verwende the original Hook but change the context to {Nische}",
-      "tip_2": "Hinzufügen specific Daten or numbers from your Nische to increase credibility",
-      "tip_3": "Keep the original Struktur Format — it's the key to Viral success"
+      "tip_1": "Verwende den Original-Hook, ändere aber den Kontext auf {niche}",
+      "tip_2": "Füge spezifische Daten oder Zahlen aus deiner Nische hinzu, um die Glaubwürdigkeit zu erhöhen",
+      "tip_3": "Behalte die ursprüngliche Struktur bei – sie ist der Schlüssel zum viralen Erfolg"
     },
     "insight_fallback": {
-      "summary": "The {Nische} Nische shows active signals with {er}% average engagement.",
-      "key_insight": "Focus on \"{hookType}\" Hook types to maximize reach.",
-      "action_1": "Verwende Persönlich confession hooks",
-      "action_2": "Hinzufügen time or Nummer constraints",
+      "summary": "Die Nische {niche} zeigt aktive Signale mit durchschnittlich {er} % Engagement.",
+      "key_insight": "Konzentriere dich auf „{hookType}“-Hook-Typen, um die Reichweite zu maximieren.",
+      "action_1": "Nutze persönliche Geständnis-Hooks",
+      "action_2": "Füge Zeit- oder Zahlenvorgaben hinzu",
       "action_3": "End with comment question"
     }
   },
   "viral_radar_page": {
     "title": "Viral Radar",
     "description": "Echtzeitüberwachung von Konkurrenten-Accounts und viralen Inhalten",
-    "upgrade_to_pro_to_track_accounts": "Upgrade to Pro to track accounts and receive real-time Viral alerts.",
+    "upgrade_to_pro_to_track_accounts": "Upgrade auf Pro, um Konten zu verfolgen und Viral-Benachrichtigungen in Echtzeit zu erhalten.",
     "see_plans": "See plans",
     "viral_analysis": "Viral Analyse",
-    "analyze_any_account": "— Analyze any Konto",
-    "search_any_account_discover_their_viral": "Search any Konto, Entdecke their Viral posts, and extract the script from any Video to replicate it.",
+    "analyze_any_account": "– Analysiere ein beliebiges Konto",
+    "search_any_account_discover_their_viral": "Suche ein beliebiges Konto, entdecke seine viralen Beiträge und extrahiere das Skript eines Videos, um es nachzubauen.",
     "tracked_accounts": "Nachverfolgung accounts",
     "active": "active",
     "total": "total",
     "add_tracker": "Hinzufügen tracker",
     "no_trackers_yet": "No trackers yet",
-    "add_accounts_to_track_their_viral": "Hinzufügen accounts to track their Viral posts.",
+    "add_accounts_to_track_their_viral": "Füge Konten hinzu, um ihre viralen Beiträge zu verfolgen.",
     "requires_pro_plan": "Requires Pro plan.",
     "remove_tracker": "Remove tracker",
-    "real_time_viral_alerts": "Real-time Viral alerts",
-    "track_accounts_and_get_email_alerts": "Track accounts and get email alerts the moment they Post Viral content.",
+    "real_time_viral_alerts": "Virale Benachrichtigungen in Echtzeit",
+    "track_accounts_and_get_email_alerts": "Verfolge Konten und erhalte E-Mail-Benachrichtigungen, sobald sie viralen Content posten.",
     "upgrade_to_pro": "Upgrade to Pro",
     "recent_alerts": "Recent alerts",
     "mark_all_read": "Mark all read",
@@ -1766,8 +1768,8 @@
     "cancel": "Cancel",
     "adding": "Adding…",
     "add": "Hinzufügen",
-    "alert_title_high_viral": "🔥 High Viral — {Konto}",
-    "alert_title_viral": "📈 Viral — {Konto}"
+    "alert_title_high_viral": "🔥 Sehr viral – {account}",
+    "alert_title_viral": "📈 Viral – {account}"
   },
   "viral_radar_ui": {
     "trending_now": "Trendet gerade",
@@ -1775,7 +1777,7 @@
     "view_analytics": "Analytics anzeigen",
     "post_card": {
       "generate_ai_insight": "Generieren AI Einblick",
-      "why_it_went_viral": "Why it went Viral",
+      "why_it_went_viral": "Warum es viral ging",
       "storytelling_pattern": "Storytelling Pattern",
       "content_structure": "Content Struktur",
       "hook_analysis": "Hook Analyse",
@@ -1787,8 +1789,8 @@
       "growth_normal": "Normal Wachstum",
       "growth_fast": "Fast Wachstum",
       "growth_explosive": "Explosive Wachstum",
-      "views_multiplier": "{Wert}× views",
-      "engagement_multiplier": "{Wert}× engagement",
+      "views_multiplier": "{value}× Aufrufe",
+      "engagement_multiplier": "{value}× Engagement",
       "just_now": "Just now"
     },
     "add_account": {
@@ -1802,7 +1804,7 @@
       "username_handle": "Benutzername / Handle",
       "platform": "Plattform",
       "close_dialog": "Close dialog",
-      "add_a_social_media_account_to": "Hinzufügen a Sozial media Konto to monitor",
+      "add_a_social_media_account_to": "Füge ein Social-Media-Konto zur Überwachung hinzu",
       "track_a_creator": "Track a Creator",
       "something_went_wrong": "Something went wrong"
     },
@@ -1811,13 +1813,13 @@
       "common_hook": "Common Hook",
       "active": "ACTIVE",
       "last_seen": "Last seen {time}",
-      "viral_posts": "<b>{count}</b> Viral posts",
+      "viral_posts": "<b>{count}</b> virale Beiträge",
       "since": "Since {time}",
       "just_now": "Just now"
     },
     "alert_feed": {
       "mark_as_read": "Mark as read",
-      "add_creators_to_start_tracking_viral": "Hinzufügen creators to start Nachverfolgung Viral activity",
+      "add_creators_to_start_tracking_viral": "Füge Creator hinzu, um virale Aktivitäten zu verfolgen",
       "no_alerts_yet": "No alerts yet",
       "mark_all_read": "Mark all read",
       "live_alerts": "Live Alerts",
@@ -1837,15 +1839,15 @@
         "viral": "Viral",
         "high_viral": "High Viral 🔥"
       },
-      "title": "Viral Punktzahl: {Punktzahl}/100 — {label}",
-      "aria": "Viral Punktzahl {Punktzahl} out of 100, Status {label}"
+      "title": "Viral-Score: {score}/100 – {label}",
+      "aria": "Viral-Score {score} von 100, Status {label}"
     }
   },
   "trend_discovery": {
     "title": "Trend-Entdeckung",
     "description": "KI-gestützte Trend-Analyse für deine Nische",
     "badge": "Early Signal Detection",
-    "subtitle": "Detect emerging Hook patterns, Formate, and Themen before they go Viral. Act while creators are still early.",
+    "subtitle": "Erkenne aufkommende Hook-Muster, Formate und Themen, bevor sie viral gehen. Handle, solange die Creator noch früh dran sind.",
     "last_analyzed": "Last analyzed:",
     "tab_overview": "Emerging Trends",
     "tab_hooks": "Trending Hooks",
@@ -1855,23 +1857,23 @@
     "stat_strong_trends": "Strong Trends",
     "stat_emerging": "Emerging",
     "stat_posts_analyzed": "Posts Analyzed",
-    "combined_views": "Combined Views Nachverfolgung",
+    "combined_views": "Verfolgte Aufrufe gesamt",
     "avg_engagement": "Avg Engagement (Strong Trends)",
     "fastest_growing": "Fastest Growing Trend",
     "growth": "Wachstum",
     "your_action": "Your Action",
     "details": "Details",
     "hook_patterns_detected": "{n} Hook Patterns Detected",
-    "click_to_copy": "Click any Hook example to Kopieren it instantly",
-    "no_hook_trends": "No Hook Trends detected yet.",
+    "click_to_copy": "Klicke auf ein Hook-Beispiel, um es sofort zu kopieren",
+    "no_hook_trends": "Noch keine Hook-Trends erkannt.",
     "format_trends_detected": "{n} Format Trends Detected",
-    "format_ranked_by": "Video Formate ranked by Trend Punktzahl and Wachstum rate",
-    "no_format_trends": "No Format Trends detected yet.",
-    "topic_trends_detected": "{n} Thema Trends Detected",
-    "topics_growing": "Thema clusters growing fastest across Nachverfolgung Plattformen",
-    "no_topic_trends": "No Thema Trends detected yet.",
+    "format_ranked_by": "Videoformate, sortiert nach Trend-Score und Wachstumsrate",
+    "no_format_trends": "Noch keine Format-Trends erkannt.",
+    "topic_trends_detected": "{n} Themen-Trends erkannt",
+    "topics_growing": "Themencluster mit dem schnellsten Wachstum auf den verfolgten Plattformen",
+    "no_topic_trends": "Noch keine Themen-Trends erkannt.",
     "meta_title": "Trend Discovery Engine — ViralHighlight",
-    "meta_description": "Detect emerging Sozial media Trends before they go Viral. Analyze Hook patterns, content Formate, and trending Themen across Plattformen.",
+    "meta_description": "Erkenne aufkommende Social-Media-Trends, bevor sie viral gehen. Analysiere Hook-Muster, Content-Formate und angesagte Themen auf allen Plattformen.",
     "status_monitoring": "Monitoring",
     "status_emerging": "Emerging",
     "status_strong": "Strong Trend",
@@ -1886,13 +1888,13 @@
     "live_status": "Updated daily",
     "score_label": "Punktzahl",
     "ai_insight_label": "AI Einblick",
-    "ai_insight_desc": "Tag-in-my-life Format is peaking — Post in the next 48h",
-    "section_title": "Entdecke Viral Trends before they peak",
-    "section_description": "Our AI analyzes Viral posts from top creators every Tag across the major Plattformen. Get actionable Trend reports with timing recommendations so you can Post at exactly the right moment.",
-    "feature1": "AI-scored Trend rankings updated in real time",
-    "feature2": "Format, Hook style, and Thema Trend breakdown",
-    "feature3": "Best posting time recommendations by Plattform",
-    "feature4": "Nische-specific Trend filters",
+    "ai_insight_desc": "Das „Ein Tag in meinem Leben“-Format erreicht gerade seinen Höhepunkt – poste in den nächsten 48 Stunden",
+    "section_title": "Entdecke virale Trends, bevor sie ihren Höhepunkt erreichen",
+    "section_description": "Unsere KI analysiert jeden Tag virale Beiträge der Top-Creator auf den großen Plattformen. Erhalte umsetzbare Trendberichte mit Timing-Empfehlungen, damit du genau im richtigen Moment posten kannst.",
+    "feature1": "KI-bewertete Trend-Rankings, in Echtzeit aktualisiert",
+    "feature2": "Aufschlüsselung der Trends nach Format, Hook-Stil und Thema",
+    "feature3": "Empfehlungen für die beste Posting-Zeit je Plattform",
+    "feature4": "Nischenspezifische Trendfilter",
     "try_button": "Try Trend Discovery"
   },
   "trend_engine": {
@@ -1900,89 +1902,89 @@
     "description": "Antriebssystem für Trend-Erkennung",
     "hooks": {
       "i-did-something": {
-        "template": "\"I [quit/Gespeichert/lost/automated] [X] doing this\"",
-        "description": "First-person confession hooks that combine Persönlich proof with a transferable method.",
+        "template": "„Ich habe [aufgehört/gespart/verloren/automatisiert] [X], indem ich das gemacht habe“",
+        "description": "Hooks als Geständnis in der Ich-Form, die persönlichen Beweis mit einer übertragbaren Methode verbinden.",
         "whyItWorks": "First-person framing creates a parasocial trust signal. The implied method (\"doing this\") creates an open loop that prevents drop-off."
       },
       "number-list": {
-        "template": "\"[N] things/Tools/ways/Schritte [that change everything]\"",
+        "template": "„[N] Dinge/Tools/Wege/Schritte, [die alles verändern]“",
         "description": "Listicle hooks that set a clear completion expectation for the viewer.",
-        "whyItWorks": "Numbers signal Struktur and a defined endpoint, reducing perceived effort. The viewer knows exactly what they're committing to watching."
+        "whyItWorks": "Zahlen signalisieren Struktur und ein klares Ziel und senken den wahrgenommenen Aufwand. Der Zuschauer weiß genau, worauf er sich einlässt."
       },
       "nobody-talks": {
-        "template": "\"Niemand talks about [X]\" / \"What Niemand told me\"",
+        "template": "„Niemand spricht über [X]“ / „Was mir niemand gesagt hat“",
         "description": "Hidden-truth hooks that position the creator as revealing suppressed knowledge.",
-        "whyItWorks": "The presupposition of hidden information creates a knowledge gap the viewer must close. Combined with relatable Themen, it triggers instant curiosity and saves."
+        "whyItWorks": "Die Annahme verborgener Informationen erzeugt eine Wissenslücke, die der Zuschauer schließen muss. In Kombination mit nachvollziehbaren Themen weckt sie sofort Neugier und führt zu Speicherungen."
       },
       "transformation-reveal": {
         "template": "\"[X lbs / X ingredients / X days] — [Surprising outcome]\"",
         "description": "Transformation hooks that front-load the result to create powerful before/after tension.",
-        "whyItWorks": "The brain is hardwired for Transformation narratives. Specific numbers (lbs, days, ingredients) Hinzufügen credibility and make the result feel achievable."
+        "whyItWorks": "Das Gehirn ist auf Transformationsgeschichten programmiert. Konkrete Zahlen (Kilos, Tage, Zutaten) erhöhen die Glaubwürdigkeit und lassen das Ergebnis erreichbar wirken."
       },
       "days-challenge": {
         "template": "\"[N] days [doing/in/on] [X] — Here's what happened\"",
-        "description": "Herausforderung-Format hooks that Verwende a specific timeframe to create an episodic narrative.",
-        "whyItWorks": "The timeframe creates a natural Geschichte arc. Viewers expect progression and resolution, driving Beobachte completion. The teased outcome keeps them through the entire Video."
+        "description": "Challenge-Hooks, die einen bestimmten Zeitraum nutzen, um eine episodische Erzählung aufzubauen.",
+        "whyItWorks": "Der Zeitrahmen erzeugt einen natürlichen Spannungsbogen. Zuschauer erwarten Fortschritt und Auflösung, was die Wiedergabe bis zum Ende fördert. Das angeteaserte Ergebnis hält sie durch das gesamte Video hindurch dabei."
       },
       "popular-belief-lie": {
-        "template": "\"[Beliebt belief] is a lie / won't work\"",
-        "description": "Counterintuitive hooks that directly Herausforderung a commonly-held belief.",
+        "template": "„[Weit verbreiteter Glaube] ist eine Lüge / funktioniert nicht“",
+        "description": "Kontraintuitive Hooks, die einen weit verbreiteten Glauben direkt infrage stellen.",
         "whyItWorks": "Attacking foundational beliefs triggers cognitive dissonance, forcing the viewer to engage. High comment volume from disagreers amplifies algorithmic reach."
       },
       "stop-doing": {
-        "template": "\"Stopp doing [X] if you want [Y]\"",
-        "description": "Correction hooks that Herausforderung a behavior the viewer is likely doing right now.",
-        "whyItWorks": "Loss aversion + direct address makes this one of the highest-performing Hook types. The viewer feels personally called out and must Beobachte to self-assess."
+        "template": "„Hör auf, [X] zu tun, wenn du [Y] willst“",
+        "description": "Korrektur-Hooks, die ein Verhalten hinterfragen, das der Zuschauer wahrscheinlich gerade zeigt.",
+        "whyItWorks": "Verlustaversion und direkte Ansprache machen dies zu einem der leistungsstärksten Hook-Typen. Der Zuschauer fühlt sich persönlich angesprochen und muss zusehen, um sich selbst einzuschätzen."
       },
       "only-x-you-need": {
-        "template": "\"The Nur [X] you'll ever need\"",
+        "template": "„Das einzige [X], das du je brauchst“",
         "description": "Definitive-solution hooks that promise to end the viewer's search once and for all.",
-        "whyItWorks": "The superlative promise (\"Nur... ever\") creates extreme save-worthiness — viewers save the Post because it solves a permanent problem, not just a one-time need."
+        "whyItWorks": "Das Superlativ-Versprechen („Das einzige … das du je brauchst“) macht Inhalte extrem speicherwürdig – Zuschauer speichern den Beitrag, weil er ein dauerhaftes Problem löst und nicht nur einen einmaligen Bedarf."
       }
     },
     "formats": {
       "tutorial-demo": {
-        "name": "Tutorial / Schritt-by-Schritt Demo",
-        "description": "Instructional Format showing a process in real-time — cooking, coding, exercise, design.",
-        "whyItWorks": "High save rates because Benutzer return to reference the Schritte. The Wie-to Format is the most Gespeichert content type across all Plattformen."
+        "name": "Tutorial / Schritt-für-Schritt-Demo",
+        "description": "Lehrformat, das einen Prozess in Echtzeit zeigt – Kochen, Programmieren, Training, Design.",
+        "whyItWorks": "Hohe Speicherraten, weil Nutzer zurückkehren, um die Schritte nachzuschlagen. Das Anleitungsformat ist der am häufigsten gespeicherte Inhaltstyp auf allen Plattformen."
       },
       "data-infographic": {
-        "name": "Daten Visualization + Animation",
-        "description": "Animated charts, graphs, or infographics that make complex Daten immediately digestible.",
-        "whyItWorks": "Visual Daten is 3x Mehr shareable than text. Finance and tech audiences respond strongly to Daten-backed claims with visual proof."
+        "name": "Datenvisualisierung + Animation",
+        "description": "Animierte Diagramme, Grafiken oder Infografiken, die komplexe Daten sofort verständlich machen.",
+        "whyItWorks": "Visuelle Daten werden dreimal häufiger geteilt als Text. Finanz- und Tech-Zielgruppen reagieren stark auf datengestützte Aussagen mit visuellem Beleg."
       },
       "talking-head": {
-        "name": "Sprechend Head + Text Overlay",
-        "description": "Creator faces camera with on-Bildschirm text reinforcing key points. Most versatile and widely used Format.",
-        "whyItWorks": "Combines Persönlich connection (face-to-camera) with cognitive reinforcement (text overlay). Works across all Nischen and requires minimal production."
+        "name": "Talking Head + Text-Overlay",
+        "description": "Der Creator spricht in die Kamera, während Text auf dem Bildschirm die Kernpunkte verstärkt. Das vielseitigste und am häufigsten genutzte Format.",
+        "whyItWorks": "Verbindet persönliche Nähe (Gesicht zur Kamera) mit kognitiver Verstärkung (Text-Overlay). Funktioniert in allen Nischen und erfordert minimalen Produktionsaufwand."
       },
       "challenge-experiment": {
-        "name": "Herausforderung / Experiment Vlog",
-        "description": "Creator documents completing a Herausforderung or experiment over time, with regular updates.",
-        "whyItWorks": "Episodic Struktur creates return viewers. The Herausforderung premise is inherently suspenseful — will they succeed? Forces completion."
+        "name": "Challenge- / Experiment-Vlog",
+        "description": "Der Creator dokumentiert eine Challenge oder ein Experiment über einen längeren Zeitraum mit regelmäßigen Updates.",
+        "whyItWorks": "Die episodische Struktur bringt Zuschauer zurück. Die Challenge-Prämisse ist von Natur aus spannend – werden sie es schaffen? Sie erzwingt das Dranbleiben bis zum Ende."
       },
       "screen-recording": {
-        "name": "Bildschirm Recording + Voiceover",
-        "description": "Creator records their Bildschirm (Tools, dashboards, tutorials) with narration explaining actions.",
-        "whyItWorks": "Shows real Tools working in real-time — the highest-credibility Format for tech/business content. Bildschirm demos remove all skepticism."
+        "name": "Bildschirmaufnahme + Voice-over",
+        "description": "Der Creator nimmt seinen Bildschirm auf (Tools, Dashboards, Tutorials) und erklärt die Schritte per Voice-over.",
+        "whyItWorks": "Zeigt echte Tools in Echtzeit – das glaubwürdigste Format für Tech- und Business-Inhalte. Bildschirm-Demos räumen jede Skepsis aus."
       },
       "before-after": {
         "name": "Before / After Transformation",
-        "description": "Side-by-side or sequential reveal of a Transformation — body, design, business, recipe.",
-        "whyItWorks": "Transformation is the most ancient Geschichte Struktur. The before/after Format is visually rewarding and creates aspirational identification."
+        "description": "Nebeneinander oder nacheinander gezeigte Transformation – Körper, Design, Business, Rezept.",
+        "whyItWorks": "Transformation ist die älteste Erzählstruktur überhaupt. Das Vorher-Nachher-Format ist visuell befriedigend und schafft aspirationale Identifikation."
       }
     },
     "topics": {
       "personal-finance": {
-        "topic": "Persönlich Finance & FIRE",
+        "topic": "Persönliche Finanzen & FIRE",
         "description": "Content about saving, investing, passive income, early retirement, and financial independence."
       },
       "ai-automation": {
         "topic": "AI Tools & Automation",
-        "description": "Content about AI Tools replacing human tasks, automating businesses, and productivity multipliers."
+        "description": "Inhalte über KI-Tools, die menschliche Aufgaben ersetzen, Unternehmen automatisieren und die Produktivität vervielfachen."
       },
       "entrepreneurship": {
-        "topic": "Unternehmertum & Side Hustles",
+        "topic": "Unternehmertum & Nebenprojekte",
         "description": "Starting businesses, quitting 9-5s, building income streams, and startup culture."
       },
       "mental-health": {
@@ -1991,57 +1993,57 @@
       },
       "fitness-transform": {
         "topic": "Fitness & Body Transformation",
-        "description": "Workout routines, nutrition Tipps, and physical Transformation journeys."
+        "description": "Trainingsroutinen, Ernährungstipps und körperliche Transformationsreisen."
       },
       "food-cooking": {
         "topic": "Quick & Impressive Cooking Hacks",
-        "description": "Minimal-ingredient, minimal-effort recipes that produce impressive Ergebnisse."
+        "description": "Rezepte mit minimalen Zutaten und minimalem Aufwand, die beeindruckende Ergebnisse liefern."
       },
       "travel-nomad": {
-        "topic": "Budget Reisen & Nomad Life",
-        "description": "Living abroad on a budget, Reisen hacks, destination guides, and digital nomad culture."
+        "topic": "Budgetreisen & Nomadenleben",
+        "description": "Im Ausland mit kleinem Budget leben, Reise-Hacks, Reiseführer und Digital-Nomad-Kultur."
       },
       "relationships": {
         "topic": "Beziehungen & Self-Wachstum",
-        "description": "Dating, red flags, boundaries, breakups, and Persönlich development content."
+        "description": "Dating, Red Flags, Grenzen, Trennungen und Inhalte zur Persönlichkeitsentwicklung."
       }
     },
     "named_trends": {
       "ot_transform": {
         "name": "Transformation + Minimal Effort Formula",
-        "description": "Posts combining a specific Transformation result with a low-barrier method (no gym, 3 ingredients, 10 minutes) are achieving 35%+ average engagement rates and 300k+ average saves.",
-        "whyEmerging": "Removing the barrier to entry (gym, time, Geld, skill) expands the addressable audience by 10x. Saves are extremely high because Benutzer bookmark for \"when I'm ready.\"",
-        "actionableInsight": "Identify your Nische's most intimidating barrier and eliminate it in your Hook. \"You don't need X to achieve Y\" is a template that works in any Nische."
+        "description": "Beiträge, die ein konkretes Transformationsergebnis mit einer niedrigschwelligen Methode kombinieren (kein Fitnessstudio, 3 Zutaten, 10 Minuten), erzielen durchschnittliche Engagement-Raten von über 35 % und durchschnittlich über 300.000 Speicherungen.",
+        "whyEmerging": "Wer die Einstiegshürde (Fitnessstudio, Zeit, Geld, Fähigkeiten) beseitigt, vergrößert die erreichbare Zielgruppe um das Zehnfache. Die Speicherungen sind extrem hoch, weil Nutzer für „wenn ich bereit bin“ Lesezeichen setzen.",
+        "actionableInsight": "Finde die einschüchterndste Hürde in deiner Nische und räume sie in deinem Hook aus dem Weg. „Du brauchst kein X, um Y zu erreichen“ ist eine Vorlage, die in jeder Nische funktioniert."
       },
       "ot_nobody_knows": {
-        "name": "\"Niemand Talks About This\" Revelation Series",
-        "description": "The \"hidden truth\" Hook pattern is emerging across every Nische simultaneously — parenting, mental health, finance, tech. Posts using this archetype average 40.3% engagement rate.",
-        "whyEmerging": "This Hook type is growing because audiences are increasingly skeptical of polished, positive content. \"Hidden truth\" positioning reads as authentic and high-Wert vs. promotional.",
-        "actionableInsight": "Think of 3 uncomfortable truths in your Nische that established creators avoid Sprechend about. The Mehr uncomfortable, the better the Hook. Hinzufügen Persönlich experience for maximum credibility."
+        "name": "Enthüllungsserie „Darüber spricht niemand“",
+        "description": "Das Hook-Muster „verborgene Wahrheit“ taucht gleichzeitig in jeder Nische auf – Erziehung, mentale Gesundheit, Finanzen, Tech. Beiträge mit diesem Archetyp erreichen im Schnitt eine Engagement-Rate von 40,3 %.",
+        "whyEmerging": "Dieser Hook-Typ wächst, weil das Publikum zunehmend skeptisch gegenüber glattem, positivem Content ist. Die Positionierung als „verborgene Wahrheit“ wirkt authentisch und wertvoll im Vergleich zu Werbung.",
+        "actionableInsight": "Überlege dir 3 unbequeme Wahrheiten in deiner Nische, über die etablierte Creator ungern sprechen. Je unbequemer, desto besser der Hook. Füge persönliche Erfahrung hinzu, um die Glaubwürdigkeit zu maximieren."
       },
       "ot_debunk": {
-        "name": "Debunking Beliebt Beliefs",
-        "description": "Content that challenges widely-held beliefs across Fitness, finance, and business is dominating engagement metrics. The controversy drives comment volume that the algorithm reads as high-quality engagement.",
+        "name": "Weit verbreitete Irrtümer entlarven",
+        "description": "Inhalte, die weit verbreitete Überzeugungen in Fitness, Finanzen und Business infrage stellen, dominieren die Engagement-Kennzahlen. Die Kontroverse sorgt für viele Kommentare, die der Algorithmus als hochwertiges Engagement wertet.",
         "whyEmerging": "Viewers share \"debunking\" content as intellectual identity signals — it makes them look smart and informed. The comment debates create self-sustaining algorithm loops.",
-        "actionableInsight": "Pick the most common \"mistake\" in your Nische and create a bold-claim Hook that challenges it directly. End with a comment CTA asking viewers if they agree."
+        "actionableInsight": "Wähle den häufigsten „Fehler“ in deiner Nische und formuliere einen mutigen Hook, der ihn direkt infrage stellt. Beende das Video mit einem Kommentar-CTA, der die Zuschauer fragt, ob sie zustimmen."
       },
       "ot_confession": {
-        "name": "Career Confession & Quit Geschichten",
+        "name": "Karrierebeichten & Kündigungsgeschichten",
         "description": "First-person confession narratives — quitting high-paying jobs, pivoting to unexpected paths — are generating the highest comment counts in the database (38k+ comments on top posts).",
-        "whyEmerging": "These posts proxy-validate the viewer's own suppressed desires. High comment volume from both supporters (\"inspiring!\") and skeptics (\"irresponsible!\") creates Viral loops.",
+        "whyEmerging": "Diese Beiträge bestätigen stellvertretend die eigenen unterdrückten Wünsche der Zuschauer. Viele Kommentare von Befürwortern („inspirierend!“) und Skeptikern („unverantwortlich!“) erzeugen virale Schleifen.",
         "actionableInsight": "Frame your journey as a confession, not a brag. \"I quit my [$X] job to [unexpected thing]\" works because the contrast creates cognitive dissonance that demands resolution."
       },
       "ot_budget_challenge": {
         "name": "Budget + Time Constraint Challenges",
-        "description": "Herausforderung content with specific financial or time constraints (30 days / $1500, 3-ingredient, 90-Tag Transformation) is growing 67% week-over-week and commanding 28%+ engagement rates.",
-        "whyEmerging": "Constraints create automatic credibility (\"if they can do it with $1500, I can do it\"). The specific numbers provide Sozial proof and make Ergebnisse feel replicable.",
-        "actionableInsight": "Hinzufügen a specific constraint to your next Herausforderung Format: an exact dollar amount, calorie count, or time limit. Constraints transform Generisch content into a verifiable experiment."
+        "description": "Challenge-Inhalte mit konkreten finanziellen oder zeitlichen Vorgaben (30 Tage / 1.500 $, 3 Zutaten, 90-Tage-Transformation) wachsen um 67 % pro Woche und erreichen Engagement-Raten von über 28 %.",
+        "whyEmerging": "Vorgaben schaffen automatisch Glaubwürdigkeit („Wenn sie das mit 1.500 $ schaffen, schaffe ich das auch“). Die konkreten Zahlen liefern sozialen Beweis und lassen die Ergebnisse nachvollziehbar wirken.",
+        "actionableInsight": "Füge deinem nächsten Challenge-Format eine konkrete Vorgabe hinzu: einen genauen Geldbetrag, eine Kalorienzahl oder ein Zeitlimit. Vorgaben machen aus generischem Content ein überprüfbares Experiment."
       },
       "ot_ai_tools": {
         "name": "AI Replaces Everything Narrative",
-        "description": "AI tool content is producing the highest absolute Ansicht counts in the database. Posts framing AI as a replacement (jobs, departments, workflows) outperform \"AI as helper\" content by 3x.",
+        "description": "Inhalte über KI-Tools erzielen die höchsten absoluten Aufrufzahlen in der Datenbank. Beiträge, die KI als Ersatz darstellen (Jobs, Abteilungen, Workflows), übertreffen Inhalte mit „KI als Helfer“ um das Dreifache.",
         "whyEmerging": "Existential stakes (job security, relevance) drive immediate engagement. Shared by both believers (\"exactly!\") and skeptics (\"this is wrong\") — creating cross-audience distribution.",
-        "actionableInsight": "Frame AI content around disruption and replacement rather than assistance. \"X AI Tools replacing entire [roles/departments]\" consistently outperforms \"X AI Tools that help you.\""
+        "actionableInsight": "Stelle KI-Inhalte als Disruption und Ersatz dar statt als Unterstützung. „X KI-Tools, die ganze [Rollen/Abteilungen] ersetzen“ schneidet durchweg besser ab als „X KI-Tools, die dir helfen“."
       }
     }
   },
@@ -2050,17 +2052,17 @@
     "growth": "Wachstum",
     "momentum": "Dynamik",
     "detail_modal": {
-      "failed_to_generate_ideas_please_try": "Failed to Generieren Ideen. Please try again.",
+      "failed_to_generate_ideas_please_try": "Ideen konnten nicht generiert werden. Bitte versuche es erneut.",
       "not_enough_credits_upgrade_to_pro": "Not enough credits. Upgrade to Pro or buy a credit pack.",
-      "sign_in_to_generate_ideas": "Sign in to Generieren Ideen.",
+      "sign_in_to_generate_ideas": "Melde dich an, um Ideen zu generieren.",
       "script_outline": "Script Outline",
       "n3_video_ideas": "3 Video Ideen",
       "n5_hook_ideas": "5 Hook Ideen",
       "generate": "Generieren",
-      "your_niche_e_g_fitness_finance": "Your Nische (e.g. Fitness, finance, tech)",
-      "get_hooks_video_ideas_and_a": "Get hooks, Video Ideen, and a script adapted to your content Nische",
-      "generate_ideas_for_your_niche": "Generieren Ideen for Your Nische",
-      "niches_where_it_appears": "Nischen Where It Appears",
+      "your_niche_e_g_fitness_finance": "Deine Nische (z. B. Fitness, Finanzen, Tech)",
+      "get_hooks_video_ideas_and_a": "Erhalte Hooks, Videoideen und ein Skript, angepasst an deine Content-Nische",
+      "generate_ideas_for_your_niche": "Ideen für deine Nische generieren",
+      "niches_where_it_appears": "Nischen, in denen es auftaucht",
       "top_performing_hooks": "Top Performing Hooks",
       "your_action": "Your Action",
       "why_it_s_emerging": "Why It's Emerging",
@@ -2070,7 +2072,7 @@
     },
     "hook_card": {
       "generate_ideas": "Generieren Ideen",
-      "examples_click_to_copy": "Examples — Click to Kopieren",
+      "examples_click_to_copy": "Beispiele – zum Kopieren klicken",
       "avg_er": "Avg ER",
       "posts": "Posts",
       "total_views": "Total Views",
@@ -2105,43 +2107,43 @@
   "viral_library_page": {
     "title": "Viral-Bibliothek",
     "description": "Durchsuche Tausende von viralen Hooks, Ideen und Strategien",
-    "viral_library_pro_only": "Viral Bibliothek — Pro Nur",
-    "access_the_database_of_the_best": "Access the database of the best Viral content. Available Nur for Pro subscribers.",
+    "viral_library_pro_only": "Viral-Bibliothek – nur für Pro",
+    "access_the_database_of_the_best": "Greife auf die Datenbank der besten viralen Inhalte zu. Nur für Pro-Abonnenten verfügbar.",
     "see_pro_plans": "See Pro plans"
   },
   "saved_inspiration": {
     "title": "Gespeicherte Inspiration",
     "view_saved": "Gespeicherte Inhalte anzeigen",
     "no_saved": "Du hast noch nichts gespeichert",
-    "subtitle": "Posts you've bookmarked from the Viral Bibliothek",
-    "empty_title": "No Gespeichert posts yet",
-    "empty_desc": "Browse the Viral Bibliothek and save posts that inspire you.",
-    "browse_cta": "Browse Viral Bibliothek",
+    "subtitle": "Beiträge, die du dir aus der Viral-Bibliothek gemerkt hast",
+    "empty_title": "Noch keine gespeicherten Beiträge",
+    "empty_desc": "Stöbere in der Viral-Bibliothek und speichere Beiträge, die dich inspirieren.",
+    "browse_cta": "Viral-Bibliothek durchstöbern",
     "remove": "Remove",
     "open_original": "Open original",
-    "posts_count": "{count} posts Gespeichert"
+    "posts_count": "{count} Beiträge gespeichert"
   },
   "saved_inspiration_home": {
     "title": "Meine gespeicherten Inhalte",
     "subtitle": "Verwalte deine Lieblingshooks und -ideen",
-    "section_title": "Build your Persönlich Inspiration vault",
-    "section_description": "When a Post stops you mid-scroll, save it. Organize your best references by Plattform, Format, or Nische — and let AI help you turn Inspiration into original content.",
-    "feature1": "One-click save to your Bibliothek",
-    "feature2": "Tag and filter your Gespeichert posts",
-    "feature3": "AI generates new Ideen from your Gespeichert content",
+    "section_title": "Baue dein persönliches Inspirations-Archiv auf",
+    "section_description": "Wenn dich ein Beitrag beim Scrollen stoppt, speichere ihn. Ordne deine besten Referenzen nach Plattform, Format oder Nische und lass die KI dir helfen, aus Inspiration eigene Inhalte zu machen.",
+    "feature1": "Speichern mit einem Klick in deiner Bibliothek",
+    "feature2": "Verschlagworte und filtere deine gespeicherten Beiträge",
+    "feature3": "Die KI erzeugt neue Ideen aus deinen gespeicherten Inhalten",
     "feature4": "Access hooks, captions, and scripts libraries",
-    "explore_button": "Erkunden the Bibliothek",
-    "mockup_title": "Viral Bibliothek — Gespeichert Inspiration",
-    "no_posts": "No Gespeichert posts yet",
-    "count_label": "{count} {count, plural, one {Post} other {posts}} Gespeichert",
-    "empty_state_description": "Browse the Viral Bibliothek and save posts that inspire you. They'll appear here for quick reference.",
-    "browse_library_button": "Browse Viral Bibliothek",
-    "discover_more_button": "Entdecke Mehr in Viral Bibliothek"
+    "explore_button": "Bibliothek entdecken",
+    "mockup_title": "Viral-Bibliothek – Gespeicherte Inspiration",
+    "no_posts": "Noch keine gespeicherten Beiträge",
+    "count_label": "{count} {count, plural, one {Beitrag} other {Beiträge}} gespeichert",
+    "empty_state_description": "Stöbere in der Viral-Bibliothek und speichere Beiträge, die dich inspirieren. Sie erscheinen hier zum schnellen Nachschlagen.",
+    "browse_library_button": "Viral-Bibliothek durchstöbern",
+    "discover_more_button": "Mehr in der Viral-Bibliothek entdecken"
   },
   "saved_inspiration_page": {
     "title": "Gespeicherte Inspiration",
     "description": "Deine persönliche Sammlung von viralen Hooks und Ideen",
-    "remove_from_saved": "Remove from Gespeichert",
+    "remove_from_saved": "Aus Gespeichertem entfernen",
     "open_original": "Open original"
   },
   "dashboard": {
@@ -2154,14 +2156,15 @@
     "subtitle": "Your AI-powered content hub.",
     "remaining_credits": "Remaining Credits",
     "tools_access": "All AI Tools",
-    "buy_more": "Buy Mehr credits"
+    "buy_more": "Mehr Credits kaufen"
   },
   "dashboard_page": {
     "title": "Dashboard | ViralHighlight",
     "description": "Verwalte deine Account-Einstellungen und verfolge deine Nutzung",
     "use_now": "Verwende Now",
     "meta_title": "Dashboard — ViralHighlight",
-    "meta_description": "Your AI generator Dashboard."
+    "meta_description": "Dein KI-Generator-Dashboard.",
+    "page_eyebrow": "Dashboard"
   },
   "dashboard_ui": {
     "credits_remaining": "Verbleibende Credits",
@@ -2184,74 +2187,78 @@
     "create": "Erstellen",
     "explore": "Erkunden",
     "account": "Konto",
-    "history": "History",
-    "sign_out": "Sign out",
-    "main_navigation": "Main navigation",
-    "home_link": "ViralHighlight home",
-    "close_menu": "Close menu",
-    "open_menu": "Open menu",
-    "mobile_navigation": "Mobile navigation",
+    "history": "Verlauf",
+    "sign_out": "Abmelden",
+    "main_navigation": "Hauptnavigation",
+    "home_link": "ViralHighlight Startseite",
+    "close_menu": "Menü schließen",
+    "open_menu": "Menü öffnen",
+    "mobile_navigation": "Mobile Navigation",
     "plan_pro": "Pro",
-    "plan_free": "Kostenlos"
+    "plan_free": "Kostenlos",
+    "pro_label": "Pro"
   },
   "footer": {
     "about": "Über uns",
     "contact": "Kontakt",
     "privacy": "Datenschutz",
     "terms": "Nutzungsbedingungen",
-    "tagline": "AI-powered Tools for Sozial media creators. Go Viral, faster.",
+    "tagline": "KI-gestützte Tools für Social-Media-Creator. Werde schneller viral.",
     "platform": "Plattform",
     "tools": "Tools",
-    "top_tools": "Top Tools",
-    "resources": "Resources",
-    "company": "Company",
-    "pricing": "Pricing",
-    "rights": "All rights reserved.",
-    "made_by": "Made by <link>Leon Carpe Studios</link>",
+    "top_tools": "Top-Tools",
+    "resources": "Ressourcen",
+    "company": "Unternehmen",
+    "pricing": "Preise",
+    "rights": "Alle Rechte vorbehalten.",
+    "made_by": "Erstellt von <link>Leon Carpe Studios</link>",
     "dashboard": "Dashboard",
     "more": "Mehr",
-    "contact_heading": "Contact",
-    "home_link": "ViralHighlight home",
-    "languages": "Languages"
+    "contact_heading": "Kontakt",
+    "home_link": "ViralHighlight Startseite",
+    "languages": "Sprachen"
   },
   "pricing_page": {
     "title": "Preisgestaltung | ViralHighlight",
-    "description": "Wähle den perfekten Plan für deine Needs",
-    "failed_to_process_payment": "Failed to process payment",
-    "simple_pricing": "Simple Pricing",
-    "choose_the_plan_that_best_fits": "Choose the plan that best fits your content creation needs.",
-    "free_version": "Kostenlos Version",
-    "forever": "forever",
-    "perfect_for_trying_our_tools_and": "Perfect for trying our Tools and starting to grow.",
-    "n50_monthly_credits": "50 Monthly credits",
-    "access_to_all_tools": "Access to all Tools",
-    "standard_support": "Standard support",
-    "start_for_free": "Start for Kostenlos",
+    "description": "Wähle den perfekten Plan für deine Bedürfnisse",
+    "failed_to_process_payment": "Zahlung konnte nicht verarbeitet werden",
+    "simple_pricing": "Einfache Preise",
+    "choose_the_plan_that_best_fits": "Wähle den Plan, der am besten zu deinen Anforderungen als Creator passt.",
+    "free_version": "Kostenlose Version",
+    "forever": "für immer",
+    "perfect_for_trying_our_tools_and": "Perfekt, um unsere Tools auszuprobieren und zu wachsen.",
+    "n50_monthly_credits": "50 monatliche Credits",
+    "access_to_all_tools": "Zugriff auf alle Tools",
+    "standard_support": "Standard-Support",
+    "start_for_free": "Kostenlos starten",
     "popular": "Beliebt",
     "credits": "Credits",
-    "one_time": "one-time",
-    "perfect_for_creators_who_need_an": "Perfect for creators who need an extra boost for their Sozial media.",
-    "n1_000_immediate_credits": "1,000 Immediate credits",
-    "valid_for_all_tools": "Valid for all Tools",
-    "never_expires": "Never expires",
-    "priority_support": "Priority support",
-    "buy_now": "Buy Now",
-    "secure_payment_processed_by_stripe": "Secure payment processed by Stripe"
+    "one_time": "einmalig",
+    "perfect_for_creators_who_need_an": "Perfekt für Creator, die einen zusätzlichen Schub für ihre Social-Media-Kanäle brauchen.",
+    "n1_000_immediate_credits": "1.000 sofortige Credits",
+    "valid_for_all_tools": "Gültig für alle Tools",
+    "never_expires": "Läuft nie ab",
+    "priority_support": "Priorisierter Support",
+    "buy_now": "Jetzt kaufen",
+    "secure_payment_processed_by_stripe": "Sichere Zahlung über Stripe",
+    "price_free": "{amount, number, ::currency/EUR}",
+    "credits_amount": "{count, number}",
+    "price_one_time": "{amount, number, ::currency/EUR}"
   },
   "pricing_home": {
     "title": "Einfache, transparente Preisgestaltung",
     "subtitle": "Kostenlos beginnen oder upgraden für mehr Credits",
     "label": "Simple pricing",
-    "description": "No subscription needed. Get 50 Kostenlos credits every month, or top up with a credits pack whenever you want.",
+    "description": "Kein Abo nötig. Erhalte jeden Monat 50 kostenlose Credits oder lade jederzeit mit einem Credit-Paket auf.",
     "forever": "forever",
     "most_popular": "Most Beliebt",
     "per_month": "per month",
     "credits_label": "Credits pack",
     "credits_price": "€2.99",
     "credits_per_pack": "per pack · no subscription",
-    "cta_credits": "Get Mehr credits",
+    "cta_credits": "Mehr Credits holen",
     "cta_pro_trial": "Upgrade to Pro",
-    "view_all_plans": "Ansicht all plans →",
+    "view_all_plans": "Alle Pläne ansehen →",
     "view_pricing": "Ansicht pricing",
     "features_free": [
       "50 AI credits per month, free",
@@ -2282,7 +2289,7 @@
     "enterprise": "Enterprise",
     "per_month": "/Monat",
     "title": "Simple Pricing",
-    "subtitle": "Choose the plan that's right for your Wachstum.",
+    "subtitle": "Wähle den Plan, der zu deinem Wachstum passt.",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "save": "Save 20%",
@@ -2294,7 +2301,7 @@
     "pro_price_yearly": "€40",
     "pro_desc": "For serious creators.",
     "billed_annually": "Billed annually (€{price}/year)",
-    "cta_free": "Start for Kostenlos",
+    "cta_free": "Kostenlos starten",
     "cta_pro": "Upgrade to Pro",
     "features_free": [
       "50 AI credits per month",
@@ -2341,36 +2348,36 @@
     "terms": "Nutzungsbedingungen",
     "cookies": "Cookie-Richtlinie",
     "privacy_title": "Datenschutz Policy",
-    "terms_title": "Bedingungen of Service",
+    "terms_title": "Nutzungsbedingungen",
     "last_updated": "Last updated: March 7, 2026",
     "privacy_content": "This Privacy Policy describes how ViralHighlight collects, uses, and shares your personal information when you use our AI tools.",
     "terms_content": "By using ViralHighlight, you agree to these terms of service. Our tools are provided 'as is' for content creation purposes.",
-    "terms_sec1_title": "1. Verwende of Service",
-    "terms_sec1_desc": "You agree to Verwende our Tools responsibly and in compliance with Sozial media Plattform guidelines.",
+    "terms_sec1_title": "1. Nutzung des Dienstes",
+    "terms_sec1_desc": "Du erklärst dich damit einverstanden, unsere Tools verantwortungsvoll und im Einklang mit den Richtlinien der Social-Media-Plattformen zu nutzen.",
     "terms_sec2_title": "2. AI Content",
-    "terms_sec2_desc": "Content generated by our AI is for your Verwende. While we strive for accuracy, Benutzer are responsible for final publication.",
+    "terms_sec2_desc": "Von unserer KI generierte Inhalte sind für deine Nutzung bestimmt. Wir streben nach Genauigkeit, doch die Nutzer sind für die endgültige Veröffentlichung verantwortlich.",
     "priv_sec1_title": "1. Daten Collection",
-    "priv_sec1_desc": "We Nur collect information necessary to provide our AI services and improve your experience.",
+    "priv_sec1_desc": "Wir erheben nur Informationen, die zur Bereitstellung unserer KI-Dienste und zur Verbesserung deiner Erfahrung erforderlich sind.",
     "priv_sec2_title": "2. Usage Policy",
-    "priv_sec2_desc": "Your Daten is never sold to third parties. We Verwende industry-standard encryption to protect your information.",
+    "priv_sec2_desc": "Deine Daten werden niemals an Dritte verkauft. Wir verwenden branchenübliche Verschlüsselung, um deine Informationen zu schützen.",
     "terms_page": {
       "terms_of_service_viralhighlight": "Terms of Service | ViralHighlight",
       "terms_and_conditions_for_using_viralhighlight": "Terms and conditions for using ViralHighlight, the AI tools platform for social media creators.",
-      "terms_of_service": "Bedingungen of Service",
+      "terms_of_service": "Nutzungsbedingungen",
       "last_updated_may_30_2026": "Last updated: May 30, 2026",
-      "n1_acceptance_of_terms": "1. Acceptance of Bedingungen",
+      "n1_acceptance_of_terms": "1. Annahme der Bedingungen",
       "by_accessing_or_using_viralhighlight_the": "By accessing or using ViralHighlight (\"the Service\"), you confirm that you have read, understood, and agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree, do not use the Service. The Service is not directed at persons under 16 years of age; by registering you declare that you are at least 16 years old.",
       "n2_description_of_service": "2. Description of Service",
       "viralhighlight_is_a_saas_platform_offering": "ViralHighlight is a SaaS platform offering AI-powered content generation tools for social media creators (hook generators, captions, scripts, hashtags, bios, and more). The Service is offered under a freemium model with the following plans:",
       "free_plan": "Kostenlos Plan:",
-      "n50_credits_month_access_to_basic": "50 credits/month, access to Basis Tools.",
+      "n50_credits_month_access_to_basic": "50 Credits/Monat, Zugriff auf Basis-Tools.",
       "pro_monthly_plan": "Pro Monthly Plan:",
       "n1_500_credits_month_at_49": "1,500 credits/month at €49/month.",
       "pro_annual_plan": "Pro Annual Plan:",
       "n20_000_credits_year_at_480": "20,000 credits/year at €480/year (€40/month).",
       "we_reserve_the_right_to_modify": "We reserve the right to modify, suspend, or discontinue any part of the Service at any time with reasonable prior notice.",
       "n3_account_registration": "3. Konto Registration",
-      "to_access_the_service_features_you": "To access the Service features you must create an Konto. You agree to: (a) provide truthful, accurate, and complete information during registration; (b) maintain and update such information; (c) maintain the confidentiality of your password; (d) notify us immediately of any unauthorized Verwende of your Konto. You are responsible for all activities carried out under your Konto. Creating multiple Kostenlos accounts to circumvent the Kostenlos plan limits is prohibited.",
+      "to_access_the_service_features_you": "Um auf die Funktionen des Dienstes zuzugreifen, musst du ein Konto erstellen. Du verpflichtest dich: (a) bei der Registrierung wahrheitsgemäße, genaue und vollständige Angaben zu machen; (b) diese Angaben aktuell zu halten; (c) die Vertraulichkeit deines Passworts zu wahren; (d) uns unverzüglich über jede unbefugte Nutzung deines Kontos zu informieren. Du bist für alle Aktivitäten verantwortlich, die unter deinem Konto durchgeführt werden. Das Erstellen mehrerer kostenloser Konten, um die Limits des kostenlosen Plans zu umgehen, ist untersagt.",
       "n4_credits_and_usage": "4. Credits and Usage",
       "the_service_operates_on_a_credit": "The Service operates on a credit system. Each AI content generation consumes credits according to the type of tool used. Credits:",
       "are_allocated_at_the_start_of": "Are allocated at the start of each billing period.",
@@ -2384,49 +2391,56 @@
       "prices_may_be_modified_with_at": "Prices may be modified with at least 30 days prior notice by email.",
       "failed_payments_may_result_in_suspension": "Failed payments may result in suspension of Pro access.",
       "n6_cancellation_and_refunds": "6. Cancellation and Refunds",
-      "you_may_cancel_your_subscription_at": "You may cancel your subscription at any time from your Konto settings or by contacting info@viralhighlight.com. Cancellation takes effect at the end of the current billing period; you will retain Pro access until that date.",
+      "you_may_cancel_your_subscription_at": "Du kannst dein Abonnement jederzeit in deinen Kontoeinstellungen oder per E-Mail an info@viralhighlight.com kündigen. Die Kündigung wird zum Ende des laufenden Abrechnungszeitraums wirksam; bis dahin behältst du deinen Pro-Zugang.",
       "refund_policy": "Refund policy:",
-      "we_offer_a_full_refund_within": "We offer a full refund within 14 calendar days of the first subscription or a renewal, provided you have not consumed Mehr than 10% of the credits allocated in that period. Requests outside this window are not eligible for a refund. To request a refund, contact info@viralhighlight.com with your registration email and reason.",
+      "we_offer_a_full_refund_within": "Wir erstatten den vollen Betrag innerhalb von 14 Kalendertagen nach dem ersten Abonnement oder einer Verlängerung, sofern du nicht mehr als 10 % der in diesem Zeitraum zugewiesenen Credits verbraucht hast. Anfragen außerhalb dieses Zeitraums sind nicht erstattungsfähig. Um eine Erstattung zu beantragen, schreibe an info@viralhighlight.com und nenne deine Registrierungs-E-Mail und den Grund.",
       "refunds_do_not_apply_to_partial": "Refunds do not apply to partial billing periods or to additional credits purchased outside of the subscription.",
       "n7_ai_generated_content": "7. AI-Generated Content",
-      "content_generated_by_our_ai_tools": "Content generated by our AI Tools is provided \"as is\" without warranties of accuracy, originality, Fitness for a particular purpose, or non-infringement of third-party rights. The user is solely responsible for reviewing, editing, and verifying the content before publishing it.",
+      "content_generated_by_our_ai_tools": "Von unseren KI-Tools generierte Inhalte werden „wie besehen“ bereitgestellt, ohne Gewähr für Richtigkeit, Originalität, Eignung für einen bestimmten Zweck oder Freiheit von Rechten Dritter. Der Nutzer ist allein dafür verantwortlich, die Inhalte vor der Veröffentlichung zu prüfen, zu bearbeiten und zu verifizieren.",
       "viralhighlight_does_not_claim_ownership_of": "ViralHighlight does not claim ownership of the content you generate.",
       "the_prompts_and_inputs_you_submit": "The prompts and inputs you submit are processed by third-party APIs (OpenAI, Groq) subject to their own policies.",
-      "do_not_use_the_service_to": "Do not Verwende the Service to Generieren illegal, defamatory, fraudulent, or copyright-infringing content.",
-      "n8_acceptable_use_policy": "8. Acceptable Verwende Policy",
+      "do_not_use_the_service_to": "Verwende den Dienst nicht, um illegale, verleumderische, betrügerische oder urheberrechtsverletzende Inhalte zu generieren.",
+      "n8_acceptable_use_policy": "8. Richtlinie zur zulässigen Nutzung",
       "the_following_are_strictly_prohibited": "The following are strictly prohibited:",
-      "using_the_service_to_generate_mass": "Using the Service to Generieren mass spam, phishing, disinformation, or content that violates third-party rights.",
-      "attempting_to_reverse_engineer_decompile_or": "Attempting to reverse-engineer, decompile, or disassemble any part of the Plattform.",
+      "using_the_service_to_generate_mass": "Den Dienst zu nutzen, um Massenspam, Phishing, Desinformation oder Inhalte zu generieren, die Rechte Dritter verletzen.",
+      "attempting_to_reverse_engineer_decompile_or": "Der Versuch, einen Teil der Plattform zurückzuentwickeln (Reverse Engineering), zu dekompilieren oder zu disassemblieren.",
       "reselling_sublicensing_or_distributing_the_service": "Reselling, sublicensing, or distributing the Service or generated content for commercial purposes without express authorization.",
       "automating_requests_to_the_service_in": "Automating requests to the Service in a manner that exceeds credit limits or overloads the infrastructure.",
-      "creating_multiple_free_accounts_to_circumvent": "Creating multiple Kostenlos accounts to circumvent the Kostenlos plan limits.",
+      "creating_multiple_free_accounts_to_circumvent": "Das Erstellen mehrerer kostenloser Konten, um die Limits des kostenlosen Plans zu umgehen.",
       "using_the_service_for_illegal_activities": "Using the Service for illegal activities or activities that may cause harm to third parties.",
-      "violation_of_this_policy_may_result": "Violation of this policy may result in the immediate suspension or termination of your Konto without refund.",
+      "violation_of_this_policy_may_result": "Verstöße gegen diese Richtlinie können zur sofortigen Sperrung oder Kündigung deines Kontos ohne Erstattung führen.",
       "n9_third_party_services": "9. Third-Party Services",
-      "the_service_integrates_the_following_third": "The Service integrates the following third-party providers, whose Bedingungen and Datenschutz policies apply independently from these:",
-      "payment_processing_stripe_com_legal": "payment processing (stripe.com/Rechtlich)",
+      "the_service_integrates_the_following_third": "Der Dienst bindet die folgenden Drittanbieter ein, deren Nutzungs- und Datenschutzbestimmungen unabhängig von diesen gelten:",
+      "payment_processing_stripe_com_legal": "Zahlungsabwicklung (stripe.com/legal)",
       "oauth_authentication_policies_google_com": "OAuth authentication (policies.google.com)",
-      "ai_content_generation_openai_com_policies": "AI content generation (openai.com/policies, groq.com/Datenschutz)",
-      "hosting_and_analytics_vercel_com_legal": "hosting and analytics (vercel.com/Rechtlich)",
-      "error_monitoring_sentry_io_privacy": "Fehler monitoring (sentry.io/Datenschutz)",
+      "ai_content_generation_openai_com_policies": "KI-Content-Generierung (openai.com/policies, groq.com/privacy)",
+      "hosting_and_analytics_vercel_com_legal": "Hosting und Analysen (vercel.com/legal)",
+      "error_monitoring_sentry_io_privacy": "Fehlerüberwachung (sentry.io/privacy)",
       "viralhighlight_is_not_responsible_for_the": "ViralHighlight is not responsible for the services, content, or privacy practices of these third parties.",
       "n10_intellectual_property": "10. Intellectual Property",
       "the_viralhighlight_platform_including_its_design": "The ViralHighlight platform, including its design, source code, brand, logos, and original materials, is the property of its owners and protected by applicable intellectual property law. The AI models used are the property of their respective providers (OpenAI, Groq). The content you generate using the Service is yours; we claim no rights over it.",
       "n11_disclaimer_of_warranties": "11. Disclaimer of Warranties",
-      "the_service_is_provided_as_is": "THE SERVICE IS PROVIDED \"AS IS\" AND \"AS AVAILABLE\", WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, Fehler-Kostenlos, OR THAT GENERATED CONTENT WILL BE ACCURATE, ORIGINAL, OR NON-INFRINGING. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, WE DISCLAIM ALL IMPLIED WARRANTIES OF MERCHANTABILITY, Fitness FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.",
+      "the_service_is_provided_as_is": "DER DIENST WIRD „WIE BESEHEN“ UND „WIE VERFÜGBAR“ BEREITGESTELLT, OHNE GEWÄHRLEISTUNG JEGLICHER ART, WEDER AUSDRÜCKLICH NOCH STILLSCHWEIGEND. WIR GARANTIEREN NICHT, DASS DER DIENST UNTERBRECHUNGSFREI ODER FEHLERFREI IST ODER DASS GENERIERTE INHALTE RICHTIG, ORIGINAL ODER FREI VON RECHTEN DRITTER SIND. SOWEIT NACH ANWENDBAREM RECHT ZULÄSSIG, SCHLIESSEN WIR ALLE STILLSCHWEIGENDEN GEWÄHRLEISTUNGEN DER MARKTGÄNGIGKEIT, DER EIGNUNG FÜR EINEN BESTIMMTEN ZWECK UND DER NICHTVERLETZUNG VON RECHTEN AUS.",
       "n12_limitation_of_liability": "12. Limitation of Liability",
-      "to_the_maximum_extent_permitted_by": "TO THE MAXIMUM EXTENT PERMITTED BY LAW, VIRALHIGHLIGHT SHALL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR LOSS OF PROFITS, Daten, OR GOODWILL, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. VIRALHIGHLIGHT'S TOTAL CUMULATIVE LIABILITY SHALL NOT EXCEED THE TOTAL AMOUNT PAID BY THE USER IN THE 12 MONTHS PRIOR TO THE EVENT GIVING RISE TO THE CLAIM, OR €50 IF NO PAYMENT HAS BEEN MADE.",
+      "to_the_maximum_extent_permitted_by": "SOWEIT GESETZLICH ZULÄSSIG, HAFTET VIRALHIGHLIGHT NICHT FÜR INDIREKTE, ZUFÄLLIGE, BESONDERE, FOLGE- ODER STRAFSCHÄDEN ODER FÜR ENTGANGENE GEWINNE, DATEN- ODER GOODWILL-VERLUSTE, SELBST WENN AUF DIE MÖGLICHKEIT SOLCHER SCHÄDEN HINGEWIESEN WURDE. DIE GESAMTE KUMULIERTE HAFTUNG VON VIRALHIGHLIGHT ÜBERSTEIGT NICHT DEN GESAMTBETRAG, DEN DER NUTZER IN DEN 12 MONATEN VOR DEM ANSPRUCHSBEGRÜNDENDEN EREIGNIS GEZAHLT HAT, ODER 50 €, FALLS KEINE ZAHLUNG ERFOLGT IST.",
       "n13_indemnification": "13. Indemnification",
       "you_agree_to_indemnify_defend_and": "You agree to indemnify, defend, and hold harmless ViralHighlight and its employees, officers, and agents from and against any claims, damages, losses, liabilities, costs, and expenses (including reasonable legal fees) arising from: (a) your use of the Service; (b) content you publish using the Service; (c) violation of these Terms; or (d) infringement of third-party rights.",
       "n14_termination": "14. Termination",
-      "we_may_suspend_or_terminate_your": "We may suspend or terminate your access to the Service immediately, without prior notice, if you violate these Bedingungen or for any other justified reason. Benutzer may close their Konto at any time from their Profil settings or by contacting info@viralhighlight.com. After termination, Daten is retained and deleted in accordance with our Datenschutz Policy. Provisions that by their nature should survive termination (limitation of liability, indemnification, governing law) shall remain in force.",
+      "we_may_suspend_or_terminate_your": "Wir können deinen Zugang zum Dienst jederzeit und ohne vorherige Ankündigung sperren oder beenden, wenn du gegen diese Bedingungen verstößt oder aus einem anderen berechtigten Grund. Nutzer können ihr Konto jederzeit in ihren Profileinstellungen oder per E-Mail an info@viralhighlight.com schließen. Nach der Beendigung werden Daten gemäß unserer Datenschutzrichtlinie aufbewahrt und gelöscht. Bestimmungen, die ihrer Natur nach über die Beendigung hinaus fortgelten sollen (Haftungsbeschränkung, Freistellung, anwendbares Recht), bleiben in Kraft.",
       "n15_governing_law_and_dispute_resolution": "15. Governing Law and Dispute Resolution",
-      "these_terms_are_governed_by_and": "These Bedingungen are governed by and construed in accordance with Spanish law and European Union legislation. Any dispute that cannot be resolved amicably shall be submitted to the exclusive jurisdiction of the competent courts of Spain.",
-      "for_consumers_in_the_european_union": "For consumers in the European Union, the EU Online Dispute Resolution Plattform is available at: ",
-      "n16_changes_to_terms": "16. Changes to Bedingungen",
-      "we_may_update_these_terms_periodically": "We may update these Bedingungen periodically. We will notify you of material changes by email at least 30 days before the effective date. Continued Verwende of the Service after that date constitutes acceptance of the new Bedingungen. If you do not agree with the changes, you must cancel your subscription and Stopp using the Service before the effective date.",
+      "these_terms_are_governed_by_and": "Diese Bedingungen unterliegen spanischem Recht und dem Recht der Europäischen Union und werden danach ausgelegt. Streitigkeiten, die nicht gütlich beigelegt werden können, werden der ausschließlichen Zuständigkeit der zuständigen Gerichte in Spanien unterworfen.",
+      "for_consumers_in_the_european_union": "Für Verbraucher in der Europäischen Union steht die Online-Streitbeilegungsplattform der EU zur Verfügung unter: ",
+      "n16_changes_to_terms": "16. Änderungen der Bedingungen",
+      "we_may_update_these_terms_periodically": "Wir können diese Bedingungen von Zeit zu Zeit aktualisieren. Über wesentliche Änderungen informieren wir dich mindestens 30 Tage vor Inkrafttreten per E-Mail. Die fortgesetzte Nutzung des Dienstes nach diesem Datum gilt als Zustimmung zu den neuen Bedingungen. Wenn du mit den Änderungen nicht einverstanden bist, musst du dein Abonnement kündigen und die Nutzung des Dienstes vor Inkrafttreten beenden.",
       "n17_contact": "17. Contact",
-      "if_you_have_questions_about_these": "If you have questions about these Bedingungen of Service, contact us at:"
+      "if_you_have_questions_about_these": "Wenn du Fragen zu diesen Nutzungsbedingungen hast, kontaktiere uns unter:",
+      "n17_account_deletion_policy": "17. Richtlinie zur Kontolöschung",
+      "free_plan_accounts_inactive_for_30": "Konten im kostenlosen Plan, die 30 Tage lang inaktiv sind, werden automatisch zusammen mit allen zugehörigen Daten gelöscht, einschließlich Generierungsverlauf und gespeicherter Inhalte. Pro-Abonnements werden nie wegen Inaktivität gelöscht.",
+      "inactivity_is_defined_as_no_login": "Inaktivität bedeutet: keine Anmeldung, keine Tool-Nutzung und keine Kontoänderungen.",
+      "n18_free_tool_usage_limit": "18. Limit für die kostenlose Tool-Nutzung",
+      "guests_without_an_account_may_use": "Gäste ohne Konto können pro IP-Adresse eine kostenlose Tool-Generierung nutzen (einmalig). Danach müssen sich Gäste registrieren oder anmelden, um die Tools weiter zu nutzen.",
+      "this_limit_prevents_abuse_and_ensures": "Dieses Limit verhindert Missbrauch und sorgt für fairen Zugang zum Dienst.",
+      "n19_contact": "19. Kontakt"
     },
     "privacy_page": {
       "privacy_policy_viralhighlight": "Privacy Policy | ViralHighlight",
@@ -2441,70 +2455,70 @@
       "email_address": "Email address",
       "username": "Benutzername",
       "password_stored_as_bcrypt_hash_never": "Password (stored as bcrypt hash — never in plain text)",
-      "avatar_url_only_for_google_oauth": "Avatar URL (Nur for Google OAuth accounts)",
+      "avatar_url_only_for_google_oauth": "Avatar-URL (nur bei Google-OAuth-Konten)",
       "billing_data": "Billing Daten:",
       "stripe_customer_id": "Stripe Customer ID",
-      "subscription_plan_free_pro": "Subscription plan (Kostenlos/Pro)",
+      "subscription_plan_free_pro": "Abonnementplan (kostenlos/Pro)",
       "remaining_and_consumed_credits": "Remaining and consumed credits",
       "note_credit_card_data_is_managed": "Note: credit card data is managed exclusively by Stripe. ViralHighlight never stores payment card data.",
       "usage_data": "Usage Daten:",
       "ai_generation_history_tool_used_inputs": "AI generation history (tool used, inputs, outputs)",
       "result_ratings": "Result ratings (👍/👎)",
       "login_count_and_last_access_date": "Login count and last access date",
-      "satisfaction_survey_responses_if_you_complete": "Satisfaction Umfrage responses (if you complete them)",
+      "satisfaction_survey_responses_if_you_complete": "Antworten auf Zufriedenheitsumfragen (wenn du sie ausfüllst)",
       "technical_data": "Technical Daten:",
       "ip_address_and_browser_type_access": "IP address and browser type (access logs)",
-      "session_data_httponly_jwt_token_expires": "Session Daten (httpOnly JWT token, expires in 30 days)",
-      "technical_error_logs_via_sentry": "Technical Fehler logs (via Sentry)",
+      "session_data_httponly_jwt_token_expires": "Sitzungsdaten (httpOnly-JWT-Token, läuft nach 30 Tagen ab)",
+      "technical_error_logs_via_sentry": "Technische Fehlerprotokolle (über Sentry)",
       "analytics_data": "Analytics Daten:",
-      "pages_visited_and_interactions_vercel_analytics": "Pages visited and interactions (Vercel Analytics — no third-party cookies, aggregated and anonymous Daten)",
+      "pages_visited_and_interactions_vercel_analytics": "Besuchte Seiten und Interaktionen (Vercel Analytics – keine Drittanbieter-Cookies, aggregierte und anonyme Daten)",
       "n3_how_we_use_your_data": "3. Wie We Verwende Your Daten",
       "provide_operate_and_maintain_the_service": "Provide, operate, and maintain the Service",
-      "manage_your_account_and_authentication": "Manage your Konto and authentication",
+      "manage_your_account_and_authentication": "Dein Konto und die Authentifizierung verwalten",
       "process_payments_and_manage_subscriptions_through": "Process payments and manage subscriptions through Stripe",
       "personalize_ai_generations_with_examples_you": "Personalize AI generations with examples you have rated positively (few-shot learning)",
-      "send_transactional_emails_welcome_payment_confirmation": "Send transactional E-Mails (welcome, payment confirmation, low credit alerts, Bedingungen changes)",
-      "detect_prevent_and_investigate_fraud_and": "Detect, prevent, and investigate fraud and abusive Verwende",
-      "monitor_technical_errors_and_improve_platform": "Monitor technical errors and improve Plattform stability",
+      "send_transactional_emails_welcome_payment_confirmation": "Transaktions-E-Mails senden (Willkommen, Zahlungsbestätigung, Warnungen bei niedrigem Credit-Stand, Änderungen der Bedingungen)",
+      "detect_prevent_and_investigate_fraud_and": "Betrug und missbräuchliche Nutzung erkennen, verhindern und untersuchen",
+      "monitor_technical_errors_and_improve_platform": "Technische Fehler überwachen und die Stabilität der Plattform verbessern",
       "aggregated_and_anonymous_usage_analytics_to": "Aggregated and anonymous usage analytics to improve the Service",
-      "comply_with_legal_and_tax_obligations": "Comply with Rechtlich and tax obligations",
-      "n4_legal_basis_for_processing_gdpr": "4. Rechtlich Basis for Processing (GDPR)",
+      "comply_with_legal_and_tax_obligations": "Gesetzliche und steuerliche Pflichten erfüllen",
+      "n4_legal_basis_for_processing_gdpr": "4. Rechtsgrundlage der Verarbeitung (DSGVO)",
       "performance_of_a_contract_art_6": "Performance of a contract (Art. 6.1.b GDPR):",
-      "account_management_credits_billing_and_ai": "Konto management, credits, billing, and AI generations.",
+      "account_management_credits_billing_and_ai": "Kontoverwaltung, Credits, Abrechnung und KI-Generierungen.",
       "legitimate_interests_art_6_1_f": "Legitimate interests (Art. 6.1.f GDPR):",
-      "platform_security_fraud_prevention_service_improvement": "Plattform security, fraud prevention, service improvement, and anonymous analytics.",
-      "legal_obligation_art_6_1_c": "Rechtlich obligation (Art. 6.1.c GDPR):",
+      "platform_security_fraud_prevention_service_improvement": "Plattformsicherheit, Betrugsprävention, Verbesserung des Dienstes und anonyme Analysen.",
+      "legal_obligation_art_6_1_c": "Rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO):",
       "accounting_records_and_tax_compliance_7": "accounting records and tax compliance (7-year retention obligation under Spanish tax law).",
-      "n5_data_sharing_with_third_parties": "5. Daten Sharing with Third Parties",
-      "we_do_not_sell_rent_or": "We do not sell, rent, or transfer your Persönlich Daten to third parties for advertising purposes. We share Daten Nur with the following service providers, to the extent necessary for them to provide their services:",
-      "payment_processing_receives_email_and_billing": "payment processing. Receives email and billing Daten necessary for the transaction.",
-      "oauth_authentication_optional_if_you_choose": "OAuth authentication (optional). If you choose \"Sign in with Google\", receives your Name and email to create the session.",
+      "n5_data_sharing_with_third_parties": "5. Weitergabe von Daten an Dritte",
+      "we_do_not_sell_rent_or": "Wir verkaufen, vermieten oder übertragen deine personenbezogenen Daten nicht zu Werbezwecken an Dritte. Wir geben Daten nur an die folgenden Dienstleister weiter, soweit dies für die Erbringung ihrer Leistungen erforderlich ist:",
+      "payment_processing_receives_email_and_billing": "Zahlungsabwicklung. Erhält E-Mail- und Abrechnungsdaten, die für die Transaktion erforderlich sind.",
+      "oauth_authentication_optional_if_you_choose": "OAuth-Authentifizierung (optional). Wenn du „Mit Google anmelden“ wählst, erhält der Anbieter deinen Namen und deine E-Mail-Adresse, um die Sitzung zu erstellen.",
       "ai_content_generation_the_inputs_and": "AI content generation. The inputs and prompts you submit are processed by these APIs. Per their business policies (API), they are not used to train models.",
-      "hosting_cdn_and_cookie_free_analytics": "hosting, CDN, and cookie-Kostenlos analytics. Analytics are Datenschutz-first, without Persönlich fingerprinting, using aggregated Daten.",
-      "error_monitoring_receives_stack_traces_and": "Fehler monitoring. Receives stack traces and technical Daten (without deliberately including sensitive Persönlich Daten).",
-      "serverless_postgresql_database_where_all_user": "serverless PostgreSQL database where all user Daten is stored.",
-      "we_may_also_disclose_data_if": "We may also disclose Daten if required by law, court order, or competent regulatory authority.",
+      "hosting_cdn_and_cookie_free_analytics": "Hosting, CDN und cookiefreie Analysen. Die Analysen sind datenschutzorientiert, ohne personenbezogenes Fingerprinting und nutzen aggregierte Daten.",
+      "error_monitoring_receives_stack_traces_and": "Fehlerüberwachung. Erhält Stack-Traces und technische Daten (ohne absichtlich sensible personenbezogene Daten einzubeziehen).",
+      "serverless_postgresql_database_where_all_user": "Serverlose PostgreSQL-Datenbank, in der alle Nutzerdaten gespeichert werden.",
+      "we_may_also_disclose_data_if": "Wir können Daten außerdem offenlegen, wenn dies gesetzlich, durch Gerichtsbeschluss oder durch eine zuständige Aufsichtsbehörde vorgeschrieben ist.",
       "n6_data_retention": "6. Daten Retention",
-      "for_the_duration_of_the_account": "for the duration of the Konto + 90 days after deletion.",
+      "for_the_duration_of_the_account": "für die Dauer des Kontos + 90 Tage nach der Löschung.",
       "generation_history": "Generation history:",
       "n24_months": "24 months.",
-      "error_logs_sentry": "Fehler logs (Sentry):",
+      "error_logs_sentry": "Fehlerprotokolle (Sentry):",
       "n30_days": "30 days.",
       "accounting_records": "Accounting records:",
       "n7_years_spanish_tax_obligation": "7 years (Spanish tax obligation).",
-      "session_data_jwt": "Session Daten (JWT):",
+      "session_data_jwt": "Sitzungsdaten (JWT):",
       "n30_day_expiration": "30-Tag expiration.",
-      "after_the_retention_periods_data_is": "After the retention periods, Daten is securely deleted or anonymized.",
+      "after_the_retention_periods_data_is": "Nach Ablauf der Aufbewahrungsfristen werden Daten sicher gelöscht oder anonymisiert.",
       "n7_your_rights_gdpr": "7. Your Rights (GDPR)",
-      "if_you_reside_in_the_european": "If you reside in the European Economic Area (EEA) or Spain, you have the following rights regarding your Persönlich Daten:",
+      "if_you_reside_in_the_european": "Wenn du im Europäischen Wirtschaftsraum (EWR) oder in Spanien ansässig bist, hast du in Bezug auf deine personenbezogenen Daten die folgenden Rechte:",
       "access_art_15": "Access (Art. 15):",
-      "request_a_copy_of_the_data": "request a Kopieren of the Daten we hold about you.",
+      "request_a_copy_of_the_data": "eine Kopie der Daten anfordern, die wir über dich gespeichert haben.",
       "rectification_art_16": "Rectification (Art. 16):",
-      "correct_inaccurate_or_incomplete_data": "correct inaccurate or incomplete Daten.",
+      "correct_inaccurate_or_incomplete_data": "unrichtige oder unvollständige Daten berichtigen.",
       "erasure_right_to_be_forgotten_art": "Erasure / \"Right to be forgotten\" (Art. 17):",
-      "delete_your_account_and_data_from": "delete your Konto and Daten from Profil settings or by requesting it by email.",
+      "delete_your_account_and_data_from": "dein Konto und deine Daten in den Profileinstellungen oder per E-Mail-Anfrage löschen.",
       "portability_art_20": "Portability (Art. 20):",
-      "receive_your_data_in_a_structured": "receive your Daten in a structured, machine-readable Format (JSON/CSV).",
+      "receive_your_data_in_a_structured": "deine Daten in einem strukturierten, maschinenlesbaren Format (JSON/CSV) erhalten.",
       "restriction_of_processing_art_18": "Restriction of processing (Art. 18):",
       "request_restriction_of_processing_while_a": "request restriction of processing while a dispute is being resolved.",
       "objection_art_21": "Objection (Art. 21):",
@@ -2513,39 +2527,39 @@
       "at_any_time_without_affecting_the": "at any time, without affecting the lawfulness of prior processing.",
       "to_exercise_any_of_these_rights": "To exercise any of these rights, contact us at ",
       "we_will_respond_within_a_maximum": "We will respond within a maximum of 30 days.",
-      "you_also_have_the_right_to": "You also have the right to lodge a complaint with the Spanish Daten Protection Agency (AEPD): ",
+      "you_also_have_the_right_to": "Du hast außerdem das Recht, Beschwerde bei der spanischen Datenschutzbehörde (AEPD) einzulegen: ",
       "n8_ccpa_rights_california_residents": "8. CCPA Rights (California Residents)",
-      "if_you_reside_in_california_usa": "If you reside in California (USA), the California Consumer Datenschutz Act (CCPA) grants you the following additional rights:",
-      "right_to_know_what_personal_data": "Right to know what Persönlich Daten is collected, used, disclosed, or sold.",
-      "right_to_request_deletion_of_your": "Right to request deletion of your Persönlich Daten.",
+      "if_you_reside_in_california_usa": "Wenn du in Kalifornien (USA) ansässig bist, gewährt dir der California Consumer Privacy Act (CCPA) die folgenden zusätzlichen Rechte:",
+      "right_to_know_what_personal_data": "Recht zu erfahren, welche personenbezogenen Daten erhoben, verwendet, offengelegt oder verkauft werden.",
+      "right_to_request_deletion_of_your": "Recht auf Löschung deiner personenbezogenen Daten.",
       "right_to_non_discrimination_for_exercising": "Right to non-discrimination for exercising your CCPA rights.",
       "viralhighlight_does_not_sell_personal_data": "ViralHighlight does not sell personal data; therefore, the right to opt-out of sale does not apply. To exercise your rights, contact: ",
-      "n9_cookies_and_tracking_technologies": "9. Cookies and Nachverfolgung Technologies",
+      "n9_cookies_and_tracking_technologies": "9. Cookies und Tracking-Technologien",
       "essential_cookies_session": "Essential cookies (session):",
-      "we_use_an_httponly_cookie_to": "We Verwende an httpOnly cookie to manage the user session (NextAuth.js JWT). This cookie is strictly necessary for login functionality and does not require consent.",
+      "we_use_an_httponly_cookie_to": "Wir verwenden ein httpOnly-Cookie zur Verwaltung der Nutzersitzung (NextAuth.js JWT). Dieses Cookie ist für die Anmeldefunktion zwingend erforderlich und bedarf keiner Einwilligung.",
       "analytics_vercel_web_analytics": "Analytics (Vercel Web Analytics):",
-      "we_use_vercel_analytics_a_privacy": "We Verwende Vercel Analytics, a Datenschutz-first analytics solution that does not Verwende third-party cookies or perform Persönlich fingerprinting. Daten is aggregated and anonymous.",
+      "we_use_vercel_analytics_a_privacy": "Wir verwenden Vercel Analytics, eine datenschutzorientierte Analyselösung, die keine Drittanbieter-Cookies nutzt und kein personenbezogenes Fingerprinting durchführt. Die Daten sind aggregiert und anonym.",
       "google_adsense_potential": "Google AdSense (potential):",
-      "the_site_may_load_the_google": "The site may load the Google AdSense script, which could place advertising cookies. See Google's Datenschutz policy for Mehr information.",
-      "we_do_not_use_tracking_pixels": "We do not Verwende Nachverfolgung pixels, retargeting technologies, or our own third-party advertising cookies.",
+      "the_site_may_load_the_google": "Die Website kann das Google-AdSense-Skript laden, das Werbe-Cookies setzen kann. Weitere Informationen findest du in der Datenschutzerklärung von Google.",
+      "we_do_not_use_tracking_pixels": "Wir verwenden keine Tracking-Pixel, Retargeting-Technologien oder eigene Werbe-Cookies von Drittanbietern.",
       "n10_data_security": "10. Daten Security",
-      "we_implement_appropriate_technical_and_organizational": "We implement appropriate technical and organizational measures to protect your Persönlich Daten:",
+      "we_implement_appropriate_technical_and_organizational": "Wir setzen geeignete technische und organisatorische Maßnahmen zum Schutz deiner personenbezogenen Daten um:",
       "passwords_stored_with_bcrypt_hash_cost": "Passwords stored with bcrypt hash (cost factor ≥ 12)",
       "sessions_managed_with_jwts_signed_with": "Sessions managed with JWTs signed with server-side secret key",
       "all_communications_encrypted_with_tls_https": "All communications encrypted with TLS/HTTPS",
       "neon_database_with_access_restricted_by": "Neon database with access restricted by encrypted connection string",
       "periodic_security_reviews_and_dependency_updates": "Periodic security reviews and dependency updates",
-      "no_system_is_100_secure_in": "No system is 100% secure. In the event of a security breach affecting your Daten, we will notify you in accordance with the timeframes established by the GDPR (maximum 72 hours to the competent authority, without undue delay to those affected).",
-      "n11_international_data_transfers": "11. International Daten Transfers",
-      "some_of_our_providers_stripe_google": "Some of our providers (Stripe, Google, OpenAI, Groq, Vercel, Sentry) process Daten on servers located in the United States or other jurisdictions outside the European Economic Area. These transfers are covered by:",
+      "no_system_is_100_secure_in": "Kein System ist zu 100 % sicher. Im Falle einer Sicherheitsverletzung, die deine Daten betrifft, benachrichtigen wir dich gemäß den in der DSGVO festgelegten Fristen (maximal 72 Stunden an die zuständige Behörde, unverzüglich an die Betroffenen).",
+      "n11_international_data_transfers": "11. Internationale Datenübermittlungen",
+      "some_of_our_providers_stripe_google": "Einige unserer Anbieter (Stripe, Google, OpenAI, Groq, Vercel, Sentry) verarbeiten Daten auf Servern in den Vereinigten Staaten oder in anderen Ländern außerhalb des Europäischen Wirtschaftsraums. Diese Übermittlungen sind abgesichert durch:",
       "standard_contractual_clauses_sccs_approved_by": "Standard Contractual Clauses (SCCs) approved by the European Commission (for EU→US transfers)",
-      "the_eu_u_s_data_privacy": "The EU-U.S. Daten Datenschutz Framework, where the provider is certified",
+      "the_eu_u_s_data_privacy": "das EU-U.S. Data Privacy Framework, sofern der Anbieter zertifiziert ist",
       "n12_children_s_privacy": "12. Children's Datenschutz",
-      "the_service_is_not_directed_at": "The Service is not directed at persons under 16 years of age. We do not intentionally collect Persönlich Daten from persons under 16. If you become aware that a minor has created an Konto or provided Persönlich Daten, contact us at info@viralhighlight.com and we will delete that information immediately.",
+      "the_service_is_not_directed_at": "Der Dienst richtet sich nicht an Personen unter 16 Jahren. Wir erheben nicht wissentlich personenbezogene Daten von Personen unter 16 Jahren. Wenn dir bekannt wird, dass ein Minderjähriger ein Konto erstellt oder personenbezogene Daten angegeben hat, kontaktiere uns unter info@viralhighlight.com und wir löschen diese Informationen umgehend.",
       "n13_changes_to_this_policy": "13. Changes to This Policy",
-      "we_may_update_this_privacy_policy": "We may update this Datenschutz Policy periodically. We will notify you of material changes by email before they take effect. The \"Last updated\" date at the top reflects the current version. Continued Verwende of the Service after notification of changes constitutes acceptance of the new policy.",
-      "n14_contact_and_data_protection": "14. Contact and Daten Protection",
-      "for_any_questions_about_this_privacy": "For any questions about this Datenschutz Policy, to exercise your rights, or to report a Datenschutz incident, contact us:",
+      "we_may_update_this_privacy_policy": "Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Über wesentliche Änderungen informieren wir dich per E-Mail, bevor sie in Kraft treten. Das Datum „Zuletzt aktualisiert“ oben zeigt die aktuelle Version an. Die fortgesetzte Nutzung des Dienstes nach der Benachrichtigung über Änderungen gilt als Zustimmung zur neuen Erklärung.",
+      "n14_contact_and_data_protection": "14. Kontakt und Datenschutz",
+      "for_any_questions_about_this_privacy": "Bei Fragen zu dieser Datenschutzerklärung, zur Ausübung deiner Rechte oder zur Meldung eines Datenschutzvorfalls kontaktiere uns:",
       "data_controller": "Daten Controller",
       "we_commit_to_responding_to_all": "We commit to responding to all inquiries and rights requests within a maximum of 30 calendar days."
     }
@@ -2554,8 +2568,8 @@
     "title": "404 - Seite nicht gefunden",
     "description": "Diese Seite existiert nicht",
     "back_home": "Zur Startseite zurück",
-    "this_page_does_not_exist": "This Seite does not exist.",
-    "back_to_home": "Back to Startseite"
+    "this_page_does_not_exist": "Diese Seite existiert nicht.",
+    "back_to_home": "Zurück zur Startseite"
   },
   "category_page": {
     "title": "Kategorien",
@@ -2570,14 +2584,16 @@
     "post_meta_title": "{title} | ViralHighlight Blog",
     "home": "Startseite",
     "eyebrow": "Blog",
-    "heading": "Grow faster on Sozial media",
+    "heading": "Wachse schneller auf Social Media",
     "subheading": "Proven strategies for TikTok, Instagram, and YouTube creators.",
     "min_read": "{minutes} min read",
     "minutes_short": "{minutes} min",
     "read_article": "Read article",
     "back": "Back to Blog",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "breadcrumb_label": "Blog",
+    "hero_eyebrow": "Blog"
   },
   "form": {
     "submit": "Absenden",
@@ -2590,7 +2606,7 @@
     "invalid_email": "Ungültige E-Mail",
     "something_wrong": "Es ist etwas schief gelaufen",
     "title": "Something went wrong",
-    "unexpected": "An unexpected Fehler occurred. Please try again.",
+    "unexpected": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut.",
     "try_again": "Try again",
     "tool_title": "This tool ran into a problem",
     "tool_unexpected": "Something went wrong loading this tool. Try refreshing or pick another tool.",
@@ -2671,7 +2687,7 @@
   "favorite_button": {
     "add": "Zu Favoriten hinzufügen",
     "remove": "Aus Favoriten entfernen",
-    "add_to_favorites": "Hinzufügen to favorites",
+    "add_to_favorites": "Zu Favoriten hinzufügen",
     "remove_from_favorites": "Remove from favorites"
   },
   "tool_pages": {
@@ -2760,7 +2776,7 @@
           "a": "It means there are few quality creators in that specific space, so it's much easier to stand out even with a small following."
         }
       ],
-      "seo_text": "The right Nische is the difference between grinding for years with no Ergebnisse and hitting 10,000 followers in 3 months. Don't start creating content without finding your unique angle first."
+      "seo_text": "Die richtige Nische entscheidet darüber, ob du jahrelang ohne Ergebnisse schuftest oder in 3 Monaten 10.000 Follower erreichst. Fang nicht an, Inhalte zu erstellen, bevor du deinen einzigartigen Blickwinkel gefunden hast."
     },
     "username_generator": {
       "examples": [
@@ -2794,7 +2810,7 @@
           "a": "Yes, you can regenerate as many times as you want (within your daily limit)."
         }
       ],
-      "seo_text": "Never run out of Video Ideen again. Our Video Idee generator uses AI to create Viral concepts tailored to your Nische, style, and Plattform. Each Idee includes a title and a concept explanation."
+      "seo_text": "Nie wieder keine Videoideen. Unser Videoideen-Generator nutzt KI, um virale Konzepte zu erstellen, die auf deine Nische, deinen Stil und deine Plattform zugeschnitten sind. Jede Idee enthält einen Titel und eine Konzeptbeschreibung."
     },
     "caption_generator": {
       "examples": [
@@ -2828,7 +2844,7 @@
           "a": "Yes. Instagram users typically check feeds on weekday nights/weekends, whereas long-form YouTube videos thrive when uploaded on weekend mornings."
         }
       ],
-      "seo_text": "Posting a Viral-worthy Video at the wrong time can kill its momentum completely. Entdecke exactly when your specific audience is online and natively Hinzufügen reminders to your Google Calendar to build extreme consistency."
+      "seo_text": "Ein virales Video zur falschen Zeit zu posten, kann seinen Schwung komplett zunichtemachen. Entdecke genau, wann dein Publikum online ist, und füge Erinnerungen direkt zu deinem Google Kalender hinzu, um extreme Konstanz aufzubauen."
     },
     "cta_generator": {
       "examples": [
@@ -2845,7 +2861,7 @@
           "a": "It depends on your needs. Use clicks for traffic/sales, follows for audience growth, or comments/shares to push the viral algorithm."
         }
       ],
-      "seo_text": "Generieren irresistible calls to action for your Sozial media. Optimize your posts to get Mehr followers, likes, and clicks using our AI generator."
+      "seo_text": "Erstelle unwiderstehliche Calls-to-Action für deine Social-Media-Kanäle. Optimiere deine Beiträge, um mehr Follower, Likes und Klicks zu bekommen – mit unserem KI-Generator."
     },
     "competitor_analyzer": {
       "examples": [
@@ -2866,7 +2882,7 @@
           "a": "You can, but the analysis will be far less relevant. We strongly recommend comparing TikTok vs TikTok or Instagram vs Instagram."
         }
       ],
-      "seo_text": "Accelerate your Wachstum by copying what already works. Put your Konto head-to-head against competitors and instantly Entdecke content gaps and why they beat your engagement, all powered by AI."
+      "seo_text": "Beschleunige dein Wachstum, indem du kopierst, was bereits funktioniert. Stelle dein Konto direkt neben die Konkurrenz und entdecke sofort Content-Lücken und warum sie dich beim Engagement schlagen – alles KI-gestützt."
     },
     "profile_analyzer": {
       "examples": [
@@ -2904,7 +2920,7 @@
           "a": "Use them in your Instagram bio, TikTok captions, or video titles to highlight key points."
         }
       ],
-      "seo_text": "Find the best emoji combinations for your Nische. AI emoji generator to make your posts and bios Mehr engaging."
+      "seo_text": "Finde die besten Emoji-Kombinationen für deine Nische. KI-Emoji-Generator, um deine Beiträge und Bios ansprechender zu machen."
     },
     "bio_generator": {
       "examples": [
@@ -2955,7 +2971,7 @@
           "a": "Only if they fit your niche. Forcing a trend that has nothing to do with your usual content can confuse the algorithm and your audience. Use them as angles, not full topics."
         }
       ],
-      "seo_text": "Ergebnisse are AI-generated Ideen built from recent Viral posts in our database. They are not a live Trend Feed: Verwende them as a starting point and check them against your Nische."
+      "seo_text": "Die Ergebnisse sind KI-generierte Ideen auf Basis aktueller viraler Beiträge in unserer Datenbank. Sie sind kein Live-Trend-Feed: Nutze sie als Ausgangspunkt und prüfe sie anhand deiner Nische."
     },
     "video_predictor": {
       "examples": [
@@ -2972,7 +2988,7 @@
           "a": "No. It is strictly optimized for vertical short-form video (TikTok, Reels, Shorts) and scroll/watch-time mechanics."
         }
       ],
-      "seo_text": "Stopp posting blind. Simulate Wie your next Video will perform with our predictor AI. Calculate your \"Viral Punktzahl\" and tune your title, description, and length before hitting publish."
+      "seo_text": "Hör auf, blind zu posten. Simuliere mit unserer Prognose-KI, wie dein nächstes Video abschneiden wird. Berechne deinen „Viral-Score“ und optimiere Titel, Beschreibung und Länge, bevor du auf „Veröffentlichen“ klickst."
     },
     "script_generator": {
       "examples": [
@@ -3007,7 +3023,7 @@
           "a": "For platforms like YouTube, we recommend keeping them under 60 characters so they avoid getting truncated on mobile devices."
         }
       ],
-      "seo_text": "Skyrocket your views with the best Title Generator for Videos and Sozial media. Turn plain Ideen into irresistible, clickable titles in just seconds."
+      "seo_text": "Steigere deine Aufrufe mit dem besten Titelgenerator für Videos und Social Media. Verwandle einfache Ideen in unwiderstehliche, klickstarke Titel – in nur wenigen Sekunden."
     },
     "viral_video_analyzer": {
       "examples": [
@@ -3123,26 +3139,26 @@
     "ai_tools": "AI-powered Tools",
     "gen_time": "Generation time",
     "platforms": "Plattformen supported",
-    "free": "Kostenlos to start"
+    "free": "Kostenlos starten"
   },
   "tools_section_home": {
     "label": "AI toolkit",
-    "title": "20 Tools built for creators",
-    "carousel_title": "Erkunden every tool in the kit",
-    "description": "Every tool is powered by AI and built specifically for Sozial media. No Generisch content — real Ergebnisse for real Plattformen.",
+    "title": "20 Tools für Creator",
+    "carousel_title": "Entdecke jedes Tool im Toolkit",
+    "description": "Jedes Tool wird von KI betrieben und wurde speziell für Social Media entwickelt. Kein generischer Content – echte Ergebnisse für echte Plattformen.",
     "open_tool": "Open tool",
-    "view_all": "Ansicht all Tools"
+    "view_all": "Alle Tools ansehen"
   },
   "comparison": {
     "badge": "Deep Analytics",
     "title": "Compare Your Videos vs {highlight}",
     "viral_baselines": "Viral Baselines",
-    "description": "Stopp guessing why your Video flopped. Put your URL below and we'll tell you exactly where you lost audience retention compared to proven Viral hits in your Nische.",
+    "description": "Hör auf zu raten, warum dein Video gefloppt ist. Füge unten deine URL ein und wir zeigen dir genau, wo du im Vergleich zu bewährten viralen Hits in deiner Nische Zuschauerbindung verloren hast.",
     "placeholder": "Paste your TikTok, IG Reel, or YouTube Shorts URL...",
     "analyzing": "Analyzing Drops...",
     "analyze_button": "Analyze Retention",
     "waiting_title": "Waiting for your URL",
-    "waiting_desc": "Paste a link to your content above and our AI will benchmark it against the latest Viral Trends in your Nische.",
+    "waiting_desc": "Füge oben einen Link zu deinem Inhalt ein und unsere KI vergleicht ihn mit den neuesten viralen Trends in deiner Nische.",
     "hook_retention": "Hook Retention (3s)",
     "your_video": "Your Video",
     "viral_baseline": "Viral Baseline",
@@ -3153,23 +3169,23 @@
     "fix_with_ai": "Fix Video with AI"
   },
   "howto": {
-    "name": "Wie to Verwende {tool}",
+    "name": "So verwendest du {tool}",
     "steps": {
       "niche": {
-        "name": "Describe your Nische",
-        "text": "Enter your content Nische or Thema, such as Fitness, finance, or Reisen."
+        "name": "Beschreibe deine Nische",
+        "text": "Gib deine Content-Nische oder dein Thema ein, z. B. Fitness, Finanzen oder Reisen."
       },
       "platform": {
-        "name": "Choose your Plattform",
+        "name": "Wähle deine Plattform",
         "text": "Select your social network: TikTok, Instagram, YouTube, or another."
       },
       "generate": {
-        "name": "Generieren with AI",
-        "text": "Click Generieren to receive AI-powered personalized Ergebnisse in seconds."
+        "name": "Mit KI generieren",
+        "text": "Klicke auf „Generieren“, um in Sekunden KI-gestützte, personalisierte Ergebnisse zu erhalten."
       },
       "copy": {
-        "name": "Kopieren and Verwende",
-        "text": "Kopieren your Favorit result and Verwende it in your next Post or Video."
+        "name": "Kopieren und verwenden",
+        "text": "Kopiere dein Lieblingsergebnis und verwende es in deinem nächsten Beitrag oder Video."
       }
     }
   },
@@ -3177,29 +3193,29 @@
     "fallback_name": "there",
     "welcome": {
       "subject": "Welcome to ViralHighlight 🚀",
-      "greeting": "Welcome, {Name}! 👋",
-      "body": "Your Kostenlos Konto is ready. Start using our AI Tools right now — no setup needed.",
-      "plan_title": "Your Kostenlos plan includes:",
+      "greeting": "Willkommen, {name}! 👋",
+      "body": "Dein kostenloses Konto ist bereit. Nutze jetzt unsere KI-Tools – keine Einrichtung nötig.",
+      "plan_title": "Dein kostenloser Plan enthält:",
       "features": {
         "credits": "50 AI credits per month",
         "generators": "Hook, caption & hashtag generators",
-        "ideas": "Video Ideen & title generator",
+        "ideas": "Videoideen- & Titelgenerator",
         "bio": "Bio generator & character counter",
         "languages": "Available in 9 languages"
       },
       "cta": "Start creating →"
     },
     "credits_low": {
-      "subject": "You have {count, plural, one {# credit} other {# credits}} left — Upgrade to keep creating",
+      "subject": "Du hast noch {count, plural, one {# Credit} other {# Credits}} – Upgrade, um weiter zu erstellen",
       "title": "Running low on credits",
-      "body": "Hey {Name}, you have <strong>{count, plural, one {# credit} other {# credits}}</strong> remaining.",
-      "upgrade": "Upgrade to <strong>Pro</strong> for 1,000 credits/month + access to premium analytics Tools.",
+      "body": "Hey {name}, du hast noch <strong>{count, plural, one {# Credit} other {# Credits}}</strong> übrig.",
+      "upgrade": "Upgrade auf <strong>Pro</strong> für 1.000 Credits/Monat + Zugriff auf Premium-Analyse-Tools.",
       "cta": "Upgrade to Pro →"
     },
     "upgrade": {
       "subject": "You're now Pro! Welcome to 1,000 credits/month 🎉",
       "title": "Welcome to Pro!",
-      "body": "{Name}, your Konto is now <strong>Pro</strong>. Here''s what you unlocked:",
+      "body": "{name}, dein Konto ist jetzt <strong>Pro</strong>. Das hast du freigeschaltet:",
       "feature_credits": "1,000 credits/month",
       "feature_profile": "Profil Analyzer",
       "feature_competitor": "Competitor Analyzer",
@@ -3212,57 +3228,57 @@
       "free": {
         "subject": "✨ Your {credits} credits have been renewed",
         "title": "✨ Credits Renewed!",
-        "body": "Hey {Name}, your <strong>{credits} Kostenlos credits</strong> have just been reset. Time to create something Viral!",
-        "cta": "Verwende your credits →",
-        "upgrade": "Need Mehr credits? <link>Upgrade to Pro</link> for 1,000 credits/month."
+        "body": "Hey {name}, deine <strong>{credits} kostenlosen Credits</strong> wurden gerade zurückgesetzt. Zeit, etwas Virales zu erschaffen!",
+        "cta": "Nutze deine Credits →",
+        "upgrade": "Brauchst du mehr Credits? <link>Upgrade auf Pro</link> für 1.000 Credits/Monat."
       },
       "pro": {
         "subject": "✨ Your {credits} Pro credits have been renewed",
         "title": "✨ Pro Credits Renewed!",
-        "body": "Hey {Name}, your <strong>{credits} Pro credits</strong> have just been reset. Keep creating Viral content!",
+        "body": "Hey {name}, deine <strong>{credits} Pro-Credits</strong> wurden gerade zurückgesetzt. Erstelle weiter virale Inhalte!",
         "cta": "Go to Dashboard →"
       }
     },
     "viral_alert": {
-      "subject": "🔥 Viral content detected on {Konto}",
+      "subject": "🔥 Viraler Inhalt bei {account} entdeckt",
       "title": "🔥 Viral Content Detected",
-      "intro": "A Post from <strong>{Konto}</strong> on {Plattform} is going Viral right now.",
+      "intro": "Ein Beitrag von <strong>{account}</strong> auf {platform} geht gerade viral.",
       "score_label": "Viral Punktzahl",
       "desc_label": "Post summary",
-      "description": "Post scored {Punktzahl}/100 with {views} views ({multiplier}x above baseline).",
-      "cta": "Ansicht in Viral Radar →",
-      "footer": "You''re receiving this because you track this Konto in Viral Radar."
+      "description": "Der Beitrag erreichte {score}/100 mit {views} Aufrufen ({multiplier}x über dem Durchschnitt).",
+      "cta": "Im Viral Radar ansehen →",
+      "footer": "Du erhältst diese Nachricht, weil du dieses Konto im Viral Radar verfolgst."
     }
   },
   "api_errors": {
-    "auth_required": "Please sign in to Verwende this tool.",
+    "auth_required": "Bitte melde dich an, um dieses Tool zu nutzen.",
     "guest_limit_reached": "Du hast dein kostenloses Tool verbraucht. Melde dich kostenlos an, um 50 monatliche KI-Credits zu erhalten.",
     "rate_limit": "Too many requests. Please wait a moment.",
-    "insufficient_credits": "You have run out of credits. Upgrade to Pro for Mehr.",
+    "insufficient_credits": "Du hast keine Credits mehr. Upgrade auf Pro für mehr.",
     "invalid_video_url": "We couldn't read that video. Use a public TikTok or YouTube link (Instagram isn't supported yet).",
-    "profile_not_found": "We couldn't find that public Profil. Check the link or Benutzername.",
-    "no_trend_data": "We don't have recent Viral posts for this Nische yet, so we can't Generieren Trend Ideen. Try a broader Nische.",
+    "profile_not_found": "Wir konnten dieses öffentliche Profil nicht finden. Prüfe den Link oder den Benutzernamen.",
+    "no_trend_data": "Wir haben für diese Nische noch keine aktuellen viralen Beiträge, daher können wir keine Trendideen generieren. Versuche es mit einer breiteren Nische.",
     "unsupported_profile_url": "Use a profile link from TikTok, Instagram or YouTube.",
     "ai_unavailable": "The AI service is currently experiencing issues. Please try again in a few moments.",
     "ai_overloaded": "The AI service is currently experiencing issues or is overloaded. Please try again in a few moments.",
-    "unexpected": "An unexpected Fehler occurred. Please try again later.",
-    "generation_failed": "We couldn't Generieren Ergebnisse this time. Please try again.",
+    "unexpected": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es später erneut.",
+    "generation_failed": "Wir konnten diesmal keine Ergebnisse generieren. Bitte versuche es erneut.",
     "tool_not_found": "Tool not found.",
     "invalid_input": "Some fields are missing or invalid. Check the form and try again.",
-    "email_in_use": "Email already in Verwende"
+    "email_in_use": "E-Mail-Adresse wird bereits verwendet"
   },
   "analysis": {
     "script": {
       "short": {
         "structure": "Visual moment / Action",
         "element_1": "Impactful visual content without script text",
-        "element_2": "The Viral Hook is visual, not textual",
+        "element_2": "Der virale Hook ist visuell, nicht textlich",
         "element_3": "Brevity and punch",
-        "reasoning": "This Video has a very Kurz caption (\"{Hook}\"). The Viral element is visual or auditory. To replicate it, focus on the visual Format, pacing, and emotion conveyed.",
-        "step_1": "1. Identify the visual Format of the Video (dance, reaction, Transformation, moment, etc.)",
+        "reasoning": "Dieses Video hat eine sehr kurze Beschreibung („{hook}“). Das virale Element ist visuell oder auditiv. Um es nachzubauen, konzentriere dich auf das visuelle Format, das Tempo und die vermittelte Emotion.",
+        "step_1": "1. Bestimme das visuelle Format des Videos (Tanz, Reaktion, Transformation, Moment usw.)",
         "step_2": "2. Capture the key moment in the first 2-3 seconds with no prior context",
-        "step_3": "3. Verwende a Kurz, punchy caption — less is Mehr",
-        "step_4": "4. Audio/music is crucial: Verwende the same trending audio if possible",
+        "step_3": "3. Verwende eine kurze, prägnante Beschreibung – weniger ist mehr",
+        "step_4": "4. Audio/Musik ist entscheidend: Verwende nach Möglichkeit denselben Trend-Sound",
         "step_5": "5. Don't explain — show. The viewer should understand without reading"
       },
       "structure": {
@@ -3275,29 +3291,29 @@
       "elements": {
         "question_opening": "Opens with question to spark curiosity",
         "direct_opening": "Direct, punchy opening",
-        "list_format": "List Format: easy to consume and save",
-        "personal_narrative": "Persönlich narrative that connects emotionally",
+        "list_format": "Listenformat: leicht zu konsumieren und zu speichern",
+        "personal_narrative": "Persönliche Erzählung, die emotional verbindet",
         "clear_cta": "Clear call-to-action at the end",
-        "direct_value": "Direct Wert delivery without filler"
+        "direct_value": "Direkte Wertvermittlung ohne Füllmaterial"
       },
       "hook_type": {
         "question": "direct question",
         "statement": "bold statement"
       },
-      "reasoning": "This Video works through an effective {hookType} opening (\"{Hook}...\") that connects with the audience and delivers Wert{structured, select, yes { in a structured way} other { directly}}.",
+      "reasoning": "Dieses Video funktioniert durch einen wirkungsvollen {hookType}-Einstieg („{hook}...“), der das Publikum anspricht und Mehrwert {structured, select, yes {strukturiert} other {direkt}} liefert.",
       "steps": {
-        "step_1": "1. Open with a {hookType} adapted to your Nische — take Inspiration from: \"{Hook}...\"",
-        "step_2": "2. Establish the core Thema in the first 3 seconds{question, select, yes { by answering your own question} other {}}",
+        "step_1": "1. Beginne mit einem {hookType}, angepasst an deine Nische – lass dich inspirieren von: „{hook}...“",
+        "step_2": "2. Etabliere das Kernthema in den ersten 3 Sekunden{question, select, yes { indem du deine eigene Frage beantwortest} other {}}",
         "step_3": "3. {structured, select, yes {Develop each list point with a concrete example} other {Develop the main content concisely (max 30-45s)}}",
-        "step_4": "4. Hinzufügen a Persönlich element or specific Daten point for credibility",
+        "step_4": "4. Füge ein persönliches Element oder einen konkreten Datenpunkt für mehr Glaubwürdigkeit hinzu",
         "step_5": "5. {cta, select, yes {Include a clear, specific call-to-action} other {Close with a statement or question that invites comments}}"
       }
     },
     "hook_explanations": {
       "question": "Generates immediate curiosity with a question the viewer wants to answer.",
-      "contrarian": "Breaks expectations with an Idee that goes against common belief.",
-      "list": "List Format promises concrete, easy-to-consume Wert.",
-      "story": "Persönlich narrative creates emotional connection from the first second.",
+      "contrarian": "Bricht Erwartungen mit einer Idee, die dem verbreiteten Glauben widerspricht.",
+      "list": "Das Listenformat verspricht konkreten, leicht konsumierbaren Mehrwert.",
+      "story": "Eine persönliche Erzählung schafft vom ersten Moment an eine emotionale Verbindung.",
       "transformation": "Transformation arc generates aspiration and curiosity about the outcome.",
       "curiosity": "Sets up a scenario that activates curiosity and keeps the viewer hooked.",
       "bold_statement": "Direct statement that captures attention and establishes authority immediately.",
@@ -3306,67 +3322,67 @@
   },
   "fallback_ideas": {
     "library": {
-      "default_topic": "this Thema",
+      "default_topic": "dieses Thema",
       "idea_1": {
-        "title": "The truth Niemand tells you about {Thema}",
-        "hook": "Everyone talks about {Thema}, but Niemand tells you the real truth...",
-        "outline": "Curiosity Hook | The real problem | The hidden truth | Wie to apply it | CTA",
-        "angle": "Counter-narrative to Beliebt belief"
+        "title": "Die Wahrheit über {topic}, die dir niemand sagt",
+        "hook": "Alle reden über {topic}, aber niemand sagt dir die wahre Wahrheit...",
+        "outline": "Neugier-Hook | Das eigentliche Problem | Die verborgene Wahrheit | So wendest du es an | CTA",
+        "angle": "Gegenerzählung zum weit verbreiteten Glauben"
       },
       "idea_2": {
-        "title": "3 mistakes holding you back in {Thema}",
-        "hook": "I made these 3 mistakes with {Thema} before I learned the lesson...",
-        "outline": "Persönlich Hook | Mistake #1 | Mistake #2 | Mistake #3 | The fix | CTA",
-        "angle": "Learning through Persönlich mistakes"
+        "title": "3 Fehler, die dich bei {topic} ausbremsen",
+        "hook": "Ich habe diese 3 Fehler bei {topic} gemacht, bevor ich die Lektion gelernt habe...",
+        "outline": "Persönlicher Hook | Fehler Nr. 1 | Fehler Nr. 2 | Fehler Nr. 3 | Die Lösung | CTA",
+        "angle": "Lernen durch eigene Fehler"
       },
       "idea_3": {
-        "title": "Wie I changed my approach to {Thema} in 30 days",
-        "hook": "30 days ago I decided to completely change Wie I approach {Thema}...",
-        "outline": "Transformation Hook | The initial problem | The key change | Ergebnisse | Next Schritte | CTA",
+        "title": "Wie ich meinen Ansatz bei {topic} in 30 Tagen geändert habe",
+        "hook": "Vor 30 Tagen habe ich beschlossen, meinen Ansatz bei {topic} komplett zu ändern...",
+        "outline": "Transformations-Hook | Das ursprüngliche Problem | Die entscheidende Veränderung | Ergebnisse | Nächste Schritte | CTA",
         "angle": "Persönlich Transformation Geschichte"
       }
     },
     "radar": {
-      "default_topic": "your Nische",
+      "default_topic": "deine Nische",
       "idea_1": {
-        "title": "The truth Niemand tells you about {Thema}",
-        "hook": "Everyone's Sprechend about {Thema}, but Niemand tells you this...",
-        "outline": "Curiosity Hook | The real problem | The reveal | Practical example | CTA",
-        "angle": "Counter-narrative to Beliebt belief"
+        "title": "Die Wahrheit über {topic}, die dir niemand sagt",
+        "hook": "Alle reden über {topic}, aber niemand sagt dir das...",
+        "outline": "Neugier-Hook | Das eigentliche Problem | Die Enthüllung | Praxisbeispiel | CTA",
+        "angle": "Gegenerzählung zum weit verbreiteten Glauben"
       },
       "idea_2": {
-        "title": "3 mistakes killing your {Thema} Wachstum",
-        "hook": "I made these 3 {Thema} mistakes before I understood Wie it actually works.",
-        "outline": "Persönlich Hook | Mistake #1 | Mistake #2 | Mistake #3 | The fix | CTA",
-        "angle": "Learning through Persönlich failures"
+        "title": "3 Fehler, die dein {topic}-Wachstum killen",
+        "hook": "Ich habe diese 3 {topic}-Fehler gemacht, bevor ich verstanden habe, wie es wirklich funktioniert.",
+        "outline": "Persönlicher Hook | Fehler Nr. 1 | Fehler Nr. 2 | Fehler Nr. 3 | Die Lösung | CTA",
+        "angle": "Lernen durch eigenes Scheitern"
       },
       "idea_3": {
-        "title": "Wie I transformed my {Thema} in 30 days",
-        "hook": "30 days ago I completely changed my {Thema} approach. Here's what I learned.",
-        "outline": "Transformation Hook | Starting point | The key shift | Ergebnisse | Your next Schritte | CTA",
+        "title": "Wie ich mein {topic} in 30 Tagen verwandelt habe",
+        "hook": "Vor 30 Tagen habe ich meinen {topic}-Ansatz komplett geändert. Das habe ich gelernt.",
+        "outline": "Transformations-Hook | Ausgangspunkt | Der entscheidende Wendepunkt | Ergebnisse | Deine nächsten Schritte | CTA",
         "angle": "Persönlich Transformation Geschichte"
       },
       "idea_4": {
-        "title": "What {Thema} experts don't share publicly",
-        "hook": "After studying the top {Thema} creators, I found the pattern they all hide.",
-        "outline": "Secret Hook | The hidden pattern | Why they hide it | Wie to apply it | CTA",
+        "title": "Was {topic}-Experten nicht öffentlich teilen",
+        "hook": "Nachdem ich die Top-{topic}-Creator studiert habe, habe ich das Muster gefunden, das sie alle verbergen.",
+        "outline": "Geheimer Hook | Das verborgene Muster | Warum sie es verbergen | So wendest du es an | CTA",
         "angle": "Insider knowledge reveal"
       },
       "idea_5": {
-        "title": "The {Thema} method Niemand uses",
-        "hook": "There's a {Thema} Strategie that works incredibly well and almost Niemand knows about it.",
-        "outline": "Rarity Hook | The method | Why it works | Demonstration | CTA",
+        "title": "Die {topic}-Methode, die niemand nutzt",
+        "hook": "Es gibt eine {topic}-Strategie, die unglaublich gut funktioniert und von der fast niemand weiß.",
+        "outline": "Seltenheits-Hook | Die Methode | Warum sie funktioniert | Demonstration | CTA",
         "angle": "Unconventional Strategie"
       }
     }
   },
   "tool_forms": {
     "script_generator": {
-      "video_topic_or_idea": "Video Thema or Idee",
-      "e_g_how_to_start_working": "e.g. Wie to start working out without a gym...",
+      "video_topic_or_idea": "Videothema oder -idee",
+      "e_g_how_to_start_working": "z. B. wie man ohne Fitnessstudio mit dem Training anfängt...",
       "starting_hook": "Starting Hook",
       "optional": "(Optional)",
-      "e_g_stop_making_this_beginner": "e.g. Stopp making this beginner mistake...",
+      "e_g_stop_making_this_beginner": "z. B. Hör auf, diesen Anfängerfehler zu machen...",
       "tone": "Tone",
       "engaging": "Engaging",
       "educational": "Educational",
@@ -3383,7 +3399,7 @@
       "name_or_brand": "Name or Brand",
       "e_g_john_doe_fitlife": "e.g. John Doe, FitLife...",
       "niche_main_topic": "Nische / Main Thema",
-      "e_g_marketing_fitness_travel": "e.g. Marketing, Fitness, Reisen...",
+      "e_g_marketing_fitness_travel": "z. B. Marketing, Fitness, Reisen...",
       "tone_personality": "Tone / Personality",
       "e_g_professional_funny_motivational": "e.g. Professional, Funny, Motivational...",
       "target_platform": "Target Plattform",
@@ -3393,10 +3409,10 @@
     "competitor_analyzer": {
       "your_profile": "Your Profil",
       "competitor_profile": "Competitor Profil",
-      "comparison_detected": "{label} Vergleich Detected",
-      "warning_different_platforms_we_recommend_comparing": "Warning: Different Plattformen (we recommend comparing the same)",
+      "comparison_detected": "{label}-Vergleich erkannt",
+      "warning_different_platforms_we_recommend_comparing": "Warnung: Unterschiedliche Plattformen (wir empfehlen, dieselbe zu vergleichen)",
       "niche_optional": "Nische (optional)",
-      "e_g_fitness_beauty_comedy": "e.g. Fitness, beauty, comedy...",
+      "e_g_fitness_beauty_comedy": "z. B. Fitness, Beauty, Comedy...",
       "analyzing_competitor": "Analyzing Competitor...",
       "compare_profiles": "Compare Profiles ⚔️",
       "compare_2_profiles_to_find_content": "Compare 2 profiles to find content gaps and steal reach.",
@@ -3404,27 +3420,27 @@
       "competitor_profile_placeholder": "https://www.instagram.com/competitor"
     },
     "content_gap_analyzer": {
-      "your_main_niche": "Your Main Nische",
-      "e_g_personal_finance_beginner_fitness": "e.g. Persönlich finance, Beginner Fitness...",
+      "your_main_niche": "Deine Hauptnische",
+      "e_g_personal_finance_beginner_fitness": "z. B. Finanzen, Fitness für Einsteiger...",
       "target_audience_optional": "Target Audience (Optional)",
       "e_g_entrepreneurs_young_mothers": "e.g. Entrepreneurs, Young mothers...",
       "target_platform": "Target Plattform",
       "analyzing_niche": "Analyzing Nische...",
       "find_opportunities": "Find Opportunities 🔍",
-      "discover_what_people_are_searching_for": "Entdecke what people are searching for that other creators are ignoring."
+      "discover_what_people_are_searching_for": "Entdecke, wonach Menschen suchen, was andere Creator ignorieren."
     },
     "cta_generator": {
-      "niche_or_topic": "Nische or Thema",
+      "niche_or_topic": "Nische oder Thema",
       "e_g_fitness_finance_fashion": "e.g. Fitness, Finance, Fashion...",
       "goal_engagement_subscribers_clicks": "Goal (Engagement, Subscribers, Clicks...)",
       "e_g_follow_me_visit_my": "e.g. Follow me, visit my website...",
       "generating": "Generating...",
-      "fill_in_the_niche_and_goal": "Fill in the Nische and goal to Generieren.",
+      "fill_in_the_niche_and_goal": "Gib Nische und Ziel ein, um zu generieren.",
       "generate_ctas": "Generieren CTAs ✨"
     },
     "emoji_generator": {
-      "niche_or_topic": "Nische or Thema",
-      "e_g_fitness_photography_travel": "e.g. Fitness, Photography, Reisen...",
+      "niche_or_topic": "Nische oder Thema",
+      "e_g_fitness_photography_travel": "z. B. Fitness, Fotografie, Reisen...",
       "style_or_vibe_optional": "Style or Vibe (Optional)",
       "e_g_aesthetic_corporate_funny": "e.g. Aesthetic, corporate, funny...",
       "finding_emojis": "Finding Emojis...",
@@ -3432,17 +3448,17 @@
     },
     "niche_finder": {
       "what_is_your_general_interest": "What is your general interest?",
-      "e_g_fitness_finance_cooking_tech": "e.g. Fitness, finance, cooking, tech...",
-      "the_more_specific_you_are_the": "The Mehr specific you are, the better the Ergebnisse.",
+      "e_g_fitness_finance_cooking_tech": "z. B. Fitness, Finanzen, Kochen, Tech...",
+      "the_more_specific_you_are_the": "Je genauer du bist, desto besser die Ergebnisse.",
       "target_platform": "Target Plattform",
       "analyzing_niches": "Analyzing Nischen...",
-      "find_my_perfect_niche": "Find my perfect Nische 🎯"
+      "find_my_perfect_niche": "Meine perfekte Nische finden 🎯"
     },
     "profile_analyzer": {
       "profile_url": "Profil URL",
       "enter_a_tiktok_instagram_or_youtube": "Enter a TikTok, Instagram or YouTube URL",
       "your_niche_topic": "Your Nische / Thema",
-      "e_g_fitness_vegan_recipes_finance": "e.g. Fitness, vegan recipes, finance...",
+      "e_g_fitness_vegan_recipes_finance": "z. B. Fitness, vegane Rezepte, Finanzen...",
       "content_type_optional": "Content type (optional)",
       "select_type": "— Select type —",
       "short_video_reels_shorts_tiktoks": "Short video (Reels / Shorts / TikToks)",
@@ -3454,8 +3470,8 @@
       "works_with_public_tiktok_instagram_youtube": "Works with public TikTok, Instagram & YouTube profiles"
     },
     "title_generator": {
-      "video_topic_or_keyword": "Video Thema or keyword",
-      "e_g_lose_weight_index_funds": "e.g. lose weight, index funds, Wie to make sushi...",
+      "video_topic_or_keyword": "Videothema oder Keyword",
+      "e_g_lose_weight_index_funds": "z. B. abnehmen, Indexfonds, wie man Sushi macht...",
       "tone": "Tone",
       "engaging_clickable": "Engaging / Clickable",
       "curiosity_inducing": "Curiosity-inducing",
@@ -3467,17 +3483,17 @@
     },
     "username_generator": {
       "name_or_keyword": "Name or Keyword",
-      "e_g_alex_fitness_vlog": "e.g. Alex, Fitness, vlog...",
+      "e_g_alex_fitness_vlog": "z. B. Alex, Fitness, Vlog...",
       "niche_industry": "Nische / Industry",
       "e_g_beauty_gaming_tech": "e.g. Beauty, Gaming, Tech...",
       "style_or_length": "Style or Length",
-      "e_g_short_professional_aesthetic": "e.g. Kurz, professional, aesthetic...",
+      "e_g_short_professional_aesthetic": "z. B. kurz, professionell, ästhetisch...",
       "primary_platform": "Primary Plattform",
       "creating_usernames": "Creating Usernames...",
       "generate_ideas": "Generieren Ideen ✨"
     },
     "video_ideas": {
-      "niche_or_content_topic": "Nische or content Thema",
+      "niche_or_content_topic": "Nische oder Content-Thema",
       "e_g_sports_cars_digital_marketing": "e.g. sports cars, digital marketing, vegan recipes...",
       "format_style": "Format / Style",
       "educational_value": "Educational / Wert",
@@ -3489,7 +3505,7 @@
       "e_g_beginners_buyers_moms": "e.g. beginners, buyers, moms..."
     },
     "video_predictor": {
-      "on_screen_video_text_the_hook": "On-Bildschirm Video Text (The Hook)",
+      "on_screen_video_text_the_hook": "Text im Video (der Hook)",
       "e_g_5_mistakes_you_are": "e.g. \"5 mistakes you are making when filming reels\"",
       "post_description_optional": "Post Description (Optional)",
       "the_caption_text_that_goes_at": "The caption text that goes at the bottom...",
@@ -3502,20 +3518,20 @@
     },
     "viral_trend_detector": {
       "what_do_you_create_content_about": "What do you create content about?",
-      "e_g_fitness_cooking_finance_gaming": "e.g. Fitness, cooking, finance, gaming...",
+      "e_g_fitness_cooking_finance_gaming": "z. B. Fitness, Kochen, Finanzen, Gaming...",
       "platform": "Plattform",
       "detecting_trends": "Detecting Trends...",
-      "detect_viral_trends": "Detect Viral Trends 🔥"
+      "detect_viral_trends": "Virale Trends erkennen 🔥"
     },
     "viral_video_analyzer": {
       "video_url": "Video URL",
       "enter_a_valid_video_url_tiktok": "Enter a valid video URL (TikTok, Instagram, YouTube)",
       "niche_optional": "Nische (optional)",
-      "e_g_fitness_lifestyle_business": "e.g. Fitness, lifestyle, business...",
+      "e_g_fitness_lifestyle_business": "z. B. Fitness, Lifestyle, Business...",
       "analyzing": "Analyzing...",
       "analyze_video": "Analyze Video 🚀",
-      "paste_any_public_video_to_break": "Paste any public Video to break down why it went Viral.",
-      "platform_video": "{Plattform} Video"
+      "paste_any_public_video_to_break": "Füge ein beliebiges öffentliches Video ein, um zu analysieren, warum es viral ging.",
+      "platform_video": "{platform}-Video"
     },
     "username": {
       "with_numbers": "With numbers",
@@ -3529,35 +3545,35 @@
   "tool_results": {
     "bio_generator": {
       "your_bios_are_ready": "Your Bios Are Ready",
-      "copy_the_one_you_like_most": "Kopieren the one you like most and paste it into your Sozial Profil.",
+      "copy_the_one_you_like_most": "Kopiere die Bio, die dir am besten gefällt, und füge sie in dein Social-Media-Profil ein.",
       "copied": "Copied",
       "copy": "Kopieren",
-      "generate_bios_to_see_the_output": "Generieren bios to see the output here."
+      "generate_bios_to_see_the_output": "Generiere Bios, um das Ergebnis hier zu sehen."
     },
     "competitor_analyzer": {
       "strategic_breakdown": "Strategic Breakdown",
-      "how_your_profile_holds_up_against": "Wie your Profil holds up against the competition.",
+      "how_your_profile_holds_up_against": "Wie dein Profil im Vergleich zur Konkurrenz abschneidet.",
       "download_analysis": "Download Analyse",
-      "how_to_close_the_gap": "Wie To Close The Gap",
+      "how_to_close_the_gap": "So schließt du die Lücke",
       "metric": "Metric",
       "you": "You",
       "competitor": "Competitor",
-      "no_comparison_data": "No Vergleich Daten captured. Please regenerate."
+      "no_comparison_data": "Keine Vergleichsdaten erfasst. Bitte erneut generieren."
     },
     "content_gap_analyzer": {
       "market_opportunities_found": "Market Opportunities Found",
-      "high_demand_ideas_with_low_competition": "High-demand Ideen with low competition in your Nische.",
+      "high_demand_ideas_with_low_competition": "Ideen mit hoher Nachfrage und geringer Konkurrenz in deiner Nische.",
       "save_ideas": "Save Ideen",
       "why_it_works": "Why it works:",
-      "generate_ideas_to_see_the_output": "Generieren Ideen to see the output here."
+      "generate_ideas_to_see_the_output": "Generiere Ideen, um das Ergebnis hier zu sehen."
     },
     "cta_generator": {
       "calls_to_action": "Calls to Action",
-      "copy_the_cta_that_best_aligns": "Kopieren the CTA that best aligns with your Post goals.",
+      "copy_the_cta_that_best_aligns": "Kopiere den CTA, der am besten zu deinen Beitragszielen passt.",
       "copy_cta": "Kopieren CTA",
       "copied": "Copied",
       "copy": "Kopieren",
-      "generate_ctas_to_see_the_output": "Generieren CTAs to see the output here."
+      "generate_ctas_to_see_the_output": "Generiere CTAs, um das Ergebnis hier zu sehen."
     },
     "emoji_generator": {
       "copy": "Kopieren"
@@ -3574,10 +3590,10 @@
       "select_all": "Select all",
       "copied": "Copied!",
       "copy_selected": "Kopieren selected",
-      "mixing_different_popularity_tiers_helps_you": "💡 Mixing different popularity tiers helps you rank on smaller Tags while competing for the big ones."
+      "mixing_different_popularity_tiers_helps_you": "💡 Eine Mischung aus Hashtags unterschiedlicher Beliebtheit hilft dir, in kleineren Tags zu ranken und gleichzeitig mit den großen zu konkurrieren."
     },
     "niche_finder": {
-      "niches_sorted_by_lowest_competition_first": "Nischen sorted by lowest competition first. Green ones are the best opportunities to start today.",
+      "niches_sorted_by_lowest_competition_first": "Nischen, sortiert nach geringster Konkurrenz zuerst. Die grünen sind die besten Chancen, um heute zu starten.",
       "best_opportunity": "Best opportunity",
       "trend_score": "Trend Punktzahl",
       "content_idea": "Content Idee",
@@ -3597,9 +3613,9 @@
     },
     "username_generator": {
       "username_ideas_generated": "Benutzername Ideen Generated",
-      "copy_the_names_you_like_most": "Kopieren the names you like most and check their availability.",
+      "copy_the_names_you_like_most": "Kopiere die Namen, die dir am besten gefallen, und prüfe ihre Verfügbarkeit.",
       "copy": "Kopieren",
-      "generate_usernames_to_see_the_output": "Generieren usernames to see the output here."
+      "generate_usernames_to_see_the_output": "Generiere Benutzernamen, um das Ergebnis hier zu sehen."
     },
     "video_predictor": {
       "performance_forecast": "Performance Forecast",
@@ -3607,10 +3623,10 @@
       "download_report": "Download Report",
       "viral_score": "Viral Punktzahl",
       "algorithm_analysis": "Algorithm Analyse",
-      "how_to_increase_your_score": "Wie To Increase Your Punktzahl"
+      "how_to_increase_your_score": "So steigerst du deinen Score"
     },
     "viral_trend": {
-      "ideas_based_on_recent_viral_posts": "{ideas_count} Ideen based on recent Viral posts from our database",
+      "ideas_based_on_recent_viral_posts": "{ideas_count} Ideen basierend auf aktuellen viralen Beiträgen aus unserer Datenbank",
       "copied": "Copied!",
       "copy": "Kopieren",
       "based_on": "Based on",
@@ -3620,12 +3636,12 @@
     },
     "viral_video_analyzer": {
       "video_breakdown": "Video Breakdown",
-      "the_anatomy_of_this_viral_video": "The anatomy of this Viral Video calculated by AI",
+      "the_anatomy_of_this_viral_video": "Die Anatomie dieses viralen Videos, berechnet von der KI",
       "download_notes": "Download Notes",
       "the_hook": "The Hook",
       "optimal_duration": "Optimal Duration",
-      "visual_script_structure": "Visual & Script Struktur",
-      "how_to_replicate_this_success": "Wie to replicate this success"
+      "visual_script_structure": "Visuelle & Skript-Struktur",
+      "how_to_replicate_this_success": "So wiederholst du diesen Erfolg"
     }
   },
   "engagement_calculator": {
@@ -3638,7 +3654,7 @@
     "shares_saves": "Shares / Saves",
     "engagement_rate": "Engagement Rate",
     "interactions_cannot_exceed_views": "Interactions cannot exceed views",
-    "calculated_against_view_count_views_determine": "Calculated against Ansicht count. Views determine success in For You / Shorts algorithms.",
+    "calculated_against_view_count_views_determine": "Berechnet anhand der Aufrufzahl. Aufrufe entscheiden über den Erfolg in den Algorithmen von „Für dich“ / Shorts.",
     "calculated_against_follower_base_represents_average": "Calculated against follower base. Represents average loyalty of your core audience.",
     "rating": {
       "needs_improvement": "Needs Improvement",
@@ -3646,12 +3662,12 @@
       "rating_excellent": "Excellent",
       "rating_good": "Good",
       "rating_average": "Average",
-      "waiting_for_data": "Waiting for Daten..."
+      "waiting_for_data": "Warte auf Daten..."
     }
   },
   "tool_page_layout": {
-    "please_sign_in_to_use_this": "Please sign in to Verwende this tool.",
-    "you_have_reached_the_2_free": "You have reached the 2 Kostenlos daily uses limit. Sign up for Kostenlos to get 50 monthly credits.",
+    "please_sign_in_to_use_this": "Bitte melde dich an, um dieses Tool zu nutzen.",
+    "you_have_reached_the_2_free": "Du hast das Limit von 2 kostenlosen Nutzungen pro Tag erreicht. Registriere dich kostenlos, um 50 monatliche Credits zu erhalten.",
     "no_credits_left_upgrade_your_plan": "No credits left. Upgrade your plan to keep generating.",
     "generation_successful": "Generation successful!",
     "home": "Startseite",
@@ -3669,33 +3685,33 @@
     "copied": "Copied"
   },
   "onboarding_modal": {
-    "welcome_to_viralhighlight": "Welcome to ViralHighlight",
-    "everything_you_need_to_get_started": "Everything you need to get started",
-    "ai_content_tools": "AI content Tools",
-    "generate_hooks_scripts_video_ideas_and": "Generieren hooks, scripts, Video Ideen and Mehr in seconds.",
-    "n50_free_credits_every_month": "50 Kostenlos credits every month",
-    "each_tool_uses_4_20_credits": "Each tool uses 4–20 credits. Credits reset monthly.",
-    "viral_library": "Viral Bibliothek",
-    "explore_proven_viral_patterns_from_top": "Erkunden proven Viral patterns from top posts.",
-    "generation_history": "Generation history",
-    "access_everything_you_ve_generated_from": "Access everything you've generated from your Dashboard.",
-    "start_creating": "Start creating",
-    "maybe_later": "Maybe later",
-    "close": "Close"
+    "welcome_to_viralhighlight": "Willkommen bei ViralHighlight",
+    "everything_you_need_to_get_started": "Alles, was du für den Start brauchst",
+    "ai_content_tools": "KI-Content-Tools",
+    "generate_hooks_scripts_video_ideas_and": "Erstelle Hooks, Skripte, Videoideen und mehr in Sekunden.",
+    "n50_free_credits_every_month": "50 kostenlose Credits jeden Monat",
+    "each_tool_uses_4_20_credits": "Jedes Tool verbraucht 4–20 Credits. Die Credits werden monatlich zurückgesetzt.",
+    "viral_library": "Viral-Bibliothek",
+    "explore_proven_viral_patterns_from_top": "Entdecke bewährte virale Muster aus Top-Beiträgen.",
+    "generation_history": "Generierungsverlauf",
+    "access_everything_you_ve_generated_from": "Greife in deinem Dashboard auf alles zu, was du erstellt hast.",
+    "start_creating": "Jetzt loslegen",
+    "maybe_later": "Vielleicht später",
+    "close": "Schließen"
   },
   "survey": {
-    "title": "Share your feedback",
-    "question": "How satisfied are you with ViralHighlight?",
-    "opinion": "What do you think about the app? What do you like?",
-    "opinion_placeholder": "Share your thoughts...",
-    "improvements": "What changes or improvements would you like to see?",
-    "improvements_placeholder": "New Tools, features, changes...",
-    "later": "Later",
-    "send": "Send",
-    "select_rating": "Please select a Bewertung",
-    "success": "Thank you for your feedback!",
-    "error": "Fehler sending Umfrage",
-    "stars": "{count} of 5 stars"
+    "title": "Teile dein Feedback",
+    "question": "Wie zufrieden bist du mit ViralHighlight?",
+    "opinion": "Was hältst du von der App? Was gefällt dir?",
+    "opinion_placeholder": "Teile deine Gedanken...",
+    "improvements": "Welche Änderungen oder Verbesserungen wünschst du dir?",
+    "improvements_placeholder": "Neue Tools, Funktionen, Änderungen...",
+    "later": "Später",
+    "send": "Senden",
+    "select_rating": "Bitte wähle eine Bewertung aus",
+    "success": "Danke für dein Feedback!",
+    "error": "Fehler beim Senden der Umfrage",
+    "stars": "{count} von 5 Sternen"
   },
   "generic_tool_page": {
     "seo": {
@@ -3714,7 +3730,7 @@
           "a": "Our AI analyzes your niche and topic to generate high-performing assets."
         }
       ],
-      "seo_text": "Skyrocket your reach with our Kostenlos {tool}. Optimized for Sozial media SEO."
+      "seo_text": "Steigere deine Reichweite mit unserem kostenlosen {tool}. Optimiert für Social-Media-SEO."
     },
     "basic": {
       "examples": [
@@ -3727,13 +3743,13 @@
           "a": "AI generates custom assets based on your input."
         }
       ],
-      "seo_text": "Generates highly specific {tool} assets for your Nische. Verwende our Kostenlos tool to skyrocket your reach.",
-      "seo_text_auto": "Automatically Generieren content with our {tool} to increase reach. Verwende our Kostenlos tool to skyrocket your reach."
+      "seo_text": "Erzeugt hochspezifische {tool}-Inhalte für deine Nische. Nutze unser kostenloses Tool, um deine Reichweite in die Höhe zu treiben.",
+      "seo_text_auto": "Generiere automatisch Inhalte mit unserem {tool}, um deine Reichweite zu steigern. Nutze unser kostenloses Tool, um deine Reichweite in die Höhe zu treiben."
     },
     "power_tools": {
-      "title": "Entdecke Our Kraft Tools",
+      "title": "Entdecke unsere Power-Tools",
       "subtitle": "Take your content to the next level with our featured generators.",
-      "card_description": "Professional tool for Viral Ergebnisse.",
+      "card_description": "Professionelles Tool für virale Ergebnisse.",
       "try_now": "Try now"
     }
   },
@@ -3747,9 +3763,9 @@
   },
   "viral_library": {
     "post_modal": {
-      "failed_to_generate_ideas_please_try": "Failed to Generieren Ideen. Please try again.",
+      "failed_to_generate_ideas_please_try": "Ideen konnten nicht generiert werden. Bitte versuche es erneut.",
       "not_enough_credits_upgrade_to_pro": "Not enough credits. Upgrade to Pro or buy a credit pack.",
-      "sign_in_to_generate_ideas": "Sign in to Generieren Ideen.",
+      "sign_in_to_generate_ideas": "Melde dich an, um Ideen zu generieren.",
       "view_original": "Ansicht Original",
       "save_post": "Save Post",
       "saved": "Gespeichert",
@@ -3760,9 +3776,9 @@
       "copy_hook": "Kopieren Hook",
       "n5_hook_ideas": "5 Hook Ideen",
       "generate": "Generieren",
-      "your_niche_e_g_fitness_cooking": "Your Nische (e.g. Fitness, cooking, finance)",
-      "adapt_this_viral_format_to_your": "Adapt this Viral Format to your content Nische",
-      "generate_ideas_for_your_niche": "Generieren Ideen for Your Nische",
+      "your_niche_e_g_fitness_cooking": "Deine Nische (z. B. Fitness, Kochen, Finanzen)",
+      "adapt_this_viral_format_to_your": "Passe dieses virale Format an deine Content-Nische an",
+      "generate_ideas_for_your_niche": "Ideen für deine Nische generieren",
       "retention_drivers": "Retention Drivers",
       "why_it_went_viral": "Why It Went Viral",
       "content_structure": "Content Struktur",
@@ -3772,7 +3788,7 @@
       "likes": "Likes",
       "views": "Views",
       "close": "Close",
-      "viral_post_details": "Viral Post details",
+      "viral_post_details": "Details zum viralen Beitrag",
       "hook_breakdown": "Hook Breakdown ({type})"
     },
     "client": {
@@ -3783,17 +3799,17 @@
       "search_results": "Search Ergebnisse",
       "saved_posts": "Gespeichert Posts",
       "copied": "Copied!",
-      "top_performing_hooks_click_to_copy": "Top-performing hooks — click to Kopieren",
+      "top_performing_hooks_click_to_copy": "Top-Hooks – zum Kopieren klicken",
       "trending_hooks": "Trending Hooks",
-      "content_formats_ranked_by_average_viral": "Content Formate ranked by average Viral Punktzahl",
+      "content_formats_ranked_by_average_viral": "Content-Formate, sortiert nach durchschnittlichem Viral-Score",
       "trending_formats": "Trending Formate",
-      "latest_viral_posts_added_to_the": "Latest Viral posts added to the Bibliothek",
+      "latest_viral_posts_added_to_the": "Neueste virale Beiträge in der Bibliothek",
       "recently_detected": "Recently Detected",
-      "highest_viral_score_in_the_database": "Highest Viral Punktzahl in the database",
+      "highest_viral_score_in_the_database": "Höchster Viral-Score in der Datenbank",
       "trending_viral_posts": "Trending Viral Posts",
       "show_saved_only": "Show Gespeichert Nur",
       "filters": "Filters",
-      "search_hooks_niches_formats": "Search hooks, Nischen, Formate...",
+      "search_hooks_niches_formats": "Hooks, Nischen, Formate durchsuchen...",
       "niches_covered": "Nischen Covered",
       "platforms": "Plattformen",
       "total_views": "Total Views",
@@ -3805,26 +3821,26 @@
       "total_views_rich": "<b>{views}</b> total views"
     },
     "niche_page": {
-      "generate_custom_hooks": "Generieren Custom Hooks",
+      "generate_custom_hooks": "Individuelle Hooks generieren",
       "all_ai_tools": "All AI Tools",
-      "stop_guessing_use_our_ai_tools": "Stopp guessing. Verwende our AI Tools to Generieren tailored content exactly for your brand.",
+      "stop_guessing_use_our_ai_tools": "Hör auf zu raten. Nutze unsere KI-Tools, um maßgeschneiderte Inhalte exakt für deine Marke zu generieren.",
       "content_flow": "Content Flow",
       "copy_hook": "Kopieren Hook",
-      "intro": "A curated list of high-performing {Kategorie} for the {Nische} Nische. Verwende these to boost your Viral potential.",
-      "topic": "Thema: {Thema}",
+      "intro": "Eine kuratierte Liste leistungsstarker {category} für die Nische {niche}. Nutze sie, um dein virales Potenzial zu steigern.",
+      "topic": "Thema: {topic}",
       "cta_label": "CTA:",
-      "automate": "Automate your {Nische} Strategie",
+      "automate": "Automatisiere deine {niche}-Strategie",
       "frameworks": "Frameworks"
     },
     "advanced": {
       "try_adjusting_your_search_filters": "Try adjusting your search filters.",
       "no_videos_found": "No Videos found",
-      "view_original_content": "Ansicht Original Content",
+      "view_original_content": "Originalinhalt ansehen",
       "retention_drivers": "Retention Drivers",
       "format_framework": "Format & Framework",
       "all_niches": "All Nischen",
       "all_platforms": "All Plattformen",
-      "search_hooks_niches_trends": "Search hooks, Nischen, Trends...",
+      "search_hooks_niches_trends": "Hooks, Nischen, Trends durchsuchen...",
       "duration": "{seconds}s duration"
     },
     "card": {
@@ -3835,22 +3851,22 @@
     },
     "category_page": {
       "explore_ai_tools": "Erkunden AI Tools",
-      "our_ai_tools_can_generate_thousands": "Our AI Tools can Generieren thousands of unique options tailored specifically to your content.",
-      "need_custom": "Need custom {Kategorie}?"
+      "our_ai_tools_can_generate_thousands": "Unsere KI-Tools können Tausende einzigartiger Optionen generieren, die speziell auf deine Inhalte zugeschnitten sind.",
+      "need_custom": "Benötigst du individuelle {category}?"
     }
   },
   "history_page": {
     "copy": "Kopieren",
     "use_again": "Verwende again",
     "browse_tools": "Browse Tools",
-    "use_any_tool_and_your_results": "Verwende any tool and your Ergebnisse will appear here.",
+    "use_any_tool_and_your_results": "Nutze ein beliebiges Tool und deine Ergebnisse erscheinen hier.",
     "no_generations_yet": "No generations yet",
-    "your_last_50_ai_generated_results": "Your last 50 AI-generated Ergebnisse.",
+    "your_last_50_ai_generated_results": "Deine letzten 50 KI-generierten Ergebnisse.",
     "generation_history": "Generation History",
     "meta_title": "Generation History | ViralHighlight",
-    "meta_description": "Ansicht your recent AI content generations.",
+    "meta_description": "Sieh dir deine letzten KI-Content-Generierungen an.",
     "just_now": "Just now",
-    "more_results": "+{count, plural, one {# Mehr result} other {# Mehr Ergebnisse}}"
+    "more_results": "+{count, plural, one {# weiteres Ergebnis} other {# weitere Ergebnisse}}"
   },
   "tools_carousel": {
     "pro": "Pro"
@@ -3870,5 +3886,23 @@
     "submit": "Absenden",
     "close": "Schließen",
     "thanks": "Danke!"
+  },
+  "json_ld": {
+    "org_description": "KI-gestützte Tools zur Content-Erstellung für Social-Media-Creator. Erstelle Hooks, Skripte, Captions, Hashtags und Videoideen für TikTok, Instagram und YouTube.",
+    "feature_hooks": "KI-Hook-Generator – 15 virale Hook-Frameworks",
+    "feature_video_ideas": "Videoideen-Generator – 12 virale Content-Formate",
+    "feature_scripts": "Skript-Generator – komplette Videoskripte mit Hooks und CTAs",
+    "feature_captions": "Caption-Generator – Captions, optimiert für Speicherungen und Shares",
+    "feature_hashtags": "Hashtag-Generator – nischenspezifische Hashtag-Sets",
+    "feature_bios": "Bio-Generator – conversionstarke Social-Media-Bios",
+    "feature_titles": "Titel-Generator – klickoptimierte YouTube- und TikTok-Titel",
+    "feature_trends": "Viral-Trend-Detektor – KI-gestützte Trendsignale je Nische",
+    "feature_library": "Viral-Bibliothek – durchstöbere bewährte virale Beitragsmuster",
+    "feature_niche_finder": "Nischenfinder – bewerte Machbarkeit und Monetarisierung von Nischen",
+    "feature_engagement": "Engagement-Rechner – prognostiziere die Content-Performance",
+    "free_plan": "Kostenloser Plan",
+    "pro_plan": "Pro-Plan",
+    "free_plan_description": "Kostenlose KI-Credits zum Start, Zugriff auf alle Tools",
+    "pro_plan_description": "1.000 KI-Credits, priorisierter Support, vollständiger Verlauf"
   }
 }
