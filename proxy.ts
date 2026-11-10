@@ -33,7 +33,9 @@ const RATE_LIMIT_THRESHOLD = 10
 const RATE_LIMIT_WINDOW_MS = 60_000 // 1 minute
 
 function isGoogleBot(userAgent: string): boolean {
-    return /Googlebot|Google-Read-Aloud|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp|Telegram|Slack|curl|wget/i.test(userAgent)
+    return /Googlebot|Google-Read-Aloud|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp|Telegram|Slack|curl|wget/i.test(
+        userAgent
+    )
 }
 
 function checkRateLimit(ip: string): boolean {
