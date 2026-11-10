@@ -25,20 +25,32 @@ function isAuthPage(pathname: string): boolean {
 // Viral Radar is disabled in production: its pages and APIs answer 404
 const VIRAL_RADAR_PATH = /^\/(dashboard\/viral-radar|api\/viral-radar)(\/|$)/
 
-// Rate limiting for bot detection (requests without referrer)
+// Rate limiting for bot detection
 const REQUEST_COUNTS = new Map<string, { count: number; resetAt: number }>()
 const RATE_LIMIT_THRESHOLD = 10
+const RATE_LIMIT_THRESHOLD_SUSPICIOUS = 3 // Stricter for suspicious UA
 const RATE_LIMIT_WINDOW_MS = 60_000 // 1 minute
 
+// Legitimate search engine and social media bots
 function isGoogleBot(userAgent: string): boolean {
-    return /Googlebot|Google-Read-Aloud|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp|Telegram|Slack|curl|wget/i.test(
+    return /Googlebot|Google-Read-Aloud|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp|Telegram|Slack/i.test(
         userAgent
     )
 }
 
-function checkRateLimit(ip: string): boolean {
+// Detect malicious or suspicious User-Agents
+function isSuspiciousUserAgent(userAgent: string): boolean {
+    if (!userAgent || userAgent.length < 10) return true // Too short = suspicious
+    // Block headless browsers, scrapers, and CLI tools
+    return /headless|curl|wget|python|scrapy|selenium|phantomjs|wkhtmltopdf|jsdom|httpx|requests|urllib|mechanize|go-http-client|java|httpcomponents|okhttp|playframework/i.test(
+        userAgent
+    )
+}
+
+function checkRateLimit(ip: string, isSuspicious: boolean): boolean {
     const now = Date.now()
     const record = REQUEST_COUNTS.get(ip)
+    const threshold = isSuspicious ? RATE_LIMIT_THRESHOLD_SUSPICIOUS : RATE_LIMIT_THRESHOLD
 
     if (!record || now > record.resetAt) {
         REQUEST_COUNTS.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
@@ -46,19 +58,24 @@ function checkRateLimit(ip: string): boolean {
     }
 
     record.count++
-    return record.count <= RATE_LIMIT_THRESHOLD
+    return record.count <= threshold
 }
 
 export async function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl
 
-    // Rate limit bots: block IPs without referrer making >10 requests/min (except known bots like Googlebot)
     const referrer = request.headers.get('referer') || ''
     const userAgent = request.headers.get('user-agent') || ''
     const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0] || 'unknown'
 
+    // Block suspicious User-Agents (headless browsers, scrapers, CLI tools)
+    if (isSuspiciousUserAgent(userAgent)) {
+        return new NextResponse('Forbidden', { status: 403 })
+    }
+
+    // Rate limit legitimate requests without referrer (except known search engine bots)
     if (!referrer && !isGoogleBot(userAgent) && !pathname.startsWith('/api/')) {
-        if (!checkRateLimit(ip)) {
+        if (!checkRateLimit(ip, false)) {
             return new NextResponse('Too many requests', { status: 429 })
         }
     }
