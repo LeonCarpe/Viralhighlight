@@ -1,4 +1,5 @@
 'use client'
+export const revalidate = 0
 
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/Navbar'

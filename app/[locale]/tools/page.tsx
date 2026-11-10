@@ -1,4 +1,5 @@
 import { use } from "react";
+export const revalidate = 0
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
