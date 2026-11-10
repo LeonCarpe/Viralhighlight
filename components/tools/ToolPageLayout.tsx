@@ -300,21 +300,15 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                             </div>
                         )}
 
-                        {/* Loading skeleton */}
+                        {/* Loading state */}
                         {loading && (
-                            <div className="space-y-4 animate-pulse" aria-label={tx('loading_results')} aria-busy="true">
-                                {[1, 2, 3, 4, 5].map(i => (
-                                    <div key={i} className="border border-zinc-900/20 bg-white p-5">
-                                        <div className="mb-3 flex items-start justify-between">
-                                            <div className="h-4 w-1/4 bg-zinc-100" />
-                                            <div className="h-8 w-20 bg-zinc-50" />
-                                        </div>
-                                        <div className="space-y-2">
-                                            <div className="h-4 w-full bg-zinc-100" />
-                                            <div className="h-4 w-3/4 bg-zinc-100" />
-                                        </div>
-                                    </div>
-                                ))}
+                            <div className="flex flex-col items-center justify-center py-12 gap-4" aria-label={tx('loading_results')} aria-busy="true">
+                                <div className="relative w-10 h-10">
+                                    <div className="absolute inset-0 border-4 border-zinc-200 rounded-full"></div>
+                                    <div className="absolute inset-0 border-4 border-transparent border-t-zinc-900 rounded-full animate-spin"></div>
+                                </div>
+                                <p className="text-sm text-zinc-600">Generando contenido con IA...</p>
+                                <p className="text-xs text-zinc-500">Esto puede tomar 30-60 segundos</p>
                             </div>
                         )}
 
