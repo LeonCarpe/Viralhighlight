@@ -25,7 +25,7 @@ function isAuthPage(pathname: string): boolean {
 // Viral Radar is disabled in production: its pages and APIs answer 404
 const VIRAL_RADAR_PATH = /^\/(dashboard\/viral-radar|api\/viral-radar)(\/|$)/
 
-const BLOCKED_COUNTRIES = ['CN', 'SG', 'HK', 'TW']
+const BLOCKED_COUNTRIES = ['CN', 'SG', 'HK', 'TW', 'FR', 'ES', 'BE', 'DE', 'NL', 'IT', 'PL']
 
 export async function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl
