@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, name, platform = 'instagram', tone = 'engaging', target = 'general audience', style, hook } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
@@ -33,10 +34,10 @@ FORMAT: Separate the 5 sections with a line containing only ---.`;
 export const parseOutput = (output) => {
     const stripLabel = (s) => s.replace(/^(?:\*\*)?(?:BIO|CAPTION|OPTION|IDEA)\s*\d+[:.)]?(?:\*\*)?\s*/i, '').trim();
     let blocks = output.split(/\n\s*-{3,}\s*\n/);
-    if (blocks.length < 2) blocks = output.split(/\n\s*\n/);
+    if (weightedLength(blocks) < 2) blocks = output.split(/\n\s*\n/);
     return blocks
         .map(block => stripLabel(block.trim()))
-        .filter(block => block.length > 10)
+        .filter(block => weightedLength(block) > 10)
         .slice(0, 5);
 };
 

@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'tiktok', tone = 'engaging', target = 'general audience' } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
@@ -72,7 +73,7 @@ Write the actual spoken words — not descriptions. Keep total under 250 words. 
 
 export const parseOutput = (output) => {
     const sections = output.split(/(?=🎣|⚡|📖|💡|🔥|📢)/);
-    if (sections.length > 1) {
+    if (weightedLength(sections) > 1) {
         return sections.filter(s => s.trim().length > 5).map(s => s.trim());
     }
     return [output.trim()];

@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'instagram', tone = 'fun' } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
@@ -50,7 +51,7 @@ COMPLETE CAPTION EXAMPLES WITH EMOJI STRATEGY (3 captions):
 
 export const parseOutput = (output) => {
     const sections = output.split(/\n(?=[A-Z][A-Z &()]+.*:)/).filter(s => s.trim().length > 5);
-    return sections.length > 1 ? sections.map(s => s.trim()) : output.split('\n').filter(l => l.trim().length > 3);
+    return weightedLength(sections) > 1 ? sections.map(s => s.trim()) : output.split('\n').filter(l => l.trim().length > 3);
 };
 
 export default { buildPrompt, parseOutput };

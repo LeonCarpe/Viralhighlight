@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale) => {
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
     const { followers, likes, comments, shares = 0, views, platform = 'instagram' } = input;
@@ -66,7 +67,7 @@ ALGORITHM IMPACT RIGHT NOW:
 
 export const parseOutput = (raw) => {
     const sections = raw.split(/\n(?=[A-Z][A-Z ]+[:\n])/).filter(s => s.trim().length > 10);
-    return sections.length > 1 ? sections.map(s => s.trim()) : [raw.trim()];
+    return weightedLength(sections) > 1 ? sections.map(s => s.trim()) : [raw.trim()];
 };
 
 export default { buildPrompt, parseOutput };

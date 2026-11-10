@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
     const { niche, platform = 'instagram', location = 'Global' } = input;
@@ -44,7 +45,7 @@ export const parseOutput = (raw) => {
         .map(l => l.trim())
         .filter(l => {
             const parts = l.split('|');
-            return parts.length >= 3 && allDays.some(d => l.startsWith(d));
+            return weightedLength(parts) >= 3 && allDays.some(d => l.startsWith(d));
         });
 };
 

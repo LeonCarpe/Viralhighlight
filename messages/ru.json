@@ -249,1395 +249,6 @@
     "title": "Powerful tools for every creator",
     "subtitle": "Simple, fast, and designed to save you hours every week."
   },
-  "tools": {
-    "hook_generator": {
-      "name": "Генератор крючков",
-      "description": "Genera крючки de apertura que detienen el scroll y mantienen a los espectadores enganchados."
-    },
-    "hashtag_generator": {
-      "name": "Генератор хэштегов",
-      "description": "Encuentra los лучшие хэштеги para maximizar el охват y la видимость de tu контент."
-    },
-    "video_ideas": {
-      "name": "Генератор идей видео",
-      "description": "Nunca te quedes sin идеи. Obtén conceptos de видео вирусный adaptados a tu nicho."
-    },
-    "bio_generator": {
-      "name": "Генератор профиля",
-      "description": "Escribe una bio очаровательная que convierta visitantes en подписчики."
-    },
-    "username_generator": {
-      "name": "Генератор имён пользователей",
-      "description": "Encuentra un имя de пользователь уникальный y запоминающийся que represente tu marca."
-    },
-    "title_generator": {
-      "name": "Генератор названий",
-      "description": "Genera названия atractivos y clicables para tus видео en segundos."
-    },
-    "emoji_generator": {
-      "name": "Генератор эмодзи",
-      "description": "Encuentra combinaciones de эмодзи perfectas para tus posts o профиль."
-    },
-    "character_counter": {
-      "name": "Счётчик символов y Límites",
-      "description": "Verifica la longitud exacta de tus subназвания y bio. Mantente dentro de los límites de Instagram, TikTok y Twitter."
-    },
-    "cta_generator": {
-      "name": "Генератор призывов к действию",
-      "description": "Genera llamadas a la acción atractivos que consiguen clics y подписчики."
-    },
-    "caption_generator": {
-      "name": "Генератор подписей",
-      "description": "Genera textos очаровательныйes para tus posts de Instagram, TikTok y YouTube."
-    },
-    "script_generator": {
-      "name": "Генератор сценариев",
-      "description": "Crea сценарии de видео increíblemente estructurados y con alta retención para TikTok y Reels."
-    },
-    "best_posting_time": {
-      "name": "Mejor Hora para Publicar",
-      "description": "No adivines. Descubre la hora ideal para subir видео basados en tu nicho para que los algoritmos amplifiquen tu охват."
-    },
-    "engagement_calculator": {
-      "name": "Calculadora de Interacciones",
-      "description": "Analiza instantáneamente si tu профиль es atractivo para los algoritmos o si tienes подписчики fantasma."
-    },
-    "niche_finder": {
-      "name": "Buscador de Nichos",
-      "description": "Descubre nichos con baja competencia y alto crecimiento adaptados a tu interés y plataforma para crecer быстрый."
-    },
-    "profile_analyzer": {
-      "name": "Analizador de Perfil",
-      "description": "Obtén un informe de crecimiento honesto y detallado para tu профиль de TikTok, Instagram o YouTube con IA."
-    },
-    "viral_video_analyzer": {
-      "name": "Analizador de Vídeos Virales",
-      "description": "Desglosa cualquier видео вирусный para revelar su крючок, estructura y por qué explotó, para que puedas replicarlo."
-    },
-    "competitor_analyzer": {
-      "name": "Analizador de Competencia",
-      "description": "Compara tu профиль con el de tu competencia para descubrir vacíos de контент y ventajas estratégicas."
-    },
-    "video_predictor": {
-      "name": "Predictor de Vídeos",
-      "description": "Predice la probabilidad de que tu контент se haga вирусный antes de publicarlo анализируетndo su крючок y formato."
-    },
-    "content_gap_analyzer": {
-      "name": "Analizador de Oportunidades",
-      "description": "Encuentra oportunidades de контент con alta búsqueda y baja competencia en tu nicho."
-    },
-    "viral_trend_detector": {
-      "name": "Detector de Tendencias Virales",
-      "description": "Obtén идеи de formatos y hooks para tu nicho, basadas en posts вирусные recientes."
-    },
-    "trending_hashtag_finder": {
-      "name": "Buscador de Hashtags en Tendencia",
-      "description": "Encuentra хэштеги en тенденция para Instagram, TikTok y YouTube al instante. Introduce tu nicho y obtén las etiquetas que tu аудитория realmente busca."
-    },
-    "instagram_reels_script_template": {
-      "name": "Plantilla de Guión para Instagram Reels",
-      "description": "Escribe un сценарий de alta retención para Reels con estructuras вирусные probadas. Gancho, desarrollo y CTA — listo para grabar en segundos."
-    },
-    "tiktok-hook-generator_name": {
-      "name": "Генератор крючков para TikTok"
-    },
-    "tiktok-hook-generator_desc": {
-      "name": "Genera automáticamente hooks para TikTok para aumentar tu охват.",
-      "description": "TikTok крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-caption-generator_name": {
-      "name": "Генератор подписей para TikTok"
-    },
-    "tiktok-caption-generator_desc": {
-      "name": "Genera automáticamente подписи para TikTok para aumentar tu охват.",
-      "description": "TikTok pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-title-generator_name": {
-      "name": "Генератор названий para TikTok"
-    },
-    "tiktok-title-generator_desc": {
-      "name": "Genera automáticamente названия para TikTok para aumentar tu охват.",
-      "description": "TikTok название генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-hashtag-generator_name": {
-      "name": "Генератор хэштегов para TikTok"
-    },
-    "tiktok-hashtag-generator_desc": {
-      "name": "Genera automáticamente хэштеги para TikTok para aumentar tu охват.",
-      "description": "TikTok хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-bio-generator_name": {},
-    "tiktok-bio-generator_desc": {},
-    "tiktok-username-generator_name": {
-      "name": "Генератор имён пользователей para TikTok"
-    },
-    "tiktok-username-generator_desc": {
-      "name": "Genera automáticamente имена de пользователь para TikTok para aumentar tu охват.",
-      "description": "TikTok имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-content-idea-generator_name": {},
-    "tiktok-content-idea-generator_desc": {},
-    "tiktok-script-generator_name": {},
-    "tiktok-script-generator_desc": {},
-    "tiktok-content-plan-generator_name": {},
-    "tiktok-content-plan-generator_desc": {},
-    "tiktok-engagement-generator_name": {},
-    "tiktok-engagement-generator_desc": {},
-    "instagram-hook-generator_name": {
-      "name": "Генератор крючков para Instagram"
-    },
-    "instagram-hook-generator_desc": {
-      "name": "Genera automáticamente крючки para Instagram para aumentar tu охват.",
-      "description": "Instagram крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-caption-generator_name": {
-      "name": "Генератор подписей para Instagram"
-    },
-    "instagram-caption-generator_desc": {
-      "name": "Genera automáticamente подписи para Instagram para aumentar tu охват.",
-      "description": "Instagram pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-title-generator_name": {
-      "name": "Генератор названий para Instagram"
-    },
-    "instagram-title-generator_desc": {
-      "name": "Genera automáticamente названия para Instagram para aumentar tu охват.",
-      "description": "Instagram название генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-hashtag-generator_name": {
-      "name": "Генератор хэштегов para Instagram"
-    },
-    "instagram-hashtag-generator_desc": {
-      "name": "Genera automáticamente хэштеги para Instagram para aumentar tu охват.",
-      "description": "Instagram хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-bio-generator_name": {},
-    "instagram-bio-generator_desc": {},
-    "instagram-username-generator_name": {
-      "name": "Генератор имён пользователей para Instagram"
-    },
-    "instagram-username-generator_desc": {
-      "name": "Genera automáticamente имена de пользователь para Instagram para aumentar tu охват.",
-      "description": "Instagram имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-content-idea-generator_name": {},
-    "instagram-content-idea-generator_desc": {},
-    "instagram-script-generator_name": {},
-    "instagram-script-generator_desc": {},
-    "instagram-content-plan-generator_name": {},
-    "instagram-content-plan-generator_desc": {},
-    "instagram-engagement-generator_name": {},
-    "instagram-engagement-generator_desc": {},
-    "youtube-shorts-hook-generator_name": {
-      "name": "Генератор крючков para YouTube Shorts"
-    },
-    "youtube-shorts-hook-generator_desc": {
-      "name": "Genera automáticamente крючки para YouTube Shorts para aumentar tu охват.",
-      "description": "YouTube shorts крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-caption-generator_name": {
-      "name": "Генератор подписей para YouTube Shorts"
-    },
-    "youtube-shorts-caption-generator_desc": {
-      "name": "Genera automáticamente подписи para YouTube Shorts para aumentar tu охват.",
-      "description": "YouTube shorts pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-title-generator_name": {
-      "name": "Генератор названий para YouTube Shorts"
-    },
-    "youtube-shorts-title-generator_desc": {
-      "name": "Genera automáticamente названия para YouTube Shorts para aumentar tu охват.",
-      "description": "YouTube shorts название генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-hashtag-generator_name": {
-      "name": "Генератор хэштегов para YouTube Shorts"
-    },
-    "youtube-shorts-hashtag-generator_desc": {
-      "name": "Genera automáticamente хэштеги para YouTube Shorts para aumentar tu охват.",
-      "description": "YouTube shorts хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-channel-description-generator_name": {},
-    "youtube-channel-description-generator_desc": {},
-    "youtube-shorts-username-generator_name": {
-      "name": "Генератор имён пользователей para YouTube Shorts"
-    },
-    "youtube-shorts-username-generator_desc": {
-      "name": "Genera automáticamente имена de пользователь para YouTube Shorts para aumentar tu охват.",
-      "description": "YouTube shorts имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-content-idea-generator_name": {},
-    "youtube-shorts-content-idea-generator_desc": {},
-    "youtube-shorts-script-generator_name": {},
-    "youtube-shorts-script-generator_desc": {},
-    "youtube-shorts-content-plan-generator_name": {},
-    "youtube-shorts-content-plan-generator_desc": {},
-    "youtube-shorts-engagement-generator_name": {},
-    "youtube-shorts-engagement-generator_desc": {},
-    "viral-hook-generator_name": {},
-    "viral-hook-generator_desc": {},
-    "aesthetic-caption-generator_name": {},
-    "aesthetic-caption-generator_desc": {},
-    "clickbait-title-maker_name": {},
-    "clickbait-title-maker_desc": {},
-    "trending-hashtag-finder_name": {},
-    "trending-hashtag-finder_desc": {},
-    "business-bio-generator_name": {},
-    "business-bio-generator_desc": {},
-    "gaming-idea-generator_name": {},
-    "gaming-idea-generator_desc": {},
-    "faceless-video-ideas_name": {},
-    "faceless-video-ideas_desc": {},
-    "reels-script-writer_name": {},
-    "reels-script-writer_desc": {},
-    "30-day-content-challenge_name": {},
-    "30-day-content-challenge_desc": {},
-    "story-poll-generator_name": {},
-    "story-poll-generator_desc": {},
-    "motivational-shorts-generator_name": {},
-    "motivational-shorts-generator_desc": {},
-    "couple-caption-generator_name": {},
-    "couple-caption-generator_desc": {},
-    "fitness-hashtag-generator_name": {},
-    "fitness-hashtag-generator_desc": {},
-    "finance-title-generator_name": {},
-    "finance-title-generator_desc": {},
-    "pov-script-generator_name": {},
-    "pov-script-generator_desc": {},
-    "travel-caption-maker_name": {},
-    "travel-caption-maker_desc": {},
-    "meme-sound-idea-generator_name": {},
-    "meme-sound-idea-generator_desc": {},
-    "tech-review-script-generator_name": {},
-    "tech-review-script-generator_desc": {},
-    "b2b-content-plan-generator_name": {},
-    "b2b-content-plan-generator_desc": {},
-    "real-estate-hook-generator_name": {},
-    "real-estate-hook-generator_desc": {},
-    "food-blogger-hashtag-generator_name": {},
-    "food-blogger-hashtag-generator_desc": {},
-    "vlog-title-generator_name": {},
-    "vlog-title-generator_desc": {},
-    "anime-edit-caption-maker_name": {},
-    "anime-edit-caption-maker_desc": {},
-    "wedding-bio-generator_name": {},
-    "wedding-bio-generator_desc": {},
-    "algorithm-trigger-title-maker_name": {},
-    "algorithm-trigger-title-maker_desc": {},
-    "e-commerce-video-ideas_name": {},
-    "e-commerce-video-ideas_desc": {},
-    "model-username-generator_name": {},
-    "model-username-generator_desc": {},
-    "dance-trend-predictor_name": {},
-    "dance-trend-predictor_desc": {},
-    "true-crime-script-outline_name": {},
-    "true-crime-script-outline_desc": {},
-    "qa-sticker-idea-library_name": {},
-    "qa-sticker-idea-library_desc": {},
-    "day-in-the-life-script_name": {},
-    "day-in-the-life-script_desc": {},
-    "outfit-check-caption-generator_name": {},
-    "outfit-check-caption-generator_desc": {},
-    "unboxing-video-hooks_name": {},
-    "unboxing-video-hooks_desc": {},
-    "beauty-routine-video-ideas_name": {},
-    "beauty-routine-video-ideas_desc": {},
-    "motivational-quotes-generator_name": {},
-    "motivational-quotes-generator_desc": {},
-    "productivity-content-calendar_name": {},
-    "productivity-content-calendar_desc": {},
-    "skincare-hashtag-generator_name": {},
-    "skincare-hashtag-generator_desc": {},
-    "photography-username-maker_name": {},
-    "photography-username-maker_desc": {},
-    "podcast-clip-hook-generator_name": {},
-    "podcast-clip-hook-generator_desc": {},
-    "top-10-list-script-writer_name": {},
-    "top-10-list-script-writer_desc": {},
-    "giveaway-caption-generator_name": {},
-    "giveaway-caption-generator_desc": {},
-    "reaction-video-idea-maker_name": {},
-    "reaction-video-idea-maker_desc": {},
-    "storytime-video-hooks_name": {},
-    "storytime-video-hooks_desc": {},
-    "event-planner-content-plan_name": {},
-    "event-planner-content-plan_desc": {},
-    "street-interview-question-generator_name": {},
-    "street-interview-question-generator_desc": {},
-    "compilation-video-title-maker_name": {},
-    "compilation-video-title-maker_desc": {},
-    "luxury-lifestyle-caption-maker_name": {},
-    "luxury-lifestyle-caption-maker_desc": {},
-    "asmr-video-idea-generator_name": {},
-    "asmr-video-idea-generator_desc": {},
-    "diy-craft-script-idea_name": {},
-    "diy-craft-script-idea_desc": {},
-    "graphic-design-hashtag-generator_name": {},
-    "graphic-design-hashtag-generator_desc": {},
-    "song-promo-campaign-planner_name": {},
-    "song-promo-campaign-planner_desc": {},
-    "movie-review-template_name": {},
-    "movie-review-template_desc": {},
-    "pet-influencer-bio-generator_name": {},
-    "pet-influencer-bio-generator_desc": {},
-    "local-business-hook-generator_name": {},
-    "local-business-hook-generator_desc": {},
-    "language-learning-ideas_name": {},
-    "language-learning-ideas_desc": {},
-    "restaurant-reel-storyboards_name": {},
-    "restaurant-reel-storyboards_desc": {},
-    "car-guy-caption-generator_name": {},
-    "car-guy-caption-generator_desc": {},
-    "fishing-video-title-maker_name": {},
-    "fishing-video-title-maker_desc": {},
-    "tattoo-artist-content-plan_name": {},
-    "tattoo-artist-content-plan_desc": {},
-    "thrift-haul-idea-generator_name": {},
-    "thrift-haul-idea-generator_desc": {},
-    "sneakerhead-script-template_name": {},
-    "sneakerhead-script-template_desc": {},
-    "gym-bro-hashtag-finder_name": {},
-    "gym-bro-hashtag-finder_desc": {},
-    "teacher-advice-hooks_name": {},
-    "teacher-advice-hooks_desc": {},
-    "sports-highlight-title-generator_name": {},
-    "sports-highlight-title-generator_desc": {},
-    "nail-tech-username-maker_name": {},
-    "nail-tech-username-maker_desc": {},
-    "lawyer-video-content-generator_name": {},
-    "lawyer-video-content-generator_desc": {},
-    "history-fact-script-maker_name": {},
-    "history-fact-script-maker_desc": {},
-    "digital-nomad-bio-ideas_name": {},
-    "digital-nomad-bio-ideas_desc": {},
-    "mechanic-tips-video-ideas_name": {},
-    "mechanic-tips-video-ideas_desc": {},
-    "crypto-trading-content-plan_name": {},
-    "crypto-trading-content-plan_desc": {},
-    "30_day_content_challenge": {
-      "name": "30 día контент reto",
-      "description": "30 día контент reto бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "aesthetic_caption_generator": {
-      "name": "Estético pie de фото генератор",
-      "description": "Estético pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "aesthetic_instagram_captions": {
-      "name": "Estético Instagram pies de фото",
-      "description": "Estético Instagram pies de фото бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "aesthetic_modeling_usernames": {
-      "name": "Estético modeling имена de пользователь",
-      "description": "Estético modeling имена de пользователь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "algorithm_trigger_title_maker": {
-      "name": "Algorithm trigger название создатель",
-      "description": "Algorithm trigger название создатель бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "anime_edit_caption_maker": {
-      "name": "Anime edit pie de фото создатель",
-      "description": "Anime edit pie de фото создатель бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "anime_edit_tiktok_captions": {
-      "name": "Anime edit TikTok pies de фото",
-      "description": "Anime edit TikTok pies de фото бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "asmr_video_idea_generator": {
-      "name": "Asmr видео idea генератор",
-      "description": "Asmr видео idea генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "b2b_content_plan_generator": {
-      "name": "B2b контент plan генератор",
-      "description": "B2b контент plan генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "b2b_instagram_content_strategy": {
-      "name": "B2b Instagram контент strategy",
-      "description": "B2b Instagram контент strategy бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "beauty_routine_tiktok_ideas": {
-      "name": "Beauty routine TikTok идеи",
-      "description": "Beauty routine TikTok идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "beauty_routine_video_ideas": {
-      "name": "Beauty routine видео идеи",
-      "description": "Beauty routine видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "business_bio_generator": {
-      "name": "Negocio профиль генератор",
-      "description": "Negocio профиль генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "car_guy_caption_generator": {
-      "name": "Car guy pie de фото генератор",
-      "description": "Car guy pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "clickbait_title_maker": {
-      "name": "Clickbait название создатель",
-      "description": "Clickbait название создатель бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "compilation_video_title_maker": {
-      "name": "Compilation видео название создатель",
-      "description": "Compilation видео название создатель бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "couple_caption_generator": {
-      "name": "Couple pie de фото генератор",
-      "description": "Couple pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "crypto_trading_content_plan": {
-      "name": "Crypto trading контент plan",
-      "description": "Crypto trading контент plan бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "dance_trend_predictor": {
-      "name": "Dance тенденция predictor",
-      "description": "Dance тенденция predictor бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "day_in_the_life_script": {
-      "name": "Día en el life сценарий",
-      "description": "Día en el life сценарий бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "day_in_the_life_tiktok_ideas": {
-      "name": "Día en el life TikTok идеи",
-      "description": "Día en el life TikTok идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "digital_nomad_bio_ideas": {
-      "name": "Digital nomad профиль идеи",
-      "description": "Digital nomad профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "diy_craft_script_idea": {
-      "name": "Diy craft сценарий idea",
-      "description": "Diy craft сценарий idea бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "e_commerce_video_ideas": {
-      "name": "E commerce видео идеи",
-      "description": "E commerce видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "event_planner_content_plan": {
-      "name": "Event planificador контент plan",
-      "description": "Event planificador контент plan бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook-bio-ideas_desc": {
-      "description": "Facebook профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook-bio-ideas_name": {
-      "name": "Facebook профиль идеи"
-    },
-    "facebook-caption-generator_desc": {
-      "description": "Facebook pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook-caption-generator_name": {
-      "name": "Facebook pie de фото генератор"
-    },
-    "facebook-content-calendar_desc": {
-      "description": "Facebook контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook-content-calendar_name": {
-      "name": "Facebook контент календарь"
-    },
-    "facebook-hashtag-generator_desc": {
-      "description": "Facebook хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook-hashtag-generator_name": {
-      "name": "Facebook хэштег генератор"
-    },
-    "facebook-hook-generator_desc": {
-      "description": "Facebook крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook-hook-generator_name": {
-      "name": "Facebook крючок генератор"
-    },
-    "facebook-questions-for-engagement_desc": {
-      "description": "Facebook questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook-questions-for-engagement_name": {
-      "name": "Facebook questions para вовлечение"
-    },
-    "facebook-username-generator_desc": {
-      "description": "Facebook имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook-username-generator_name": {
-      "name": "Facebook имя de пользователь генератор"
-    },
-    "facebook-video-ideas_desc": {
-      "description": "Facebook видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook-video-ideas_name": {
-      "name": "Facebook видео идеи"
-    },
-    "facebook-video-script-template_desc": {
-      "description": "Facebook видео сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook-video-script-template_name": {
-      "name": "Facebook видео сценарий шаблон"
-    },
-    "faceless_tiktok_account_ideas": {
-      "name": "Faceless TikTok account идеи",
-      "description": "Faceless TikTok account идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "faceless_video_ideas": {
-      "name": "Faceless видео идеи",
-      "description": "Faceless видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "finance_title_generator": {
-      "name": "Finance название генератор",
-      "description": "Finance название генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "fishing_video_title_maker": {
-      "name": "Fishing видео название создатель",
-      "description": "Fishing видео название создатель бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "fitness_hashtag_generator": {
-      "name": "Fitness хэштег генератор",
-      "description": "Fitness хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "food_blogger_hashtag_generator": {
-      "name": "Food blogger хэштег генератор",
-      "description": "Food blogger хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "food_blogger_hashtags_instagram": {
-      "name": "Food blogger хэштеги Instagram",
-      "description": "Food blogger хэштеги Instagram бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "gaming_idea_generator": {
-      "name": "Gaming idea генератор",
-      "description": "Gaming idea генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "giveaway_caption_generator": {
-      "name": "Giveaway pie de фото генератор",
-      "description": "Giveaway pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "graphic_design_hashtag_generator": {
-      "name": "Graphic design хэштег генератор",
-      "description": "Graphic design хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "gym_bro_hashtag_finder": {
-      "name": "Gym bro хэштег buscador",
-      "description": "Gym bro хэштег buscador бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "history_fact_script_maker": {
-      "name": "History fact сценарий создатель",
-      "description": "History fact сценарий создатель бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_bio_for_business": {
-      "name": "Instagram профиль para negocio",
-      "description": "Instagram профиль para negocio бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_bio_generator": {
-      "name": "Instagram профиль генератор",
-      "description": "Instagram профиль генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-bio-ideas_desc": {
-      "description": "Instagram профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-bio-ideas_name": {
-      "name": "Instagram профиль идеи"
-    },
-    "instagram-content-calendar_desc": {
-      "description": "Instagram контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-content-calendar_name": {
-      "name": "Instagram контент календарь"
-    },
-    "instagram_content_idea_generator": {
-      "name": "Instagram контент idea генератор",
-      "description": "Instagram контент idea генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_content_plan_generator": {
-      "name": "Instagram контент plan генератор",
-      "description": "Instagram контент plan генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_engagement_generator": {
-      "name": "Instagram вовлечение генератор",
-      "description": "Instagram вовлечение генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_fitness_hashtags": {
-      "name": "Instagram fitness хэштеги",
-      "description": "Instagram fitness хэштеги бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-questions-for-engagement_desc": {
-      "description": "Instagram questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-questions-for-engagement_name": {
-      "name": "Instagram questions para вовлечение"
-    },
-    "instagram_script_generator": {
-      "name": "Instagram сценарий генератор",
-      "description": "Instagram сценарий генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_story_poll_ideas": {
-      "name": "Instagram historia poll идеи",
-      "description": "Instagram historia poll идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-video-ideas_desc": {
-      "description": "Instagram видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-video-ideas_name": {
-      "name": "Instagram видео идеи"
-    },
-    "instagram-video-script-template_desc": {
-      "description": "Instagram видео сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram-video-script-template_name": {
-      "name": "Instagram видео сценарий шаблон"
-    },
-    "language_learning_ideas": {
-      "name": "Language learning идеи",
-      "description": "Language learning идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "lawyer_video_content_generator": {
-      "name": "Lawyer видео контент генератор",
-      "description": "Lawyer видео контент генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin-article-ideas_desc": {
-      "description": "LinkedIn article идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin-article-ideas_name": {
-      "name": "LinkedIn article идеи"
-    },
-    "linkedin-bio-ideas_desc": {
-      "description": "LinkedIn профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin-bio-ideas_name": {
-      "name": "LinkedIn профиль идеи"
-    },
-    "linkedin-caption-generator_desc": {
-      "description": "LinkedIn pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin-caption-generator_name": {
-      "name": "LinkedIn pie de фото генератор"
-    },
-    "linkedin-content-calendar_desc": {
-      "description": "LinkedIn контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin-content-calendar_name": {
-      "name": "LinkedIn контент календарь"
-    },
-    "linkedin-hashtag-generator_desc": {
-      "description": "LinkedIn хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin-hashtag-generator_name": {
-      "name": "LinkedIn хэштег генератор"
-    },
-    "linkedin-hook-generator_desc": {
-      "description": "LinkedIn крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin-hook-generator_name": {
-      "name": "LinkedIn крючок генератор"
-    },
-    "linkedin-questions-for-engagement_desc": {
-      "description": "LinkedIn questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin-questions-for-engagement_name": {
-      "name": "LinkedIn questions para вовлечение"
-    },
-    "linkedin-username-generator_desc": {
-      "description": "LinkedIn имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin-username-generator_name": {
-      "name": "LinkedIn имя de пользователь генератор"
-    },
-    "local_business_hook_generator": {
-      "name": "Local negocio крючок генератор",
-      "description": "Local negocio крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "luxury_lifestyle_caption_maker": {
-      "name": "Luxury lifestyle pie de фото создатель",
-      "description": "Luxury lifestyle pie de фото создатель бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "mechanic_tips_video_ideas": {
-      "name": "Mechanic tips видео идеи",
-      "description": "Mechanic tips видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "meme_sound_idea_generator": {
-      "name": "Meme sound idea генератор",
-      "description": "Meme sound idea генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "model_username_generator": {
-      "name": "Modelo имя de пользователь генератор",
-      "description": "Modelo имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "motivational_quotes_generator": {
-      "name": "Motivacional citas генератор",
-      "description": "Motivacional citas генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "motivational_shorts_generator": {
-      "name": "Motivacional shorts генератор",
-      "description": "Motivacional shorts генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "movie_review_template": {
-      "name": "Movie reseña шаблон",
-      "description": "Movie reseña шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "nail_tech_username_maker": {
-      "name": "Nail tech имя de пользователь создатель",
-      "description": "Nail tech имя de пользователь создатель бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "outfit_check_caption_generator": {
-      "name": "Outfit check pie de фото генератор",
-      "description": "Outfit check pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "outfit_check_captions": {
-      "name": "Outfit check pies de фото",
-      "description": "Outfit check pies de фото бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pet_influencer_bio_generator": {
-      "name": "Pet influencer профиль генератор",
-      "description": "Pet influencer профиль генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "photography_username_maker": {
-      "name": "Photography имя de пользователь создатель",
-      "description": "Photography имя de пользователь создатель бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest-bio-ideas_desc": {
-      "description": "Pinterest профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest-bio-ideas_name": {
-      "name": "Pinterest профиль идеи"
-    },
-    "pinterest-caption-generator_desc": {
-      "description": "Pinterest pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest-caption-generator_name": {
-      "name": "Pinterest pie de фото генератор"
-    },
-    "pinterest-content-calendar_desc": {
-      "description": "Pinterest контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest-content-calendar_name": {
-      "name": "Pinterest контент календарь"
-    },
-    "pinterest-hashtag-generator_desc": {
-      "description": "Pinterest хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest-hashtag-generator_name": {
-      "name": "Pinterest хэштег генератор"
-    },
-    "pinterest-hook-generator_desc": {
-      "description": "Pinterest крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest-hook-generator_name": {
-      "name": "Pinterest крючок генератор"
-    },
-    "pinterest-questions-for-engagement_desc": {
-      "description": "Pinterest questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest-questions-for-engagement_name": {
-      "name": "Pinterest questions para вовлечение"
-    },
-    "pinterest-username-generator_desc": {
-      "description": "Pinterest имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest-username-generator_name": {
-      "name": "Pinterest имя de пользователь генератор"
-    },
-    "pinterest-video-ideas_desc": {
-      "description": "Pinterest видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest-video-ideas_name": {
-      "name": "Pinterest видео идеи"
-    },
-    "pinterest-video-script-template_desc": {
-      "description": "Pinterest видео сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest-video-script-template_name": {
-      "name": "Pinterest видео сценарий шаблон"
-    },
-    "podcast_clip_hook_generator": {
-      "name": "Podcast clip крючок генератор",
-      "description": "Podcast clip крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pov_script_generator": {
-      "name": "Pov сценарий генератор",
-      "description": "Pov сценарий генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "productivity_content_calendar": {
-      "name": "Productivity контент календарь",
-      "description": "Productivity контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "qa_sticker_idea_library": {
-      "name": "Qa sticker idea library",
-      "description": "Qa sticker idea library бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "reaction_video_idea_maker": {
-      "name": "Reaction видео idea создатель",
-      "description": "Reaction видео idea создатель бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "real_estate_hook_generator": {
-      "name": "Real estate крючок генератор",
-      "description": "Real estate крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "real_estate_tiktok_hooks": {
-      "name": "Real estate TikTok крючки",
-      "description": "Real estate TikTok крючки бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "reels_script_writer": {
-      "name": "Reels сценарий writer",
-      "description": "Reels сценарий writer бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "restaurant_reel_storyboards": {
-      "name": "Restaurant reel storyboards",
-      "description": "Restaurant reel storyboards бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "skincare_hashtag_generator": {
-      "name": "Skincare хэштег генератор",
-      "description": "Skincare хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "sneakerhead_script_template": {
-      "name": "Sneakerhead сценарий шаблон",
-      "description": "Sneakerhead сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "song_promo_campaign_planner": {
-      "name": "Song promo campaign planificador",
-      "description": "Song promo campaign planificador бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "sports_highlight_title_generator": {
-      "name": "Sports highlight название генератор",
-      "description": "Sports highlight название генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "story_poll_generator": {
-      "name": "Historia poll генератор",
-      "description": "Historia poll генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "storytime_video_hooks": {
-      "name": "Storytime видео крючки",
-      "description": "Storytime видео крючки бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "street_interview_question_generator": {
-      "name": "Street interview question генератор",
-      "description": "Street interview question генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tattoo_artist_content_plan": {
-      "name": "Tattoo artist контент plan",
-      "description": "Tattoo artist контент plan бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "teacher_advice_hooks": {
-      "name": "Teacher advice крючки",
-      "description": "Teacher advice крючки бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tech_review_script_generator": {
-      "name": "Tech reseña сценарий генератор",
-      "description": "Tech reseña сценарий генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tech_review_script_template": {
-      "name": "Tech reseña сценарий шаблон",
-      "description": "Tech reseña сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "thrift_haul_idea_generator": {
-      "name": "Thrift haul idea генератор",
-      "description": "Thrift haul idea генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_30_day_challenge_ideas": {
-      "name": "TikTok 30 día reto идеи",
-      "description": "TikTok 30 día reto идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_bio_generator": {
-      "name": "TikTok профиль генератор",
-      "description": "TikTok профиль генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-bio-ideas_desc": {
-      "description": "TikTok профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-bio-ideas_name": {
-      "name": "TikTok профиль идеи"
-    },
-    "tiktok_captions_for_couples": {
-      "name": "TikTok pies de фото para couples",
-      "description": "TikTok pies de фото para couples бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-content-calendar_desc": {
-      "description": "TikTok контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-content-calendar_name": {
-      "name": "TikTok контент календарь"
-    },
-    "tiktok_content_idea_generator": {
-      "name": "TikTok контент idea генератор",
-      "description": "TikTok контент idea генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_content_plan_generator": {
-      "name": "TikTok контент plan генератор",
-      "description": "TikTok контент plan генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_dance_trends": {
-      "name": "TikTok dance тенденции",
-      "description": "TikTok dance тенденции бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_engagement_generator": {
-      "name": "TikTok вовлечение генератор",
-      "description": "TikTok вовлечение генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_ideas_for_small_business": {
-      "name": "TikTok идеи para pequeño negocio",
-      "description": "TikTok идеи para pequeño negocio бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_meme_ideas": {
-      "name": "TikTok meme идеи",
-      "description": "TikTok meme идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_pov_ideas": {
-      "name": "TikTok pov идеи",
-      "description": "TikTok pov идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-questions-for-engagement_desc": {
-      "description": "TikTok questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-questions-for-engagement_name": {
-      "name": "TikTok questions para вовлечение"
-    },
-    "tiktok_script_generator": {
-      "name": "TikTok сценарий генератор",
-      "description": "TikTok сценарий генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-video-ideas_desc": {
-      "description": "TikTok видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-video-ideas_name": {
-      "name": "TikTok видео идеи"
-    },
-    "tiktok-video-script-template_desc": {
-      "description": "TikTok видео сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok-video-script-template_name": {
-      "name": "TikTok видео сценарий шаблон"
-    },
-    "tiktok_viral_hooks": {
-      "name": "TikTok вирусный крючки",
-      "description": "TikTok вирусный крючки бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "top_10_list_script_writer": {
-      "name": "Top 10 list сценарий writer",
-      "description": "Top 10 list сценарий writer бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "travel_caption_maker": {
-      "name": "Travel pie de фото создатель",
-      "description": "Travel pie de фото создатель бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "travel_instagram_captions": {
-      "name": "Travel Instagram pies de фото",
-      "description": "Travel Instagram pies de фото бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "trending_tiktok_hashtags_today": {
-      "name": "Trending TikTok хэштеги today",
-      "description": "Trending TikTok хэштеги today бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "true_crime_script_outline": {
-      "name": "True crimen сценарий outline",
-      "description": "True crimen сценарий outline бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "true_crime_script_template": {
-      "name": "True crimen сценарий шаблон",
-      "description": "True crimen сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter-bio-ideas_desc": {
-      "description": "Twitter профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter-bio-ideas_name": {
-      "name": "Twitter профиль идеи"
-    },
-    "twitter-caption-generator_desc": {
-      "description": "Twitter pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter-caption-generator_name": {
-      "name": "Twitter pie de фото генератор"
-    },
-    "twitter-content-calendar_desc": {
-      "description": "Twitter контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter-content-calendar_name": {
-      "name": "Twitter контент календарь"
-    },
-    "twitter-hashtag-generator_desc": {
-      "description": "Twitter хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter-hashtag-generator_name": {
-      "name": "Twitter хэштег генератор"
-    },
-    "twitter-hook-generator_desc": {
-      "description": "Twitter крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter-hook-generator_name": {
-      "name": "Twitter крючок генератор"
-    },
-    "twitter-questions-for-engagement_desc": {
-      "description": "Twitter questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter-questions-for-engagement_name": {
-      "name": "Twitter questions para вовлечение"
-    },
-    "twitter-username-generator_desc": {
-      "description": "Twitter имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter-username-generator_name": {
-      "name": "Twitter имя de пользователь генератор"
-    },
-    "twitter-video-ideas_desc": {
-      "description": "Twitter видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter-video-ideas_name": {
-      "name": "Twitter видео идеи"
-    },
-    "twitter-video-script-template_desc": {
-      "description": "Twitter видео сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter-video-script-template_name": {
-      "name": "Twitter видео сценарий шаблон"
-    },
-    "unboxing_video_hooks": {
-      "name": "Unboxing видео крючки",
-      "description": "Unboxing видео крючки бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "viral_hook_generator": {
-      "name": "Viral крючок генератор",
-      "description": "Viral крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "vlog_title_generator": {
-      "name": "Vlog название генератор",
-      "description": "Vlog название генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "wedding_bio_generator": {
-      "name": "Boda профиль генератор",
-      "description": "Boda профиль генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "wedding_instagram_bio": {
-      "name": "Boda Instagram профиль",
-      "description": "Boda Instagram профиль бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_channel_description_generator": {
-      "name": "YouTube channel описание генератор",
-      "description": "YouTube channel описание генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_finance_video_titles": {
-      "name": "YouTube finance видео названия",
-      "description": "YouTube finance видео названия бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_algorithm_titles": {
-      "name": "YouTube shorts algorithm названия",
-      "description": "YouTube shorts algorithm названия бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-bio-ideas_desc": {
-      "description": "YouTube shorts профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-bio-ideas_name": {
-      "name": "YouTube shorts профиль идеи"
-    },
-    "youtube_shorts_clickbait_titles": {
-      "name": "YouTube shorts clickbait названия",
-      "description": "YouTube shorts clickbait названия бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-content-calendar_desc": {
-      "description": "YouTube shorts контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-content-calendar_name": {
-      "name": "YouTube shorts контент календарь"
-    },
-    "youtube_shorts_content_idea_generator": {
-      "name": "YouTube shorts контент idea генератор",
-      "description": "YouTube shorts контент idea генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_content_plan_generator": {
-      "name": "YouTube shorts контент plan генератор",
-      "description": "YouTube shorts контент plan генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_engagement_generator": {
-      "name": "YouTube shorts вовлечение генератор",
-      "description": "YouTube shorts вовлечение генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_gaming_ideas": {
-      "name": "YouTube shorts gaming идеи",
-      "description": "YouTube shorts gaming идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_motivation_ideas": {
-      "name": "YouTube shorts motivation идеи",
-      "description": "YouTube shorts motivation идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-questions-for-engagement_desc": {
-      "description": "YouTube shorts questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-questions-for-engagement_name": {
-      "name": "YouTube shorts questions para вовлечение"
-    },
-    "youtube_shorts_script_generator": {
-      "name": "YouTube shorts сценарий генератор",
-      "description": "YouTube shorts сценарий генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-video-ideas_desc": {
-      "description": "YouTube shorts видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-video-ideas_name": {
-      "name": "YouTube shorts видео идеи"
-    },
-    "youtube-shorts-video-script-template_desc": {
-      "description": "YouTube shorts видео сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube-shorts-video-script-template_name": {
-      "name": "YouTube shorts видео сценарий шаблон"
-    },
-    "youtube_vlog_titles": {
-      "name": "YouTube vlog названия",
-      "description": "YouTube vlog названия бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook_bio_ideas": {
-      "name": "Facebook профиль идеи",
-      "description": "Facebook профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook_caption_generator": {
-      "name": "Facebook pie de фото генератор",
-      "description": "Facebook pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook_content_calendar": {
-      "name": "Facebook контент календарь",
-      "description": "Facebook контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook_hashtag_generator": {
-      "name": "Facebook хэштег генератор",
-      "description": "Facebook хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook_hook_generator": {
-      "name": "Facebook крючок генератор",
-      "description": "Facebook крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook_questions_for_engagement": {
-      "name": "Facebook questions para вовлечение",
-      "description": "Facebook questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook_username_generator": {
-      "name": "Facebook имя de пользователь генератор",
-      "description": "Facebook имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook_video_ideas": {
-      "name": "Facebook видео идеи",
-      "description": "Facebook видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "facebook_video_script_template": {
-      "name": "Facebook видео сценарий шаблон",
-      "description": "Facebook видео сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_bio_ideas": {
-      "name": "Instagram профиль идеи",
-      "description": "Instagram профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_caption_generator": {
-      "name": "Генератор подписей para Instagram",
-      "description": "Instagram pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_content_calendar": {
-      "name": "Instagram контент календарь",
-      "description": "Instagram контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_hashtag_generator": {
-      "name": "Генератор хэштегов para Instagram",
-      "description": "Instagram хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_hook_generator": {
-      "name": "Генератор крючков para Instagram",
-      "description": "Instagram крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_qa_ideas": {
-      "name": "Идеи для вопросов и ответов в Instagram",
-      "description": "Идеи для вопросов и ответов в Instagram"
-    },
-    "instagram_questions_for_engagement": {
-      "name": "Instagram questions para вовлечение",
-      "description": "Instagram questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_title_generator": {
-      "name": "Генератор названий para Instagram",
-      "description": "Instagram название генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_username_generator": {
-      "name": "Генератор имён пользователей para Instagram",
-      "description": "Instagram имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_video_ideas": {
-      "name": "Instagram видео идеи",
-      "description": "Instagram видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "instagram_video_script_template": {
-      "name": "Instagram видео сценарий шаблон",
-      "description": "Instagram видео сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin_article_ideas": {
-      "name": "LinkedIn article идеи",
-      "description": "LinkedIn article идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin_bio_ideas": {
-      "name": "LinkedIn профиль идеи",
-      "description": "LinkedIn профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin_caption_generator": {
-      "name": "LinkedIn pie de фото генератор",
-      "description": "LinkedIn pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin_content_calendar": {
-      "name": "LinkedIn контент календарь",
-      "description": "LinkedIn контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin_hashtag_generator": {
-      "name": "LinkedIn хэштег генератор",
-      "description": "LinkedIn хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin_hook_generator": {
-      "name": "LinkedIn крючок генератор",
-      "description": "LinkedIn крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin_questions_for_engagement": {
-      "name": "LinkedIn questions para вовлечение",
-      "description": "LinkedIn questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "linkedin_username_generator": {
-      "name": "LinkedIn имя de пользователь генератор",
-      "description": "LinkedIn имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest_bio_ideas": {
-      "name": "Pinterest профиль идеи",
-      "description": "Pinterest профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest_caption_generator": {
-      "name": "Pinterest pie de фото генератор",
-      "description": "Pinterest pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest_content_calendar": {
-      "name": "Pinterest контент календарь",
-      "description": "Pinterest контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest_hashtag_generator": {
-      "name": "Pinterest хэштег генератор",
-      "description": "Pinterest хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest_hook_generator": {
-      "name": "Pinterest крючок генератор",
-      "description": "Pinterest крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest_questions_for_engagement": {
-      "name": "Pinterest questions para вовлечение",
-      "description": "Pinterest questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest_username_generator": {
-      "name": "Pinterest имя de пользователь генератор",
-      "description": "Pinterest имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest_video_ideas": {
-      "name": "Pinterest видео идеи",
-      "description": "Pinterest видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "pinterest_video_script_template": {
-      "name": "Pinterest видео сценарий шаблон",
-      "description": "Pinterest видео сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_bio_ideas": {
-      "name": "TikTok профиль идеи",
-      "description": "TikTok профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_caption_generator": {
-      "name": "Генератор подписей para TikTok",
-      "description": "TikTok pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_content_calendar": {
-      "name": "TikTok контент календарь",
-      "description": "TikTok контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_hashtag_generator": {
-      "name": "Генератор хэштегов para TikTok",
-      "description": "TikTok хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_hook_generator": {
-      "name": "Генератор крючков para TikTok",
-      "description": "TikTok крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_questions_for_engagement": {
-      "name": "TikTok questions para вовлечение",
-      "description": "TikTok questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_title_generator": {
-      "name": "Генератор названий para TikTok",
-      "description": "TikTok название генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_username_generator": {
-      "name": "Генератор имён пользователей para TikTok",
-      "description": "TikTok имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_video_ideas": {
-      "name": "TikTok видео идеи",
-      "description": "TikTok видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "tiktok_video_script_template": {
-      "name": "TikTok видео сценарий шаблон",
-      "description": "TikTok видео сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter_bio_ideas": {
-      "name": "Twitter профиль идеи",
-      "description": "Twitter профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter_caption_generator": {
-      "name": "Twitter pie de фото генератор",
-      "description": "Twitter pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter_content_calendar": {
-      "name": "Twitter контент календарь",
-      "description": "Twitter контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter_hashtag_generator": {
-      "name": "Twitter хэштег генератор",
-      "description": "Twitter хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter_hook_generator": {
-      "name": "Twitter крючок генератор",
-      "description": "Twitter крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter_questions_for_engagement": {
-      "name": "Twitter questions para вовлечение",
-      "description": "Twitter questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter_username_generator": {
-      "name": "Twitter имя de пользователь генератор",
-      "description": "Twitter имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter_video_ideas": {
-      "name": "Twitter видео идеи",
-      "description": "Twitter видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "twitter_video_script_template": {
-      "name": "Twitter видео сценарий шаблон",
-      "description": "Twitter видео сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_bio_ideas": {
-      "name": "YouTube shorts профиль идеи",
-      "description": "YouTube shorts профиль идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_caption_generator": {
-      "name": "Генератор подписей para YouTube Shorts",
-      "description": "YouTube shorts pie de фото генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_content_calendar": {
-      "name": "YouTube shorts контент календарь",
-      "description": "YouTube shorts контент календарь бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_hashtag_generator": {
-      "name": "Генератор хэштегов para YouTube Shorts",
-      "description": "YouTube shorts хэштег генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_hook_generator": {
-      "name": "Генератор крючков para YouTube Shorts",
-      "description": "YouTube shorts крючок генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_questions_for_engagement": {
-      "name": "YouTube shorts questions para вовлечение",
-      "description": "YouTube shorts questions para вовлечение бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_title_generator": {
-      "name": "Генератор названий para YouTube Shorts",
-      "description": "YouTube shorts название генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_username_generator": {
-      "name": "Генератор имён пользователей para YouTube Shorts",
-      "description": "YouTube shorts имя de пользователь генератор бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_video_ideas": {
-      "name": "YouTube shorts видео идеи",
-      "description": "YouTube shorts видео идеи бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    },
-    "youtube_shorts_video_script_template": {
-      "name": "YouTube shorts видео сценарий шаблон",
-      "description": "YouTube shorts видео сценарий шаблон бесплатно para создатели de redes sociales. Genera идеи listas para usar en segundos."
-    }
-  },
   "tool_page": {
     "generate_button": "Generate",
     "generating": "Generating...",
@@ -4126,5 +2737,151 @@
     "error_title": "Что-то пошло не так",
     "error_description": "Произошла непредвиденная ошибка. Наша команда уведомлена.",
     "try_again": "Повторить"
+  },
+  "tools": {
+    "instagram-bio-generator_name": "Генератор биографии Instagram",
+    "instagram-bio-generator_desc": "Автоматически генерируйте биографии Instagram для увеличения охвата.",
+    "instagram-bio-ideas_name": "Идеи биографии Instagram",
+    "instagram-bio-ideas_desc": "Генерируйте готовые идеи биографии для создателей социальных сетей.",
+    "instagram-caption-generator_name": "Генератор подписей Instagram",
+    "instagram-caption-generator_desc": "Автоматически генерируйте подписи Instagram для увеличения охвата.",
+    "instagram-content-calendar_name": "Календарь контента Instagram",
+    "instagram-content-calendar_desc": "Генерируйте готовые календари контента для создателей социальных сетей.",
+    "instagram-content-idea-generator_name": "Генератор идей контента Instagram",
+    "instagram-content-idea-generator_desc": "Автоматически генерируйте идеи контента Instagram для увеличения охвата.",
+    "instagram-content-plan-generator_name": "Генератор плана контента Instagram",
+    "instagram-content-plan-generator_desc": "Автоматически генерируйте планы контента Instagram для увеличения охвата.",
+    "instagram-engagement-generator_name": "Генератор вовлечения Instagram",
+    "instagram-engagement-generator_desc": "Автоматически генерируйте вопросы вовлечения Instagram для увеличения охвата.",
+    "instagram-hashtag-generator_name": "Генератор хэштегов Instagram",
+    "instagram-hashtag-generator_desc": "Автоматически генерируйте хэштеги Instagram для увеличения охвата.",
+    "instagram-hook-generator_name": "Генератор зацепок Instagram",
+    "instagram-hook-generator_desc": "Автоматически генерируйте зацепки Instagram для увеличения охвата.",
+    "instagram-questions-for-engagement_name": "Вопросы для вовлечения Instagram",
+    "instagram-questions-for-engagement_desc": "Генерируйте готовые вопросы Instagram для повышения вовлечения.",
+    "instagram-script-generator_name": "Генератор скриптов Instagram",
+    "instagram-script-generator_desc": "Автоматически генерируйте видеоскрипты Instagram для увеличения охвата.",
+    "instagram-title-generator_name": "Генератор заголовков Instagram",
+    "instagram-title-generator_desc": "Автоматически генерируйте заголовки Instagram для увеличения охвата.",
+    "instagram-username-generator_name": "Генератор имен пользователей Instagram",
+    "instagram-username-generator_desc": "Автоматически генерируйте имена пользователей Instagram для увеличения охвата.",
+    "instagram-video-ideas_name": "Идеи видео Instagram",
+    "instagram-video-ideas_desc": "Генерируйте готовые идеи видео Instagram для создателей.",
+    "instagram-video-script-template_name": "Шаблон скрипта видео Instagram",
+    "instagram-video-script-template_desc": "Генерируйте готовые шаблоны скриптов видео Instagram для создателей.",
+    "language-learning-ideas_name": "Идеи для изучения языков",
+    "language-learning-ideas_desc": "Ежедневные советы и упражнения для овладения любым новым языком.",
+    "lawyer-video-content-generator_name": "Генератор видеоконтента для адвокатов",
+    "lawyer-video-content-generator_desc": "Объясняйте юридические концепции простым и увлекательным способом.",
+    "linkedin-article-ideas_name": "LinkedIn Статья Идеи",
+    "linkedin-article-ideas_desc": "Бесплатно онлайн LinkedIn Статья Идеи для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
+    "linkedin-bio-ideas_name": "LinkedIn Биография Идеи",
+    "linkedin-bio-ideas_desc": "Бесплатно онлайн LinkedIn Биография Идеи для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
+    "linkedin-caption-generator_name": "LinkedIn Подпись Генератор",
+    "linkedin-caption-generator_desc": "Бесплатно онлайн LinkedIn Подпись Генератор для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
+    "linkedin-content-calendar_name": "LinkedIn Контент Календарь",
+    "linkedin-content-calendar_desc": "Бесплатно онлайн LinkedIn Контент Календарь для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
+    "linkedin-hashtag-generator_name": "LinkedIn Хештег Генератор",
+    "linkedin-hashtag-generator_desc": "Бесплатно онлайн LinkedIn Хештег Генератор для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
+    "linkedin-hook-generator_name": "LinkedIn Крючок Генератор",
+    "linkedin-hook-generator_desc": "Бесплатно онлайн LinkedIn Крючок Генератор для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
+    "linkedin-questions-for-engagement_name": "LinkedIn Вопросы For Взаимодействие",
+    "linkedin-questions-for-engagement_desc": "Бесплатно онлайн LinkedIn Вопросы for Взаимодействие для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
+    "linkedin-username-generator_name": "LinkedIn Имя пользователя Генератор",
+    "linkedin-username-generator_desc": "Бесплатно онлайн LinkedIn Имя пользователя Генератор для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
+    "local-business-hook-generator_name": "Местный бизнес Крючок Генератор",
+    "local-business-hook-generator_desc": "Привлечь local клиентов с прямые и эффективные сообщения.",
+    "luxury-lifestyle-caption-maker_name": "Люкс Образ жизни Подпись Maker",
+    "luxury-lifestyle-caption-maker_desc": "Изысканные тексты that отражают a премиум и аспирационный бренд.",
+    "mechanic-tips-video-ideas_name": "Механик Советы Видео Идеи",
+    "mechanic-tips-video-ideas_desc": "Практичный maintenance совет, который экономит деньги вашей аудитории.",
+    "meme-sound-idea-generator_name": "Мем Звук Идея Генератор",
+    "meme-sound-idea-generator_desc": "Найдите идеальное аудио to сделайте ваши видео общедоступные и забавные.",
+    "model-username-generator_name": "Модель Имя пользователя Генератор",
+    "model-username-generator_desc": "Создание уникального and профессиональная идентичность for your карьера модели.",
+    "motivational-quotes-generator_name": "Мотивационный Цитаты Генератор",
+    "motivational-quotes-generator_desc": "Мощные цитаты that вдохновить на действие and увеличить взаимодействие.",
+    "motivational-shorts-generator_name": "Мотивационный Шорты Генератор",
+    "motivational-shorts-generator_desc": "Создавайте вдохновляющий контент that глубоко связывает with ваши подписчики.",
+    "movie-review-template_name": "Фильм Обзор Шаблон",
+    "movie-review-template_desc": "Критический и развлекательный структуры for анализ современного кинематографа.",
+    "30-day-content-challenge_name": "Челлендж на 30 дней",
+    "30-day-content-challenge_desc": "Полный месячный план по увеличению вашего присутствия в социальных сетях.",
+    "aesthetic-caption-generator_name": "Генератор эстетичных подписей",
+    "aesthetic-caption-generator_desc": "Создавайте элегантные и визуально привлекательные подписи к постам.",
+    "algorithm-trigger-title-maker_name": "Генератор заголовков Algorithm-Trigger",
+    "algorithm-trigger-title-maker_desc": "Заголовки, разработанные для привлечения аудитории и алгоритмов поиска.",
+    "anime-edit-caption-maker_name": "Генератор подписей для аниме-видео",
+    "anime-edit-caption-maker_desc": "Эпические и стилизованные фразы для ваших лучших аниме-монтажей.",
+    "asmr-video-idea-generator_name": "Генератор идей ASMR-видео",
+    "asmr-video-idea-generator_desc": "Сенсорные и расслабляющие идеи для ваших иммерсивных аудиовидео.",
+    "b2b-content-plan-generator_name": "Генератор B2B-плана контента",
+    "b2b-content-plan-generator_desc": "Ориентированные на результаты стратегии контента для бизнеса и профессионалов.",
+    "beauty-routine-video-ideas_name": "Идеи видео о рутине красоты",
+    "beauty-routine-video-ideas_desc": "Практичный контент о уходе за кожей и макияже, который полюбит ваша аудитория.",
+    "business-bio-generator_name": "Генератор профессиональной биографии",
+    "business-bio-generator_desc": "Напишите профессиональную биографию, которая превратит посетителей в клиентов.",
+    "car-guy-caption-generator_name": "Генератор подписей для любителей автомобилей",
+    "car-guy-caption-generator_desc": "Мощные подписи к вашей страсти к автомобильной культуре.",
+    "clickbait-title-maker_name": "Генератор кликбейт-заголовков",
+    "clickbait-title-maker_desc": "Создавайте неотразимые заголовки, которые привлекают массовые клики и просмотры.",
+    "compilation-video-title-maker_name": "Генератор заголовков для видео-компиляций",
+    "compilation-video-title-maker_desc": "Прямые заголовки для резюмирования лучшего тематического контента.",
+    "couple-caption-generator_name": "Генератор подписей для пар",
+    "couple-caption-generator_desc": "Идеальные романтические фразы к вашим совместным фото и видео.",
+    "crypto-trading-content-plan_name": "План контента криптотрейдинга",
+    "crypto-trading-content-plan_desc": "Анализируйте рынок и делитесь прогнозами с четкой стратегией.",
+    "dance-trend-predictor_name": "Предсказатель танцевальных трендов",
+    "dance-trend-predictor_desc": "Предсказывайте следующие большие хореографические тренды на TikTok.",
+    "day-in-the-life-script_name": "Сценарий дня из жизни",
+    "day-in-the-life-script_desc": "Превратите свою ежедневную рутину в развлекательный вирусный контент.",
+    "digital-nomad-bio-ideas_name": "Идеи биографии цифрового кочевника",
+    "digital-nomad-bio-ideas_desc": "Отразите свой свободный и профессиональный образ жизни в профиле.",
+    "diy-craft-script-idea_name": "Идеи сценариев для DIY-ремесел",
+    "diy-craft-script-idea_desc": "Простые творческие шаги для направления ваших рукодельных проектов.",
+    "e-commerce-video-ideas_name": "Идеи видео для e-commerce",
+    "e-commerce-video-ideas_desc": "Показывайте свои продукты привлекательно, чтобы увеличить продажи.",
+    "event-planner-content-plan_name": "План контента для организатора мероприятий",
+    "event-planner-content-plan_desc": "Визуальные стратегии для продвижения праздников и специальных событий.",
+    "facebook-bio-ideas_name": "Идеи биографии Facebook",
+    "facebook-bio-ideas_desc": "Генерируйте готовые идеи биографии для создателей социальных сетей.",
+    "facebook-caption-generator_name": "Генератор подписей Facebook",
+    "facebook-caption-generator_desc": "Генерируйте готовые подписи Facebook для создателей социальных сетей.",
+    "facebook-content-calendar_name": "Календарь контента Facebook",
+    "facebook-content-calendar_desc": "Генерируйте готовые календари контента Facebook для создателей.",
+    "facebook-hashtag-generator_name": "Генератор хэштегов Facebook",
+    "facebook-hashtag-generator_desc": "Генерируйте готовые хэштеги Facebook для создателей социальных сетей.",
+    "facebook-hook-generator_name": "Генератор зацепок Facebook",
+    "facebook-hook-generator_desc": "Генерируйте готовые зацепки Facebook для создателей социальных сетей.",
+    "facebook-questions-for-engagement_name": "Вопросы для вовлечения на Facebook",
+    "facebook-questions-for-engagement_desc": "Генерируйте готовые вопросы Facebook для повышения вовлечения.",
+    "facebook-username-generator_name": "Генератор имен пользователей Facebook",
+    "facebook-username-generator_desc": "Генерируйте готовые имена пользователей Facebook для создателей социальных сетей.",
+    "facebook-video-ideas_name": "Идеи видео Facebook",
+    "facebook-video-ideas_desc": "Генерируйте готовые идеи видео Facebook для создателей.",
+    "facebook-video-script-template_name": "Шаблон скрипта видео Facebook",
+    "facebook-video-script-template_desc": "Генерируйте готовые шаблоны скриптов видео Facebook для создателей.",
+    "faceless-video-ideas_name": "Идеи видео без лица",
+    "faceless-video-ideas_desc": "Творческие концепции для каналов, которые успешны без показа лица.",
+    "finance-title-generator_name": "Генератор заголовков финансов",
+    "finance-title-generator_desc": "Четкие и профессиональные заголовки для советов по инвестициям и сбережениям.",
+    "fishing-video-title-maker_name": "Генератор заголовков видео рыбалки",
+    "fishing-video-title-maker_desc": "Захватывающие заголовки для ваших лучших улов и дней на воде.",
+    "fitness-hashtag-generator_name": "Генератор хэштегов фитнеса",
+    "fitness-hashtag-generator_desc": "Оптимизированные теги для охвата сообщества здоровья и фитнеса.",
+    "food-blogger-hashtag-generator_name": "Генератор хэштегов для пищевого блога",
+    "food-blogger-hashtag-generator_desc": "Добавьте ваши рецепты к поклонникам еды по всему миру.",
+    "gaming-idea-generator_name": "Генератор идей для геймеров",
+    "gaming-idea-generator_desc": "Свежие вирусные концепции для ваших игровых стримов и видео.",
+    "giveaway-caption-generator_name": "Генератор подписей для розыгрышей",
+    "giveaway-caption-generator_desc": "Четкие призывы к действию для повышения участия в ваших конкурсах.",
+    "graphic-design-hashtag-generator_name": "Генератор хэштегов графического дизайна",
+    "graphic-design-hashtag-generator_desc": "Позиционируйте портфолио вашего визуального дизайна перед клиентами и креативщиками.",
+    "gym-bro-hashtag-finder_name": "Поиск хэштегов для фитнесс-фанатов",
+    "gym-bro-hashtag-finder_desc": "Подключитесь к сообществу фитнеса и мотивируйте других тренироваться.",
+    "history-fact-script-maker_name": "Генератор сценариев исторических фактов",
+    "history-fact-script-maker_desc": "Превратите исторические данные в увлекательные факты для современной аудитории.",
+    "bio-generator_name": "Генератор биографии",
+    "bio-generator_desc": "Создайте профессиональную биографию, которая отражает вашу сущность."
   }
 }

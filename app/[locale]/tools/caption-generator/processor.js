@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'instagram', tone = 'engaging', target = 'general audience' } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
@@ -49,7 +50,7 @@ Generate exactly 6 captions using the frameworks above (vary them). Separate eac
 export const parseOutput = (output) => {
     return output.split('---')
         .map(s => s.trim())
-        .filter(s => s.length > 20)
+        .filter(s => weightedLength(s) > 20)
         .slice(0, 6);
 };
 

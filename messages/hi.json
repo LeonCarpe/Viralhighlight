@@ -249,1395 +249,6 @@
     "title": "प्रत्येक निर्माता के लिए शक्तिशाली उपकरण",
     "subtitle": "सरल, तेज, और हर हफ्ते आपके घंटे बचाने के लिए डिज़ाइन किया गया।"
   },
-  "tools": {
-    "hook_generator": {
-      "name": "हुक जनरेटर",
-      "description": "Genera हुक de apertura que detienen el scroll y mantienen a los espectadores enganchados."
-    },
-    "hashtag_generator": {
-      "name": "हैशटैग जनरेटर",
-      "description": "Encuentra los सर्वश्रेष्ठ हैशटैग para maximizar el पहुंच y la दृश्यता de tu सामग्री."
-    },
-    "video_ideas": {
-      "name": "विचार जनरेटर de Vídeo",
-      "description": "Nunca te quedes sin विचार. Obtén conceptos de वीडियो वायरल adaptados a tu nicho."
-    },
-    "bio_generator": {
-      "name": "बायो जनरेटर",
-      "description": "Escribe una bio cautivadora que convierta visitantes en अनुयायी."
-    },
-    "username_generator": {
-      "name": "उपयोगकर्ता नाम जनरेटर",
-      "description": "Encuentra un नाम de उपयोगकर्ता अनन्य y यादगार que represente tu marca."
-    },
-    "title_generator": {
-      "name": "शीर्षक जनरेटर",
-      "description": "Genera शीर्षक atractivos y clicables para tus वीडियो en segundos."
-    },
-    "emoji_generator": {
-      "name": "इमोजी जनरेटर",
-      "description": "Encuentra combinaciones de इमोजी perfectas para tus posts o जीवनी."
-    },
-    "character_counter": {
-      "name": "वर्ण काउंटर y Límites",
-      "description": "Verifica la longitud exacta de tus subशीर्षक y bio. Mantente dentro de los límites de Instagram, TikTok y Twitter."
-    },
-    "cta_generator": {
-      "name": "जनरेटर de Llamados a la Acción",
-      "description": "Genera llamadas a la acción atractivos que consiguen clics y अनुयायी."
-    },
-    "caption_generator": {
-      "name": "कैप्शन जनरेटर",
-      "description": "Genera textos cautivadores para tus posts de Instagram, TikTok y YouTube."
-    },
-    "script_generator": {
-      "name": "स्क्रिप्ट जनरेटर",
-      "description": "Crea स्क्रिप्ट de वीडियो increíblemente estructurados y con alta retención para TikTok y Reels."
-    },
-    "best_posting_time": {
-      "name": "Mejor Hora para Publicar",
-      "description": "No adivines. Descubre la hora ideal para subir वीडियो basados en tu nicho para que los algoritmos amplifiquen tu पहुंच."
-    },
-    "engagement_calculator": {
-      "name": "Calculadora de Interacciones",
-      "description": "Analiza instantáneamente si tu प्रोफ़ाइल es atractivo para los algoritmos o si tienes अनुयायी fantasma."
-    },
-    "niche_finder": {
-      "name": "Buscador de Nichos",
-      "description": "Descubre nichos con baja competencia y alto crecimiento adaptados a tu interés y plataforma para crecer तेज."
-    },
-    "profile_analyzer": {
-      "name": "Analizador de Perfil",
-      "description": "Obtén un informe de crecimiento honesto y detallado para tu प्रोफ़ाइल de TikTok, Instagram o YouTube con IA."
-    },
-    "viral_video_analyzer": {
-      "name": "Analizador de Vídeos Virales",
-      "description": "Desglosa cualquier वीडियो वायरल para revelar su हुक, estructura y por qué explotó, para que puedas replicarlo."
-    },
-    "competitor_analyzer": {
-      "name": "Analizador de Competencia",
-      "description": "Compara tu प्रोफ़ाइल con el de tu competencia para descubrir vacíos de सामग्री y ventajas estratégicas."
-    },
-    "video_predictor": {
-      "name": "Predictor de Vídeos",
-      "description": "Predice la probabilidad de que tu सामग्री se haga वायरल antes de publicarlo विश्लेषण करता हैndo su हुक y formato."
-    },
-    "content_gap_analyzer": {
-      "name": "Analizador de Oportunidades",
-      "description": "Encuentra oportunidades de सामग्री con alta búsqueda y baja competencia en tu nicho."
-    },
-    "viral_trend_detector": {
-      "name": "Detector de Tendencias Virales",
-      "description": "Obtén विचार de formatos y hooks para tu nicho, basadas en posts वायरल recientes."
-    },
-    "trending_hashtag_finder": {
-      "name": "Buscador de Hashtags en Tendencia",
-      "description": "Encuentra हैशटैग en tendencia para Instagram, TikTok y YouTube al instante. Introduce tu nicho y obtén las etiquetas que tu दर्शक realmente busca."
-    },
-    "instagram_reels_script_template": {
-      "name": "Plantilla de Guión para Instagram Reels",
-      "description": "Escribe un स्क्रिप्ट de alta retención para Reels con estructuras वायरल probadas. Gancho, desarrollo y CTA — listo para grabar en segundos."
-    },
-    "tiktok-hook-generator_name": {
-      "name": "हुक जनरेटर para TikTok"
-    },
-    "tiktok-hook-generator_desc": {
-      "name": "Genera automáticamente hooks para TikTok para aumentar tu पहुंच.",
-      "description": "TikTok हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-caption-generator_name": {
-      "name": "कैप्शन जनरेटर para TikTok"
-    },
-    "tiktok-caption-generator_desc": {
-      "name": "Genera automáticamente कैप्शन para TikTok para aumentar tu पहुंच.",
-      "description": "TikTok pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-title-generator_name": {
-      "name": "शीर्षक जनरेटर para TikTok"
-    },
-    "tiktok-title-generator_desc": {
-      "name": "Genera automáticamente शीर्षक para TikTok para aumentar tu पहुंच.",
-      "description": "TikTok शीर्षक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-hashtag-generator_name": {
-      "name": "हैशटैग जनरेटर para TikTok"
-    },
-    "tiktok-hashtag-generator_desc": {
-      "name": "Genera automáticamente हैशटैग para TikTok para aumentar tu पहुंच.",
-      "description": "TikTok हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-bio-generator_name": {},
-    "tiktok-bio-generator_desc": {},
-    "tiktok-username-generator_name": {
-      "name": "उपयोगकर्ता नाम जनरेटर para TikTok"
-    },
-    "tiktok-username-generator_desc": {
-      "name": "Genera automáticamente नाम de उपयोगकर्ता para TikTok para aumentar tu पहुंच.",
-      "description": "TikTok नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-content-idea-generator_name": {},
-    "tiktok-content-idea-generator_desc": {},
-    "tiktok-script-generator_name": {},
-    "tiktok-script-generator_desc": {},
-    "tiktok-content-plan-generator_name": {},
-    "tiktok-content-plan-generator_desc": {},
-    "tiktok-engagement-generator_name": {},
-    "tiktok-engagement-generator_desc": {},
-    "instagram-hook-generator_name": {
-      "name": "हुक जनरेटर para Instagram"
-    },
-    "instagram-hook-generator_desc": {
-      "name": "Genera automáticamente हुक para Instagram para aumentar tu पहुंच.",
-      "description": "Instagram हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-caption-generator_name": {
-      "name": "कैप्शन जनरेटर para Instagram"
-    },
-    "instagram-caption-generator_desc": {
-      "name": "Genera automáticamente कैप्शन para Instagram para aumentar tu पहुंच.",
-      "description": "Instagram pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-title-generator_name": {
-      "name": "शीर्षक जनरेटर para Instagram"
-    },
-    "instagram-title-generator_desc": {
-      "name": "Genera automáticamente शीर्षक para Instagram para aumentar tu पहुंच.",
-      "description": "Instagram शीर्षक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-hashtag-generator_name": {
-      "name": "हैशटैग जनरेटर para Instagram"
-    },
-    "instagram-hashtag-generator_desc": {
-      "name": "Genera automáticamente हैशटैग para Instagram para aumentar tu पहुंच.",
-      "description": "Instagram हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-bio-generator_name": {},
-    "instagram-bio-generator_desc": {},
-    "instagram-username-generator_name": {
-      "name": "उपयोगकर्ता नाम जनरेटर para Instagram"
-    },
-    "instagram-username-generator_desc": {
-      "name": "Genera automáticamente नाम de उपयोगकर्ता para Instagram para aumentar tu पहुंच.",
-      "description": "Instagram नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-content-idea-generator_name": {},
-    "instagram-content-idea-generator_desc": {},
-    "instagram-script-generator_name": {},
-    "instagram-script-generator_desc": {},
-    "instagram-content-plan-generator_name": {},
-    "instagram-content-plan-generator_desc": {},
-    "instagram-engagement-generator_name": {},
-    "instagram-engagement-generator_desc": {},
-    "youtube-shorts-hook-generator_name": {
-      "name": "हुक जनरेटर para YouTube Shorts"
-    },
-    "youtube-shorts-hook-generator_desc": {
-      "name": "Genera automáticamente हुक para YouTube Shorts para aumentar tu पहुंच.",
-      "description": "YouTube shorts हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-caption-generator_name": {
-      "name": "कैप्शन जनरेटर para YouTube Shorts"
-    },
-    "youtube-shorts-caption-generator_desc": {
-      "name": "Genera automáticamente कैप्शन para YouTube Shorts para aumentar tu पहुंच.",
-      "description": "YouTube shorts pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-title-generator_name": {
-      "name": "शीर्षक जनरेटर para YouTube Shorts"
-    },
-    "youtube-shorts-title-generator_desc": {
-      "name": "Genera automáticamente शीर्षक para YouTube Shorts para aumentar tu पहुंच.",
-      "description": "YouTube shorts शीर्षक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-hashtag-generator_name": {
-      "name": "हैशटैग जनरेटर para YouTube Shorts"
-    },
-    "youtube-shorts-hashtag-generator_desc": {
-      "name": "Genera automáticamente हैशटैग para YouTube Shorts para aumentar tu पहुंच.",
-      "description": "YouTube shorts हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-channel-description-generator_name": {},
-    "youtube-channel-description-generator_desc": {},
-    "youtube-shorts-username-generator_name": {
-      "name": "उपयोगकर्ता नाम जनरेटर para YouTube Shorts"
-    },
-    "youtube-shorts-username-generator_desc": {
-      "name": "Genera automáticamente नाम de उपयोगकर्ता para YouTube Shorts para aumentar tu पहुंच.",
-      "description": "YouTube shorts नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-content-idea-generator_name": {},
-    "youtube-shorts-content-idea-generator_desc": {},
-    "youtube-shorts-script-generator_name": {},
-    "youtube-shorts-script-generator_desc": {},
-    "youtube-shorts-content-plan-generator_name": {},
-    "youtube-shorts-content-plan-generator_desc": {},
-    "youtube-shorts-engagement-generator_name": {},
-    "youtube-shorts-engagement-generator_desc": {},
-    "viral-hook-generator_name": {},
-    "viral-hook-generator_desc": {},
-    "aesthetic-caption-generator_name": {},
-    "aesthetic-caption-generator_desc": {},
-    "clickbait-title-maker_name": {},
-    "clickbait-title-maker_desc": {},
-    "trending-hashtag-finder_name": {},
-    "trending-hashtag-finder_desc": {},
-    "business-bio-generator_name": {},
-    "business-bio-generator_desc": {},
-    "gaming-idea-generator_name": {},
-    "gaming-idea-generator_desc": {},
-    "faceless-video-ideas_name": {},
-    "faceless-video-ideas_desc": {},
-    "reels-script-writer_name": {},
-    "reels-script-writer_desc": {},
-    "30-day-content-challenge_name": {},
-    "30-day-content-challenge_desc": {},
-    "story-poll-generator_name": {},
-    "story-poll-generator_desc": {},
-    "motivational-shorts-generator_name": {},
-    "motivational-shorts-generator_desc": {},
-    "couple-caption-generator_name": {},
-    "couple-caption-generator_desc": {},
-    "fitness-hashtag-generator_name": {},
-    "fitness-hashtag-generator_desc": {},
-    "finance-title-generator_name": {},
-    "finance-title-generator_desc": {},
-    "pov-script-generator_name": {},
-    "pov-script-generator_desc": {},
-    "travel-caption-maker_name": {},
-    "travel-caption-maker_desc": {},
-    "meme-sound-idea-generator_name": {},
-    "meme-sound-idea-generator_desc": {},
-    "tech-review-script-generator_name": {},
-    "tech-review-script-generator_desc": {},
-    "b2b-content-plan-generator_name": {},
-    "b2b-content-plan-generator_desc": {},
-    "real-estate-hook-generator_name": {},
-    "real-estate-hook-generator_desc": {},
-    "food-blogger-hashtag-generator_name": {},
-    "food-blogger-hashtag-generator_desc": {},
-    "vlog-title-generator_name": {},
-    "vlog-title-generator_desc": {},
-    "anime-edit-caption-maker_name": {},
-    "anime-edit-caption-maker_desc": {},
-    "wedding-bio-generator_name": {},
-    "wedding-bio-generator_desc": {},
-    "algorithm-trigger-title-maker_name": {},
-    "algorithm-trigger-title-maker_desc": {},
-    "e-commerce-video-ideas_name": {},
-    "e-commerce-video-ideas_desc": {},
-    "model-username-generator_name": {},
-    "model-username-generator_desc": {},
-    "dance-trend-predictor_name": {},
-    "dance-trend-predictor_desc": {},
-    "true-crime-script-outline_name": {},
-    "true-crime-script-outline_desc": {},
-    "qa-sticker-idea-library_name": {},
-    "qa-sticker-idea-library_desc": {},
-    "day-in-the-life-script_name": {},
-    "day-in-the-life-script_desc": {},
-    "outfit-check-caption-generator_name": {},
-    "outfit-check-caption-generator_desc": {},
-    "unboxing-video-hooks_name": {},
-    "unboxing-video-hooks_desc": {},
-    "beauty-routine-video-ideas_name": {},
-    "beauty-routine-video-ideas_desc": {},
-    "motivational-quotes-generator_name": {},
-    "motivational-quotes-generator_desc": {},
-    "productivity-content-calendar_name": {},
-    "productivity-content-calendar_desc": {},
-    "skincare-hashtag-generator_name": {},
-    "skincare-hashtag-generator_desc": {},
-    "photography-username-maker_name": {},
-    "photography-username-maker_desc": {},
-    "podcast-clip-hook-generator_name": {},
-    "podcast-clip-hook-generator_desc": {},
-    "top-10-list-script-writer_name": {},
-    "top-10-list-script-writer_desc": {},
-    "giveaway-caption-generator_name": {},
-    "giveaway-caption-generator_desc": {},
-    "reaction-video-idea-maker_name": {},
-    "reaction-video-idea-maker_desc": {},
-    "storytime-video-hooks_name": {},
-    "storytime-video-hooks_desc": {},
-    "event-planner-content-plan_name": {},
-    "event-planner-content-plan_desc": {},
-    "street-interview-question-generator_name": {},
-    "street-interview-question-generator_desc": {},
-    "compilation-video-title-maker_name": {},
-    "compilation-video-title-maker_desc": {},
-    "luxury-lifestyle-caption-maker_name": {},
-    "luxury-lifestyle-caption-maker_desc": {},
-    "asmr-video-idea-generator_name": {},
-    "asmr-video-idea-generator_desc": {},
-    "diy-craft-script-idea_name": {},
-    "diy-craft-script-idea_desc": {},
-    "graphic-design-hashtag-generator_name": {},
-    "graphic-design-hashtag-generator_desc": {},
-    "song-promo-campaign-planner_name": {},
-    "song-promo-campaign-planner_desc": {},
-    "movie-review-template_name": {},
-    "movie-review-template_desc": {},
-    "pet-influencer-bio-generator_name": {},
-    "pet-influencer-bio-generator_desc": {},
-    "local-business-hook-generator_name": {},
-    "local-business-hook-generator_desc": {},
-    "language-learning-ideas_name": {},
-    "language-learning-ideas_desc": {},
-    "restaurant-reel-storyboards_name": {},
-    "restaurant-reel-storyboards_desc": {},
-    "car-guy-caption-generator_name": {},
-    "car-guy-caption-generator_desc": {},
-    "fishing-video-title-maker_name": {},
-    "fishing-video-title-maker_desc": {},
-    "tattoo-artist-content-plan_name": {},
-    "tattoo-artist-content-plan_desc": {},
-    "thrift-haul-idea-generator_name": {},
-    "thrift-haul-idea-generator_desc": {},
-    "sneakerhead-script-template_name": {},
-    "sneakerhead-script-template_desc": {},
-    "gym-bro-hashtag-finder_name": {},
-    "gym-bro-hashtag-finder_desc": {},
-    "teacher-advice-hooks_name": {},
-    "teacher-advice-hooks_desc": {},
-    "sports-highlight-title-generator_name": {},
-    "sports-highlight-title-generator_desc": {},
-    "nail-tech-username-maker_name": {},
-    "nail-tech-username-maker_desc": {},
-    "lawyer-video-content-generator_name": {},
-    "lawyer-video-content-generator_desc": {},
-    "history-fact-script-maker_name": {},
-    "history-fact-script-maker_desc": {},
-    "digital-nomad-bio-ideas_name": {},
-    "digital-nomad-bio-ideas_desc": {},
-    "mechanic-tips-video-ideas_name": {},
-    "mechanic-tips-video-ideas_desc": {},
-    "crypto-trading-content-plan_name": {},
-    "crypto-trading-content-plan_desc": {},
-    "30_day_content_challenge": {
-      "name": "30 día सामग्री reto",
-      "description": "30 día सामग्री reto मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "aesthetic_caption_generator": {
-      "name": "Estético pie de फोटो जनरेटर",
-      "description": "Estético pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "aesthetic_instagram_captions": {
-      "name": "Estético Instagram pies de फोटो",
-      "description": "Estético Instagram pies de फोटो मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "aesthetic_modeling_usernames": {
-      "name": "Estético modeling नाम de उपयोगकर्ता",
-      "description": "Estético modeling नाम de उपयोगकर्ता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "algorithm_trigger_title_maker": {
-      "name": "Algorithm trigger शीर्षक निर्माता",
-      "description": "Algorithm trigger शीर्षक निर्माता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "anime_edit_caption_maker": {
-      "name": "Anime edit pie de फोटो निर्माता",
-      "description": "Anime edit pie de फोटो निर्माता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "anime_edit_tiktok_captions": {
-      "name": "Anime edit TikTok pies de फोटो",
-      "description": "Anime edit TikTok pies de फोटो मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "asmr_video_idea_generator": {
-      "name": "Asmr वीडियो idea जनरेटर",
-      "description": "Asmr वीडियो idea जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "b2b_content_plan_generator": {
-      "name": "B2b सामग्री plan जनरेटर",
-      "description": "B2b सामग्री plan जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "b2b_instagram_content_strategy": {
-      "name": "B2b Instagram सामग्री strategy",
-      "description": "B2b Instagram सामग्री strategy मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "beauty_routine_tiktok_ideas": {
-      "name": "Beauty routine TikTok विचार",
-      "description": "Beauty routine TikTok विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "beauty_routine_video_ideas": {
-      "name": "Beauty routine वीडियो विचार",
-      "description": "Beauty routine वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "business_bio_generator": {
-      "name": "Negocio जीवनी जनरेटर",
-      "description": "Negocio जीवनी जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "car_guy_caption_generator": {
-      "name": "Car guy pie de फोटो जनरेटर",
-      "description": "Car guy pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "clickbait_title_maker": {
-      "name": "Clickbait शीर्षक निर्माता",
-      "description": "Clickbait शीर्षक निर्माता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "compilation_video_title_maker": {
-      "name": "Compilation वीडियो शीर्षक निर्माता",
-      "description": "Compilation वीडियो शीर्षक निर्माता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "couple_caption_generator": {
-      "name": "Couple pie de फोटो जनरेटर",
-      "description": "Couple pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "crypto_trading_content_plan": {
-      "name": "Crypto trading सामग्री plan",
-      "description": "Crypto trading सामग्री plan मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "dance_trend_predictor": {
-      "name": "Dance tendencia predictor",
-      "description": "Dance tendencia predictor मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "day_in_the_life_script": {
-      "name": "Día en el life स्क्रिप्ट",
-      "description": "Día en el life स्क्रिप्ट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "day_in_the_life_tiktok_ideas": {
-      "name": "Día en el life TikTok विचार",
-      "description": "Día en el life TikTok विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "digital_nomad_bio_ideas": {
-      "name": "Digital nomad जीवनी विचार",
-      "description": "Digital nomad जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "diy_craft_script_idea": {
-      "name": "Diy craft स्क्रिप्ट idea",
-      "description": "Diy craft स्क्रिप्ट idea मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "e_commerce_video_ideas": {
-      "name": "E commerce वीडियो विचार",
-      "description": "E commerce वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "event_planner_content_plan": {
-      "name": "Event planificador सामग्री plan",
-      "description": "Event planificador सामग्री plan मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook-bio-ideas_desc": {
-      "description": "Facebook जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook-bio-ideas_name": {
-      "name": "Facebook जीवनी विचार"
-    },
-    "facebook-caption-generator_desc": {
-      "description": "Facebook pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook-caption-generator_name": {
-      "name": "Facebook pie de फोटो जनरेटर"
-    },
-    "facebook-content-calendar_desc": {
-      "description": "Facebook सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook-content-calendar_name": {
-      "name": "Facebook सामग्री कैलेंडर"
-    },
-    "facebook-hashtag-generator_desc": {
-      "description": "Facebook हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook-hashtag-generator_name": {
-      "name": "Facebook हैशटैग जनरेटर"
-    },
-    "facebook-hook-generator_desc": {
-      "description": "Facebook हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook-hook-generator_name": {
-      "name": "Facebook हुक जनरेटर"
-    },
-    "facebook-questions-for-engagement_desc": {
-      "description": "Facebook questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook-questions-for-engagement_name": {
-      "name": "Facebook questions para संलग्नता"
-    },
-    "facebook-username-generator_desc": {
-      "description": "Facebook नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook-username-generator_name": {
-      "name": "Facebook नाम de उपयोगकर्ता जनरेटर"
-    },
-    "facebook-video-ideas_desc": {
-      "description": "Facebook वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook-video-ideas_name": {
-      "name": "Facebook वीडियो विचार"
-    },
-    "facebook-video-script-template_desc": {
-      "description": "Facebook वीडियो स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook-video-script-template_name": {
-      "name": "Facebook वीडियो स्क्रिप्ट टेम्पलेट"
-    },
-    "faceless_tiktok_account_ideas": {
-      "name": "Faceless TikTok account विचार",
-      "description": "Faceless TikTok account विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "faceless_video_ideas": {
-      "name": "Faceless वीडियो विचार",
-      "description": "Faceless वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "finance_title_generator": {
-      "name": "Finance शीर्षक जनरेटर",
-      "description": "Finance शीर्षक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "fishing_video_title_maker": {
-      "name": "Fishing वीडियो शीर्षक निर्माता",
-      "description": "Fishing वीडियो शीर्षक निर्माता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "fitness_hashtag_generator": {
-      "name": "Fitness हैशटैग जनरेटर",
-      "description": "Fitness हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "food_blogger_hashtag_generator": {
-      "name": "Food blogger हैशटैग जनरेटर",
-      "description": "Food blogger हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "food_blogger_hashtags_instagram": {
-      "name": "Food blogger हैशटैग Instagram",
-      "description": "Food blogger हैशटैग Instagram मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "gaming_idea_generator": {
-      "name": "Gaming idea जनरेटर",
-      "description": "Gaming idea जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "giveaway_caption_generator": {
-      "name": "Giveaway pie de फोटो जनरेटर",
-      "description": "Giveaway pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "graphic_design_hashtag_generator": {
-      "name": "Graphic design हैशटैग जनरेटर",
-      "description": "Graphic design हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "gym_bro_hashtag_finder": {
-      "name": "Gym bro हैशटैग buscador",
-      "description": "Gym bro हैशटैग buscador मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "history_fact_script_maker": {
-      "name": "History fact स्क्रिप्ट निर्माता",
-      "description": "History fact स्क्रिप्ट निर्माता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_bio_for_business": {
-      "name": "Instagram जीवनी para negocio",
-      "description": "Instagram जीवनी para negocio मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_bio_generator": {
-      "name": "Instagram जीवनी जनरेटर",
-      "description": "Instagram जीवनी जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-bio-ideas_desc": {
-      "description": "Instagram जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-bio-ideas_name": {
-      "name": "Instagram जीवनी विचार"
-    },
-    "instagram-content-calendar_desc": {
-      "description": "Instagram सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-content-calendar_name": {
-      "name": "Instagram सामग्री कैलेंडर"
-    },
-    "instagram_content_idea_generator": {
-      "name": "Instagram सामग्री idea जनरेटर",
-      "description": "Instagram सामग्री idea जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_content_plan_generator": {
-      "name": "Instagram सामग्री plan जनरेटर",
-      "description": "Instagram सामग्री plan जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_engagement_generator": {
-      "name": "Instagram संलग्नता जनरेटर",
-      "description": "Instagram संलग्नता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_fitness_hashtags": {
-      "name": "Instagram fitness हैशटैग",
-      "description": "Instagram fitness हैशटैग मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-questions-for-engagement_desc": {
-      "description": "Instagram questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-questions-for-engagement_name": {
-      "name": "Instagram questions para संलग्नता"
-    },
-    "instagram_script_generator": {
-      "name": "Instagram स्क्रिप्ट जनरेटर",
-      "description": "Instagram स्क्रिप्ट जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_story_poll_ideas": {
-      "name": "Instagram historia poll विचार",
-      "description": "Instagram historia poll विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-video-ideas_desc": {
-      "description": "Instagram वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-video-ideas_name": {
-      "name": "Instagram वीडियो विचार"
-    },
-    "instagram-video-script-template_desc": {
-      "description": "Instagram वीडियो स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram-video-script-template_name": {
-      "name": "Instagram वीडियो स्क्रिप्ट टेम्पलेट"
-    },
-    "language_learning_ideas": {
-      "name": "Language learning विचार",
-      "description": "Language learning विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "lawyer_video_content_generator": {
-      "name": "Lawyer वीडियो सामग्री जनरेटर",
-      "description": "Lawyer वीडियो सामग्री जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin-article-ideas_desc": {
-      "description": "LinkedIn article विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin-article-ideas_name": {
-      "name": "LinkedIn article विचार"
-    },
-    "linkedin-bio-ideas_desc": {
-      "description": "LinkedIn जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin-bio-ideas_name": {
-      "name": "LinkedIn जीवनी विचार"
-    },
-    "linkedin-caption-generator_desc": {
-      "description": "LinkedIn pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin-caption-generator_name": {
-      "name": "LinkedIn pie de फोटो जनरेटर"
-    },
-    "linkedin-content-calendar_desc": {
-      "description": "LinkedIn सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin-content-calendar_name": {
-      "name": "LinkedIn सामग्री कैलेंडर"
-    },
-    "linkedin-hashtag-generator_desc": {
-      "description": "LinkedIn हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin-hashtag-generator_name": {
-      "name": "LinkedIn हैशटैग जनरेटर"
-    },
-    "linkedin-hook-generator_desc": {
-      "description": "LinkedIn हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin-hook-generator_name": {
-      "name": "LinkedIn हुक जनरेटर"
-    },
-    "linkedin-questions-for-engagement_desc": {
-      "description": "LinkedIn questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin-questions-for-engagement_name": {
-      "name": "LinkedIn questions para संलग्नता"
-    },
-    "linkedin-username-generator_desc": {
-      "description": "LinkedIn नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin-username-generator_name": {
-      "name": "LinkedIn नाम de उपयोगकर्ता जनरेटर"
-    },
-    "local_business_hook_generator": {
-      "name": "Local negocio हुक जनरेटर",
-      "description": "Local negocio हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "luxury_lifestyle_caption_maker": {
-      "name": "Luxury lifestyle pie de फोटो निर्माता",
-      "description": "Luxury lifestyle pie de फोटो निर्माता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "mechanic_tips_video_ideas": {
-      "name": "Mechanic tips वीडियो विचार",
-      "description": "Mechanic tips वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "meme_sound_idea_generator": {
-      "name": "Meme sound idea जनरेटर",
-      "description": "Meme sound idea जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "model_username_generator": {
-      "name": "Modelo नाम de उपयोगकर्ता जनरेटर",
-      "description": "Modelo नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "motivational_quotes_generator": {
-      "name": "Motivacional citas जनरेटर",
-      "description": "Motivacional citas जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "motivational_shorts_generator": {
-      "name": "Motivacional shorts जनरेटर",
-      "description": "Motivacional shorts जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "movie_review_template": {
-      "name": "Movie reseña टेम्पलेट",
-      "description": "Movie reseña टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "nail_tech_username_maker": {
-      "name": "Nail tech नाम de उपयोगकर्ता निर्माता",
-      "description": "Nail tech नाम de उपयोगकर्ता निर्माता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "outfit_check_caption_generator": {
-      "name": "Outfit check pie de फोटो जनरेटर",
-      "description": "Outfit check pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "outfit_check_captions": {
-      "name": "Outfit check pies de फोटो",
-      "description": "Outfit check pies de फोटो मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pet_influencer_bio_generator": {
-      "name": "Pet influencer जीवनी जनरेटर",
-      "description": "Pet influencer जीवनी जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "photography_username_maker": {
-      "name": "Photography नाम de उपयोगकर्ता निर्माता",
-      "description": "Photography नाम de उपयोगकर्ता निर्माता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest-bio-ideas_desc": {
-      "description": "Pinterest जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest-bio-ideas_name": {
-      "name": "Pinterest जीवनी विचार"
-    },
-    "pinterest-caption-generator_desc": {
-      "description": "Pinterest pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest-caption-generator_name": {
-      "name": "Pinterest pie de फोटो जनरेटर"
-    },
-    "pinterest-content-calendar_desc": {
-      "description": "Pinterest सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest-content-calendar_name": {
-      "name": "Pinterest सामग्री कैलेंडर"
-    },
-    "pinterest-hashtag-generator_desc": {
-      "description": "Pinterest हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest-hashtag-generator_name": {
-      "name": "Pinterest हैशटैग जनरेटर"
-    },
-    "pinterest-hook-generator_desc": {
-      "description": "Pinterest हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest-hook-generator_name": {
-      "name": "Pinterest हुक जनरेटर"
-    },
-    "pinterest-questions-for-engagement_desc": {
-      "description": "Pinterest questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest-questions-for-engagement_name": {
-      "name": "Pinterest questions para संलग्नता"
-    },
-    "pinterest-username-generator_desc": {
-      "description": "Pinterest नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest-username-generator_name": {
-      "name": "Pinterest नाम de उपयोगकर्ता जनरेटर"
-    },
-    "pinterest-video-ideas_desc": {
-      "description": "Pinterest वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest-video-ideas_name": {
-      "name": "Pinterest वीडियो विचार"
-    },
-    "pinterest-video-script-template_desc": {
-      "description": "Pinterest वीडियो स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest-video-script-template_name": {
-      "name": "Pinterest वीडियो स्क्रिप्ट टेम्पलेट"
-    },
-    "podcast_clip_hook_generator": {
-      "name": "Podcast clip हुक जनरेटर",
-      "description": "Podcast clip हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pov_script_generator": {
-      "name": "Pov स्क्रिप्ट जनरेटर",
-      "description": "Pov स्क्रिप्ट जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "productivity_content_calendar": {
-      "name": "Productivity सामग्री कैलेंडर",
-      "description": "Productivity सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "qa_sticker_idea_library": {
-      "name": "Qa sticker idea library",
-      "description": "Qa sticker idea library मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "reaction_video_idea_maker": {
-      "name": "Reaction वीडियो idea निर्माता",
-      "description": "Reaction वीडियो idea निर्माता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "real_estate_hook_generator": {
-      "name": "Real estate हुक जनरेटर",
-      "description": "Real estate हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "real_estate_tiktok_hooks": {
-      "name": "Real estate TikTok हुक",
-      "description": "Real estate TikTok हुक मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "reels_script_writer": {
-      "name": "Reels स्क्रिप्ट writer",
-      "description": "Reels स्क्रिप्ट writer मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "restaurant_reel_storyboards": {
-      "name": "Restaurant reel storyboards",
-      "description": "Restaurant reel storyboards मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "skincare_hashtag_generator": {
-      "name": "Skincare हैशटैग जनरेटर",
-      "description": "Skincare हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "sneakerhead_script_template": {
-      "name": "Sneakerhead स्क्रिप्ट टेम्पलेट",
-      "description": "Sneakerhead स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "song_promo_campaign_planner": {
-      "name": "Song promo campaign planificador",
-      "description": "Song promo campaign planificador मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "sports_highlight_title_generator": {
-      "name": "Sports highlight शीर्षक जनरेटर",
-      "description": "Sports highlight शीर्षक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "story_poll_generator": {
-      "name": "Historia poll जनरेटर",
-      "description": "Historia poll जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "storytime_video_hooks": {
-      "name": "Storytime वीडियो हुक",
-      "description": "Storytime वीडियो हुक मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "street_interview_question_generator": {
-      "name": "Street interview question जनरेटर",
-      "description": "Street interview question जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tattoo_artist_content_plan": {
-      "name": "Tattoo artist सामग्री plan",
-      "description": "Tattoo artist सामग्री plan मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "teacher_advice_hooks": {
-      "name": "Teacher advice हुक",
-      "description": "Teacher advice हुक मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tech_review_script_generator": {
-      "name": "Tech reseña स्क्रिप्ट जनरेटर",
-      "description": "Tech reseña स्क्रिप्ट जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tech_review_script_template": {
-      "name": "Tech reseña स्क्रिप्ट टेम्पलेट",
-      "description": "Tech reseña स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "thrift_haul_idea_generator": {
-      "name": "Thrift haul idea जनरेटर",
-      "description": "Thrift haul idea जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_30_day_challenge_ideas": {
-      "name": "TikTok 30 día reto विचार",
-      "description": "TikTok 30 día reto विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_bio_generator": {
-      "name": "TikTok जीवनी जनरेटर",
-      "description": "TikTok जीवनी जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-bio-ideas_desc": {
-      "description": "TikTok जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-bio-ideas_name": {
-      "name": "TikTok जीवनी विचार"
-    },
-    "tiktok_captions_for_couples": {
-      "name": "TikTok pies de फोटो para couples",
-      "description": "TikTok pies de फोटो para couples मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-content-calendar_desc": {
-      "description": "TikTok सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-content-calendar_name": {
-      "name": "TikTok सामग्री कैलेंडर"
-    },
-    "tiktok_content_idea_generator": {
-      "name": "TikTok सामग्री idea जनरेटर",
-      "description": "TikTok सामग्री idea जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_content_plan_generator": {
-      "name": "TikTok सामग्री plan जनरेटर",
-      "description": "TikTok सामग्री plan जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_dance_trends": {
-      "name": "TikTok dance tendencias",
-      "description": "TikTok dance tendencias मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_engagement_generator": {
-      "name": "TikTok संलग्नता जनरेटर",
-      "description": "TikTok संलग्नता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_ideas_for_small_business": {
-      "name": "TikTok विचार para pequeño negocio",
-      "description": "TikTok विचार para pequeño negocio मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_meme_ideas": {
-      "name": "TikTok meme विचार",
-      "description": "TikTok meme विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_pov_ideas": {
-      "name": "TikTok pov विचार",
-      "description": "TikTok pov विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-questions-for-engagement_desc": {
-      "description": "TikTok questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-questions-for-engagement_name": {
-      "name": "TikTok questions para संलग्नता"
-    },
-    "tiktok_script_generator": {
-      "name": "TikTok स्क्रिप्ट जनरेटर",
-      "description": "TikTok स्क्रिप्ट जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-video-ideas_desc": {
-      "description": "TikTok वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-video-ideas_name": {
-      "name": "TikTok वीडियो विचार"
-    },
-    "tiktok-video-script-template_desc": {
-      "description": "TikTok वीडियो स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok-video-script-template_name": {
-      "name": "TikTok वीडियो स्क्रिप्ट टेम्पलेट"
-    },
-    "tiktok_viral_hooks": {
-      "name": "TikTok वायरल हुक",
-      "description": "TikTok वायरल हुक मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "top_10_list_script_writer": {
-      "name": "Top 10 list स्क्रिप्ट writer",
-      "description": "Top 10 list स्क्रिप्ट writer मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "travel_caption_maker": {
-      "name": "Travel pie de फोटो निर्माता",
-      "description": "Travel pie de फोटो निर्माता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "travel_instagram_captions": {
-      "name": "Travel Instagram pies de फोटो",
-      "description": "Travel Instagram pies de फोटो मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "trending_tiktok_hashtags_today": {
-      "name": "Trending TikTok हैशटैग today",
-      "description": "Trending TikTok हैशटैग today मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "true_crime_script_outline": {
-      "name": "True crimen स्क्रिप्ट outline",
-      "description": "True crimen स्क्रिप्ट outline मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "true_crime_script_template": {
-      "name": "True crimen स्क्रिप्ट टेम्पलेट",
-      "description": "True crimen स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter-bio-ideas_desc": {
-      "description": "Twitter जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter-bio-ideas_name": {
-      "name": "Twitter जीवनी विचार"
-    },
-    "twitter-caption-generator_desc": {
-      "description": "Twitter pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter-caption-generator_name": {
-      "name": "Twitter pie de फोटो जनरेटर"
-    },
-    "twitter-content-calendar_desc": {
-      "description": "Twitter सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter-content-calendar_name": {
-      "name": "Twitter सामग्री कैलेंडर"
-    },
-    "twitter-hashtag-generator_desc": {
-      "description": "Twitter हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter-hashtag-generator_name": {
-      "name": "Twitter हैशटैग जनरेटर"
-    },
-    "twitter-hook-generator_desc": {
-      "description": "Twitter हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter-hook-generator_name": {
-      "name": "Twitter हुक जनरेटर"
-    },
-    "twitter-questions-for-engagement_desc": {
-      "description": "Twitter questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter-questions-for-engagement_name": {
-      "name": "Twitter questions para संलग्नता"
-    },
-    "twitter-username-generator_desc": {
-      "description": "Twitter नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter-username-generator_name": {
-      "name": "Twitter नाम de उपयोगकर्ता जनरेटर"
-    },
-    "twitter-video-ideas_desc": {
-      "description": "Twitter वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter-video-ideas_name": {
-      "name": "Twitter वीडियो विचार"
-    },
-    "twitter-video-script-template_desc": {
-      "description": "Twitter वीडियो स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter-video-script-template_name": {
-      "name": "Twitter वीडियो स्क्रिप्ट टेम्पलेट"
-    },
-    "unboxing_video_hooks": {
-      "name": "Unboxing वीडियो हुक",
-      "description": "Unboxing वीडियो हुक मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "viral_hook_generator": {
-      "name": "Viral हुक जनरेटर",
-      "description": "Viral हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "vlog_title_generator": {
-      "name": "Vlog शीर्षक जनरेटर",
-      "description": "Vlog शीर्षक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "wedding_bio_generator": {
-      "name": "Boda जीवनी जनरेटर",
-      "description": "Boda जीवनी जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "wedding_instagram_bio": {
-      "name": "Boda Instagram जीवनी",
-      "description": "Boda Instagram जीवनी मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_channel_description_generator": {
-      "name": "YouTube channel विवरण जनरेटर",
-      "description": "YouTube channel विवरण जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_finance_video_titles": {
-      "name": "YouTube finance वीडियो शीर्षक",
-      "description": "YouTube finance वीडियो शीर्षक मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_algorithm_titles": {
-      "name": "YouTube shorts algorithm शीर्षक",
-      "description": "YouTube shorts algorithm शीर्षक मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-bio-ideas_desc": {
-      "description": "YouTube shorts जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-bio-ideas_name": {
-      "name": "YouTube shorts जीवनी विचार"
-    },
-    "youtube_shorts_clickbait_titles": {
-      "name": "YouTube shorts clickbait शीर्षक",
-      "description": "YouTube shorts clickbait शीर्षक मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-content-calendar_desc": {
-      "description": "YouTube shorts सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-content-calendar_name": {
-      "name": "YouTube shorts सामग्री कैलेंडर"
-    },
-    "youtube_shorts_content_idea_generator": {
-      "name": "YouTube shorts सामग्री idea जनरेटर",
-      "description": "YouTube shorts सामग्री idea जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_content_plan_generator": {
-      "name": "YouTube shorts सामग्री plan जनरेटर",
-      "description": "YouTube shorts सामग्री plan जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_engagement_generator": {
-      "name": "YouTube shorts संलग्नता जनरेटर",
-      "description": "YouTube shorts संलग्नता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_gaming_ideas": {
-      "name": "YouTube shorts gaming विचार",
-      "description": "YouTube shorts gaming विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_motivation_ideas": {
-      "name": "YouTube shorts motivation विचार",
-      "description": "YouTube shorts motivation विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-questions-for-engagement_desc": {
-      "description": "YouTube shorts questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-questions-for-engagement_name": {
-      "name": "YouTube shorts questions para संलग्नता"
-    },
-    "youtube_shorts_script_generator": {
-      "name": "YouTube shorts स्क्रिप्ट जनरेटर",
-      "description": "YouTube shorts स्क्रिप्ट जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-video-ideas_desc": {
-      "description": "YouTube shorts वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-video-ideas_name": {
-      "name": "YouTube shorts वीडियो विचार"
-    },
-    "youtube-shorts-video-script-template_desc": {
-      "description": "YouTube shorts वीडियो स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube-shorts-video-script-template_name": {
-      "name": "YouTube shorts वीडियो स्क्रिप्ट टेम्पलेट"
-    },
-    "youtube_vlog_titles": {
-      "name": "YouTube vlog शीर्षक",
-      "description": "YouTube vlog शीर्षक मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook_bio_ideas": {
-      "name": "Facebook जीवनी विचार",
-      "description": "Facebook जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook_caption_generator": {
-      "name": "Facebook pie de फोटो जनरेटर",
-      "description": "Facebook pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook_content_calendar": {
-      "name": "Facebook सामग्री कैलेंडर",
-      "description": "Facebook सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook_hashtag_generator": {
-      "name": "Facebook हैशटैग जनरेटर",
-      "description": "Facebook हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook_hook_generator": {
-      "name": "Facebook हुक जनरेटर",
-      "description": "Facebook हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook_questions_for_engagement": {
-      "name": "Facebook questions para संलग्नता",
-      "description": "Facebook questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook_username_generator": {
-      "name": "Facebook नाम de उपयोगकर्ता जनरेटर",
-      "description": "Facebook नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook_video_ideas": {
-      "name": "Facebook वीडियो विचार",
-      "description": "Facebook वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "facebook_video_script_template": {
-      "name": "Facebook वीडियो स्क्रिप्ट टेम्पलेट",
-      "description": "Facebook वीडियो स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_bio_ideas": {
-      "name": "Instagram जीवनी विचार",
-      "description": "Instagram जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_caption_generator": {
-      "name": "कैप्शन जनरेटर para Instagram",
-      "description": "Instagram pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_content_calendar": {
-      "name": "Instagram सामग्री कैलेंडर",
-      "description": "Instagram सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_hashtag_generator": {
-      "name": "हैशटैग जनरेटर para Instagram",
-      "description": "Instagram हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_hook_generator": {
-      "name": "हुक जनरेटर para Instagram",
-      "description": "Instagram हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_qa_ideas": {
-      "name": "Instagram प्रश्नोत्तर आइडिया",
-      "description": "Instagram प्रश्नोत्तर आइडिया"
-    },
-    "instagram_questions_for_engagement": {
-      "name": "Instagram questions para संलग्नता",
-      "description": "Instagram questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_title_generator": {
-      "name": "शीर्षक जनरेटर para Instagram",
-      "description": "Instagram शीर्षक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_username_generator": {
-      "name": "उपयोगकर्ता नाम जनरेटर para Instagram",
-      "description": "Instagram नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_video_ideas": {
-      "name": "Instagram वीडियो विचार",
-      "description": "Instagram वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "instagram_video_script_template": {
-      "name": "Instagram वीडियो स्क्रिप्ट टेम्पलेट",
-      "description": "Instagram वीडियो स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin_article_ideas": {
-      "name": "LinkedIn article विचार",
-      "description": "LinkedIn article विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin_bio_ideas": {
-      "name": "LinkedIn जीवनी विचार",
-      "description": "LinkedIn जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin_caption_generator": {
-      "name": "LinkedIn pie de फोटो जनरेटर",
-      "description": "LinkedIn pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin_content_calendar": {
-      "name": "LinkedIn सामग्री कैलेंडर",
-      "description": "LinkedIn सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin_hashtag_generator": {
-      "name": "LinkedIn हैशटैग जनरेटर",
-      "description": "LinkedIn हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin_hook_generator": {
-      "name": "LinkedIn हुक जनरेटर",
-      "description": "LinkedIn हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin_questions_for_engagement": {
-      "name": "LinkedIn questions para संलग्नता",
-      "description": "LinkedIn questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "linkedin_username_generator": {
-      "name": "LinkedIn नाम de उपयोगकर्ता जनरेटर",
-      "description": "LinkedIn नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest_bio_ideas": {
-      "name": "Pinterest जीवनी विचार",
-      "description": "Pinterest जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest_caption_generator": {
-      "name": "Pinterest pie de फोटो जनरेटर",
-      "description": "Pinterest pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest_content_calendar": {
-      "name": "Pinterest सामग्री कैलेंडर",
-      "description": "Pinterest सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest_hashtag_generator": {
-      "name": "Pinterest हैशटैग जनरेटर",
-      "description": "Pinterest हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest_hook_generator": {
-      "name": "Pinterest हुक जनरेटर",
-      "description": "Pinterest हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest_questions_for_engagement": {
-      "name": "Pinterest questions para संलग्नता",
-      "description": "Pinterest questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest_username_generator": {
-      "name": "Pinterest नाम de उपयोगकर्ता जनरेटर",
-      "description": "Pinterest नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest_video_ideas": {
-      "name": "Pinterest वीडियो विचार",
-      "description": "Pinterest वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "pinterest_video_script_template": {
-      "name": "Pinterest वीडियो स्क्रिप्ट टेम्पलेट",
-      "description": "Pinterest वीडियो स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_bio_ideas": {
-      "name": "TikTok जीवनी विचार",
-      "description": "TikTok जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_caption_generator": {
-      "name": "कैप्शन जनरेटर para TikTok",
-      "description": "TikTok pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_content_calendar": {
-      "name": "TikTok सामग्री कैलेंडर",
-      "description": "TikTok सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_hashtag_generator": {
-      "name": "हैशटैग जनरेटर para TikTok",
-      "description": "TikTok हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_hook_generator": {
-      "name": "हुक जनरेटर para TikTok",
-      "description": "TikTok हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_questions_for_engagement": {
-      "name": "TikTok questions para संलग्नता",
-      "description": "TikTok questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_title_generator": {
-      "name": "शीर्षक जनरेटर para TikTok",
-      "description": "TikTok शीर्षक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_username_generator": {
-      "name": "उपयोगकर्ता नाम जनरेटर para TikTok",
-      "description": "TikTok नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_video_ideas": {
-      "name": "TikTok वीडियो विचार",
-      "description": "TikTok वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "tiktok_video_script_template": {
-      "name": "TikTok वीडियो स्क्रिप्ट टेम्पलेट",
-      "description": "TikTok वीडियो स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter_bio_ideas": {
-      "name": "Twitter जीवनी विचार",
-      "description": "Twitter जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter_caption_generator": {
-      "name": "Twitter pie de फोटो जनरेटर",
-      "description": "Twitter pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter_content_calendar": {
-      "name": "Twitter सामग्री कैलेंडर",
-      "description": "Twitter सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter_hashtag_generator": {
-      "name": "Twitter हैशटैग जनरेटर",
-      "description": "Twitter हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter_hook_generator": {
-      "name": "Twitter हुक जनरेटर",
-      "description": "Twitter हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter_questions_for_engagement": {
-      "name": "Twitter questions para संलग्नता",
-      "description": "Twitter questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter_username_generator": {
-      "name": "Twitter नाम de उपयोगकर्ता जनरेटर",
-      "description": "Twitter नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter_video_ideas": {
-      "name": "Twitter वीडियो विचार",
-      "description": "Twitter वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "twitter_video_script_template": {
-      "name": "Twitter वीडियो स्क्रिप्ट टेम्पलेट",
-      "description": "Twitter वीडियो स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_bio_ideas": {
-      "name": "YouTube shorts जीवनी विचार",
-      "description": "YouTube shorts जीवनी विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_caption_generator": {
-      "name": "कैप्शन जनरेटर para YouTube Shorts",
-      "description": "YouTube shorts pie de फोटो जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_content_calendar": {
-      "name": "YouTube shorts सामग्री कैलेंडर",
-      "description": "YouTube shorts सामग्री कैलेंडर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_hashtag_generator": {
-      "name": "हैशटैग जनरेटर para YouTube Shorts",
-      "description": "YouTube shorts हैशटैग जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_hook_generator": {
-      "name": "हुक जनरेटर para YouTube Shorts",
-      "description": "YouTube shorts हुक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_questions_for_engagement": {
-      "name": "YouTube shorts questions para संलग्नता",
-      "description": "YouTube shorts questions para संलग्नता मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_title_generator": {
-      "name": "शीर्षक जनरेटर para YouTube Shorts",
-      "description": "YouTube shorts शीर्षक जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_username_generator": {
-      "name": "उपयोगकर्ता नाम जनरेटर para YouTube Shorts",
-      "description": "YouTube shorts नाम de उपयोगकर्ता जनरेटर मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_video_ideas": {
-      "name": "YouTube shorts वीडियो विचार",
-      "description": "YouTube shorts वीडियो विचार मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    },
-    "youtube_shorts_video_script_template": {
-      "name": "YouTube shorts वीडियो स्क्रिप्ट टेम्पलेट",
-      "description": "YouTube shorts वीडियो स्क्रिप्ट टेम्पलेट मुफ्त para निर्माता de redes sociales. Genera विचार listas para usar en segundos."
-    }
-  },
   "tool_page": {
     "generate_button": "उत्पन्न करें",
     "generating": "उत्पन्न किया जा रहा है...",
@@ -4126,5 +2737,151 @@
     "error_title": "कुछ गलत हो गया",
     "error_description": "एक अप्रत्याशित त्रुटि हुई। हमारी टीम को सूचित कर दिया गया है।",
     "try_again": "फिर से कोशिश करें"
+  },
+  "tools": {
+    "instagram-bio-generator_name": "Instagram जीवनी जनरेटर",
+    "instagram-bio-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram बायो स्वचालित रूप से उत्पन्न करें।",
+    "instagram-bio-ideas_name": "Instagram बायो विचार",
+    "instagram-bio-ideas_desc": "सोशल मीडिया निर्माताओं के लिए तैयार जीवनी विचार उत्पन्न करें।",
+    "instagram-caption-generator_name": "Instagram कैप्शन जनरेटर",
+    "instagram-caption-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram कैप्शन स्वचालित रूप से उत्पन्न करें।",
+    "instagram-content-calendar_name": "Instagram सामग्री कैलेंडर",
+    "instagram-content-calendar_desc": "सोशल मीडिया निर्माताओं के लिए तैयार सामग्री कैलेंडर उत्पन्न करें।",
+    "instagram-content-idea-generator_name": "Instagram सामग्री विचार जनरेटर",
+    "instagram-content-idea-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram सामग्री विचार स्वचालित रूप से उत्पन्न करें।",
+    "instagram-content-plan-generator_name": "Instagram सामग्री योजना जनरेटर",
+    "instagram-content-plan-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram सामग्री योजना स्वचालित रूप से उत्पन्न करें।",
+    "instagram-engagement-generator_name": "Instagram संलग्नता जनरेटर",
+    "instagram-engagement-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram संलग्नता प्रश्न स्वचालित रूप से उत्पन्न करें।",
+    "instagram-hashtag-generator_name": "Instagram हैशटैग जनरेटर",
+    "instagram-hashtag-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram हैशटैग स्वचालित रूप से उत्पन्न करें।",
+    "instagram-hook-generator_name": "Instagram हुक जनरेटर",
+    "instagram-hook-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram हुक स्वचालित रूप से उत्पन्न करें।",
+    "instagram-questions-for-engagement_name": "Instagram संलग्नता प्रश्न",
+    "instagram-questions-for-engagement_desc": "संलग्नता बढ़ाने के लिए तैयार Instagram प्रश्न उत्पन्न करें।",
+    "instagram-script-generator_name": "Instagram स्क्रिप्ट जनरेटर",
+    "instagram-script-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram वीडियो स्क्रिप्ट स्वचालित रूप से उत्पन्न करें।",
+    "instagram-title-generator_name": "Instagram शीर्षक जनरेटर",
+    "instagram-title-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram शीर्षक स्वचालित रूप से उत्पन्न करें।",
+    "instagram-username-generator_name": "Instagram यूजरनेम जनरेटर",
+    "instagram-username-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram यूजरनेम स्वचालित रूप से उत्पन्न करें।",
+    "instagram-video-ideas_name": "Instagram वीडियो विचार",
+    "instagram-video-ideas_desc": "निर्माताओं के लिए तैयार Instagram वीडियो विचार उत्पन्न करें।",
+    "instagram-video-script-template_name": "Instagram वीडियो स्क्रिप्ट टेम्पलेट",
+    "instagram-video-script-template_desc": "निर्माताओं के लिए तैयार Instagram वीडियो स्क्रिप्ट टेम्पलेट उत्पन्न करें।",
+    "language-learning-ideas_name": "भाषा सीखने के विचार",
+    "language-learning-ideas_desc": "किसी भी नई भाषा में महारत हासिल करने के लिए दैनिक तरकीबें और अभ्यास।",
+    "lawyer-video-content-generator_name": "वकील वीडियो सामग्री जनरेटर",
+    "lawyer-video-content-generator_desc": "कानूनी अवधारणाओं को सरल और आकर्षक तरीके से समझाएं।",
+    "linkedin-article-ideas_name": "LinkedIn लेख विचार",
+    "linkedin-article-ideas_desc": "मुफ्त ऑनलाइन LinkedIn लेख विचार सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
+    "linkedin-bio-ideas_name": "LinkedIn जीवनी विचार",
+    "linkedin-bio-ideas_desc": "मुफ्त ऑनलाइन LinkedIn जीवनी विचार सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
+    "linkedin-caption-generator_name": "LinkedIn कैप्शन जनरेटर",
+    "linkedin-caption-generator_desc": "मुफ्त ऑनलाइन LinkedIn कैप्शन जनरेटर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
+    "linkedin-content-calendar_name": "LinkedIn सामग्री कैलेंडर",
+    "linkedin-content-calendar_desc": "मुफ्त ऑनलाइन LinkedIn सामग्री कैलेंडर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
+    "linkedin-hashtag-generator_name": "LinkedIn हैशटैग जनरेटर",
+    "linkedin-hashtag-generator_desc": "मुफ्त ऑनलाइन LinkedIn हैशटैग जनरेटर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
+    "linkedin-hook-generator_name": "LinkedIn हुक जनरेटर",
+    "linkedin-hook-generator_desc": "मुफ्त ऑनलाइन LinkedIn हुक जनरेटर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
+    "linkedin-questions-for-engagement_name": "LinkedIn सवाल For जुड़ाव",
+    "linkedin-questions-for-engagement_desc": "मुफ्त ऑनलाइन LinkedIn सवाल for जुड़ाव सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
+    "linkedin-username-generator_name": "LinkedIn उपयोगकर्ता नाम जनरेटर",
+    "linkedin-username-generator_desc": "मुफ्त ऑनलाइन LinkedIn उपयोगकर्ता नाम जनरेटर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
+    "local-business-hook-generator_name": "स्थानीय व्यवसाय हुक जनरेटर",
+    "local-business-hook-generator_desc": "आकर्षित करें local साथ ग्राहकों प्रत्यक्ष और प्रभावी संदेश.",
+    "luxury-lifestyle-caption-maker_name": "विलासिता जीवन शैली कैप्शन Maker",
+    "luxury-lifestyle-caption-maker_desc": "परिष्कृत पाठ that प्रतिबिंब a प्रीमियम और आकांक्षी ब्रांड.",
+    "mechanic-tips-video-ideas_name": "मैकेनिक सुझाव वीडियो विचार",
+    "mechanic-tips-video-ideas_desc": "व्यावहारिक maintenance सलाह जो बचाती है आपके दर्शकों का पैसा.",
+    "meme-sound-idea-generator_name": "मेम ध्वनि विचार जनरेटर",
+    "meme-sound-idea-generator_desc": "सही ऑडियो खोजें to अपने वीडियो बनाएं साझा करने योग्य और मजेदार.",
+    "model-username-generator_name": "मॉडल उपयोगकर्ता नाम जनरेटर",
+    "model-username-generator_desc": "एक अद्वितीय बनाएं and व्यावसायिक पहचान for your मॉडलिंग करियर.",
+    "motivational-quotes-generator_name": "प्रेरक उद्धरण जनरेटर",
+    "motivational-quotes-generator_desc": "शक्तिशाली उद्धरण that कार्रवाई को प्रेरित करें and जुड़ाव को बढ़ाएं.",
+    "motivational-shorts-generator_name": "प्रेरक शॉर्ट्स जनरेटर",
+    "motivational-shorts-generator_desc": "प्रेरक सामग्री बनाएं that गहराई से जुड़ता है with आपके अनुयायी.",
+    "movie-review-template_name": "फिल्म समीक्षा टेम्पलेट",
+    "movie-review-template_desc": "महत्वपूर्ण और मनोरंजक ढांचे for आधुनिक सिनेमा का विश्लेषण.",
+    "30-day-content-challenge_name": "३० दिन की चुनौती",
+    "30-day-content-challenge_desc": "आपकी सोशल मीडिया उपस्थिति बढ़ाने के लिए एक पूर्ण मासिक रोडमैप।",
+    "aesthetic-caption-generator_name": "सौंदर्य कैप्शन जनरेटर",
+    "aesthetic-caption-generator_desc": "अपनी पोस्ट के लिए सुंदर और आकर्षणीय कैप्शन बनाएं।",
+    "algorithm-trigger-title-maker_name": "एल्गोरिदम ट्रिगर टाइटल मेकर",
+    "algorithm-trigger-title-maker_desc": "आपके दर्शकों और खोज एल्गोरिदम दोनों को प्रभावित करने वाली शीर्षक।",
+    "anime-edit-caption-maker_name": "एनिमे एडिट कैप्शन मेकर",
+    "anime-edit-caption-maker_desc": "आपकी सर्वश्रेष्ठ एनिमे एडिट के लिए महाकाव्य वाक्य।",
+    "asmr-video-idea-generator_name": "ASMR वीडियो आइडिया जनरेटर",
+    "asmr-video-idea-generator_desc": "आपकी इमर्सिव ऑडियो वीडियो के लिए संवेदनशील और विश्राम विचार।",
+    "b2b-content-plan-generator_name": "B2B सामग्री योजना जनरेटर",
+    "b2b-content-plan-generator_desc": "व्यवसायों और पेशेवरों के लिए परिणाम-केंद्रित सामग्री रणनीति।",
+    "beauty-routine-video-ideas_name": "सौंदर्य दिनचर्या वीडियो विचार",
+    "beauty-routine-video-ideas_desc": "व्यावहारिक त्वचा देखभाल और मेकअप सामग्री जो आपका दर्शक पसंद करेगा।",
+    "business-bio-generator_name": "व्यावसायिक जीवनी जनरेटर",
+    "business-bio-generator_desc": "एक पेशेवर जीवनी लिखें जो आगंतुकों को ग्राहकों में परिवर्तित करे।",
+    "car-guy-caption-generator_name": "कार गाय कैप्शन जनरेटर",
+    "car-guy-caption-generator_desc": "ऑटोमोटिव संस्कृति के प्रति अपने जुनून के साथ शक्तिशाली कैप्शन।",
+    "clickbait-title-maker_name": "क्लिकबेट टाइटल मेकर",
+    "clickbait-title-maker_desc": "अप्रतिरोध्य शीर्षक बनाएं जो बड़े पैमाने पर क्लिक और विचार उत्पन्न करें।",
+    "compilation-video-title-maker_name": "संकलन वीडियो टाइटल मेकर",
+    "compilation-video-title-maker_desc": "आपकी थीम्ड सामग्री का सर्वश्रेष्ठ सारांश देने वाली शीर्षक।",
+    "couple-caption-generator_name": "कपल कैप्शन जनरेटर",
+    "couple-caption-generator_desc": "आपकी साझा की गई तस्वीरों और वीडियो के लिए परफेक्ट रोमांटिक वाक्य।",
+    "crypto-trading-content-plan_name": "क्रिप्टो ट्रेडिंग सामग्री योजना",
+    "crypto-trading-content-plan_desc": "बाजार का विश्लेषण करें और एक ठोस रणनीति के साथ पूर्वानुमान साझा करें।",
+    "dance-trend-predictor_name": "डांस ट्रेंड प्रेडिक्टर",
+    "dance-trend-predictor_desc": "अगले बड़े कदमों और कोरियोग्राफी की भविष्यवाणी करें जो TikTok पर हावी हैं।",
+    "day-in-the-life-script_name": "दिन भर की जिंदगी स्क्रिप्ट",
+    "day-in-the-life-script_desc": "अपनी दैनिक दिनचर्या को मनोरंजक और वायरल सामग्री में संरचित करें।",
+    "digital-nomad-bio-ideas_name": "डिजिटल नोमैड बायो विचार",
+    "digital-nomad-bio-ideas_desc": "अपनी मुक्त और पेशेवर जीवनशैली को अपनी प्रोफाइल में दर्शाएं।",
+    "diy-craft-script-idea_name": "DIY क्राफ्ट स्क्रिप्ट विचार",
+    "diy-craft-script-idea_desc": "अपनी हस्तनिर्मित परियोजनाओं को निर्देशित करने के लिए सरल रचनात्मक कदम।",
+    "e-commerce-video-ideas_name": "ई-कॉमर्स वीडियो विचार",
+    "e-commerce-video-ideas_desc": "अपने उत्पादों को आकर्षक तरीके से दिखाएं ताकि बिक्री बढ़े।",
+    "event-planner-content-plan_name": "इवेंट प्लानर सामग्री योजना",
+    "event-planner-content-plan_desc": "उत्सव और विशेष कार्यक्रमों को बढ़ावा देने के लिए दृश्य रणनीतियां।",
+    "facebook-bio-ideas_name": "Facebook बायो विचार",
+    "facebook-bio-ideas_desc": "सोशल मीडिया निर्माताओं के लिए तैयार जीवनी विचार उत्पन्न करें।",
+    "facebook-caption-generator_name": "Facebook कैप्शन जनरेटर",
+    "facebook-caption-generator_desc": "सोशल मीडिया निर्माताओं के लिए तैयार Facebook कैप्शन उत्पन्न करें।",
+    "facebook-content-calendar_name": "Facebook सामग्री कैलेंडर",
+    "facebook-content-calendar_desc": "निर्माताओं के लिए तैयार Facebook सामग्री कैलेंडर उत्पन्न करें।",
+    "facebook-hashtag-generator_name": "Facebook हैशटैग जनरेटर",
+    "facebook-hashtag-generator_desc": "सोशल मीडिया निर्माताओं के लिए तैयार Facebook हैशटैग उत्पन्न करें।",
+    "facebook-hook-generator_name": "Facebook हुक जनरेटर",
+    "facebook-hook-generator_desc": "सोशल मीडिया निर्माताओं के लिए तैयार Facebook हुक उत्पन्न करें।",
+    "facebook-questions-for-engagement_name": "Facebook संलग्नता प्रश्न",
+    "facebook-questions-for-engagement_desc": "संलग्नता बढ़ाने के लिए तैयार Facebook प्रश्न उत्पन्न करें।",
+    "facebook-username-generator_name": "Facebook यूजरनेम जनरेटर",
+    "facebook-username-generator_desc": "सोशल मीडिया निर्माताओं के लिए तैयार Facebook यूजरनेम उत्पन्न करें।",
+    "facebook-video-ideas_name": "Facebook वीडियो विचार",
+    "facebook-video-ideas_desc": "निर्माताओं के लिए तैयार Facebook वीडियो विचार उत्पन्न करें।",
+    "facebook-video-script-template_name": "Facebook वीडियो स्क्रिप्ट टेम्पलेट",
+    "facebook-video-script-template_desc": "निर्माताओं के लिए तैयार Facebook वीडियो स्क्रिप्ट टेम्पलेट उत्पन्न करें।",
+    "faceless-video-ideas_name": "फेसलेस वीडियो विचार",
+    "faceless-video-ideas_desc": "उन चैनलों के लिए रचनात्मक अवधारणाएं जो चेहरा दिखाए बिना सफल होती हैं।",
+    "finance-title-generator_name": "वित्त शीर्षक जनरेटर",
+    "finance-title-generator_desc": "आपकी निवेश और बचत सुझावों के लिए स्पष्ट, पेशेवर शीर्षक।",
+    "fishing-video-title-maker_name": "मछली पकड़ने की वीडियो टाइटल मेकर",
+    "fishing-video-title-maker_desc": "आपके सर्वश्रेष्ठ कैच और पानी के दिनों के लिए रोमांचक शीर्षक।",
+    "fitness-hashtag-generator_name": "फिटनेस हैशटैग जनरेटर",
+    "fitness-hashtag-generator_desc": "स्वास्थ्य और फिटनेस समुदाय तक पहुंचने के लिए अनुकूलित टैग।",
+    "food-blogger-hashtag-generator_name": "फूड ब्लॉगर हैशटैग जनरेटर",
+    "food-blogger-hashtag-generator_desc": "अपनी रेसिपी को दुनिया भर के खाद्य प्रेमियों के सामने लाएं।",
+    "gaming-idea-generator_name": "गेमिंग आइडिया जनरेटर",
+    "gaming-idea-generator_desc": "आपके गेमिंग स्ट्रीम और वीडियो के लिए नई और वायरल अवधारणाएं।",
+    "giveaway-caption-generator_name": "गिवअवे कैप्शन जनरेटर",
+    "giveaway-caption-generator_desc": "आपकी प्रतियोगिता में भागीदारी बढ़ाने के लिए स्पष्ट कॉल-टू-एक्शन।",
+    "graphic-design-hashtag-generator_name": "ग्राफिक डिजाइन हैशटैग जनरेटर",
+    "graphic-design-hashtag-generator_desc": "अपने दृश्य पोर्टफोलियो को ग्राहकों और रचनाकारों के सामने रखें।",
+    "gym-bro-hashtag-finder_name": "जिम ब्रो हैशटैग फाइंडर",
+    "gym-bro-hashtag-finder_desc": "फिटनेस समुदाय से जुड़ें और अन्य लोगों को प्रशिक्षित करने के लिए प्रेरित करें।",
+    "history-fact-script-maker_name": "इतिहास तथ्य स्क्रिप्ट मेकर",
+    "history-fact-script-maker_desc": "ऐतिहासिक डेटा को आज के दर्शकों के लिए आकर्षक जिज्ञासा में बदलें।",
+    "bio-generator_name": "जीवनी जनरेटर",
+    "bio-generator_desc": "एक पेशेवर जीवनी बनाएं जो आपके सार को पकड़ े।"
   }
 }

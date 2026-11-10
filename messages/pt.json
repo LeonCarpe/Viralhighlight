@@ -250,1395 +250,6 @@
     "title": "Ferramentas poderosas para cada criador",
     "subtitle": "Simples, rápido e projetado para economizar horas por semana."
   },
-  "tools": {
-    "hook_generator": {
-      "name": "Gerador de ganchos",
-      "description": "Genera ganchos de apertura que detienen el scroll y mantienen a los espectadores enganchados."
-    },
-    "hashtag_generator": {
-      "name": "Gerador de hashtags",
-      "description": "Encuentra los melhores hashtags para maximizar el alcance y la visibilidade de tu conteúdo."
-    },
-    "video_ideas": {
-      "name": "Gerador de ideias de Vídeo",
-      "description": "Nunca te quedes sin ideias. Obtén conceptos de vídeo viral adaptados a tu nicho."
-    },
-    "bio_generator": {
-      "name": "Gerador de bio",
-      "description": "Escribe una bio cautivadora que convierta visitantes en seguidores."
-    },
-    "username_generator": {
-      "name": "Gerador de nomes de usuário",
-      "description": "Encuentra un nome de usuário único y memorável que represente tu marca."
-    },
-    "title_generator": {
-      "name": "Gerador de títulos",
-      "description": "Genera títulos atractivos y clicables para tus vídeos en segundos."
-    },
-    "emoji_generator": {
-      "name": "Gerador de emojis",
-      "description": "Encuentra combinaciones de emojis perfectas para tus posts o biografia."
-    },
-    "character_counter": {
-      "name": "Contador de caracteres y Límites",
-      "description": "Verifica la longitud exacta de tus subtítulos y bio. Mantente dentro de los límites de Instagram, TikTok y Twitter."
-    },
-    "cta_generator": {
-      "name": "Gerador de Llamados a la Acción",
-      "description": "Genera llamadas a la acción atractivos que consiguen clics y seguidores."
-    },
-    "caption_generator": {
-      "name": "Gerador de legendas",
-      "description": "Genera textos cautivadores para tus posts de Instagram, TikTok y YouTube."
-    },
-    "script_generator": {
-      "name": "Gerador de roteiros",
-      "description": "Crea roteiros de vídeo increíblemente estructurados y con alta retención para TikTok y Reels."
-    },
-    "best_posting_time": {
-      "name": "Mejor Hora para Publicar",
-      "description": "No adivines. Descubre la hora ideal para subir vídeos basados en tu nicho para que los algoritmos amplifiquen tu alcance."
-    },
-    "engagement_calculator": {
-      "name": "Calculadora de Interacciones",
-      "description": "Analiza instantáneamente si tu perfil es atractivo para los algoritmos o si tienes seguidores fantasma."
-    },
-    "niche_finder": {
-      "name": "Buscador de Nichos",
-      "description": "Descubre nichos con baja competencia y alto crecimiento adaptados a tu interés y plataforma para crecer rápido."
-    },
-    "profile_analyzer": {
-      "name": "Analizador de Perfil",
-      "description": "Obtén un informe de crecimiento honesto y detallado para tu perfil de TikTok, Instagram o YouTube con IA."
-    },
-    "viral_video_analyzer": {
-      "name": "Analizador de Vídeos Virales",
-      "description": "Desglosa cualquier vídeo viral para revelar su gancho, estructura y por qué explotó, para que puedas replicarlo."
-    },
-    "competitor_analyzer": {
-      "name": "Analizador de Competencia",
-      "description": "Compara tu perfil con el de tu competencia para descubrir vacíos de conteúdo y ventajas estratégicas."
-    },
-    "video_predictor": {
-      "name": "Predictor de Vídeos",
-      "description": "Predice la probabilidad de que tu conteúdo se haga viral antes de publicarlo analisando su gancho y formato."
-    },
-    "content_gap_analyzer": {
-      "name": "Analizador de Oportunidades",
-      "description": "Encuentra oportunidades de conteúdo con alta búsqueda y baja competencia en tu nicho."
-    },
-    "viral_trend_detector": {
-      "name": "Detector de Tendencias Virales",
-      "description": "Obtén ideias de formatos y hooks para tu nicho, basadas en posts virais recientes."
-    },
-    "trending_hashtag_finder": {
-      "name": "Buscador de Hashtags en Tendencia",
-      "description": "Encuentra hashtags en tendencia para Instagram, TikTok y YouTube al instante. Introduce tu nicho y obtén las etiquetas que tu audiência realmente busca."
-    },
-    "instagram_reels_script_template": {
-      "name": "Plantilla de Guión para Instagram Reels",
-      "description": "Escribe un roteiro de alta retención para Reels con estructuras virais probadas. Gancho, desarrollo y CTA — listo para grabar en segundos."
-    },
-    "tiktok-hook-generator_name": {
-      "name": "Gerador de ganchos para TikTok"
-    },
-    "tiktok-hook-generator_desc": {
-      "name": "Genera automáticamente hooks para TikTok para aumentar tu alcance.",
-      "description": "TikTok gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-caption-generator_name": {
-      "name": "Gerador de legendas para TikTok"
-    },
-    "tiktok-caption-generator_desc": {
-      "name": "Genera automáticamente legendas para TikTok para aumentar tu alcance.",
-      "description": "TikTok pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-title-generator_name": {
-      "name": "Gerador de títulos para TikTok"
-    },
-    "tiktok-title-generator_desc": {
-      "name": "Genera automáticamente títulos para TikTok para aumentar tu alcance.",
-      "description": "TikTok título gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-hashtag-generator_name": {
-      "name": "Gerador de hashtags para TikTok"
-    },
-    "tiktok-hashtag-generator_desc": {
-      "name": "Genera automáticamente hashtags para TikTok para aumentar tu alcance.",
-      "description": "TikTok hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-bio-generator_name": {},
-    "tiktok-bio-generator_desc": {},
-    "tiktok-username-generator_name": {
-      "name": "Gerador de nomes de usuário para TikTok"
-    },
-    "tiktok-username-generator_desc": {
-      "name": "Genera automáticamente nomes de usuário para TikTok para aumentar tu alcance.",
-      "description": "TikTok nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-content-idea-generator_name": {},
-    "tiktok-content-idea-generator_desc": {},
-    "tiktok-script-generator_name": {},
-    "tiktok-script-generator_desc": {},
-    "tiktok-content-plan-generator_name": {},
-    "tiktok-content-plan-generator_desc": {},
-    "tiktok-engagement-generator_name": {},
-    "tiktok-engagement-generator_desc": {},
-    "instagram-hook-generator_name": {
-      "name": "Gerador de ganchos para Instagram"
-    },
-    "instagram-hook-generator_desc": {
-      "name": "Genera automáticamente ganchos para Instagram para aumentar tu alcance.",
-      "description": "Instagram gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-caption-generator_name": {
-      "name": "Gerador de legendas para Instagram"
-    },
-    "instagram-caption-generator_desc": {
-      "name": "Genera automáticamente legendas para Instagram para aumentar tu alcance.",
-      "description": "Instagram pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-title-generator_name": {
-      "name": "Gerador de títulos para Instagram"
-    },
-    "instagram-title-generator_desc": {
-      "name": "Genera automáticamente títulos para Instagram para aumentar tu alcance.",
-      "description": "Instagram título gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-hashtag-generator_name": {
-      "name": "Gerador de hashtags para Instagram"
-    },
-    "instagram-hashtag-generator_desc": {
-      "name": "Genera automáticamente hashtags para Instagram para aumentar tu alcance.",
-      "description": "Instagram hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-bio-generator_name": {},
-    "instagram-bio-generator_desc": {},
-    "instagram-username-generator_name": {
-      "name": "Gerador de nomes de usuário para Instagram"
-    },
-    "instagram-username-generator_desc": {
-      "name": "Genera automáticamente nomes de usuário para Instagram para aumentar tu alcance.",
-      "description": "Instagram nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-content-idea-generator_name": {},
-    "instagram-content-idea-generator_desc": {},
-    "instagram-script-generator_name": {},
-    "instagram-script-generator_desc": {},
-    "instagram-content-plan-generator_name": {},
-    "instagram-content-plan-generator_desc": {},
-    "instagram-engagement-generator_name": {},
-    "instagram-engagement-generator_desc": {},
-    "youtube-shorts-hook-generator_name": {
-      "name": "Gerador de ganchos para YouTube Shorts"
-    },
-    "youtube-shorts-hook-generator_desc": {
-      "name": "Genera automáticamente ganchos para YouTube Shorts para aumentar tu alcance.",
-      "description": "YouTube shorts gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-caption-generator_name": {
-      "name": "Gerador de legendas para YouTube Shorts"
-    },
-    "youtube-shorts-caption-generator_desc": {
-      "name": "Genera automáticamente legendas para YouTube Shorts para aumentar tu alcance.",
-      "description": "YouTube shorts pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-title-generator_name": {
-      "name": "Gerador de títulos para YouTube Shorts"
-    },
-    "youtube-shorts-title-generator_desc": {
-      "name": "Genera automáticamente títulos para YouTube Shorts para aumentar tu alcance.",
-      "description": "YouTube shorts título gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-hashtag-generator_name": {
-      "name": "Gerador de hashtags para YouTube Shorts"
-    },
-    "youtube-shorts-hashtag-generator_desc": {
-      "name": "Genera automáticamente hashtags para YouTube Shorts para aumentar tu alcance.",
-      "description": "YouTube shorts hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-channel-description-generator_name": {},
-    "youtube-channel-description-generator_desc": {},
-    "youtube-shorts-username-generator_name": {
-      "name": "Gerador de nomes de usuário para YouTube Shorts"
-    },
-    "youtube-shorts-username-generator_desc": {
-      "name": "Genera automáticamente nomes de usuário para YouTube Shorts para aumentar tu alcance.",
-      "description": "YouTube shorts nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-content-idea-generator_name": {},
-    "youtube-shorts-content-idea-generator_desc": {},
-    "youtube-shorts-script-generator_name": {},
-    "youtube-shorts-script-generator_desc": {},
-    "youtube-shorts-content-plan-generator_name": {},
-    "youtube-shorts-content-plan-generator_desc": {},
-    "youtube-shorts-engagement-generator_name": {},
-    "youtube-shorts-engagement-generator_desc": {},
-    "viral-hook-generator_name": {},
-    "viral-hook-generator_desc": {},
-    "aesthetic-caption-generator_name": {},
-    "aesthetic-caption-generator_desc": {},
-    "clickbait-title-maker_name": {},
-    "clickbait-title-maker_desc": {},
-    "trending-hashtag-finder_name": {},
-    "trending-hashtag-finder_desc": {},
-    "business-bio-generator_name": {},
-    "business-bio-generator_desc": {},
-    "gaming-idea-generator_name": {},
-    "gaming-idea-generator_desc": {},
-    "faceless-video-ideas_name": {},
-    "faceless-video-ideas_desc": {},
-    "reels-script-writer_name": {},
-    "reels-script-writer_desc": {},
-    "30-day-content-challenge_name": {},
-    "30-day-content-challenge_desc": {},
-    "story-poll-generator_name": {},
-    "story-poll-generator_desc": {},
-    "motivational-shorts-generator_name": {},
-    "motivational-shorts-generator_desc": {},
-    "couple-caption-generator_name": {},
-    "couple-caption-generator_desc": {},
-    "fitness-hashtag-generator_name": {},
-    "fitness-hashtag-generator_desc": {},
-    "finance-title-generator_name": {},
-    "finance-title-generator_desc": {},
-    "pov-script-generator_name": {},
-    "pov-script-generator_desc": {},
-    "travel-caption-maker_name": {},
-    "travel-caption-maker_desc": {},
-    "meme-sound-idea-generator_name": {},
-    "meme-sound-idea-generator_desc": {},
-    "tech-review-script-generator_name": {},
-    "tech-review-script-generator_desc": {},
-    "b2b-content-plan-generator_name": {},
-    "b2b-content-plan-generator_desc": {},
-    "real-estate-hook-generator_name": {},
-    "real-estate-hook-generator_desc": {},
-    "food-blogger-hashtag-generator_name": {},
-    "food-blogger-hashtag-generator_desc": {},
-    "vlog-title-generator_name": {},
-    "vlog-title-generator_desc": {},
-    "anime-edit-caption-maker_name": {},
-    "anime-edit-caption-maker_desc": {},
-    "wedding-bio-generator_name": {},
-    "wedding-bio-generator_desc": {},
-    "algorithm-trigger-title-maker_name": {},
-    "algorithm-trigger-title-maker_desc": {},
-    "e-commerce-video-ideas_name": {},
-    "e-commerce-video-ideas_desc": {},
-    "model-username-generator_name": {},
-    "model-username-generator_desc": {},
-    "dance-trend-predictor_name": {},
-    "dance-trend-predictor_desc": {},
-    "true-crime-script-outline_name": {},
-    "true-crime-script-outline_desc": {},
-    "qa-sticker-idea-library_name": {},
-    "qa-sticker-idea-library_desc": {},
-    "day-in-the-life-script_name": {},
-    "day-in-the-life-script_desc": {},
-    "outfit-check-caption-generator_name": {},
-    "outfit-check-caption-generator_desc": {},
-    "unboxing-video-hooks_name": {},
-    "unboxing-video-hooks_desc": {},
-    "beauty-routine-video-ideas_name": {},
-    "beauty-routine-video-ideas_desc": {},
-    "motivational-quotes-generator_name": {},
-    "motivational-quotes-generator_desc": {},
-    "productivity-content-calendar_name": {},
-    "productivity-content-calendar_desc": {},
-    "skincare-hashtag-generator_name": {},
-    "skincare-hashtag-generator_desc": {},
-    "photography-username-maker_name": {},
-    "photography-username-maker_desc": {},
-    "podcast-clip-hook-generator_name": {},
-    "podcast-clip-hook-generator_desc": {},
-    "top-10-list-script-writer_name": {},
-    "top-10-list-script-writer_desc": {},
-    "giveaway-caption-generator_name": {},
-    "giveaway-caption-generator_desc": {},
-    "reaction-video-idea-maker_name": {},
-    "reaction-video-idea-maker_desc": {},
-    "storytime-video-hooks_name": {},
-    "storytime-video-hooks_desc": {},
-    "event-planner-content-plan_name": {},
-    "event-planner-content-plan_desc": {},
-    "street-interview-question-generator_name": {},
-    "street-interview-question-generator_desc": {},
-    "compilation-video-title-maker_name": {},
-    "compilation-video-title-maker_desc": {},
-    "luxury-lifestyle-caption-maker_name": {},
-    "luxury-lifestyle-caption-maker_desc": {},
-    "asmr-video-idea-generator_name": {},
-    "asmr-video-idea-generator_desc": {},
-    "diy-craft-script-idea_name": {},
-    "diy-craft-script-idea_desc": {},
-    "graphic-design-hashtag-generator_name": {},
-    "graphic-design-hashtag-generator_desc": {},
-    "song-promo-campaign-planner_name": {},
-    "song-promo-campaign-planner_desc": {},
-    "movie-review-template_name": {},
-    "movie-review-template_desc": {},
-    "pet-influencer-bio-generator_name": {},
-    "pet-influencer-bio-generator_desc": {},
-    "local-business-hook-generator_name": {},
-    "local-business-hook-generator_desc": {},
-    "language-learning-ideas_name": {},
-    "language-learning-ideas_desc": {},
-    "restaurant-reel-storyboards_name": {},
-    "restaurant-reel-storyboards_desc": {},
-    "car-guy-caption-generator_name": {},
-    "car-guy-caption-generator_desc": {},
-    "fishing-video-title-maker_name": {},
-    "fishing-video-title-maker_desc": {},
-    "tattoo-artist-content-plan_name": {},
-    "tattoo-artist-content-plan_desc": {},
-    "thrift-haul-idea-generator_name": {},
-    "thrift-haul-idea-generator_desc": {},
-    "sneakerhead-script-template_name": {},
-    "sneakerhead-script-template_desc": {},
-    "gym-bro-hashtag-finder_name": {},
-    "gym-bro-hashtag-finder_desc": {},
-    "teacher-advice-hooks_name": {},
-    "teacher-advice-hooks_desc": {},
-    "sports-highlight-title-generator_name": {},
-    "sports-highlight-title-generator_desc": {},
-    "nail-tech-username-maker_name": {},
-    "nail-tech-username-maker_desc": {},
-    "lawyer-video-content-generator_name": {},
-    "lawyer-video-content-generator_desc": {},
-    "history-fact-script-maker_name": {},
-    "history-fact-script-maker_desc": {},
-    "digital-nomad-bio-ideas_name": {},
-    "digital-nomad-bio-ideas_desc": {},
-    "mechanic-tips-video-ideas_name": {},
-    "mechanic-tips-video-ideas_desc": {},
-    "crypto-trading-content-plan_name": {},
-    "crypto-trading-content-plan_desc": {},
-    "30_day_content_challenge": {
-      "name": "30 día conteúdo reto",
-      "description": "30 día conteúdo reto grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "aesthetic_caption_generator": {
-      "name": "Estético pie de foto gerador",
-      "description": "Estético pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "aesthetic_instagram_captions": {
-      "name": "Estético Instagram pies de foto",
-      "description": "Estético Instagram pies de foto grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "aesthetic_modeling_usernames": {
-      "name": "Estético modeling nomes de usuário",
-      "description": "Estético modeling nomes de usuário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "algorithm_trigger_title_maker": {
-      "name": "Algorithm trigger título criador",
-      "description": "Algorithm trigger título criador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "anime_edit_caption_maker": {
-      "name": "Anime edit pie de foto criador",
-      "description": "Anime edit pie de foto criador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "anime_edit_tiktok_captions": {
-      "name": "Anime edit TikTok pies de foto",
-      "description": "Anime edit TikTok pies de foto grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "asmr_video_idea_generator": {
-      "name": "Asmr vídeo idea gerador",
-      "description": "Asmr vídeo idea gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "b2b_content_plan_generator": {
-      "name": "B2b conteúdo plan gerador",
-      "description": "B2b conteúdo plan gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "b2b_instagram_content_strategy": {
-      "name": "B2b Instagram conteúdo strategy",
-      "description": "B2b Instagram conteúdo strategy grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "beauty_routine_tiktok_ideas": {
-      "name": "Beauty routine TikTok ideias",
-      "description": "Beauty routine TikTok ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "beauty_routine_video_ideas": {
-      "name": "Beauty routine vídeo ideias",
-      "description": "Beauty routine vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "business_bio_generator": {
-      "name": "Negocio biografia gerador",
-      "description": "Negocio biografia gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "car_guy_caption_generator": {
-      "name": "Car guy pie de foto gerador",
-      "description": "Car guy pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "clickbait_title_maker": {
-      "name": "Clickbait título criador",
-      "description": "Clickbait título criador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "compilation_video_title_maker": {
-      "name": "Compilation vídeo título criador",
-      "description": "Compilation vídeo título criador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "couple_caption_generator": {
-      "name": "Couple pie de foto gerador",
-      "description": "Couple pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "crypto_trading_content_plan": {
-      "name": "Crypto trading conteúdo plan",
-      "description": "Crypto trading conteúdo plan grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "dance_trend_predictor": {
-      "name": "Dance tendencia predictor",
-      "description": "Dance tendencia predictor grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "day_in_the_life_script": {
-      "name": "Día en el life roteiro",
-      "description": "Día en el life roteiro grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "day_in_the_life_tiktok_ideas": {
-      "name": "Día en el life TikTok ideias",
-      "description": "Día en el life TikTok ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "digital_nomad_bio_ideas": {
-      "name": "Digital nomad biografia ideias",
-      "description": "Digital nomad biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "diy_craft_script_idea": {
-      "name": "Diy craft roteiro idea",
-      "description": "Diy craft roteiro idea grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "e_commerce_video_ideas": {
-      "name": "E commerce vídeo ideias",
-      "description": "E commerce vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "event_planner_content_plan": {
-      "name": "Event planificador conteúdo plan",
-      "description": "Event planificador conteúdo plan grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook-bio-ideas_desc": {
-      "description": "Facebook biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook-bio-ideas_name": {
-      "name": "Facebook biografia ideias"
-    },
-    "facebook-caption-generator_desc": {
-      "description": "Facebook pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook-caption-generator_name": {
-      "name": "Facebook pie de foto gerador"
-    },
-    "facebook-content-calendar_desc": {
-      "description": "Facebook conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook-content-calendar_name": {
-      "name": "Facebook conteúdo calendário"
-    },
-    "facebook-hashtag-generator_desc": {
-      "description": "Facebook hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook-hashtag-generator_name": {
-      "name": "Facebook hashtag gerador"
-    },
-    "facebook-hook-generator_desc": {
-      "description": "Facebook gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook-hook-generator_name": {
-      "name": "Facebook gancho gerador"
-    },
-    "facebook-questions-for-engagement_desc": {
-      "description": "Facebook questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook-questions-for-engagement_name": {
-      "name": "Facebook questions para engajamento"
-    },
-    "facebook-username-generator_desc": {
-      "description": "Facebook nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook-username-generator_name": {
-      "name": "Facebook nome de usuário gerador"
-    },
-    "facebook-video-ideas_desc": {
-      "description": "Facebook vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook-video-ideas_name": {
-      "name": "Facebook vídeo ideias"
-    },
-    "facebook-video-script-template_desc": {
-      "description": "Facebook vídeo roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook-video-script-template_name": {
-      "name": "Facebook vídeo roteiro modelo"
-    },
-    "faceless_tiktok_account_ideas": {
-      "name": "Faceless TikTok account ideias",
-      "description": "Faceless TikTok account ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "faceless_video_ideas": {
-      "name": "Faceless vídeo ideias",
-      "description": "Faceless vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "finance_title_generator": {
-      "name": "Finance título gerador",
-      "description": "Finance título gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "fishing_video_title_maker": {
-      "name": "Fishing vídeo título criador",
-      "description": "Fishing vídeo título criador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "fitness_hashtag_generator": {
-      "name": "Fitness hashtag gerador",
-      "description": "Fitness hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "food_blogger_hashtag_generator": {
-      "name": "Food blogger hashtag gerador",
-      "description": "Food blogger hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "food_blogger_hashtags_instagram": {
-      "name": "Food blogger hashtags Instagram",
-      "description": "Food blogger hashtags Instagram grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "gaming_idea_generator": {
-      "name": "Gaming idea gerador",
-      "description": "Gaming idea gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "giveaway_caption_generator": {
-      "name": "Giveaway pie de foto gerador",
-      "description": "Giveaway pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "graphic_design_hashtag_generator": {
-      "name": "Graphic design hashtag gerador",
-      "description": "Graphic design hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "gym_bro_hashtag_finder": {
-      "name": "Gym bro hashtag buscador",
-      "description": "Gym bro hashtag buscador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "history_fact_script_maker": {
-      "name": "History fact roteiro criador",
-      "description": "History fact roteiro criador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_bio_for_business": {
-      "name": "Instagram biografia para negocio",
-      "description": "Instagram biografia para negocio grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_bio_generator": {
-      "name": "Instagram biografia gerador",
-      "description": "Instagram biografia gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-bio-ideas_desc": {
-      "description": "Instagram biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-bio-ideas_name": {
-      "name": "Instagram biografia ideias"
-    },
-    "instagram-content-calendar_desc": {
-      "description": "Instagram conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-content-calendar_name": {
-      "name": "Instagram conteúdo calendário"
-    },
-    "instagram_content_idea_generator": {
-      "name": "Instagram conteúdo idea gerador",
-      "description": "Instagram conteúdo idea gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_content_plan_generator": {
-      "name": "Instagram conteúdo plan gerador",
-      "description": "Instagram conteúdo plan gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_engagement_generator": {
-      "name": "Instagram engajamento gerador",
-      "description": "Instagram engajamento gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_fitness_hashtags": {
-      "name": "Instagram fitness hashtags",
-      "description": "Instagram fitness hashtags grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-questions-for-engagement_desc": {
-      "description": "Instagram questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-questions-for-engagement_name": {
-      "name": "Instagram questions para engajamento"
-    },
-    "instagram_script_generator": {
-      "name": "Instagram roteiro gerador",
-      "description": "Instagram roteiro gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_story_poll_ideas": {
-      "name": "Instagram historia poll ideias",
-      "description": "Instagram historia poll ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-video-ideas_desc": {
-      "description": "Instagram vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-video-ideas_name": {
-      "name": "Instagram vídeo ideias"
-    },
-    "instagram-video-script-template_desc": {
-      "description": "Instagram vídeo roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram-video-script-template_name": {
-      "name": "Instagram vídeo roteiro modelo"
-    },
-    "language_learning_ideas": {
-      "name": "Language learning ideias",
-      "description": "Language learning ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "lawyer_video_content_generator": {
-      "name": "Lawyer vídeo conteúdo gerador",
-      "description": "Lawyer vídeo conteúdo gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin-article-ideas_desc": {
-      "description": "LinkedIn article ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin-article-ideas_name": {
-      "name": "LinkedIn article ideias"
-    },
-    "linkedin-bio-ideas_desc": {
-      "description": "LinkedIn biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin-bio-ideas_name": {
-      "name": "LinkedIn biografia ideias"
-    },
-    "linkedin-caption-generator_desc": {
-      "description": "LinkedIn pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin-caption-generator_name": {
-      "name": "LinkedIn pie de foto gerador"
-    },
-    "linkedin-content-calendar_desc": {
-      "description": "LinkedIn conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin-content-calendar_name": {
-      "name": "LinkedIn conteúdo calendário"
-    },
-    "linkedin-hashtag-generator_desc": {
-      "description": "LinkedIn hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin-hashtag-generator_name": {
-      "name": "LinkedIn hashtag gerador"
-    },
-    "linkedin-hook-generator_desc": {
-      "description": "LinkedIn gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin-hook-generator_name": {
-      "name": "LinkedIn gancho gerador"
-    },
-    "linkedin-questions-for-engagement_desc": {
-      "description": "LinkedIn questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin-questions-for-engagement_name": {
-      "name": "LinkedIn questions para engajamento"
-    },
-    "linkedin-username-generator_desc": {
-      "description": "LinkedIn nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin-username-generator_name": {
-      "name": "LinkedIn nome de usuário gerador"
-    },
-    "local_business_hook_generator": {
-      "name": "Local negocio gancho gerador",
-      "description": "Local negocio gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "luxury_lifestyle_caption_maker": {
-      "name": "Luxury lifestyle pie de foto criador",
-      "description": "Luxury lifestyle pie de foto criador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "mechanic_tips_video_ideas": {
-      "name": "Mechanic tips vídeo ideias",
-      "description": "Mechanic tips vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "meme_sound_idea_generator": {
-      "name": "Meme sound idea gerador",
-      "description": "Meme sound idea gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "model_username_generator": {
-      "name": "Modelo nome de usuário gerador",
-      "description": "Modelo nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "motivational_quotes_generator": {
-      "name": "Motivacional citas gerador",
-      "description": "Motivacional citas gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "motivational_shorts_generator": {
-      "name": "Motivacional shorts gerador",
-      "description": "Motivacional shorts gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "movie_review_template": {
-      "name": "Movie reseña modelo",
-      "description": "Movie reseña modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "nail_tech_username_maker": {
-      "name": "Nail tech nome de usuário criador",
-      "description": "Nail tech nome de usuário criador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "outfit_check_caption_generator": {
-      "name": "Outfit check pie de foto gerador",
-      "description": "Outfit check pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "outfit_check_captions": {
-      "name": "Outfit check pies de foto",
-      "description": "Outfit check pies de foto grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pet_influencer_bio_generator": {
-      "name": "Pet influencer biografia gerador",
-      "description": "Pet influencer biografia gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "photography_username_maker": {
-      "name": "Photography nome de usuário criador",
-      "description": "Photography nome de usuário criador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest-bio-ideas_desc": {
-      "description": "Pinterest biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest-bio-ideas_name": {
-      "name": "Pinterest biografia ideias"
-    },
-    "pinterest-caption-generator_desc": {
-      "description": "Pinterest pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest-caption-generator_name": {
-      "name": "Pinterest pie de foto gerador"
-    },
-    "pinterest-content-calendar_desc": {
-      "description": "Pinterest conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest-content-calendar_name": {
-      "name": "Pinterest conteúdo calendário"
-    },
-    "pinterest-hashtag-generator_desc": {
-      "description": "Pinterest hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest-hashtag-generator_name": {
-      "name": "Pinterest hashtag gerador"
-    },
-    "pinterest-hook-generator_desc": {
-      "description": "Pinterest gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest-hook-generator_name": {
-      "name": "Pinterest gancho gerador"
-    },
-    "pinterest-questions-for-engagement_desc": {
-      "description": "Pinterest questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest-questions-for-engagement_name": {
-      "name": "Pinterest questions para engajamento"
-    },
-    "pinterest-username-generator_desc": {
-      "description": "Pinterest nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest-username-generator_name": {
-      "name": "Pinterest nome de usuário gerador"
-    },
-    "pinterest-video-ideas_desc": {
-      "description": "Pinterest vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest-video-ideas_name": {
-      "name": "Pinterest vídeo ideias"
-    },
-    "pinterest-video-script-template_desc": {
-      "description": "Pinterest vídeo roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest-video-script-template_name": {
-      "name": "Pinterest vídeo roteiro modelo"
-    },
-    "podcast_clip_hook_generator": {
-      "name": "Podcast clip gancho gerador",
-      "description": "Podcast clip gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pov_script_generator": {
-      "name": "Pov roteiro gerador",
-      "description": "Pov roteiro gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "productivity_content_calendar": {
-      "name": "Productivity conteúdo calendário",
-      "description": "Productivity conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "qa_sticker_idea_library": {
-      "name": "Qa sticker idea library",
-      "description": "Qa sticker idea library grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "reaction_video_idea_maker": {
-      "name": "Reaction vídeo idea criador",
-      "description": "Reaction vídeo idea criador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "real_estate_hook_generator": {
-      "name": "Real estate gancho gerador",
-      "description": "Real estate gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "real_estate_tiktok_hooks": {
-      "name": "Real estate TikTok ganchos",
-      "description": "Real estate TikTok ganchos grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "reels_script_writer": {
-      "name": "Reels roteiro writer",
-      "description": "Reels roteiro writer grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "restaurant_reel_storyboards": {
-      "name": "Restaurant reel storyboards",
-      "description": "Restaurant reel storyboards grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "skincare_hashtag_generator": {
-      "name": "Skincare hashtag gerador",
-      "description": "Skincare hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "sneakerhead_script_template": {
-      "name": "Sneakerhead roteiro modelo",
-      "description": "Sneakerhead roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "song_promo_campaign_planner": {
-      "name": "Song promo campaign planificador",
-      "description": "Song promo campaign planificador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "sports_highlight_title_generator": {
-      "name": "Sports highlight título gerador",
-      "description": "Sports highlight título gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "story_poll_generator": {
-      "name": "Historia poll gerador",
-      "description": "Historia poll gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "storytime_video_hooks": {
-      "name": "Storytime vídeo ganchos",
-      "description": "Storytime vídeo ganchos grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "street_interview_question_generator": {
-      "name": "Street interview question gerador",
-      "description": "Street interview question gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tattoo_artist_content_plan": {
-      "name": "Tattoo artist conteúdo plan",
-      "description": "Tattoo artist conteúdo plan grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "teacher_advice_hooks": {
-      "name": "Teacher advice ganchos",
-      "description": "Teacher advice ganchos grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tech_review_script_generator": {
-      "name": "Tech reseña roteiro gerador",
-      "description": "Tech reseña roteiro gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tech_review_script_template": {
-      "name": "Tech reseña roteiro modelo",
-      "description": "Tech reseña roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "thrift_haul_idea_generator": {
-      "name": "Thrift haul idea gerador",
-      "description": "Thrift haul idea gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_30_day_challenge_ideas": {
-      "name": "TikTok 30 día reto ideias",
-      "description": "TikTok 30 día reto ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_bio_generator": {
-      "name": "TikTok biografia gerador",
-      "description": "TikTok biografia gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-bio-ideas_desc": {
-      "description": "TikTok biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-bio-ideas_name": {
-      "name": "TikTok biografia ideias"
-    },
-    "tiktok_captions_for_couples": {
-      "name": "TikTok pies de foto para couples",
-      "description": "TikTok pies de foto para couples grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-content-calendar_desc": {
-      "description": "TikTok conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-content-calendar_name": {
-      "name": "TikTok conteúdo calendário"
-    },
-    "tiktok_content_idea_generator": {
-      "name": "TikTok conteúdo idea gerador",
-      "description": "TikTok conteúdo idea gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_content_plan_generator": {
-      "name": "TikTok conteúdo plan gerador",
-      "description": "TikTok conteúdo plan gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_dance_trends": {
-      "name": "TikTok dance tendencias",
-      "description": "TikTok dance tendencias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_engagement_generator": {
-      "name": "TikTok engajamento gerador",
-      "description": "TikTok engajamento gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_ideas_for_small_business": {
-      "name": "TikTok ideias para pequeño negocio",
-      "description": "TikTok ideias para pequeño negocio grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_meme_ideas": {
-      "name": "TikTok meme ideias",
-      "description": "TikTok meme ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_pov_ideas": {
-      "name": "TikTok pov ideias",
-      "description": "TikTok pov ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-questions-for-engagement_desc": {
-      "description": "TikTok questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-questions-for-engagement_name": {
-      "name": "TikTok questions para engajamento"
-    },
-    "tiktok_script_generator": {
-      "name": "TikTok roteiro gerador",
-      "description": "TikTok roteiro gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-video-ideas_desc": {
-      "description": "TikTok vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-video-ideas_name": {
-      "name": "TikTok vídeo ideias"
-    },
-    "tiktok-video-script-template_desc": {
-      "description": "TikTok vídeo roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok-video-script-template_name": {
-      "name": "TikTok vídeo roteiro modelo"
-    },
-    "tiktok_viral_hooks": {
-      "name": "TikTok viral ganchos",
-      "description": "TikTok viral ganchos grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "top_10_list_script_writer": {
-      "name": "Top 10 list roteiro writer",
-      "description": "Top 10 list roteiro writer grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "travel_caption_maker": {
-      "name": "Travel pie de foto criador",
-      "description": "Travel pie de foto criador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "travel_instagram_captions": {
-      "name": "Travel Instagram pies de foto",
-      "description": "Travel Instagram pies de foto grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "trending_tiktok_hashtags_today": {
-      "name": "Trending TikTok hashtags today",
-      "description": "Trending TikTok hashtags today grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "true_crime_script_outline": {
-      "name": "True crimen roteiro outline",
-      "description": "True crimen roteiro outline grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "true_crime_script_template": {
-      "name": "True crimen roteiro modelo",
-      "description": "True crimen roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter-bio-ideas_desc": {
-      "description": "Twitter biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter-bio-ideas_name": {
-      "name": "Twitter biografia ideias"
-    },
-    "twitter-caption-generator_desc": {
-      "description": "Twitter pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter-caption-generator_name": {
-      "name": "Twitter pie de foto gerador"
-    },
-    "twitter-content-calendar_desc": {
-      "description": "Twitter conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter-content-calendar_name": {
-      "name": "Twitter conteúdo calendário"
-    },
-    "twitter-hashtag-generator_desc": {
-      "description": "Twitter hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter-hashtag-generator_name": {
-      "name": "Twitter hashtag gerador"
-    },
-    "twitter-hook-generator_desc": {
-      "description": "Twitter gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter-hook-generator_name": {
-      "name": "Twitter gancho gerador"
-    },
-    "twitter-questions-for-engagement_desc": {
-      "description": "Twitter questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter-questions-for-engagement_name": {
-      "name": "Twitter questions para engajamento"
-    },
-    "twitter-username-generator_desc": {
-      "description": "Twitter nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter-username-generator_name": {
-      "name": "Twitter nome de usuário gerador"
-    },
-    "twitter-video-ideas_desc": {
-      "description": "Twitter vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter-video-ideas_name": {
-      "name": "Twitter vídeo ideias"
-    },
-    "twitter-video-script-template_desc": {
-      "description": "Twitter vídeo roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter-video-script-template_name": {
-      "name": "Twitter vídeo roteiro modelo"
-    },
-    "unboxing_video_hooks": {
-      "name": "Unboxing vídeo ganchos",
-      "description": "Unboxing vídeo ganchos grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "viral_hook_generator": {
-      "name": "Viral gancho gerador",
-      "description": "Viral gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "vlog_title_generator": {
-      "name": "Vlog título gerador",
-      "description": "Vlog título gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "wedding_bio_generator": {
-      "name": "Boda biografia gerador",
-      "description": "Boda biografia gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "wedding_instagram_bio": {
-      "name": "Boda Instagram biografia",
-      "description": "Boda Instagram biografia grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_channel_description_generator": {
-      "name": "YouTube channel descrição gerador",
-      "description": "YouTube channel descrição gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_finance_video_titles": {
-      "name": "YouTube finance vídeo títulos",
-      "description": "YouTube finance vídeo títulos grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_algorithm_titles": {
-      "name": "YouTube shorts algorithm títulos",
-      "description": "YouTube shorts algorithm títulos grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-bio-ideas_desc": {
-      "description": "YouTube shorts biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-bio-ideas_name": {
-      "name": "YouTube shorts biografia ideias"
-    },
-    "youtube_shorts_clickbait_titles": {
-      "name": "YouTube shorts clickbait títulos",
-      "description": "YouTube shorts clickbait títulos grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-content-calendar_desc": {
-      "description": "YouTube shorts conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-content-calendar_name": {
-      "name": "YouTube shorts conteúdo calendário"
-    },
-    "youtube_shorts_content_idea_generator": {
-      "name": "YouTube shorts conteúdo idea gerador",
-      "description": "YouTube shorts conteúdo idea gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_content_plan_generator": {
-      "name": "YouTube shorts conteúdo plan gerador",
-      "description": "YouTube shorts conteúdo plan gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_engagement_generator": {
-      "name": "YouTube shorts engajamento gerador",
-      "description": "YouTube shorts engajamento gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_gaming_ideas": {
-      "name": "YouTube shorts gaming ideias",
-      "description": "YouTube shorts gaming ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_motivation_ideas": {
-      "name": "YouTube shorts motivation ideias",
-      "description": "YouTube shorts motivation ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-questions-for-engagement_desc": {
-      "description": "YouTube shorts questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-questions-for-engagement_name": {
-      "name": "YouTube shorts questions para engajamento"
-    },
-    "youtube_shorts_script_generator": {
-      "name": "YouTube shorts roteiro gerador",
-      "description": "YouTube shorts roteiro gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-video-ideas_desc": {
-      "description": "YouTube shorts vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-video-ideas_name": {
-      "name": "YouTube shorts vídeo ideias"
-    },
-    "youtube-shorts-video-script-template_desc": {
-      "description": "YouTube shorts vídeo roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube-shorts-video-script-template_name": {
-      "name": "YouTube shorts vídeo roteiro modelo"
-    },
-    "youtube_vlog_titles": {
-      "name": "YouTube vlog títulos",
-      "description": "YouTube vlog títulos grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook_bio_ideas": {
-      "name": "Facebook biografia ideias",
-      "description": "Facebook biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook_caption_generator": {
-      "name": "Facebook pie de foto gerador",
-      "description": "Facebook pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook_content_calendar": {
-      "name": "Facebook conteúdo calendário",
-      "description": "Facebook conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook_hashtag_generator": {
-      "name": "Facebook hashtag gerador",
-      "description": "Facebook hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook_hook_generator": {
-      "name": "Facebook gancho gerador",
-      "description": "Facebook gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook_questions_for_engagement": {
-      "name": "Facebook questions para engajamento",
-      "description": "Facebook questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook_username_generator": {
-      "name": "Facebook nome de usuário gerador",
-      "description": "Facebook nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook_video_ideas": {
-      "name": "Facebook vídeo ideias",
-      "description": "Facebook vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "facebook_video_script_template": {
-      "name": "Facebook vídeo roteiro modelo",
-      "description": "Facebook vídeo roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_bio_ideas": {
-      "name": "Instagram biografia ideias",
-      "description": "Instagram biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_caption_generator": {
-      "name": "Gerador de legendas para Instagram",
-      "description": "Instagram pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_content_calendar": {
-      "name": "Instagram conteúdo calendário",
-      "description": "Instagram conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_hashtag_generator": {
-      "name": "Gerador de hashtags para Instagram",
-      "description": "Instagram hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_hook_generator": {
-      "name": "Gerador de ganchos para Instagram",
-      "description": "Instagram gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_qa_ideas": {
-      "name": "Ideias de Perguntas e Respostas para Instagram",
-      "description": "Ideias de Perguntas e Respostas para Instagram"
-    },
-    "instagram_questions_for_engagement": {
-      "name": "Instagram questions para engajamento",
-      "description": "Instagram questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_title_generator": {
-      "name": "Gerador de títulos para Instagram",
-      "description": "Instagram título gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_username_generator": {
-      "name": "Gerador de nomes de usuário para Instagram",
-      "description": "Instagram nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_video_ideas": {
-      "name": "Instagram vídeo ideias",
-      "description": "Instagram vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "instagram_video_script_template": {
-      "name": "Instagram vídeo roteiro modelo",
-      "description": "Instagram vídeo roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin_article_ideas": {
-      "name": "LinkedIn article ideias",
-      "description": "LinkedIn article ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin_bio_ideas": {
-      "name": "LinkedIn biografia ideias",
-      "description": "LinkedIn biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin_caption_generator": {
-      "name": "LinkedIn pie de foto gerador",
-      "description": "LinkedIn pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin_content_calendar": {
-      "name": "LinkedIn conteúdo calendário",
-      "description": "LinkedIn conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin_hashtag_generator": {
-      "name": "LinkedIn hashtag gerador",
-      "description": "LinkedIn hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin_hook_generator": {
-      "name": "LinkedIn gancho gerador",
-      "description": "LinkedIn gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin_questions_for_engagement": {
-      "name": "LinkedIn questions para engajamento",
-      "description": "LinkedIn questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "linkedin_username_generator": {
-      "name": "LinkedIn nome de usuário gerador",
-      "description": "LinkedIn nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest_bio_ideas": {
-      "name": "Pinterest biografia ideias",
-      "description": "Pinterest biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest_caption_generator": {
-      "name": "Pinterest pie de foto gerador",
-      "description": "Pinterest pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest_content_calendar": {
-      "name": "Pinterest conteúdo calendário",
-      "description": "Pinterest conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest_hashtag_generator": {
-      "name": "Pinterest hashtag gerador",
-      "description": "Pinterest hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest_hook_generator": {
-      "name": "Pinterest gancho gerador",
-      "description": "Pinterest gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest_questions_for_engagement": {
-      "name": "Pinterest questions para engajamento",
-      "description": "Pinterest questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest_username_generator": {
-      "name": "Pinterest nome de usuário gerador",
-      "description": "Pinterest nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest_video_ideas": {
-      "name": "Pinterest vídeo ideias",
-      "description": "Pinterest vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "pinterest_video_script_template": {
-      "name": "Pinterest vídeo roteiro modelo",
-      "description": "Pinterest vídeo roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_bio_ideas": {
-      "name": "TikTok biografia ideias",
-      "description": "TikTok biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_caption_generator": {
-      "name": "Gerador de legendas para TikTok",
-      "description": "TikTok pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_content_calendar": {
-      "name": "TikTok conteúdo calendário",
-      "description": "TikTok conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_hashtag_generator": {
-      "name": "Gerador de hashtags para TikTok",
-      "description": "TikTok hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_hook_generator": {
-      "name": "Gerador de ganchos para TikTok",
-      "description": "TikTok gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_questions_for_engagement": {
-      "name": "TikTok questions para engajamento",
-      "description": "TikTok questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_title_generator": {
-      "name": "Gerador de títulos para TikTok",
-      "description": "TikTok título gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_username_generator": {
-      "name": "Gerador de nomes de usuário para TikTok",
-      "description": "TikTok nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_video_ideas": {
-      "name": "TikTok vídeo ideias",
-      "description": "TikTok vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "tiktok_video_script_template": {
-      "name": "TikTok vídeo roteiro modelo",
-      "description": "TikTok vídeo roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter_bio_ideas": {
-      "name": "Twitter biografia ideias",
-      "description": "Twitter biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter_caption_generator": {
-      "name": "Twitter pie de foto gerador",
-      "description": "Twitter pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter_content_calendar": {
-      "name": "Twitter conteúdo calendário",
-      "description": "Twitter conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter_hashtag_generator": {
-      "name": "Twitter hashtag gerador",
-      "description": "Twitter hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter_hook_generator": {
-      "name": "Twitter gancho gerador",
-      "description": "Twitter gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter_questions_for_engagement": {
-      "name": "Twitter questions para engajamento",
-      "description": "Twitter questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter_username_generator": {
-      "name": "Twitter nome de usuário gerador",
-      "description": "Twitter nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter_video_ideas": {
-      "name": "Twitter vídeo ideias",
-      "description": "Twitter vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "twitter_video_script_template": {
-      "name": "Twitter vídeo roteiro modelo",
-      "description": "Twitter vídeo roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_bio_ideas": {
-      "name": "YouTube shorts biografia ideias",
-      "description": "YouTube shorts biografia ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_caption_generator": {
-      "name": "Gerador de legendas para YouTube Shorts",
-      "description": "YouTube shorts pie de foto gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_content_calendar": {
-      "name": "YouTube shorts conteúdo calendário",
-      "description": "YouTube shorts conteúdo calendário grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_hashtag_generator": {
-      "name": "Gerador de hashtags para YouTube Shorts",
-      "description": "YouTube shorts hashtag gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_hook_generator": {
-      "name": "Gerador de ganchos para YouTube Shorts",
-      "description": "YouTube shorts gancho gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_questions_for_engagement": {
-      "name": "YouTube shorts questions para engajamento",
-      "description": "YouTube shorts questions para engajamento grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_title_generator": {
-      "name": "Gerador de títulos para YouTube Shorts",
-      "description": "YouTube shorts título gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_username_generator": {
-      "name": "Gerador de nomes de usuário para YouTube Shorts",
-      "description": "YouTube shorts nome de usuário gerador grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_video_ideas": {
-      "name": "YouTube shorts vídeo ideias",
-      "description": "YouTube shorts vídeo ideias grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    },
-    "youtube_shorts_video_script_template": {
-      "name": "YouTube shorts vídeo roteiro modelo",
-      "description": "YouTube shorts vídeo roteiro modelo grátis para criadores de redes sociales. Genera ideias listas para usar en segundos."
-    }
-  },
   "tool_page": {
     "generate_button": "Gerar",
     "generating": "Gerando...",
@@ -4127,5 +2738,151 @@
     "error_title": "Algo deu errado",
     "error_description": "Ocorreu um erro inesperado. Nossa equipe foi notificada.",
     "try_again": "Tentar novamente"
+  },
+  "tools": {
+    "instagram-bio-generator_name": "Gerador de Bio do Instagram",
+    "instagram-bio-generator_desc": "Gere automaticamente bios do Instagram para aumentar seu alcance.",
+    "instagram-bio-ideas_name": "Ideias de Bio do Instagram",
+    "instagram-bio-ideas_desc": "Gere ideias de biografia prontas para criadores de mídia social.",
+    "instagram-caption-generator_name": "Gerador de Legendas do Instagram",
+    "instagram-caption-generator_desc": "Gere automaticamente legendas do Instagram para aumentar seu alcance.",
+    "instagram-content-calendar_name": "Calendário de Conteúdo do Instagram",
+    "instagram-content-calendar_desc": "Gere calendários de conteúdo prontos para criadores de mídia social.",
+    "instagram-content-idea-generator_name": "Gerador de Ideias de Conteúdo do Instagram",
+    "instagram-content-idea-generator_desc": "Gere automaticamente ideias de conteúdo do Instagram para aumentar seu alcance.",
+    "instagram-content-plan-generator_name": "Gerador de Plano de Conteúdo do Instagram",
+    "instagram-content-plan-generator_desc": "Gere automaticamente planos de conteúdo do Instagram para aumentar seu alcance.",
+    "instagram-engagement-generator_name": "Gerador de Engajamento do Instagram",
+    "instagram-engagement-generator_desc": "Gere automaticamente perguntas de engajamento do Instagram para aumentar seu alcance.",
+    "instagram-hashtag-generator_name": "Gerador de Hashtags do Instagram",
+    "instagram-hashtag-generator_desc": "Gere automaticamente hashtags do Instagram para aumentar seu alcance.",
+    "instagram-hook-generator_name": "Gerador de Ganchos do Instagram",
+    "instagram-hook-generator_desc": "Gere automaticamente ganchos do Instagram para aumentar seu alcance.",
+    "instagram-questions-for-engagement_name": "Perguntas para Engajamento do Instagram",
+    "instagram-questions-for-engagement_desc": "Gere perguntas do Instagram prontas para aumentar o engajamento.",
+    "instagram-script-generator_name": "Gerador de Script do Instagram",
+    "instagram-script-generator_desc": "Gere automaticamente scripts de vídeo do Instagram para aumentar seu alcance.",
+    "instagram-title-generator_name": "Gerador de Títulos do Instagram",
+    "instagram-title-generator_desc": "Gere automaticamente títulos do Instagram para aumentar seu alcance.",
+    "instagram-username-generator_name": "Gerador de Nome de Usuário do Instagram",
+    "instagram-username-generator_desc": "Gere automaticamente nomes de usuário do Instagram para aumentar seu alcance.",
+    "instagram-video-ideas_name": "Ideias de Vídeo do Instagram",
+    "instagram-video-ideas_desc": "Gere ideias de vídeo do Instagram prontas para criadores.",
+    "instagram-video-script-template_name": "Modelo de Script de Vídeo do Instagram",
+    "instagram-video-script-template_desc": "Gere modelos de script de vídeo do Instagram prontos para criadores.",
+    "language-learning-ideas_name": "Ideias para Aprender Idiomas",
+    "language-learning-ideas_desc": "Dicas e exercícios diários para dominar qualquer novo idioma.",
+    "lawyer-video-content-generator_name": "Gerador de Conteúdo de Vídeo para Advogados",
+    "lawyer-video-content-generator_desc": "Explique conceitos legais de forma simples e envolvente.",
+    "linkedin-article-ideas_name": "LinkedIn Artigo Ideias",
+    "linkedin-article-ideas_desc": "Online gratuito LinkedIn Artigo Ideias para criadores de mídia social. Gere ideias prontas para usar em segundos.",
+    "linkedin-bio-ideas_name": "LinkedIn Biografia Ideias",
+    "linkedin-bio-ideas_desc": "Online gratuito LinkedIn Biografia Ideias para criadores de mídia social. Gere ideias prontas para usar em segundos.",
+    "linkedin-caption-generator_name": "LinkedIn Legenda Gerador",
+    "linkedin-caption-generator_desc": "Online gratuito LinkedIn Legenda Gerador para criadores de mídia social. Gere ideias prontas para usar em segundos.",
+    "linkedin-content-calendar_name": "LinkedIn Conteúdo Calendário",
+    "linkedin-content-calendar_desc": "Online gratuito LinkedIn Conteúdo Calendário para criadores de mídia social. Gere ideias prontas para usar em segundos.",
+    "linkedin-hashtag-generator_name": "LinkedIn Hashtag Gerador",
+    "linkedin-hashtag-generator_desc": "Online gratuito LinkedIn Hashtag Gerador para criadores de mídia social. Gere ideias prontas para usar em segundos.",
+    "linkedin-hook-generator_name": "LinkedIn Gancho Gerador",
+    "linkedin-hook-generator_desc": "Online gratuito LinkedIn Gancho Gerador para criadores de mídia social. Gere ideias prontas para usar em segundos.",
+    "linkedin-questions-for-engagement_name": "LinkedIn Perguntas For Engajamento",
+    "linkedin-questions-for-engagement_desc": "Online gratuito LinkedIn Perguntas for Engajamento para criadores de mídia social. Gere ideias prontas para usar em segundos.",
+    "linkedin-username-generator_name": "LinkedIn Nome de Usuário Gerador",
+    "linkedin-username-generator_desc": "Online gratuito LinkedIn Nome de Usuário Gerador para criadores de mídia social. Gere ideias prontas para usar em segundos.",
+    "local-business-hook-generator_name": "Negócio Local Gancho Gerador",
+    "local-business-hook-generator_desc": "Atraia local clientes com mensagens diretas e eficazes.",
+    "luxury-lifestyle-caption-maker_name": "Luxo Estilo de Vida Legenda Maker",
+    "luxury-lifestyle-caption-maker_desc": "Textos sofisticados that refletem a marca premium e aspiracional.",
+    "mechanic-tips-video-ideas_name": "Mecânico Dicas Vídeo Ideias",
+    "mechanic-tips-video-ideas_desc": "Prático maintenance conselho que economiza dinheiro de seu público.",
+    "meme-sound-idea-generator_name": "Meme Som Ideia Gerador",
+    "meme-sound-idea-generator_desc": "Encontre o áudio perfeito to tornar seus vídeos compartilháveis e divertidos.",
+    "model-username-generator_name": "Modelo Nome de Usuário Gerador",
+    "model-username-generator_desc": "Crie um and identidade profissional for your carreira de Modeloo.",
+    "motivational-quotes-generator_name": "Motivacional Citações Gerador",
+    "motivational-quotes-generator_desc": "Citações poderosas that inspirar ação and impulsionar o engajamento.",
+    "motivational-shorts-generator_name": "Motivacional Shorts Gerador",
+    "motivational-shorts-generator_desc": "Crie conteúdo inspirador that conecta profundamente with seus seguidores.",
+    "movie-review-template_name": "Filme Avaliação Modeloo",
+    "movie-review-template_desc": "Crítico e divertente estruturas for analisar cinema moderno.",
+    "30-day-content-challenge_name": "Desafio dos 30 Dias",
+    "30-day-content-challenge_desc": "Um roteiro mensal completo para impulsionar sua presença nas redes sociais.",
+    "aesthetic-caption-generator_name": "Gerador de Legendas Estéticas",
+    "aesthetic-caption-generator_desc": "Crie legendas elegantes e visualmente atraentes para seus posts.",
+    "algorithm-trigger-title-maker_name": "Criador de Títulos Algoritmo-Trigger",
+    "algorithm-trigger-title-maker_desc": "Títulos criados para agradar sua audiência e os algoritmos de busca.",
+    "anime-edit-caption-maker_name": "Criador de Legendas Anime-Edit",
+    "anime-edit-caption-maker_desc": "Frases épicas e estilizadas para seus melhores edits de anime.",
+    "asmr-video-idea-generator_name": "Gerador de Ideias de Vídeo ASMR",
+    "asmr-video-idea-generator_desc": "Ideias sensoriais e relaxantes para seus vídeos de áudio imersivos.",
+    "b2b-content-plan-generator_name": "Gerador de Plano de Conteúdo B2B",
+    "b2b-content-plan-generator_desc": "Estratégias de conteúdo focadas em resultados para empresas e profissionais.",
+    "beauty-routine-video-ideas_name": "Ideias de Vídeo de Rotina de Beleza",
+    "beauty-routine-video-ideas_desc": "Conteúdo prático de skincare e maquiagem que sua audiência vai amar.",
+    "business-bio-generator_name": "Gerador de Biografia Profissional",
+    "business-bio-generator_desc": "Escreva uma biografia profissional que converta visitantes em clientes.",
+    "car-guy-caption-generator_name": "Gerador de Legendas para Apaixonados por Carros",
+    "car-guy-caption-generator_desc": "Legendas poderosas para acompanhar sua paixão pela cultura automóvel.",
+    "clickbait-title-maker_name": "Criador de Títulos Clickbait",
+    "clickbait-title-maker_desc": "Crie títulos irresistíveis que geram cliques e visualizações em massa.",
+    "compilation-video-title-maker_name": "Criador de Títulos para Vídeos de Compilação",
+    "compilation-video-title-maker_desc": "Títulos diretos para resumir o melhor do seu conteúdo temático.",
+    "couple-caption-generator_name": "Gerador de Legendas para Casais",
+    "couple-caption-generator_desc": "Frases românticas perfeitas para suas fotos e vídeos compartilhados.",
+    "crypto-trading-content-plan_name": "Plano de Conteúdo de Trading Cripto",
+    "crypto-trading-content-plan_desc": "Analise o mercado e compartilhe previsões com uma estratégia sólida.",
+    "dance-trend-predictor_name": "Preditor de Tendências de Dança",
+    "dance-trend-predictor_desc": "Antecipe os próximos grandes passos e coreografias que dominam o TikTok.",
+    "day-in-the-life-script_name": "Script de Um Dia na Vida",
+    "day-in-the-life-script_desc": "Estruture sua rotina diária em conteúdo divertido e viral.",
+    "digital-nomad-bio-ideas_name": "Ideias de Bio de Nômade Digital",
+    "digital-nomad-bio-ideas_desc": "Reflita seu estilo de vida livre e profissional em seu perfil.",
+    "diy-craft-script-idea_name": "Ideia de Script de Artesanato DIY",
+    "diy-craft-script-idea_desc": "Passos criativos simples para guiar seus projetos artesanais.",
+    "e-commerce-video-ideas_name": "Ideias de Vídeos E-commerce",
+    "e-commerce-video-ideas_desc": "Mostre seus produtos de forma atraente para impulsionar as vendas.",
+    "event-planner-content-plan_name": "Plano de Conteúdo do Planejador de Eventos",
+    "event-planner-content-plan_desc": "Estratégias visuais para promover celebrações e eventos especiais.",
+    "facebook-bio-ideas_name": "Ideias de Bio do Facebook",
+    "facebook-bio-ideas_desc": "Gere ideias de biografia prontas para criadores de mídia social.",
+    "facebook-caption-generator_name": "Gerador de Legendas do Facebook",
+    "facebook-caption-generator_desc": "Gere legendas do Facebook prontas para criadores de mídia social.",
+    "facebook-content-calendar_name": "Calendário de Conteúdo do Facebook",
+    "facebook-content-calendar_desc": "Gere calendários de conteúdo do Facebook prontos para criadores.",
+    "facebook-hashtag-generator_name": "Gerador de Hashtags do Facebook",
+    "facebook-hashtag-generator_desc": "Gere hashtags do Facebook prontos para criadores de mídia social.",
+    "facebook-hook-generator_name": "Gerador de Ganchos do Facebook",
+    "facebook-hook-generator_desc": "Gere ganchos do Facebook prontos para criadores de mídia social.",
+    "facebook-questions-for-engagement_name": "Perguntas para Engajamento do Facebook",
+    "facebook-questions-for-engagement_desc": "Gere perguntas do Facebook prontas para aumentar o engajamento.",
+    "facebook-username-generator_name": "Gerador de Nome de Usuário do Facebook",
+    "facebook-username-generator_desc": "Gere nomes de usuário do Facebook prontos para criadores de mídia social.",
+    "facebook-video-ideas_name": "Ideias de Vídeo do Facebook",
+    "facebook-video-ideas_desc": "Gere ideias de vídeo do Facebook prontas para criadores.",
+    "facebook-video-script-template_name": "Modelo de Script de Vídeo do Facebook",
+    "facebook-video-script-template_desc": "Gere modelos de script de vídeo do Facebook prontos para criadores.",
+    "faceless-video-ideas_name": "Ideias de Vídeo sem Rosto",
+    "faceless-video-ideas_desc": "Conceitos criativos para canais que prosperam sem mostrar um rosto.",
+    "finance-title-generator_name": "Gerador de Títulos de Finanças",
+    "finance-title-generator_desc": "Títulos claros e profissionais para suas dicas de investimento e poupança.",
+    "fishing-video-title-maker_name": "Criador de Títulos de Vídeo de Pesca",
+    "fishing-video-title-maker_desc": "Títulos emocionantes para suas melhores capturas e dias na água.",
+    "fitness-hashtag-generator_name": "Gerador de Hashtags de Fitness",
+    "fitness-hashtag-generator_desc": "Tags otimizadas para alcançar a comunidade de saúde e fitness.",
+    "food-blogger-hashtag-generator_name": "Gerador de Hashtags para Food Blogger",
+    "food-blogger-hashtag-generator_desc": "Coloque suas receitas na frente dos amantes de comida em todo o mundo.",
+    "gaming-idea-generator_name": "Gerador de Ideias para Games",
+    "gaming-idea-generator_desc": "Conceitos frescos e virais para suas transmissões e vídeos de jogos.",
+    "giveaway-caption-generator_name": "Gerador de Legendas para Sorteios",
+    "giveaway-caption-generator_desc": "Chamadas para ação claras para aumentar a participação em seus concursos.",
+    "graphic-design-hashtag-generator_name": "Gerador de Hashtags de Design Gráfico",
+    "graphic-design-hashtag-generator_desc": "Posicione seu portfólio visual na frente de clientes e criativos.",
+    "gym-bro-hashtag-finder_name": "Localizador de Hashtags para Academia",
+    "gym-bro-hashtag-finder_desc": "Conecte-se com a comunidade de fitness e motive outros a treinar.",
+    "history-fact-script-maker_name": "Criador de Script de Fatos Históricos",
+    "history-fact-script-maker_desc": "Transforme dados históricos em curiosidades fascinantes para a audiência atual.",
+    "bio-generator_name": "Gerador de Bio",
+    "bio-generator_desc": "Crie uma biografia profissional que capture sua essência."
   }
 }

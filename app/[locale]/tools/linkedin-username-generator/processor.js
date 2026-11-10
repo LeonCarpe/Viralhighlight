@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, name, platform = 'linkedin', tone = 'engaging', target = 'general audience', style, hook } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
@@ -34,7 +35,7 @@ FORMAT: Return one username per line, with no explanation.`;
 export const parseOutput = (output) => {
     return output.split('\n')
         .map(line => line.trim().replace(/^@/, '').replace(/^(?:\d+[.)]|[-*•→»])\s*/, '').replace(/^@/, ''))
-        .filter(line => line.length > 2 && line.length <= 25 && !/\s/.test(line) && !line.match(/^(here|sure|note|style|rule)/i))
+        .filter(line => weightedLength(line) > 2 && weightedLength(line) <= 25 && !/\s/.test(line) && !line.match(/^(here|sure|note|style|rule)/i))
         .slice(0, 15);
 };
 

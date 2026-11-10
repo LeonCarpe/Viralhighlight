@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, name, platform = 'youtube', tone = 'engaging', target = 'general audience', style, hook } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
@@ -33,7 +34,7 @@ FORMAT: Return one title per line. No numbering, no bullets, no formula labels.`
 export const parseOutput = (output) => {
     return output.split('\n')
         .map(line => line.trim().replace(/^(?:\d+[.)]|[-*•→»])\s*/, '').trim())
-        .filter(line => line.length > 15 && !line.endsWith(':') && !line.match(/^(here are|here's|sure|note|rules?|format|---)/i))
+        .filter(line => weightedLength(line) > 15 && !line.endsWith(':') && !line.match(/^(here are|here's|sure|note|rules?|format|---)/i))
         .slice(0, 10);
 };
 

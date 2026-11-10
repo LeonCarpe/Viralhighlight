@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'instagram' } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
@@ -39,7 +40,7 @@ Return exactly 15 usernames, one per line, WITHOUT the @ symbol, WITHOUT explana
 export const parseOutput = (output) => {
     return output.split('\n')
         .map(line => line.trim().replace(/^@/, '').replace(/^[\d.\-*•→»]\s*/, ''))
-        .filter(line => line.length > 2 && line.length <= 25 && !line.includes(' ') && !line.match(/^(STYLE|RULE|USERNAME|WHAT|HARD|GENERATE|BRIEF|SCALE|AVAIL|BRAND|PRONOUN|SEARCH)/i))
+        .filter(line => weightedLength(line) > 2 && weightedLength(line) <= 25 && !line.includes(' ') && !line.match(/^(STYLE|RULE|USERNAME|WHAT|HARD|GENERATE|BRIEF|SCALE|AVAIL|BRAND|PRONOUN|SEARCH)/i))
         .slice(0, 15);
 };
 

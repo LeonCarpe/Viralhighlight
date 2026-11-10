@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale) => {
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
     const text = input.text || input.topic || '';
@@ -57,7 +58,7 @@ TIKTOK CAPTION: [Under 150 chars with 1-2 strategic emojis and a clear micro-CTA
 
 export const parseOutput = (raw) => {
     const sections = raw.split(/\n(?=[A-Z][A-Z &()\/]+[:\n])/).filter(s => s.trim().length > 10);
-    return sections.length > 1 ? sections.map(s => s.trim()) : raw.split('\n').filter(l => l.trim().length > 0);
+    return weightedLength(sections) > 1 ? sections.map(s => s.trim()) : raw.split('\n').filter(l => l.trim().length > 0);
 };
 
 export default { buildPrompt, parseOutput };

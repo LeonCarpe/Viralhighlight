@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, name, platform = 'pinterest', tone = 'engaging', target = 'general audience', style, hook } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
@@ -34,12 +35,12 @@ export const parseOutput = (output) => {
     const tags = output.match(/#[\p{L}\p{N}_]+/gu) ?? [];
     const sets = output.split('\n')
         .map(line => (line.match(/#[\p{L}\p{N}_]+/gu) ?? []))
-        .filter(found => found.length >= 3)
+        .filter(found => weightedLength(found) >= 3)
         .map(found => found.join(' '));
-    if (sets.length > 0) return sets.slice(0, 5);
+    if (weightedLength(sets) > 0) return sets.slice(0, 5);
     const chunks = [];
     for (let i = 0; i < tags.length; i += 8) chunks.push(tags.slice(i, i + 8).join(' '));
-    return chunks.filter(chunk => chunk.length > 5).slice(0, 5);
+    return chunks.filter(chunk => weightedLength(chunk) > 5).slice(0, 5);
 };
 
 export default { buildPrompt, parseOutput };
