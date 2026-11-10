@@ -1,4 +1,5 @@
 import createNextIntlPlugin from 'next-intl/plugin'
+import { withSentryConfig } from '@sentry/nextjs'
 import bundleAnalyzer from '@next/bundle-analyzer'
 
 const withNextIntl = createNextIntlPlugin('./i18n.ts')
@@ -75,12 +76,6 @@ const nextConfig = {
         ],
       },
       {
-        source: "/(en|es|fr|de|it|pt|hi|ar|zh)/(pricing)",
-        headers: [
-          { key: "Cache-Control", value: "no-store" },
-        ],
-      },
-      {
         source: "/(en|es)/(tools|blog)/:path*",
         headers: [
           { key: "Cache-Control", value: "public, s-maxage=7200, stale-while-revalidate=86400" },
@@ -96,4 +91,25 @@ const nextConfig = {
   },
 }
 
-export default withBundleAnalyzer(withNextIntl(nextConfig))
+const sentryOptions = {
+  // Upload source maps to Sentry on build (requires SENTRY_AUTH_TOKEN)
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  // Route Sentry requests through /monitoring to avoid ad-blockers blocking sentry.io
+  tunnelRoute: '/monitoring',
+  // Hide source maps from bundle (security)
+  hideSourceMaps: true,
+  // Silence Sentry build output
+  silent: true,
+  // Disable Sentry telemetry
+  disableLogger: true,
+  webpack: {
+    // Don't instrument middleware — removes ~148KB from edge bundle (cold start)
+    autoInstrumentMiddleware: false,
+  },
+}
+
+export default withSentryConfig(
+  withBundleAnalyzer(withNextIntl(nextConfig)),
+  sentryOptions
+)
