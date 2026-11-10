@@ -1,4 +1,4 @@
-import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
+import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { title, description, hashtags, topic, niche, platform = 'tiktok' } = input
     const concept = [title || topic || niche, description, hashtags && `Hashtags: ${hashtags}`]

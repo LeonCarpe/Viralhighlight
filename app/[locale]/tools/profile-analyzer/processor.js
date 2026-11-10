@@ -1,4 +1,4 @@
-import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
+import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'instagram', profile_data } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;

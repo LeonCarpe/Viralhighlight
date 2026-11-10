@@ -1,4 +1,4 @@
-import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
+import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
 export const buildPrompt = (input, locale) => {
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
     const text = input.text || input.topic || '';

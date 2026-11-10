@@ -1,4 +1,4 @@
-import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
+import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
 // Ideas are built only from recent viral posts supplied in the context (the route refuses to run without them).
 // No live trend data, lifecycle stages or scores are produced, because nothing in the input measures them.
 export const buildPrompt = (input, locale, context) => {

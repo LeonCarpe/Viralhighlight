@@ -1,4 +1,4 @@
-import { LOCALE_ENGLISH_NAMES } from '@/lib/i18n/locales';
+import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
 // The route checks video_url is a public TikTok/YouTube video and passes its title and author.
 // The model sees only that metadata, so the analysis is built from it and niche patterns.
 // Output uses the tags ViralVideoAnalyzerResultsView parses (HOOK, STRUCTURE, DURATION, TIP).
