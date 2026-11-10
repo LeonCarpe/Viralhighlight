@@ -129,7 +129,8 @@ POV hooks有效，因为它们使观众成为主角。
     },
     'best-posting-times-instagram-tiktok-2026': {
         title: '2026年Instagram和TikTok的最佳发布时间（按细分市场）',
-        excerpt: '在错误的时间发布会将你的覆盖范围减少一半。这里是驱动最多参与度的确切发布窗口 — 按平台和细分市场细分。',
+        excerpt:
+            '在错误的时间发布会将你的覆盖范围减少一半。这里是驱动最多参与度的确切发布窗口 — 按平台和细分市场细分。',
         category: '策略',
         content: `
 ## 为什么时间在2026年仍然重要
@@ -192,7 +193,141 @@ TikTok的算法已变得更好，能够跨时区分发内容。在周二-周四E
 使用我们的[最佳发布时间工具](/zh/tools/best-posting-time)根据你的细分市场和平台获得AI支持的建议。
 `,
     },
+    'instagram-hashtag-strategy-2026': {
+        title: 'Instagram标签策略2026：你唯一需要的指南',
+        excerpt:
+            '"30个标签"策略已死。了解什么实际上在2026年驱动覆盖范围、使用多少个标签以及如何为你的利基市场找到有效的标签。',
+        category: 'Instagram增长',
+        content: '',
+    },
+    'caption-writing-guide-get-more-saves-shares': {
+        title: '如何撰写获得保存和分享的Instagram和TikTok标题',
+        excerpt:
+            '保存是Instagram上#1的参与信号。分享是TikTok上#1的增长驱动力。了解如何撰写触发两者的标题 — 附带经过验证的模板。',
+        category: '内容写作',
+        content: '',
+    },
+    'analyze-competitors-tiktok-instagram': {
+        title: '如何在TikTok和Instagram上分析你的竞争对手（免费方法）',
+        excerpt: '你的竞争对手在为你进行实验。了解如何逆向工程你的利基市场中哪些有效 — 无需花费一分钱。',
+        category: '策略',
+        content: '',
+    },
+    'youtube-shorts-algorithm-explained-2026': {
+        title: 'YouTube Shorts算法解释：2026年如何获得更多观看',
+        excerpt: 'YouTube Shorts已超过1000亿日均观看。了解算法如何决定推送什么 — 以及你今天可以做出的5项改变。',
+        category: 'YouTube增长',
+        content: '',
+    },
+    'content-calendar-how-to-plan-social-media': {
+        title: '如何构建30天社交媒体内容日历（免费模板）',
+        excerpt: '持续发布是最可靠的增长策略。了解在2小时内规划30天内容的系统 — 这样你永远不会没有想法。',
+        category: '规划',
+        content: '',
+    },
+    'social-media-bio-tips-get-more-followers': {
+        title: '如何撰写将访客转换为粉丝的社交媒体简介',
+        excerpt: '你的简介有5秒时间将个人资料访客转换为粉丝。大多数简介都未通过此测试。以下是100K+粉丝账户使用的公式。',
+        category: '个人资料优化',
+        content: '',
+    },
+    'ai-tools-content-creation-2026': {
+        title: '2026年如何使用AI加速你的内容创建',
+        excerpt: '停止花费数小时撰写脚本和标题。发现顶级创作者如何使用AI将输出增加10倍而不失去他们独特的声音。',
+        category: '内容创建',
+        content: '',
+    },
+    'tiktok-vs-instagram-reels-2026': {
+        title: 'TikTok与Instagram Reels：2026年你应该专注于哪里',
+        excerpt: '短视频景观已转变。我们分解TikTok和Reels之间的算法差异，并揭示你应该在哪里投入时间。',
+        category: '平台策略',
+        content: '',
+    },
+    'faceless-channels-guide-2026': {
+        title: '如何在不展示脸孔的情况下构建病毒式个人品牌',
+        excerpt: '无脸频道正在统治TikTok和YouTube。学习3个框架在不打开摄像头的情况下获得数百万次观看。',
+        category: '内容创建',
+        content: '',
+    },
+    'youtube-thumbnail-psychology': {
+        title: '10% CTR YouTube缩略图背后的心理学',
+        excerpt: '一个好视频加上一个坏缩略图会获得零次观看。我们分解色彩理论、面部表情和最具点击力缩略图的文本布局。',
+        category: 'YouTube增长',
+        content: '',
+    },
+    'quality-vs-quantity-algorithm-2026': {
+        title: '停止每天发布：为什么2026年算法奖励深度而不是数量',
+        excerpt: '"每天发布3次"的建议已正式死亡。了解为什么平台现在在积极压制低效率内容。',
+        category: '策略',
+        content: '',
+    },
+    'monetize-small-audience-10k-followers': {
+        title: '如何用不到10,000个粉丝每月赚取$5,000',
+        excerpt: '你不需要一百万粉丝来建立全职收入。学习微影响者和创作者的确切货币化渠道。',
+        category: '货币化',
+        content: '',
+    },
+    'perfect-tiktok-carousel-anatomy': {
+        title: '病毒式TikTok照片轮播的解剖',
+        excerpt: 'TikTok上的照片轮播获得的覆盖范围比视频多2.5倍。这是逐幻灯片公式以让观众保持滑动。',
+        category: 'TikTok增长',
+        content: '',
+    },
+    'cuantos-hashtags-usar-instagram-2026': {
+        title: '2026年在Instagram上使用多少个标签（数据支持的答案）',
+        excerpt:
+            '"30个标签"时代已结束。我们分解Instagram在2026年确切推荐什么，以及为什么更少、更相关的标签会获得更多覆盖。',
+        category: 'Instagram增长',
+        content: '',
+    },
+    'hashtags-vs-keywords-algoritmo-instagram': {
+        title: '标签与关键词：Instagram和TikTok算法在2026年优先考虑什么',
+        excerpt: '你应该为标签或标题中的关键词优化吗？答案已发生戏剧性改变。了解什么在2026年实际推动了针动。',
+        category: '策略',
+        content: '',
+    },
+    'como-encontrar-hashtags-de-nicho': {
+        title: '如何找到利基标签来增长你的账户（逐步）',
+        excerpt: '#love或#instagood这样的通用标签几年前就停止工作了。了解研究实际为你的受众提供的利基标签的确切过程。',
+        category: 'Instagram增长',
+        content: '',
+    },
+    'viral-hooks-psychology-2026': {
+        title: '病毒式Hook背后的心理学：为什么你的大脑无法滚动过去',
+        excerpt: '为什么某些Hook会停止滚动的科学支持分解以及如何为你的内容设计它们。',
+        category: '内容策略',
+        content: '',
+    },
+    'grow-instagram-without-ads-2026': {
+        title: '2026年如何在Instagram上增长而不花钱购买广告',
+        excerpt: '确切的有机增长策略现在有效 — 无需广告预算。',
+        category: '增长',
+        content: '',
+    },
+    'tiktok-algorithm-2026-guide': {
+        title: 'TikTok算法2026：完整的创作者指南',
+        excerpt: '2026年TikTok如何分发内容以及使你登上FYP的确切信号的数据驱动分解。',
+        category: '内容策略',
+        content: '',
+    },
+    'ai-content-authenticity-2026': {
+        title: '2026年在不失去真实性的情况下进行AI内容创建',
+        excerpt: '使用AI扩展生产而不听起来像机器人。学习顶级创作者如何混合AI工具和真正的声音以更快地工作。',
+        category: 'AI和创建',
+        content: '',
+    },
+    'micro-communities-growth-strategy-2026': {
+        title: '微社区：新的创作者增长策略',
+        excerpt: '忘记追逐数百万。2026年增长最快的创作者正在构建紧密微社区，推动终身价值。',
+        category: '社区增长',
+        content: '',
+    },
+    'cross-platform-content-repurposing-2026': {
+        title: '跨平台内容重新利用：最大化每个想法',
+        excerpt: '一个想法。五个平台。10倍覆盖。学习顶级创作者用来重新利用内容而不听起来重复的确切框架。',
+        category: '内容策略',
+        content: '',
+    },
 }
-
 
 export default posts

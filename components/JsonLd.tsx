@@ -100,6 +100,7 @@ export function WebApplicationJsonLd({ name, description, url, featureList }: {
     url: string
     featureList?: string[]
 }) {
+    const t = useTranslations('web_application')
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -111,26 +112,26 @@ export function WebApplicationJsonLd({ name, description, url, featureList }: {
         inLanguage: LOCALES.map(locale => LOCALE_TAGS[locale]),
         isAccessibleForFree: true,
         featureList: featureList ?? [
-            'AI-powered content generation',
-            'Supports TikTok, Instagram, and YouTube',
-            'Free plan with 50 monthly credits',
-            `Available in ${LOCALES.length} languages`,
-            'Copy results with one click',
+            t('ai_powered_content_generation'),
+            t('supports_platforms'),
+            t('free_plan_with_credits'),
+            t('available_languages'),
+            t('copy_results_one_click'),
         ],
         offers: [
             {
                 '@type': 'Offer',
-                name: 'Free',
+                name: t('offer_free_name'),
                 price: '0',
                 priceCurrency: 'EUR',
-                description: '50 free AI credits per month',
+                description: t('free_offer_description'),
             },
             {
                 '@type': 'Offer',
-                name: 'Pro',
+                name: t('offer_pro_name'),
                 price: '2.99',
                 priceCurrency: 'EUR',
-                description: '1,000 AI credits per month',
+                description: t('pro_offer_description'),
             },
         ],
         publisher: {
