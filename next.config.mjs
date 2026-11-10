@@ -75,6 +75,12 @@ const nextConfig = {
         ]
       }
       {
+        source: "/(en|es|fr|de|it|pt|hi|ar|zh)/(pricing)",
+        headers: [
+          { key: "Cache-Control", value: "no-store" }
+        ]
+      }
+      {
         source: "/(en|es)/(tools|blog)/:path*"
         headers: [
           { key: "Cache-Control", value: "public, s-maxage=7200, stale-while-revalidate=86400" }
