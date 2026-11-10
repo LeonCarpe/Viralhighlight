@@ -1,13 +1,40 @@
+import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
-    const { topic, niche, platform } = input;
-    return ;
+    const { topic, niche, name, platform = 'instagram', tone = 'engaging', target = 'general audience', style, hook } = input;
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
+    const subject = topic || niche || name || 'general';
+    const platformLabel = 'Instagram';
+
+    return `${lang} You are a title strategist who optimizes click-through rate without misleading viewers. Your specialty here: Instagram title generator.
+
+BRIEF:
+Subject: "${subject}"
+Niche: ${niche || 'general'}
+Platform: ${platformLabel}
+Tone: ${tone}
+Target Audience: ${target}${style ? `\nStyle: ${style}` : ''}${hook ? `\nOpening hook to build on: ${hook}` : ''}
+
+${context ? `REFERENCE PATTERNS (inspiration only, never copy):\n${context}\n\n` : ''}PLATFORM: Instagram. Instagram rewards saves, shares, and Reels watch time; carousels and Reels both matter.
+
+TASK: Write exactly 10 titles that each use a different formula (number, curiosity gap, contrast, mistake, challenge, result, question, how-to, secret, story).
+
+RULES:
+- Native to Instagram: Instagram rewards saves, shares, and Reels watch time; carousels and Reels both matter
+- Every output must be usable on Instagram as written, with no placeholder text
+- Every title must be deliverable by the content it names
+- No two titles share the same opening word
+- Keep titles under 70 characters
+- Write for the subject above; do not drift into generic advice
+- Never fabricate statistics, quotes from real people, or claims about real accounts
+
+FORMAT: Return one title per line. No numbering, no bullets, no formula labels.`;
 };
 
 export const parseOutput = (output) => {
     return output.split('\n')
-        .map(line => line.trim())
-        .filter(line => line && (line.match(/^[0-9*-]/) || line.length > 5))
-        .map(line => line.replace(/^[0-9*.-]\s*/, '').trim());
+        .map(line => line.trim().replace(/^(?:\d+[.)]|[-*•→»])\s*/, '').trim())
+        .filter(line => line.length > 15 && !line.endsWith(':') && !line.match(/^(here are|here's|sure|note|rules?|format|---)/i))
+        .slice(0, 10);
 };
 
 export default { buildPrompt, parseOutput };

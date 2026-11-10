@@ -46,6 +46,7 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
     const locale = useLocale()
 
     const tx = useTranslations('tool_page_layout')
+    const tUiText = useTranslations('ui')
     const pathname = usePathname()
 
     const { updateRemaining } = useCreditStore()
@@ -333,8 +334,8 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                                     <div className="absolute inset-0 border-4 border-zinc-200 rounded-full"></div>
                                     <div className="absolute inset-0 border-4 border-transparent border-t-zinc-900 rounded-full animate-spin"></div>
                                 </div>
-                                <p className="text-sm text-zinc-600">Generando contenido con IA...</p>
-                                <p className="text-xs text-zinc-500">Esto puede tomar 30-60 segundos</p>
+                                <p className="text-sm text-zinc-600">{tUiText('generating_content')}</p>
+                                <p className="text-xs text-zinc-500">{tUiText('generating_hint')}</p>
                             </div>
                         )}
 

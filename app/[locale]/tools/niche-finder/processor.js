@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
@@ -32,7 +33,7 @@ Rules:
 };
 
 export const parseOutput = (output) => {
-    const niches = output.split(/\n\s*\n/).filter(block => block.trim().length > 30);
+    const niches = output.split(/\n\s*\n/).filter(block => weightedLength(block.trim()) > 30);
     return niches.slice(0, 8).map(block => block.trim());
 };
 

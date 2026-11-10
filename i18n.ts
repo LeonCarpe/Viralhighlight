@@ -9,6 +9,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
     return {
         locale,
+        timeZone: 'UTC',
         messages: await loadMessages(locale),
         onError: (error) => {
             if (error.code !== 'MISSING_MESSAGE') console.error(error)

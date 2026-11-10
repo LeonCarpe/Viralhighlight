@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 // Ideas are built only from recent viral posts supplied in the context (the route refuses to run without them).
 // No live trend data, lifecycle stages or scores are produced, because nothing in the input measures them.
 export const buildPrompt = (input, locale, context) => {
@@ -31,7 +32,7 @@ No intro text, no headers, only the blocks.`
 }
 
 export const parseOutput = output => {
-    const trends = output.split(/\n\s*\n/).filter(block => block.trim().length > 30)
+    const trends = output.split(/\n\s*\n/).filter(block => weightedLength(block.trim()) > 30)
     return trends.slice(0, 8).map(block => block.trim())
 }
 

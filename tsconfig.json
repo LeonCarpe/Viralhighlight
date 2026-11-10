@@ -39,6 +39,7 @@
     "node_modules",
     "skills",
     "my-skills",
-    "ui-ux-pro-max-skill"
+    "ui-ux-pro-max-skill",
+    "tests"
   ]
 }

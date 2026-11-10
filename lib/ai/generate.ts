@@ -157,12 +157,11 @@ async function generateContentOnce(options: GenerateOptions): Promise<GenerateRe
 
         const allTools = await getAllTools()
         const tool = allTools[toolSlug]
-        const toolCategory = tool.category
-
         if (!tool) {
             console.error(`[AI] Tool not found for slug: ${toolSlug}`)
             return { items: [], error: t('tool_not_found') }
         }
+        const toolCategory = tool.category
 
         // Validate input (inputSchema is optional)
         if (tool.inputSchema) {

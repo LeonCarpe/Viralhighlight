@@ -1372,6 +1372,270 @@
     "youtube_vlog_titles": {
       "name": "YouTube vlog 标题",
       "description": "YouTube vlog 标题 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "facebook_bio_ideas": {
+      "name": "Facebook 个人简介 创意",
+      "description": "Facebook 个人简介 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "facebook_caption_generator": {
+      "name": "Facebook pie de 照片 生成器",
+      "description": "Facebook pie de 照片 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "facebook_content_calendar": {
+      "name": "Facebook 内容 日历",
+      "description": "Facebook 内容 日历 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "facebook_hashtag_generator": {
+      "name": "Facebook 标签 生成器",
+      "description": "Facebook 标签 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "facebook_hook_generator": {
+      "name": "Facebook 钩子 生成器",
+      "description": "Facebook 钩子 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "facebook_questions_for_engagement": {
+      "name": "Facebook questions para 互动",
+      "description": "Facebook questions para 互动 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "facebook_username_generator": {
+      "name": "Facebook 名称 de 用户 生成器",
+      "description": "Facebook 名称 de 用户 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "facebook_video_ideas": {
+      "name": "Facebook 视频 创意",
+      "description": "Facebook 视频 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "facebook_video_script_template": {
+      "name": "Facebook 视频 脚本 模板",
+      "description": "Facebook 视频 脚本 模板 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "instagram_bio_ideas": {
+      "name": "Instagram 个人简介 创意",
+      "description": "Instagram 个人简介 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "instagram_caption_generator": {
+      "name": "说明文字生成器 para Instagram",
+      "description": "Instagram pie de 照片 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "instagram_content_calendar": {
+      "name": "Instagram 内容 日历",
+      "description": "Instagram 内容 日历 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "instagram_hashtag_generator": {
+      "name": "标签生成器 para Instagram",
+      "description": "Instagram 标签 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "instagram_hook_generator": {
+      "name": "钩子生成器 para Instagram",
+      "description": "Instagram 钩子 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "instagram_qa_ideas": {
+      "name": "Instagram 问答创意",
+      "description": "Instagram 问答创意"
+    },
+    "instagram_questions_for_engagement": {
+      "name": "Instagram questions para 互动",
+      "description": "Instagram questions para 互动 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "instagram_title_generator": {
+      "name": "标题生成器 para Instagram",
+      "description": "Instagram 标题 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "instagram_username_generator": {
+      "name": "用户名生成器 para Instagram",
+      "description": "Instagram 名称 de 用户 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "instagram_video_ideas": {
+      "name": "Instagram 视频 创意",
+      "description": "Instagram 视频 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "instagram_video_script_template": {
+      "name": "Instagram 视频 脚本 模板",
+      "description": "Instagram 视频 脚本 模板 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "linkedin_article_ideas": {
+      "name": "LinkedIn article 创意",
+      "description": "LinkedIn article 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "linkedin_bio_ideas": {
+      "name": "LinkedIn 个人简介 创意",
+      "description": "LinkedIn 个人简介 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "linkedin_caption_generator": {
+      "name": "LinkedIn pie de 照片 生成器",
+      "description": "LinkedIn pie de 照片 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "linkedin_content_calendar": {
+      "name": "LinkedIn 内容 日历",
+      "description": "LinkedIn 内容 日历 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "linkedin_hashtag_generator": {
+      "name": "LinkedIn 标签 生成器",
+      "description": "LinkedIn 标签 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "linkedin_hook_generator": {
+      "name": "LinkedIn 钩子 生成器",
+      "description": "LinkedIn 钩子 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "linkedin_questions_for_engagement": {
+      "name": "LinkedIn questions para 互动",
+      "description": "LinkedIn questions para 互动 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "linkedin_username_generator": {
+      "name": "LinkedIn 名称 de 用户 生成器",
+      "description": "LinkedIn 名称 de 用户 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "pinterest_bio_ideas": {
+      "name": "Pinterest 个人简介 创意",
+      "description": "Pinterest 个人简介 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "pinterest_caption_generator": {
+      "name": "Pinterest pie de 照片 生成器",
+      "description": "Pinterest pie de 照片 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "pinterest_content_calendar": {
+      "name": "Pinterest 内容 日历",
+      "description": "Pinterest 内容 日历 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "pinterest_hashtag_generator": {
+      "name": "Pinterest 标签 生成器",
+      "description": "Pinterest 标签 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "pinterest_hook_generator": {
+      "name": "Pinterest 钩子 生成器",
+      "description": "Pinterest 钩子 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "pinterest_questions_for_engagement": {
+      "name": "Pinterest questions para 互动",
+      "description": "Pinterest questions para 互动 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "pinterest_username_generator": {
+      "name": "Pinterest 名称 de 用户 生成器",
+      "description": "Pinterest 名称 de 用户 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "pinterest_video_ideas": {
+      "name": "Pinterest 视频 创意",
+      "description": "Pinterest 视频 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "pinterest_video_script_template": {
+      "name": "Pinterest 视频 脚本 模板",
+      "description": "Pinterest 视频 脚本 模板 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "tiktok_bio_ideas": {
+      "name": "TikTok 个人简介 创意",
+      "description": "TikTok 个人简介 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "tiktok_caption_generator": {
+      "name": "说明文字生成器 para TikTok",
+      "description": "TikTok pie de 照片 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "tiktok_content_calendar": {
+      "name": "TikTok 内容 日历",
+      "description": "TikTok 内容 日历 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "tiktok_hashtag_generator": {
+      "name": "标签生成器 para TikTok",
+      "description": "TikTok 标签 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "tiktok_hook_generator": {
+      "name": "钩子生成器 para TikTok",
+      "description": "TikTok 钩子 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "tiktok_questions_for_engagement": {
+      "name": "TikTok questions para 互动",
+      "description": "TikTok questions para 互动 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "tiktok_title_generator": {
+      "name": "标题生成器 para TikTok",
+      "description": "TikTok 标题 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "tiktok_username_generator": {
+      "name": "用户名生成器 para TikTok",
+      "description": "TikTok 名称 de 用户 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "tiktok_video_ideas": {
+      "name": "TikTok 视频 创意",
+      "description": "TikTok 视频 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "tiktok_video_script_template": {
+      "name": "TikTok 视频 脚本 模板",
+      "description": "TikTok 视频 脚本 模板 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "twitter_bio_ideas": {
+      "name": "Twitter 个人简介 创意",
+      "description": "Twitter 个人简介 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "twitter_caption_generator": {
+      "name": "Twitter pie de 照片 生成器",
+      "description": "Twitter pie de 照片 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "twitter_content_calendar": {
+      "name": "Twitter 内容 日历",
+      "description": "Twitter 内容 日历 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "twitter_hashtag_generator": {
+      "name": "Twitter 标签 生成器",
+      "description": "Twitter 标签 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "twitter_hook_generator": {
+      "name": "Twitter 钩子 生成器",
+      "description": "Twitter 钩子 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "twitter_questions_for_engagement": {
+      "name": "Twitter questions para 互动",
+      "description": "Twitter questions para 互动 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "twitter_username_generator": {
+      "name": "Twitter 名称 de 用户 生成器",
+      "description": "Twitter 名称 de 用户 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "twitter_video_ideas": {
+      "name": "Twitter 视频 创意",
+      "description": "Twitter 视频 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "twitter_video_script_template": {
+      "name": "Twitter 视频 脚本 模板",
+      "description": "Twitter 视频 脚本 模板 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "youtube_shorts_bio_ideas": {
+      "name": "YouTube shorts 个人简介 创意",
+      "description": "YouTube shorts 个人简介 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "youtube_shorts_caption_generator": {
+      "name": "说明文字生成器 para YouTube Shorts",
+      "description": "YouTube shorts pie de 照片 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "youtube_shorts_content_calendar": {
+      "name": "YouTube shorts 内容 日历",
+      "description": "YouTube shorts 内容 日历 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "youtube_shorts_hashtag_generator": {
+      "name": "标签生成器 para YouTube Shorts",
+      "description": "YouTube shorts 标签 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "youtube_shorts_hook_generator": {
+      "name": "钩子生成器 para YouTube Shorts",
+      "description": "YouTube shorts 钩子 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "youtube_shorts_questions_for_engagement": {
+      "name": "YouTube shorts questions para 互动",
+      "description": "YouTube shorts questions para 互动 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "youtube_shorts_title_generator": {
+      "name": "标题生成器 para YouTube Shorts",
+      "description": "YouTube shorts 标题 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "youtube_shorts_username_generator": {
+      "name": "用户名生成器 para YouTube Shorts",
+      "description": "YouTube shorts 名称 de 用户 生成器 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "youtube_shorts_video_ideas": {
+      "name": "YouTube shorts 视频 创意",
+      "description": "YouTube shorts 视频 创意 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
+    },
+    "youtube_shorts_video_script_template": {
+      "name": "YouTube shorts 视频 脚本 模板",
+      "description": "YouTube shorts 视频 脚本 模板 免费 para 创作者 de redes sociales. Genera 创意 listas para usar en segundos."
     }
   },
   "tool_page": {
@@ -1995,7 +2259,7 @@
       "for_consumers_in_the_european_union": "For consumers in the European Union, the EU Online Dispute Resolution Platform is available at: ",
       "n16_changes_to_terms": "16. Changes to Terms",
       "we_may_update_these_terms_periodically": "We may update these Terms periodically. We will notify you of material changes by email at least 30 days before the effective date. Continued use of the Service after that date constitutes acceptance of the new terms. If you do not agree with the changes, you must cancel your subscription and stop using the Service before the effective date.",
-      "n17_contact": "17. Contact",
+      "n19_contact": "19. Contact",
       "if_you_have_questions_about_these": "If you have questions about these Terms of Service, contact us at:"
     },
     "privacy_page": {
@@ -3855,5 +4119,12 @@
     "offer_pro_name": "专业版",
     "free_offer_description": "每月50个免费AI额度",
     "pro_offer_description": "每月1,000个AI额度"
+  },
+  "ui": {
+    "generating_content": "正在使用 AI 生成内容...",
+    "generating_hint": "这可能需要 30-60 秒",
+    "error_title": "出错了",
+    "error_description": "发生意外错误。我们的团队已收到通知。",
+    "try_again": "重试"
   }
 }

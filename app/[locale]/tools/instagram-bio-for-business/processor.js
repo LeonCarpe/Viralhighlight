@@ -1,13 +1,44 @@
+import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
-    const { topic, niche, platform } = input;
-    return ;
+    const { topic, niche, name, platform = 'instagram', tone = 'engaging', target = 'general audience', style, hook } = input;
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
+    const subject = topic || niche || name || 'general';
+    const platformLabel = 'Instagram';
+
+    return `${lang} You are a profile copywriter who writes bios that convert profile views into follows. Your specialty here: Instagram bios for businesses.
+
+BRIEF:
+Subject: "${subject}"
+Niche: ${niche || 'general'}
+Platform: ${platformLabel}
+Tone: ${tone}
+Target Audience: ${target}${style ? `\nStyle: ${style}` : ''}${hook ? `\nOpening hook to build on: ${hook}` : ''}
+
+${context ? `REFERENCE PATTERNS (inspiration only, never copy):\n${context}\n\n` : ''}PLATFORM: Instagram. Instagram rewards saves, shares, and Reels watch time; carousels and Reels both matter.
+BIO CHARACTER LIMIT: 150 characters maximum per bio.
+
+TASK: Write exactly 5 bios that each use a different formula (what-you-get, credibility, personality, mission, call to action).
+
+RULES:
+- Line 1: what you do for whom. Line 2: proof or differentiator. Line 3: CTA with link prompt
+- Respect the 150-character limit strictly
+- Real, finished bio text, not descriptions of a bio
+- Use line breaks and at most 2 emojis per bio
+- Stay strictly within the platform bio character limit given below
+- Write for the subject above; do not drift into generic advice
+- Never fabricate statistics, quotes from real people, or claims about real accounts
+
+FORMAT: Separate bios with a line containing only ---. No numbering, no labels.`;
 };
 
 export const parseOutput = (output) => {
-    return output.split('\n')
-        .map(line => line.trim())
-        .filter(line => line && (line.match(/^[0-9*-]/) || line.length > 5))
-        .map(line => line.replace(/^[0-9*.-]\s*/, '').trim());
+    const stripLabel = (s) => s.replace(/^(?:\*\*)?(?:BIO|CAPTION|OPTION|IDEA)\s*\d+[:.)]?(?:\*\*)?\s*/i, '').trim();
+    let blocks = output.split(/\n\s*-{3,}\s*\n/);
+    if (blocks.length < 2) blocks = output.split(/\n\s*\n/);
+    return blocks
+        .map(block => stripLabel(block.trim()))
+        .filter(block => block.length > 10)
+        .slice(0, 5);
 };
 
 export default { buildPrompt, parseOutput };

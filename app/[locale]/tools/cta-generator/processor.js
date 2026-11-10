@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'instagram', tone = 'engaging' } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
@@ -50,7 +51,7 @@ LINK-IN-BIO CTAs (2):
 export const parseOutput = (output) => {
     return output.split('\n')
         .map(line => line.trim())
-        .filter(line => line.length > 15)
+        .filter(line => weightedLength(line) > 15)
         .slice(0, 12);
 };
 

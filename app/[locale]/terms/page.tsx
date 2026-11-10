@@ -265,7 +265,7 @@ export default async function TermsPage(props: { params: Promise<{ locale: strin
                         {/* 17 */}
                         <section>
                             <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
-                                {tx('n17_contact')}
+                                {tx('n19_contact')}
                             </h2>
                             <p>
                                 {tx('if_you_have_questions_about_these')}

@@ -78,7 +78,7 @@ export async function refundCredits(userId: string, cost: number): Promise<void>
     assertValidCost(cost)
     await sql`
         UPDATE users
-        SET credits_remaining = credits_remaining + ${cost}, credits_used = credits_used - ${cost}, updated_at = NOW()
+        SET credits_remaining = credits_remaining + ${cost}, credits_used = GREATEST(credits_used - ${cost}, 0), updated_at = NOW()
         WHERE id = ${userId}
     `
 }
@@ -86,6 +86,9 @@ export async function refundCredits(userId: string, cost: number): Promise<void>
 // Single statement: the purchase row and the balance change succeed or fail together.
 // ON CONFLICT makes a retried webhook for the same Checkout session a no-op.
 export async function grantCreditPack(stripeSessionId: string, userId: string, credits: number): Promise<boolean> {
+    // An empty session id would collapse every purchase onto one idempotency key
+    if (!stripeSessionId) throw new Error('Invalid Stripe session id')
+    assertValidCost(credits)
     const rows = await sql`
         WITH inserted AS (
             INSERT INTO credit_pack_purchases (stripe_session_id, user_id, credits)
@@ -110,7 +113,7 @@ export interface ResetUser {
 }
 
 export async function resetMonthlyCredits(): Promise<ResetUser[]> {
-    // Advance each user's reset date by exactly 30 days from their previous reset,
+    // Advance each user's reset date by whole 30-day periods from their previous reset (until it is in the future),
     // preserving their signup anniversary (not tied to the 1st of the month).
     // Free users with a pack balance are skipped: no monthly allowance until the pack is spent.
     // Pro subscribers always get the allowance they pay for.
@@ -119,7 +122,8 @@ export async function resetMonthlyCredits(): Promise<ResetUser[]> {
         SET
             credits_remaining = CASE WHEN plan = 'pro' THEN ${PRO_MONTHLY_CREDITS}::integer ELSE ${FREE_MONTHLY_CREDITS}::integer END,
             credits_used      = 0,
-            credits_reset_at  = credits_reset_at + interval '30 days',
+            credits_reset_at  = credits_reset_at + interval '30 days'
+                * (FLOOR(EXTRACT(EPOCH FROM (NOW() - credits_reset_at)) / 2592000) + 1)::double precision,
             updated_at        = NOW()
         WHERE credits_reset_at <= NOW()
           AND (pack_credits = 0 OR plan = 'pro')

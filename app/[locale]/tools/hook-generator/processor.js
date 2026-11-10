@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'tiktok', tone = 'engaging', target = 'general audience' } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
@@ -83,9 +84,9 @@ Generate exactly 15 hooks — one per framework. Return one hook per line. Use a
 export const parseOutput = (output) => {
     return output.split('\n')
         .map(line => line.trim())
-        .filter(line => line.length > 10 && !line.match(/^(HOOK|Framework|Rule|Note|Platform|Generate|Use |CONTENT|VIRAL|NON-NEG|Counter|Specific|Pattern|Forbidden|Before|Relatable|Brutal|Countdown|Authority|Identity|Embarrass|Prediction|Insider|Myth|Re-watch|Example|The |This is the)/i))
+        .filter(line => weightedLength(line) > 10 && !line.match(/^(HOOK|Framework|Rule|Note|Platform|Generate|Use |CONTENT|VIRAL|NON-NEG|Counter|Specific|Pattern|Forbidden|Before|Relatable|Brutal|Countdown|Authority|Identity|Embarrass|Prediction|Insider|Myth|Re-watch|Example|The |This is the)/i))
         .map(line => line.replace(/^(?:\d+[.)]|[-*•→»])\s*/, '').trim())
-        .filter(line => line.length > 10)
+        .filter(line => weightedLength(line) > 10)
         .slice(0, 15);
 };
 

@@ -375,7 +375,7 @@
       "meta_description": "Finde Content-Formate, Hooks und Hashtags, die kürzlich in deiner Nische auf TikTok, Instagram und YouTube funktioniert haben."
     },
     "trending_hashtag_finder": {
-      "name": "Trending Hashtag-Finder",
+      "name": "Trend-Hashtag-Finder",
       "description": "Finde Trending Hashtags für Instagram, TikTok und YouTube sofort. Gib deine Nische ein und erhalte Tags, die dein Publikum tatsächlich sucht.",
       "meta_title": "Kostenloser Hashtag-Finder — Trending Hashtags für Instagram & TikTok | ViralHighlight",
       "meta_description": "Finde in Sekunden Trending Hashtags für Instagram, TikTok und YouTube. Kostenloser KI-gestützter Hashtag-Finder — gib deine Nische ein und erhalte sofort Tags, die Reichweite antreiben."
@@ -521,153 +521,153 @@
     "youtube-shorts-content-plan-generator_desc": "Automatically generate content plans for YouTube Shorts to increase reach.",
     "youtube-shorts-engagement-generator_name": "YouTube-Shorts-Engagement-Generator",
     "youtube-shorts-engagement-generator_desc": "Automatically generate engagement questions for YouTube Shorts to increase reach.",
-    "viral-hook-generator_name": "Viral Hook Generator",
+    "viral-hook-generator_name": "Viraler Hook-Generator",
     "viral-hook-generator_desc": "Create high-impact viral hooks tailored specifically for your niche.",
-    "aesthetic-caption-generator_name": "Aesthetic Bildunterschrift Generator",
+    "aesthetic-caption-generator_name": "Generator für ästhetische Bildunterschriften",
     "aesthetic-caption-generator_desc": "Craft elegant and visually striking captions for your posts.",
-    "clickbait-title-maker_name": "Clickbait Titel Ersteller",
+    "clickbait-title-maker_name": "Clickbait-Titel-Ersteller",
     "clickbait-title-maker_desc": "Create irresistible titles that drive massive clicks and views.",
-    "trending-hashtag-finder_name": "Trending Hashtag Finder",
+    "trending-hashtag-finder_name": "Trend-Hashtag-Finder",
     "trending-hashtag-finder_desc": "Discover the most effective hashtags to maximize your reach.",
-    "business-bio-generator_name": "Business Bio Generator",
+    "business-bio-generator_name": "Business-Bio-Generator",
     "business-bio-generator_desc": "Write a professional biography that converts visitors into customers.",
-    "gaming-idea-generator_name": "Gaming Idea Generator",
+    "gaming-idea-generator_name": "Gaming-Ideen-Generator",
     "gaming-idea-generator_desc": "Fresh, viral concepts for your gaming streams and videos.",
-    "faceless-video-ideas_name": "Faceless Video Ideen",
+    "faceless-video-ideas_name": "Ideen für Videos ohne Gesicht",
     "faceless-video-ideas_desc": "Creative concepts for channels that succeed without showing a face.",
-    "reels-script-writer_name": "Reels Skript Writer",
+    "reels-script-writer_name": "Reels-Skript-Autor",
     "reels-script-writer_desc": "Write dynamic scripts optimized for audience retention on Instagram.",
-    "30-day-content-challenge_name": "30-Day Inhalt Herausforderung",
+    "30-day-content-challenge_name": "30-Tage-Content-Challenge",
     "30-day-content-challenge_desc": "A complete monthly roadmap to boost your social media presence.",
-    "story-poll-generator_name": "Story Poll Generator",
+    "story-poll-generator_name": "Story-Umfrage-Generator",
     "story-poll-generator_desc": "Interactive poll ideas to increase engagement in your stories.",
-    "motivational-shorts-generator_name": "Motivational Shorts Generator",
+    "motivational-shorts-generator_name": "Generator für Motivations-Shorts",
     "motivational-shorts-generator_desc": "Create inspiring content that connects deeply with your followers.",
-    "couple-caption-generator_name": "Couple Bildunterschrift Generator",
+    "couple-caption-generator_name": "Generator für Paar-Bildunterschriften",
     "couple-caption-generator_desc": "Perfect, romantic phrases for your shared photos and videos.",
-    "fitness-hashtag-generator_name": "Fitness Hashtag Generator",
+    "fitness-hashtag-generator_name": "Fitness-Hashtag-Generator",
     "fitness-hashtag-generator_desc": "Optimized tags to reach the health and fitness community.",
-    "finance-title-generator_name": "Finance Titel Generator",
+    "finance-title-generator_name": "Finanz-Titel-Generator",
     "finance-title-generator_desc": "Clear, professional titles for your investment and saving tips.",
-    "pov-script-generator_name": "POV Skript Generator",
+    "pov-script-generator_name": "POV-Skript-Generator",
     "pov-script-generator_desc": "Original scripts for creating relatable and viral 'Point of View' scenarios.",
-    "travel-caption-maker_name": "Travel Bildunterschrift Ersteller",
+    "travel-caption-maker_name": "Reise-Bildunterschriften-Ersteller",
     "travel-caption-maker_desc": "Describe your adventures with phrases that inspire wanderlust.",
-    "meme-sound-idea-generator_name": "Meme Sound Idea Generator",
+    "meme-sound-idea-generator_name": "Generator für Meme-Sound-Ideen",
     "meme-sound-idea-generator_desc": "Find the perfect audio to make your videos shareable and fun.",
-    "tech-review-script-generator_name": "Tech Review Skript Generator",
+    "tech-review-script-generator_name": "Tech-Review-Skript-Generator",
     "tech-review-script-generator_desc": "Detailed frameworks for analyzing the latest gadgets and software.",
-    "b2b-content-plan-generator_name": "B2B Inhalt Plan Generator",
+    "b2b-content-plan-generator_name": "B2B-Content-Plan-Generator",
     "b2b-content-plan-generator_desc": "Result-oriented content strategies for businesses and professionals.",
-    "real-estate-hook-generator_name": "Real Estate Hook Generator",
+    "real-estate-hook-generator_name": "Immobilien-Hook-Generator",
     "real-estate-hook-generator_desc": "Capture potential buyers' interest from the very first second.",
-    "food-blogger-hashtag-generator_name": "Food Blogger Hashtag Generator",
+    "food-blogger-hashtag-generator_name": "Hashtag-Generator für Food-Blogger",
     "food-blogger-hashtag-generator_desc": "Get your recipes in front of food lovers worldwide.",
-    "vlog-title-generator_name": "Vlog Titel Generator",
+    "vlog-title-generator_name": "Vlog-Titel-Generator",
     "vlog-title-generator_desc": "Turn your daily life into exciting content no one wants to miss.",
-    "anime-edit-caption-maker_name": "Anime Edit Bildunterschrift Ersteller",
+    "anime-edit-caption-maker_name": "Anime-Edit-Bildunterschriften-Ersteller",
     "anime-edit-caption-maker_desc": "Epic and stylized phrases for your best anime edits.",
-    "wedding-bio-generator_name": "Wedding Bio Generator",
+    "wedding-bio-generator_name": "Hochzeits-Bio-Generator",
     "wedding-bio-generator_desc": "Elegant and emotional biographies for wedding-focused accounts.",
-    "algorithm-trigger-title-maker_name": "Algorithm Trigger Titel Ersteller",
+    "algorithm-trigger-title-maker_name": "Ersteller algorithmusfreundlicher Titel",
     "algorithm-trigger-title-maker_desc": "Titel designed to please both your audience and the search algorithms.",
-    "e-commerce-video-ideas_name": "E-commerce Video Ideen",
+    "e-commerce-video-ideas_name": "E-Commerce-Videoideen",
     "e-commerce-video-ideas_desc": "Showcase your products attractively to drive more sales.",
-    "model-username-generator_name": "Model Benutzername Generator",
+    "model-username-generator_name": "Model-Benutzernamen-Generator",
     "model-username-generator_desc": "Create a unique and professional identity for your modeling career.",
     "dance-trend-predictor_name": "Dance-Trend-Prädiktor",
     "dance-trend-predictor_desc": "Anticipate the next big steps and choreographies dominating TikTok.",
-    "true-crime-script-outline_name": "True Crime Skript Outline",
+    "true-crime-script-outline_name": "True-Crime-Skript-Gliederung",
     "true-crime-script-outline_desc": "Compelling narratives to tell the world's most shocking mysteries.",
-    "qa-sticker-idea-library_name": "Q&A Sticker Idea Library",
+    "qa-sticker-idea-library_name": "Ideenbibliothek für Q&A-Sticker",
     "qa-sticker-idea-library_desc": "Original question ideas to spark conversation with your community.",
-    "day-in-the-life-script_name": "Day In The Life Skript",
+    "day-in-the-life-script_name": "Ein-Tag-im-Leben-Skript",
     "day-in-the-life-script_desc": "Structure your daily routine into entertaining and viral content.",
-    "outfit-check-caption-generator_name": "Outfit Check Bildunterschrift Generator",
+    "outfit-check-caption-generator_name": "Outfit-Check-Bildunterschriften-Generator",
     "outfit-check-caption-generator_desc": "Stylish fashion captions for showcasing your best looks.",
-    "unboxing-video-hooks_name": "Unboxing Video Hooks",
+    "unboxing-video-hooks_name": "Hooks für Unboxing-Videos",
     "unboxing-video-hooks_desc": "Magnetic hooks to build suspense while opening new products.",
-    "beauty-routine-video-ideas_name": "Beauty Routine Video Ideen",
+    "beauty-routine-video-ideas_name": "Videoideen für Beauty-Routinen",
     "beauty-routine-video-ideas_desc": "Practical skincare and makeup content your audience will love.",
-    "motivational-quotes-generator_name": "Motivational Quotes Generator",
+    "motivational-quotes-generator_name": "Generator für Motivationszitate",
     "motivational-quotes-generator_desc": "Powerful quotes that inspire action and drive engagement.",
-    "productivity-content-calendar_name": "Productivity Inhalt Kalender",
+    "productivity-content-calendar_name": "Produktivitäts-Content-Kalender",
     "productivity-content-calendar_desc": "Organize your posting schedule for maximum efficiency.",
-    "skincare-hashtag-generator_name": "Skincare Hashtag Generator",
+    "skincare-hashtag-generator_name": "Hautpflege-Hashtag-Generator",
     "skincare-hashtag-generator_desc": "Maximize the reach of your personal care and beauty routines.",
-    "photography-username-maker_name": "Photography Benutzername Ersteller",
+    "photography-username-maker_name": "Fotografie-Benutzernamen-Ersteller",
     "photography-username-maker_desc": "Artistic and professional names to stand out in the visual world.",
-    "podcast-clip-hook-generator_name": "Podcast Clip Hook Generator",
+    "podcast-clip-hook-generator_name": "Hook-Generator für Podcast-Clips",
     "podcast-clip-hook-generator_desc": "Direct hooks to pull listeners into your full episodes.",
-    "top-10-list-script-writer_name": "Top 10 List Skript Writer",
+    "top-10-list-script-writer_name": "Top-10-Listen-Skript-Autor",
     "top-10-list-script-writer_desc": "Structured scripts for list videos that keep viewers hooked.",
-    "giveaway-caption-generator_name": "Giveaway Bildunterschrift Generator",
+    "giveaway-caption-generator_name": "Gewinnspiel-Bildunterschriften-Generator",
     "giveaway-caption-generator_desc": "Clear calls to action to boost participation in your contests.",
-    "reaction-video-idea-maker_name": "Reaction Video Idea Ersteller",
+    "reaction-video-idea-maker_name": "Ersteller für Reaktionsvideo-Ideen",
     "reaction-video-idea-maker_desc": "Find viral content to react to and reach new audiences.",
-    "storytime-video-hooks_name": "Storytime Video Hooks",
+    "storytime-video-hooks_name": "Hooks für Storytime-Videos",
     "storytime-video-hooks_desc": "Magnetic introductions to get viewers invested in your story.",
-    "event-planner-content-plan_name": "Event Planner Inhalt Plan",
+    "event-planner-content-plan_name": "Content-Plan für Eventplaner",
     "event-planner-content-plan_desc": "Visual strategies to promote celebrations and special events.",
-    "street-interview-question-generator_name": "Street Interview Question Generator",
+    "street-interview-question-generator_name": "Straßeninterview-Fragen-Generator",
     "street-interview-question-generator_desc": "Icebreaker and viral questions for your on-the-street interviews.",
-    "compilation-video-title-maker_name": "Compilation Video Titel Ersteller",
+    "compilation-video-title-maker_name": "Titel-Ersteller für Zusammenschnitt-Videos",
     "compilation-video-title-maker_desc": "Direct titles to summarize the best of your themed content.",
-    "luxury-lifestyle-caption-maker_name": "Luxury Lifestyle Bildunterschrift Ersteller",
+    "luxury-lifestyle-caption-maker_name": "Luxus-Lifestyle-Bildunterschriften-Ersteller",
     "luxury-lifestyle-caption-maker_desc": "Sophisticated texts that reflect a premium and aspirational brand.",
-    "asmr-video-idea-generator_name": "ASMR Video Idea Generator",
+    "asmr-video-idea-generator_name": "ASMR-Videoideen-Generator",
     "asmr-video-idea-generator_desc": "Sensory and relaxing ideas for your immersive audio videos.",
-    "diy-craft-script-idea_name": "DIY Craft Skript Idea",
+    "diy-craft-script-idea_name": "DIY-Bastel-Skript-Ideen",
     "diy-craft-script-idea_desc": "Simple, creative steps to guide your handmade projects.",
-    "graphic-design-hashtag-generator_name": "Graphic Design Hashtag Generator",
+    "graphic-design-hashtag-generator_name": "Grafikdesign-Hashtag-Generator",
     "graphic-design-hashtag-generator_desc": "Position your visual portfolio in front of clients and creatives.",
-    "song-promo-campaign-planner_name": "Song Promo Campaign Planner",
+    "song-promo-campaign-planner_name": "Planer für Song-Promo-Kampagnen",
     "song-promo-campaign-planner_desc": "Launch your music with a content strategy that reaches everyone.",
-    "movie-review-template_name": "Movie Review Vorlage",
+    "movie-review-template_name": "Filmkritik-Vorlage",
     "movie-review-template_desc": "Critical and entertaining frameworks for analyzing modern cinema.",
-    "pet-influencer-bio-generator_name": "Pet Influencer Bio Generator",
+    "pet-influencer-bio-generator_name": "Bio-Generator für Haustier-Influencer",
     "pet-influencer-bio-generator_desc": "Create a fun and unique personality for your pet on social media.",
-    "local-business-hook-generator_name": "Local Business Hook Generator",
+    "local-business-hook-generator_name": "Hook-Generator für lokale Unternehmen",
     "local-business-hook-generator_desc": "Attract local customers with direct and effective messaging.",
-    "language-learning-ideas_name": "Language Learning Ideen",
+    "language-learning-ideas_name": "Ideen zum Sprachenlernen",
     "language-learning-ideas_desc": "Daily tricks and exercises to master any new language.",
-    "restaurant-reel-storyboards_name": "Restaurant Reel Storyboards",
+    "restaurant-reel-storyboards_name": "Reel-Storyboards für Restaurants",
     "restaurant-reel-storyboards_desc": "Plan mouth-watering shots that leave your followers hungry for more.",
-    "car-guy-caption-generator_name": "Car Guy Bildunterschrift Generator",
+    "car-guy-caption-generator_name": "Auto-Fan-Bildunterschriften-Generator",
     "car-guy-caption-generator_desc": "Powerful captions to accompany your passion for automotive culture.",
-    "fishing-video-title-maker_name": "Fishing Video Titel Ersteller",
+    "fishing-video-title-maker_name": "Titel-Ersteller für Angelvideos",
     "fishing-video-title-maker_desc": "Exciting titles for your best catches and days on the water.",
-    "tattoo-artist-content-plan_name": "Tattoo Artist Inhalt Plan",
+    "tattoo-artist-content-plan_name": "Content-Plan für Tätowierer",
     "tattoo-artist-content-plan_desc": "Showcase your art and process to attract new clients.",
-    "thrift-haul-idea-generator_name": "Thrift Haul Idea Generator",
+    "thrift-haul-idea-generator_name": "Secondhand-Haul-Ideen-Generator",
     "thrift-haul-idea-generator_desc": "Inspiration for sharing your best second-hand finds.",
-    "sneakerhead-script-template_name": "Sneakerhead Skript Vorlage",
+    "sneakerhead-script-template_name": "Sneakerhead-Skript-Vorlage",
     "sneakerhead-script-template_desc": "Analyze kicks and urban culture with specialized video scripts.",
-    "gym-bro-hashtag-finder_name": "Gym Bro Hashtag Finder",
+    "gym-bro-hashtag-finder_name": "Gym-Bro-Hashtag-Finder",
     "gym-bro-hashtag-finder_desc": "Connect with the fitness community and motivate others to train.",
-    "teacher-advice-hooks_name": "Teacher Advice Hooks",
+    "teacher-advice-hooks_name": "Hooks für Lehrer-Tipps",
     "teacher-advice-hooks_desc": "Educational hooks to share knowledge and school-related tips.",
-    "sports-highlight-title-generator_name": "Sports Highlight Titel Generator",
+    "sports-highlight-title-generator_name": "Sport-Highlight-Titel-Generator",
     "sports-highlight-title-generator_desc": "Summarize the thrill of the best plays with epic titles.",
-    "nail-tech-username-maker_name": "Nail Tech Benutzername Ersteller",
+    "nail-tech-username-maker_name": "Nageldesign-Benutzernamen-Ersteller",
     "nail-tech-username-maker_desc": "Creative and professional names for manicure experts.",
-    "lawyer-video-content-generator_name": "Lawyer Video Inhalt Generator",
+    "lawyer-video-content-generator_name": "Videocontent-Generator für Anwälte",
     "lawyer-video-content-generator_desc": "Explain legal concepts in a simple and engaging way.",
-    "history-fact-script-maker_name": "History Fact Skript Ersteller",
+    "history-fact-script-maker_name": "Skript-Ersteller für Geschichtsfakten",
     "history-fact-script-maker_desc": "Turn historical data into fascinating curiosities for today's audience.",
-    "digital-nomad-bio-ideas_name": "Digital Nomad Bio Ideen",
+    "digital-nomad-bio-ideas_name": "Bio-Ideen für digitale Nomaden",
     "digital-nomad-bio-ideas_desc": "Reflect your free and professional lifestyle in your profile.",
-    "mechanic-tips-video-ideas_name": "Mechanic Tips Video Ideen",
+    "mechanic-tips-video-ideas_name": "Videoideen für Mechaniker-Tipps",
     "mechanic-tips-video-ideas_desc": "Practical maintenance advice that saves your audience money.",
-    "crypto-trading-content-plan_name": "Crypto Trading Inhalt Plan",
+    "crypto-trading-content-plan_name": "Content-Plan für Krypto-Trading",
     "crypto-trading-content-plan_desc": "Analyze the market and share forecasts with a solid strategy.",
     "30_day_content_challenge": {
       "description": "Kostenlose 30-Tage-Content-Herausforderung für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "30 Day Inhalt Herausforderung"
+      "name": "30-Tage-Content-Challenge"
     },
     "aesthetic_caption_generator": {
       "description": "Kostenloser Online-Ästhetik-Bildunterschrift-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Aesthetic Bildunterschrift Generator"
+      "name": "Generator für ästhetische Bildunterschriften"
     },
     "aesthetic_instagram_captions": {
       "description": "Kostenlose Online-Ästhetik-Instagram-Bildunterschriften für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -679,11 +679,11 @@
     },
     "algorithm_trigger_title_maker": {
       "description": "Kostenloser Online-Algorithmus-Trigger-Titel-Maker für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Algorithm Trigger Titel Ersteller"
+      "name": "Ersteller algorithmusfreundlicher Titel"
     },
     "anime_edit_caption_maker": {
       "description": "Kostenloser Online-Anime-Edit-Bildunterschrift-Maker für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Anime Edit Bildunterschrift Ersteller"
+      "name": "Anime-Edit-Bildunterschriften-Ersteller"
     },
     "anime_edit_tiktok_captions": {
       "description": "Kostenlose Online-Anime-Edit-TikTok-Bildunterschriften für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -691,11 +691,11 @@
     },
     "asmr_video_idea_generator": {
       "description": "Kostenloser Online-ASMR-Video-Ideen-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "ASMR-Video-Ideen-Generator"
+      "name": "ASMR-Videoideen-Generator"
     },
     "b2b_content_plan_generator": {
       "description": "Kostenloser Online-B2B-Content-Plan-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "B2b Inhalt Plan Generator"
+      "name": "B2B-Content-Plan-Generator"
     },
     "b2b_instagram_content_strategy": {
       "description": "Kostenlose Online-B2B-Instagram-Content-Strategie für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -707,7 +707,7 @@
     },
     "beauty_routine_video_ideas": {
       "description": "Kostenlose Online-Beauty-Routine-Video-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Beauty Routine Video Ideen"
+      "name": "Videoideen für Beauty-Routinen"
     },
     "business_bio_generator": {
       "description": "Kostenloser Online-Business-Bio-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -715,23 +715,23 @@
     },
     "car_guy_caption_generator": {
       "description": "Kostenloser Online-Auto-Typ-Bildunterschrift-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Car Guy Bildunterschrift Generator"
+      "name": "Auto-Fan-Bildunterschriften-Generator"
     },
     "clickbait_title_maker": {
       "description": "Kostenloser Online-Clickbait-Titel-Maker für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Clickbait Titel Ersteller"
+      "name": "Clickbait-Titel-Ersteller"
     },
     "compilation_video_title_maker": {
       "description": "Kostenloser Online-Compilation-Video-Titel-Maker für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Compilation Video Titel Ersteller"
+      "name": "Titel-Ersteller für Zusammenschnitt-Videos"
     },
     "couple_caption_generator": {
       "description": "Kostenloser Online-Paar-Bildunterschrift-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Couple Bildunterschrift Generator"
+      "name": "Generator für Paar-Bildunterschriften"
     },
     "crypto_trading_content_plan": {
       "description": "Kostenloser Online-Krypto-Trading-Content-Plan für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Crypto Trading Inhalt Plan"
+      "name": "Content-Plan für Krypto-Trading"
     },
     "dance_trend_predictor": {
       "description": "Kostenloser Online-Dance-Trend-Vorhersager für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -739,7 +739,7 @@
     },
     "day_in_the_life_script": {
       "description": "Kostenloser Online-Ein-Tag-im-Leben-Script für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Day In The Life Skript"
+      "name": "Ein-Tag-im-Leben-Skript"
     },
     "day_in_the_life_tiktok_ideas": {
       "description": "Kostenlose Online-Ein-Tag-im-Leben-TikTok-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -747,19 +747,19 @@
     },
     "digital_nomad_bio_ideas": {
       "description": "Kostenlose Online-Digital-Nomade-Bio-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Digital Nomad Bio Ideen"
+      "name": "Bio-Ideen für digitale Nomaden"
     },
     "diy_craft_script_idea": {
       "description": "Kostenlose Online-DIY-Handwerk-Script-Idee für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Diy Craft Skript Idea"
+      "name": "DIY-Bastel-Skript-Ideen"
     },
     "e_commerce_video_ideas": {
       "description": "Kostenlose Online-E-Commerce-Video-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "E Commerce Video Ideen"
+      "name": "E-Commerce-Videoideen"
     },
     "event_planner_content_plan": {
       "description": "Kostenloser Online-Event-Planer-Content-Plan für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Event Planner Inhalt Plan"
+      "name": "Content-Plan für Eventplaner"
     },
     "facebook-bio-ideas_desc": {
       "description": "Kostenlose Online-Facebook-Bio-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
@@ -821,15 +821,15 @@
     },
     "faceless_video_ideas": {
       "description": "Kostenlose Online-Faceless-Video-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Faceless Video Ideen"
+      "name": "Ideen für Videos ohne Gesicht"
     },
     "finance_title_generator": {
       "description": "Kostenloser Online-Finance-Titel-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Finance Titel Generator"
+      "name": "Finanz-Titel-Generator"
     },
     "fishing_video_title_maker": {
       "description": "Kostenloser Online-Fischen-Video-Titel-Maker für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Fishing Video Titel Ersteller"
+      "name": "Titel-Ersteller für Angelvideos"
     },
     "fitness_hashtag_generator": {
       "description": "Kostenloser Online-Fitness-Hashtag-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -837,7 +837,7 @@
     },
     "food_blogger_hashtag_generator": {
       "description": "Kostenloser Online-Food-Blogger-Hashtag-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Food-Blogger-Hashtag-Generator"
+      "name": "Hashtag-Generator für Food-Blogger"
     },
     "food_blogger_hashtags_instagram": {
       "description": "Kostenlose Online-Food-Blogger-Hashtags-Instagram für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -849,7 +849,7 @@
     },
     "giveaway_caption_generator": {
       "description": "Kostenloser Online-Gewinnspiel-Bildunterschrift-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Giveaway Bildunterschrift Generator"
+      "name": "Gewinnspiel-Bildunterschriften-Generator"
     },
     "graphic_design_hashtag_generator": {
       "description": "Kostenloser Online-Grafikdesign-Hashtag-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -861,7 +861,7 @@
     },
     "history_fact_script_maker": {
       "description": "Kostenloser Online-Geschichts-Fakten-Script-Maker für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "History Fact Skript Ersteller"
+      "name": "Skript-Ersteller für Geschichtsfakten"
     },
     "instagram_bio_for_business": {
       "description": "Kostenlose Online-Instagram-Bio-für-Business für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -927,11 +927,11 @@
     },
     "language_learning_ideas": {
       "description": "Kostenlose Online-Sprachlern-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Language Learning Ideen"
+      "name": "Ideen zum Sprachenlernen"
     },
     "lawyer_video_content_generator": {
       "description": "Kostenloser Online-Anwalt-Video-Content-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Lawyer Video Inhalt Generator"
+      "name": "Videocontent-Generator für Anwälte"
     },
     "linkedin-article-ideas_desc": {
       "description": "Kostenlose Online-LinkedIn-Artikel-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
@@ -983,43 +983,43 @@
     },
     "local_business_hook_generator": {
       "description": "Kostenloser Online-Lokales-Business-Hook-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Lokales-Business-Hook-Generator"
+      "name": "Hook-Generator für lokale Unternehmen"
     },
     "luxury_lifestyle_caption_maker": {
       "description": "Kostenloser Online-Luxus-Lifestyle-Bildunterschrift-Maker für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Luxury Lifestyle Bildunterschrift Ersteller"
+      "name": "Luxus-Lifestyle-Bildunterschriften-Ersteller"
     },
     "mechanic_tips_video_ideas": {
       "description": "Kostenlose Online-Mechaniker-Tipps-Video-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Mechanic Tips Video Ideen"
+      "name": "Videoideen für Mechaniker-Tipps"
     },
     "meme_sound_idea_generator": {
       "description": "Kostenloser Online-Meme-Sound-Ideen-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Meme-Sound-Ideen-Generator"
+      "name": "Generator für Meme-Sound-Ideen"
     },
     "model_username_generator": {
       "description": "Kostenloser Online-Model-Benutzername-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Model Benutzername Generator"
+      "name": "Model-Benutzernamen-Generator"
     },
     "motivational_quotes_generator": {
       "description": "Kostenloser Online-Motivational-Zitate-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Motivational-Zitate-Generator"
+      "name": "Generator für Motivationszitate"
     },
     "motivational_shorts_generator": {
       "description": "Kostenloser Online-Motivational-Shorts-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Motivational-Shorts-Generator"
+      "name": "Generator für Motivations-Shorts"
     },
     "movie_review_template": {
       "description": "Kostenloser Online-Film-Review-Template für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Movie Review Vorlage"
+      "name": "Filmkritik-Vorlage"
     },
     "nail_tech_username_maker": {
       "description": "Kostenloser Online-Nail-Tech-Benutzername-Maker für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Nail Tech Benutzername Ersteller"
+      "name": "Nageldesign-Benutzernamen-Ersteller"
     },
     "outfit_check_caption_generator": {
       "description": "Kostenloser Online-Outfit-Check-Bildunterschrift-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Outfit Check Bildunterschrift Generator"
+      "name": "Outfit-Check-Bildunterschriften-Generator"
     },
     "outfit_check_captions": {
       "description": "Kostenlose Online-Outfit-Check-Bildunterschriften für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -1027,11 +1027,11 @@
     },
     "pet_influencer_bio_generator": {
       "description": "Kostenloser Online-Pet-Influencer-Bio-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Pet-Influencer-Bio-Generator"
+      "name": "Bio-Generator für Haustier-Influencer"
     },
     "photography_username_maker": {
       "description": "Kostenloser Online-Fotografie-Benutzername-Maker für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Photography Benutzername Ersteller"
+      "name": "Fotografie-Benutzernamen-Ersteller"
     },
     "pinterest-bio-ideas_desc": {
       "description": "Kostenlose Online-Pinterest-Bio-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
@@ -1089,27 +1089,27 @@
     },
     "podcast_clip_hook_generator": {
       "description": "Kostenloser Online-Podcast-Clip-Hook-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Podcast-Clip-Hook-Generator"
+      "name": "Hook-Generator für Podcast-Clips"
     },
     "pov_script_generator": {
       "description": "Kostenloser Online-POV-Script-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Pov Skript Generator"
+      "name": "POV-Skript-Generator"
     },
     "productivity_content_calendar": {
       "description": "Kostenloser Online-Produktivitäts-Content-Kalender für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Productivity Inhalt Kalender"
+      "name": "Produktivitäts-Content-Kalender"
     },
     "qa_sticker_idea_library": {
       "description": "Kostenlose Online-Q&A-Sticker-Ideen-Bibliothek für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Q&A-Sticker-Ideen-Bibliothek"
+      "name": "Ideenbibliothek für Q&A-Sticker"
     },
     "reaction_video_idea_maker": {
       "description": "Kostenloser Online-Reaktions-Video-Ideen-Maker für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Reaction Video Idea Ersteller"
+      "name": "Ersteller für Reaktionsvideo-Ideen"
     },
     "real_estate_hook_generator": {
       "description": "Kostenloser Online-Real-Estate-Hook-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Real-Estate-Hook-Generator"
+      "name": "Immobilien-Hook-Generator"
     },
     "real_estate_tiktok_hooks": {
       "description": "Kostenlose Online-Real-Estate-TikTok-Hooks für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -1117,35 +1117,35 @@
     },
     "reels_script_writer": {
       "description": "Kostenloser Online-Reels-Script-Schreiber für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Reels Skript Writer"
+      "name": "Reels-Skript-Autor"
     },
     "restaurant_reel_storyboards": {
       "description": "Kostenlose Online-Restaurant-Reel-Storyboards für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Restaurant-Reel-Storyboards"
+      "name": "Reel-Storyboards für Restaurants"
     },
     "skincare_hashtag_generator": {
       "description": "Kostenloser Online-Skincare-Hashtag-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Skincare-Hashtag-Generator"
+      "name": "Hautpflege-Hashtag-Generator"
     },
     "sneakerhead_script_template": {
       "description": "Kostenloser Online-Sneakerhead-Script-Template für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Sneakerhead Skript Vorlage"
+      "name": "Sneakerhead-Skript-Vorlage"
     },
     "song_promo_campaign_planner": {
       "description": "Kostenloser Online-Song-Promo-Kampagnen-Planer für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Song-Promo-Kampagnen-Planer"
+      "name": "Planer für Song-Promo-Kampagnen"
     },
     "sports_highlight_title_generator": {
       "description": "Kostenloser Online-Sports-Highlight-Titel-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Sports Highlight Titel Generator"
+      "name": "Sport-Highlight-Titel-Generator"
     },
     "story_poll_generator": {
       "description": "Kostenloser Online-Story-Poll-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Story-Poll-Generator"
+      "name": "Story-Umfrage-Generator"
     },
     "storytime_video_hooks": {
       "description": "Kostenlose Online-Storytime-Video-Hooks für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Storytime-Video-Hooks"
+      "name": "Hooks für Storytime-Videos"
     },
     "street_interview_question_generator": {
       "description": "Kostenloser Online-Straßeninterview-Fragen-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -1153,15 +1153,15 @@
     },
     "tattoo_artist_content_plan": {
       "description": "Kostenloser Online-Tattoo-Künstler-Content-Plan für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Tattoo Artist Inhalt Plan"
+      "name": "Content-Plan für Tätowierer"
     },
     "teacher_advice_hooks": {
       "description": "Kostenlose Online-Lehrer-Ratschlag-Hooks für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Lehrer-Ratschlag-Hooks"
+      "name": "Hooks für Lehrer-Tipps"
     },
     "tech_review_script_generator": {
       "description": "Kostenloser Online-Tech-Review-Script-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Tech Review Skript Generator"
+      "name": "Tech-Review-Skript-Generator"
     },
     "tech_review_script_template": {
       "description": "Kostenloser Online-Tech-Review-Script-Template für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -1169,7 +1169,7 @@
     },
     "thrift_haul_idea_generator": {
       "description": "Kostenloser Online-Thrift-Haul-Ideen-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Thrift-Haul-Ideen-Generator"
+      "name": "Secondhand-Haul-Ideen-Generator"
     },
     "tiktok_30_day_challenge_ideas": {
       "description": "Kostenlose Online-TikTok-30-Tage-Herausforderungs-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -1251,11 +1251,11 @@
     },
     "top_10_list_script_writer": {
       "description": "Kostenloser Online-Top-10-Listen-Script-Schreiber für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Top 10 List Skript Writer"
+      "name": "Top-10-Listen-Skript-Autor"
     },
     "travel_caption_maker": {
       "description": "Kostenloser Online-Travel-Bildunterschrift-Maker für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Travel Bildunterschrift Ersteller"
+      "name": "Reise-Bildunterschriften-Ersteller"
     },
     "travel_instagram_captions": {
       "description": "Kostenlose Online-Travel-Instagram-Bildunterschriften für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -1263,11 +1263,11 @@
     },
     "trending_tiktok_hashtags_today": {
       "description": "Kostenlose Online-Trending-TikTok-Hashtags-heute für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Trending-TikTok-Hashtags-heute"
+      "name": "Aktuelle TikTok-Hashtags heute"
     },
     "true_crime_script_outline": {
       "description": "Kostenloser Online-True-Crime-Script-Umriss für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "True Crime Skript Outline"
+      "name": "True-Crime-Skript-Gliederung"
     },
     "true_crime_script_template": {
       "description": "Kostenloser Online-True-Crime-Script-Template für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -1329,23 +1329,23 @@
     },
     "unboxing_video_hooks": {
       "description": "Kostenlose Online-Unboxing-Video-Hooks für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Unboxing-Video-Hooks"
+      "name": "Hooks für Unboxing-Videos"
     },
     "viral_hook_generator": {
       "description": "Kostenloser Online-Viraler-Hook-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Viraler-Hook-Generator"
+      "name": "Viraler Hook-Generator"
     },
     "vlog_title_generator": {
       "description": "Kostenloser Online-Vlog-Titel-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Vlog Titel Generator"
+      "name": "Vlog-Titel-Generator"
     },
     "wedding_bio_generator": {
       "description": "Kostenloser Online-Hochzeit-Bio-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Hochzeit-Bio-Generator"
+      "name": "Hochzeits-Bio-Generator"
     },
     "wedding_instagram_bio": {
       "description": "Kostenlose Online-Hochzeit-Instagram-Bio für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
-      "name": "Hochzeit-Instagram-Bio"
+      "name": "Hochzeits-Instagram-Bio"
     },
     "youtube_channel_description_generator": {
       "description": "Kostenloser Online-YouTube-Kanal-Beschreibungs-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
@@ -1420,6 +1420,270 @@
     "youtube_vlog_titles": {
       "description": "Kostenlose Online-YouTube-Vlog-Titel für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden.",
       "name": "YouTube-Vlog-Titel"
+    },
+    "facebook_bio_ideas": {
+      "name": "Facebook Bio Ideen",
+      "description": "Kostenlose Online-Facebook-Bio-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "facebook_caption_generator": {
+      "name": "Facebook Bildunterschrift Generator",
+      "description": "Kostenloser Online-Facebook-Bildunterschrift-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "facebook_content_calendar": {
+      "name": "Facebook Inhalt Kalender",
+      "description": "Kostenloser Online-Facebook-Content-Kalender für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "facebook_hashtag_generator": {
+      "name": "Facebook-Hashtag-Generator",
+      "description": "Kostenloser Online-Facebook-Hashtag-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "facebook_hook_generator": {
+      "name": "Facebook-Hook-Generator",
+      "description": "Kostenloser Online-Facebook-Hook-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "facebook_questions_for_engagement": {
+      "name": "Facebook Fragen For Engagement",
+      "description": "Kostenlose Online-Facebook-Fragen-für-Engagement für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "facebook_username_generator": {
+      "name": "Facebook Benutzername Generator",
+      "description": "Kostenloser Online-Facebook-Benutzername-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "facebook_video_ideas": {
+      "name": "Facebook Video Ideen",
+      "description": "Kostenlose Online-Facebook-Video-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "facebook_video_script_template": {
+      "name": "Facebook Video Skript Vorlage",
+      "description": "Kostenloser Online-Facebook-Video-Script-Template für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "instagram_bio_ideas": {
+      "name": "Instagram-Bio-Ideen",
+      "description": "Kostenlose Online-Instagram-Bio-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "instagram_caption_generator": {
+      "name": "Instagram-Bildunterschrift-Generator",
+      "description": "Kostenloser Online-Instagram-Bildunterschrift-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "instagram_content_calendar": {
+      "name": "Instagram-Content-Kalender",
+      "description": "Kostenloser Online-Instagram-Content-Kalender für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "instagram_hashtag_generator": {
+      "name": "Instagram-Hashtag-Generator",
+      "description": "Kostenloser Online-Instagram-Hashtag-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "instagram_hook_generator": {
+      "name": "Instagram-Hook-Generator",
+      "description": "Kostenloser Online-Instagram-Hook-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "instagram_qa_ideas": {
+      "name": "Instagram-Q&A-Ideen",
+      "description": "Instagram-Q&A-Ideen"
+    },
+    "instagram_questions_for_engagement": {
+      "name": "Instagram-Fragen für Engagement",
+      "description": "Kostenlose Online-Instagram-Fragen-für-Engagement für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "instagram_title_generator": {
+      "name": "Instagram-Titel-Generator",
+      "description": "Kostenloser Online-Instagram-Titel-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "instagram_username_generator": {
+      "name": "Instagram-Benutzernamen-Generator",
+      "description": "Kostenloser Online-Instagram-Benutzername-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "instagram_video_ideas": {
+      "name": "Instagram-Video-Ideen",
+      "description": "Kostenlose Online-Instagram-Video-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "instagram_video_script_template": {
+      "name": "Instagram Video Skript Vorlage",
+      "description": "Kostenloser Online-Instagram-Video-Script-Template für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "linkedin_article_ideas": {
+      "name": "LinkedIn Article Ideen",
+      "description": "Kostenlose Online-LinkedIn-Artikel-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "linkedin_bio_ideas": {
+      "name": "LinkedIn Bio Ideen",
+      "description": "Kostenlose Online-LinkedIn-Bio-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "linkedin_caption_generator": {
+      "name": "LinkedIn Bildunterschrift Generator",
+      "description": "Kostenloser Online-LinkedIn-Bildunterschrift-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "linkedin_content_calendar": {
+      "name": "LinkedIn Inhalt Kalender",
+      "description": "Kostenloser Online-LinkedIn-Content-Kalender für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "linkedin_hashtag_generator": {
+      "name": "LinkedIn-Hashtag-Generator",
+      "description": "Kostenloser Online-LinkedIn-Hashtag-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "linkedin_hook_generator": {
+      "name": "LinkedIn-Hook-Generator",
+      "description": "Kostenloser Online-LinkedIn-Hook-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "linkedin_questions_for_engagement": {
+      "name": "LinkedIn Fragen For Engagement",
+      "description": "Kostenlose Online-LinkedIn-Fragen-für-Engagement für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "linkedin_username_generator": {
+      "name": "LinkedIn Benutzername Generator",
+      "description": "Kostenloser Online-LinkedIn-Benutzername-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "pinterest_bio_ideas": {
+      "name": "Pinterest Bio Ideen",
+      "description": "Kostenlose Online-Pinterest-Bio-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "pinterest_caption_generator": {
+      "name": "Pinterest Bildunterschrift Generator",
+      "description": "Kostenloser Online-Pinterest-Bildunterschrift-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "pinterest_content_calendar": {
+      "name": "Pinterest Inhalt Kalender",
+      "description": "Kostenloser Online-Pinterest-Content-Kalender für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "pinterest_hashtag_generator": {
+      "name": "Pinterest-Hashtag-Generator",
+      "description": "Kostenloser Online-Pinterest-Hashtag-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "pinterest_hook_generator": {
+      "name": "Pinterest-Hook-Generator",
+      "description": "Kostenloser Online-Pinterest-Hook-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "pinterest_questions_for_engagement": {
+      "name": "Pinterest Fragen For Engagement",
+      "description": "Kostenlose Online-Pinterest-Fragen-für-Engagement für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "pinterest_username_generator": {
+      "name": "Pinterest Benutzername Generator",
+      "description": "Kostenloser Online-Pinterest-Benutzername-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "pinterest_video_ideas": {
+      "name": "Pinterest Video Ideen",
+      "description": "Kostenlose Online-Pinterest-Video-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "pinterest_video_script_template": {
+      "name": "Pinterest Video Skript Vorlage",
+      "description": "Kostenloser Online-Pinterest-Video-Script-Template für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "tiktok_bio_ideas": {
+      "name": "TikTok-Bio-Ideen",
+      "description": "Kostenlose Online-TikTok-Bio-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "tiktok_caption_generator": {
+      "name": "TikTok-Bildunterschrift-Generator",
+      "description": "Kostenloser Online-TikTok-Bildunterschrift-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "tiktok_content_calendar": {
+      "name": "TikTok-Content-Kalender",
+      "description": "Kostenloser Online-TikTok-Content-Kalender für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "tiktok_hashtag_generator": {
+      "name": "TikTok-Hashtag-Generator",
+      "description": "Kostenloser Online-TikTok-Hashtag-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "tiktok_hook_generator": {
+      "name": "TikTok-Hook-Generator",
+      "description": "Kostenloser Online-TikTok-Hook-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "tiktok_questions_for_engagement": {
+      "name": "TikTok-Fragen für Engagement",
+      "description": "Kostenlose Online-TikTok-Fragen-für-Engagement für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "tiktok_title_generator": {
+      "name": "TikTok-Titel-Generator",
+      "description": "Kostenloser Online-TikTok-Titel-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "tiktok_username_generator": {
+      "name": "TikTok-Benutzernamen-Generator",
+      "description": "Kostenloser Online-TikTok-Benutzername-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "tiktok_video_ideas": {
+      "name": "TikTok-Video-Ideen",
+      "description": "Kostenlose Online-TikTok-Video-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "tiktok_video_script_template": {
+      "name": "TikTok-Video-Skript-Vorlage",
+      "description": "Kostenloser Online-TikTok-Video-Script-Template für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "twitter_bio_ideas": {
+      "name": "Twitter Bio Ideen",
+      "description": "Kostenlose Online-Twitter-Bio-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "twitter_caption_generator": {
+      "name": "Twitter Bildunterschrift Generator",
+      "description": "Kostenloser Online-Twitter-Bildunterschrift-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "twitter_content_calendar": {
+      "name": "Twitter Inhalt Kalender",
+      "description": "Kostenloser Online-Twitter-Content-Kalender für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "twitter_hashtag_generator": {
+      "name": "Twitter-Hashtag-Generator",
+      "description": "Kostenloser Online-Twitter-Hashtag-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "twitter_hook_generator": {
+      "name": "Twitter-Hook-Generator",
+      "description": "Kostenloser Online-Twitter-Hook-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "twitter_questions_for_engagement": {
+      "name": "Twitter-Fragen für mehr Engagement",
+      "description": "Kostenlose Online-Twitter-Fragen-für-Engagement für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "twitter_username_generator": {
+      "name": "Twitter Benutzername Generator",
+      "description": "Kostenloser Online-Twitter-Benutzername-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "twitter_video_ideas": {
+      "name": "Twitter Video Ideen",
+      "description": "Kostenlose Online-Twitter-Video-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "twitter_video_script_template": {
+      "name": "Twitter Video Skript Vorlage",
+      "description": "Kostenloser Online-Twitter-Video-Script-Template für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "youtube_shorts_bio_ideas": {
+      "name": "YouTube-Shorts-Bio-Ideen",
+      "description": "Kostenlose Online-YouTube Shorts-Bio-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "youtube_shorts_caption_generator": {
+      "name": "YouTube-Shorts-Bildunterschrift-Generator",
+      "description": "Kostenloser Online-YouTube Shorts-Bildunterschrift-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "youtube_shorts_content_calendar": {
+      "name": "YouTube-Shorts-Content-Kalender",
+      "description": "Kostenloser Online-YouTube Shorts-Content-Kalender für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "youtube_shorts_hashtag_generator": {
+      "name": "YouTube-Shorts-Hashtag-Generator",
+      "description": "Kostenloser Online-YouTube Shorts-Hashtag-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "youtube_shorts_hook_generator": {
+      "name": "YouTube-Shorts-Hook-Generator",
+      "description": "Kostenloser Online-YouTube Shorts Hook-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "youtube_shorts_questions_for_engagement": {
+      "name": "YouTube-Shorts-Fragen für Engagement",
+      "description": "Kostenlose Online-YouTube Shorts-Fragen-für-Engagement für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "youtube_shorts_title_generator": {
+      "name": "YouTube-Shorts-Titel-Generator",
+      "description": "Kostenloser Online-YouTube Shorts-Titel-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "youtube_shorts_username_generator": {
+      "name": "YouTube-Shorts-Benutzernamen-Generator",
+      "description": "Kostenloser Online-YouTube Shorts-Benutzername-Generator für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "youtube_shorts_video_ideas": {
+      "name": "YouTube-Shorts-Video-Ideen",
+      "description": "Kostenlose Online-YouTube Shorts-Video-Ideen für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
+    },
+    "youtube_shorts_video_script_template": {
+      "name": "YouTube-Shorts-Video-Skript-Vorlage",
+      "description": "Kostenloser Online-YouTube Shorts-Video-Script-Template für Social-Media-Creator. Generiere einsatzfreie Ideen in Sekunden."
     }
   },
   "tool_page": {
@@ -2568,7 +2832,6 @@
       "for_consumers_in_the_european_union": "Für Verbraucher in der Europäischen Union steht die Online-Streitbeilegungsplattform der EU zur Verfügung unter: ",
       "n16_changes_to_terms": "16. Änderungen der Bedingungen",
       "we_may_update_these_terms_periodically": "Wir können diese Bedingungen von Zeit zu Zeit aktualisieren. Über wesentliche Änderungen informieren wir dich mindestens 30 Tage vor Inkrafttreten per E-Mail. Die fortgesetzte Nutzung des Dienstes nach diesem Datum gilt als Zustimmung zu den neuen Bedingungen. Wenn du mit den Änderungen nicht einverstanden bist, musst du dein Abonnement kündigen und die Nutzung des Dienstes vor Inkrafttreten beenden.",
-      "n17_contact": "17. Contact",
       "if_you_have_questions_about_these": "Wenn du Fragen zu diesen Nutzungsbedingungen hast, kontaktiere uns unter:",
       "n17_account_deletion_policy": "17. Richtlinie zur Kontolöschung",
       "free_plan_accounts_inactive_for_30": "Konten im kostenlosen Plan, die 30 Tage lang inaktiv sind, werden automatisch zusammen mit allen zugehörigen Daten gelöscht, einschließlich Generierungsverlauf und gespeicherter Inhalte. Pro-Abonnements werden nie wegen Inaktivität gelöscht.",
@@ -4053,5 +4316,12 @@
     "offer_pro_name": "Pro",
     "free_offer_description": "50 kostenlose KI-Credits pro Monat",
     "pro_offer_description": "1.000 KI-Credits pro Monat"
+  },
+  "ui": {
+    "generating_content": "Inhalt wird mit KI erstellt...",
+    "generating_hint": "Das kann 30-60 Sekunden dauern",
+    "error_title": "Etwas ist schiefgelaufen",
+    "error_description": "Ein unerwarteter Fehler ist aufgetreten. Unser Team wurde benachrichtigt.",
+    "try_again": "Erneut versuchen"
   }
 }

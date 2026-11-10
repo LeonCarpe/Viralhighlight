@@ -1,13 +1,40 @@
+import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
-    const { topic, niche, platform } = input;
-    return ;
+    const { topic, niche, name, platform = 'instagram', tone = 'engaging', target = 'general audience', style, hook } = input;
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
+    const subject = topic || niche || name || 'general';
+    const platformLabel = 'Instagram';
+
+    return `${lang} You are an audience engagement specialist who designs prompts people actually answer. Your specialty here: Instagram questions for engagement.
+
+BRIEF:
+Subject: "${subject}"
+Niche: ${niche || 'general'}
+Platform: ${platformLabel}
+Tone: ${tone}
+Target Audience: ${target}${style ? `\nStyle: ${style}` : ''}${hook ? `\nOpening hook to build on: ${hook}` : ''}
+
+${context ? `REFERENCE PATTERNS (inspiration only, never copy):\n${context}\n\n` : ''}PLATFORM: Instagram. Instagram rewards saves, shares, and Reels watch time; carousels and Reels both matter.
+
+TASK: Write exactly 10 engagement questions or prompts.
+
+RULES:
+- Native to Instagram: Instagram rewards saves, shares, and Reels watch time; carousels and Reels both matter
+- Every output must be usable on Instagram as written, with no placeholder text
+- Each must be answerable in one line without effort
+- Mix choose-a-side, personal-experience, hot-take, and fill-in-the-blank formats
+- No yes/no questions; no question that needs research to answer
+- Write for the subject above; do not drift into generic advice
+- Never fabricate statistics, quotes from real people, or claims about real accounts
+
+FORMAT: Return one question per line. No numbering, no bullets, no labels.`;
 };
 
 export const parseOutput = (output) => {
     return output.split('\n')
-        .map(line => line.trim())
-        .filter(line => line && (line.match(/^[0-9*-]/) || line.length > 5))
-        .map(line => line.replace(/^[0-9*.-]\s*/, '').trim());
+        .map(line => line.trim().replace(/^(?:\d+[.)]|[-*•→»])\s*/, '').trim())
+        .filter(line => line.length > 10 && !line.endsWith(':') && !line.match(/^(here are|here's|sure|note|rules?|format|---)/i))
+        .slice(0, 10);
 };
 
 export default { buildPrompt, parseOutput };

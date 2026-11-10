@@ -52,10 +52,13 @@ export function validateAccount(
     const warnings: string[] = []
     let confidence: DataConfidence = 'HIGH'
 
-    const clean = expectedUsername.replace(/^@/, '').toLowerCase()
+    const clean = cleanUsername(expectedUsername)
 
     // Hard failures
-    if (!account.username) {
+    if (!account || typeof account !== 'object') {
+        return { valid: false, confidence: 'LOW', warnings: ['Missing account'] }
+    }
+    if (typeof account.username !== 'string' || !account.username) {
         return { valid: false, confidence: 'LOW', warnings: ['Missing username'] }
     }
     if (account.username.toLowerCase() !== clean) {
@@ -65,12 +68,16 @@ export function validateAccount(
             warnings: [`Username mismatch: got "${account.username}", expected "${clean}"`],
         }
     }
-    if (account.follower_count !== undefined && account.follower_count < 0) {
+    const followers: unknown = account.follower_count
+    if (typeof followers === 'number' && followers < 0) {
         return { valid: false, confidence: 'LOW', warnings: ['Negative follower_count'] }
     }
 
     // Soft warnings — degrade confidence
-    if (!account.follower_count) {
+    if (followers != null && !isFiniteNumber(followers)) {
+        warnings.push('follower_count is not a finite number')
+        confidence = 'MEDIUM'
+    } else if (!followers) {
         warnings.push('follower_count is 0 or missing')
         confidence = 'MEDIUM'
     }
@@ -88,7 +95,16 @@ export function validateAccount(
 
 // ── Post Validators ───────────────────────────────────────────────────────────
 
-function isValidTimestamp(ts: string): boolean {
+function cleanUsername(username: unknown): string {
+    return typeof username === 'string' ? username.replace(/^@/, '').toLowerCase() : ''
+}
+
+function isFiniteNumber(value: unknown): value is number {
+    return typeof value === 'number' && Number.isFinite(value)
+}
+
+function isValidTimestamp(ts: unknown): boolean {
+    if (typeof ts !== 'string') return false
     const d = new Date(ts)
     if (isNaN(d.getTime())) return false
     // Reject timestamps in the future (>1h clock skew allowed)
@@ -128,21 +144,24 @@ export function validateAndFilterPosts(
     expectedUsername: string,
     followerCount?: number,
 ): PostsValidationResult {
-    if (!posts.length) {
+    if (!Array.isArray(posts) || !posts.length) {
         return { posts: [], confidence: 'LOW', warnings: ['Empty post list'], removed: 0 }
     }
 
-    const clean = expectedUsername.replace(/^@/, '').toLowerCase()
+    const clean = cleanUsername(expectedUsername)
     const warnings: string[] = []
     let confidence: DataConfidence = 'HIGH'
     const originalCount = posts.length
 
     // Hard filters
     let filtered = posts.filter(p => {
+        if (!p || typeof p !== 'object') return false
         if (!p.post_id) return false
-        if (p.likes < 0 || p.comments < 0 || p.views < 0) return false
+        for (const metric of [p.likes, p.comments, p.views]) {
+            if (!isFiniteNumber(metric) || metric < 0) return false
+        }
         if (!isValidTimestamp(p.timestamp)) return false
-        if (p.username && p.username.toLowerCase() !== clean) return false
+        if (typeof p.username === 'string' && p.username && p.username.toLowerCase() !== clean) return false
         return true
     })
 
@@ -166,7 +185,7 @@ export function validateAndFilterPosts(
     }
 
     // Implausible engagement check (requires follower count)
-    if (followerCount && followerCount > 0) {
+    if (isFiniteNumber(followerCount) && followerCount > 0) {
         const implausible = filtered.filter(
             p => p.likes > followerCount * 3 || p.comments > p.likes * 2
         )

@@ -1,13 +1,45 @@
+import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
-    const { topic, niche, platform } = input;
-    return ;
+    const { topic, niche, name, platform = 'pinterest', tone = 'engaging', target = 'general audience', style, hook } = input;
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
+    const subject = topic || niche || name || 'general';
+    const platformLabel = 'Pinterest';
+
+    return `${lang} You are a hashtag strategist who builds relevant, non-spammy hashtag sets. Your specialty here: Pinterest hashtag generator.
+
+BRIEF:
+Subject: "${subject}"
+Niche: ${niche || 'general'}
+Platform: ${platformLabel}
+Tone: ${tone}
+Target Audience: ${target}${style ? `\nStyle: ${style}` : ''}${hook ? `\nOpening hook to build on: ${hook}` : ''}
+
+${context ? `REFERENCE PATTERNS (inspiration only, never copy):\n${context}\n\n` : ''}PLATFORM: Pinterest. Pinterest is a visual search engine; keyword-rich, evergreen, save-worthy content wins.
+
+TASK: Write exactly 5 ready-to-paste hashtag sets of 8 hashtags each. Each set mixes 2 broad, 3 mid-size, and 3 niche tags.
+
+RULES:
+- Native to Pinterest: Pinterest is a visual search engine; keyword-rich, evergreen, save-worthy content wins
+- Every output must be usable on Pinterest as written, with no placeholder text
+- Every hashtag must be directly relevant to the topic
+- No banned, spammy, or empty tags such as #fyp #viral #love #instagood
+- Never state post counts or claim a tag is trending right now
+- Write for the subject above; do not drift into generic advice
+- Never fabricate statistics, quotes from real people, or claims about real accounts
+
+FORMAT: Return one set per line, hashtags separated by single spaces. No numbering, no labels, no other text.`;
 };
 
 export const parseOutput = (output) => {
-    return output.split('\n')
-        .map(line => line.trim())
-        .filter(line => line && (line.match(/^[0-9*-]/) || line.length > 5))
-        .map(line => line.replace(/^[0-9*.-]\s*/, '').trim());
+    const tags = output.match(/#[\p{L}\p{N}_]+/gu) ?? [];
+    const sets = output.split('\n')
+        .map(line => (line.match(/#[\p{L}\p{N}_]+/gu) ?? []))
+        .filter(found => found.length >= 3)
+        .map(found => found.join(' '));
+    if (sets.length > 0) return sets.slice(0, 5);
+    const chunks = [];
+    for (let i = 0; i < tags.length; i += 8) chunks.push(tags.slice(i, i + 8).join(' '));
+    return chunks.filter(chunk => chunk.length > 5).slice(0, 5);
 };
 
 export default { buildPrompt, parseOutput };

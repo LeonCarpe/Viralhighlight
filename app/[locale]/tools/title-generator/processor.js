@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { weightedLength } from '../../../../lib/tools/text-length';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'youtube', tone = 'click-worthy' } = input;
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
@@ -49,9 +50,9 @@ Generate exactly 10 titles. Return one per line. No numbering, no bullets, no fo
 export const parseOutput = (output) => {
     return output.split('\n')
         .map(line => line.trim())
-        .filter(line => line.length > 15)
+        .filter(line => weightedLength(line) > 15)
         .map(line => line.replace(/^(?:\d+[.)]|[-*•→»])\s*/, '').trim())
-        .filter(line => line.length > 15 && !line.match(/^(SPECIFIC|COUNTER|NUMBER|IDENTITY|COMPARISON|FORBIDDEN|URGENCY|DATA|AUDIENCE|SELF|Formula|Platform|BANNED|Generate|Content|Viral)/i))
+        .filter(line => weightedLength(line) > 15 && !line.match(/^(SPECIFIC|COUNTER|NUMBER|IDENTITY|COMPARISON|FORBIDDEN|URGENCY|DATA|AUDIENCE|SELF|Formula|Platform|BANNED|Generate|Content|Viral)/i))
         .slice(0, 10);
 };
 

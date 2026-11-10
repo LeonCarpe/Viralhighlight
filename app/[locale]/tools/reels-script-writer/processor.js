@@ -1,13 +1,43 @@
+import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
-    const { topic, niche, platform } = input;
-    return ;
+    const { topic, niche, name, platform = 'instagram', tone = 'engaging', target = 'general audience', style, hook } = input;
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
+    const subject = topic || niche || name || 'general';
+    const platformLabel = 'Instagram';
+
+    return `${lang} You are a short-form scriptwriter who writes in the exact words a creator says on camera. Your specialty here: an Instagram Reels script.
+
+BRIEF:
+Subject: "${subject}"
+Niche: ${niche || 'general'}
+Platform: ${platformLabel}
+Tone: ${tone}
+Target Audience: ${target}${style ? `\nStyle: ${style}` : ''}${hook ? `\nOpening hook to build on: ${hook}` : ''}
+
+${context ? `REFERENCE PATTERNS (inspiration only, never copy):\n${context}\n\n` : ''}PLATFORM: Instagram. Instagram rewards saves, shares, and Reels watch time; carousels and Reels both matter.
+
+TASK: Write one complete script in exactly 5 labeled sections: HOOK, SETUP, MAIN POINT, TWIST OR PROOF, CALL TO ACTION. Start each section with its label and a colon.
+
+RULES:
+- Keep the full script speakable in 30 seconds, with on-screen text cues
+- End with a save-or-share prompt
+- Write the actual words to say, not descriptions of what to say
+- Add [on-screen text] or [B-roll] cues in brackets where useful
+- Whole script stays under 220 words and reads naturally aloud
+- Write for the subject above; do not drift into generic advice
+- Never fabricate statistics, quotes from real people, or claims about real accounts
+
+FORMAT: Separate the 5 sections with a line containing only ---.`;
 };
 
 export const parseOutput = (output) => {
-    return output.split('\n')
-        .map(line => line.trim())
-        .filter(line => line && (line.match(/^[0-9*-]/) || line.length > 5))
-        .map(line => line.replace(/^[0-9*.-]\s*/, '').trim());
+    const stripLabel = (s) => s.replace(/^(?:\*\*)?(?:BIO|CAPTION|OPTION|IDEA)\s*\d+[:.)]?(?:\*\*)?\s*/i, '').trim();
+    let blocks = output.split(/\n\s*-{3,}\s*\n/);
+    if (blocks.length < 2) blocks = output.split(/\n\s*\n/);
+    return blocks
+        .map(block => stripLabel(block.trim()))
+        .filter(block => block.length > 10)
+        .slice(0, 5);
 };
 
 export default { buildPrompt, parseOutput };

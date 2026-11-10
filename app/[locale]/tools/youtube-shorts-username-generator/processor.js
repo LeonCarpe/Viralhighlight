@@ -1,13 +1,41 @@
+import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
-    const { topic, niche, platform } = input;
-    return ;
+    const { topic, niche, name, platform = 'youtube', tone = 'engaging', target = 'general audience', style, hook } = input;
+    const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
+    const subject = topic || niche || name || 'general';
+    const platformLabel = 'YouTube Shorts';
+
+    return `${lang} You are a brand naming strategist who has named hundreds of creator and business handles. Your specialty here: YouTube Shorts username generator.
+
+BRIEF:
+Subject: "${subject}"
+Niche: ${niche || 'general'}
+Platform: ${platformLabel}
+Tone: ${tone}
+Target Audience: ${target}${style ? `\nStyle: ${style}` : ''}${hook ? `\nOpening hook to build on: ${hook}` : ''}
+
+${context ? `REFERENCE PATTERNS (inspiration only, never copy):\n${context}\n\n` : ''}PLATFORM: YouTube Shorts. YouTube Shorts rewards viewed-vs-swiped-away rate and loops; titles are short and keyword-aware.
+USERNAME LIMIT: 30 characters maximum.
+
+TASK: Generate exactly 15 username ideas.
+
+RULES:
+- Native to YouTube Shorts: YouTube Shorts rewards viewed-vs-swiped-away rate and loops; titles are short and keyword-aware
+- Every output must be usable on YouTube Shorts as written, with no placeholder text
+- No spaces, no @ symbol, maximum 20 characters
+- Easy to pronounce and spell on first hearing; no trailing numbers
+- Mix styles: brandable made-up word, keyword + power word, verb brand, underscore readable, short punchy
+- Write for the subject above; do not drift into generic advice
+- Never fabricate statistics, quotes from real people, or claims about real accounts
+
+FORMAT: Return one username per line, with no explanation.`;
 };
 
 export const parseOutput = (output) => {
     return output.split('\n')
-        .map(line => line.trim())
-        .filter(line => line && (line.match(/^[0-9*-]/) || line.length > 5))
-        .map(line => line.replace(/^[0-9*.-]\s*/, '').trim());
+        .map(line => line.trim().replace(/^@/, '').replace(/^(?:\d+[.)]|[-*•→»])\s*/, '').replace(/^@/, ''))
+        .filter(line => line.length > 2 && line.length <= 25 && !/\s/.test(line) && !line.match(/^(here|sure|note|style|rule)/i))
+        .slice(0, 15);
 };
 
 export default { buildPrompt, parseOutput };

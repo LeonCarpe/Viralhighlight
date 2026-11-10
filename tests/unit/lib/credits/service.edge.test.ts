@@ -18,7 +18,7 @@ describe('bug hunt: deduction failure modes', () => {
 
         await checkAndDeductCredits('u1', 4, 'hook-generator', 'm').catch(() => undefined)
 
-        const refund = sqlMock.mock.calls.some((_, i) => /credits_used = credits_used - \?/.test(callOf(i).text))
+        const refund = sqlMock.mock.calls.some((_, i) => /GREATEST\(credits_used - \?, 0\)/.test(callOf(i).text))
         expect(refund).toBe(true)
     })
 

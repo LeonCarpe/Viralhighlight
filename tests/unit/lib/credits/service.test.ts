@@ -126,7 +126,7 @@ describe('refundCredits', () => {
 
         const { text, values } = callOf(0)
         expect(text).toContain('credits_remaining = credits_remaining + ?')
-        expect(text).toContain('credits_used = credits_used - ?')
+        expect(text).toContain('GREATEST(credits_used - ?, 0)')
         expect(values).toEqual([8, 8, 'u1'])
     })
 

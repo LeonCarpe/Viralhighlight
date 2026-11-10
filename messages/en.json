@@ -1420,6 +1420,270 @@
     "youtube_vlog_titles": {
       "description": "Free online youtube vlog titles for social media creators. Generate ready-to-use ideas in seconds.",
       "name": "YouTube Vlog Titles"
+    },
+    "facebook_bio_ideas": {
+      "name": "Facebook Bio Ideas",
+      "description": "Free online facebook bio ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "facebook_caption_generator": {
+      "name": "Facebook Caption Generator",
+      "description": "Free online facebook caption generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "facebook_content_calendar": {
+      "name": "Facebook Content Calendar",
+      "description": "Free online facebook content calendar for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "facebook_hashtag_generator": {
+      "name": "Facebook Hashtag Generator",
+      "description": "Free online facebook hashtag generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "facebook_hook_generator": {
+      "name": "Facebook Hook Generator",
+      "description": "Free online facebook hook generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "facebook_questions_for_engagement": {
+      "name": "Facebook Questions For Engagement",
+      "description": "Free online facebook questions for engagement for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "facebook_username_generator": {
+      "name": "Facebook Username Generator",
+      "description": "Free online facebook username generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "facebook_video_ideas": {
+      "name": "Facebook Video Ideas",
+      "description": "Free online facebook video ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "facebook_video_script_template": {
+      "name": "Facebook Video Script Template",
+      "description": "Free online facebook video script template for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "instagram_bio_ideas": {
+      "name": "Instagram Bio Ideas",
+      "description": "Free online instagram bio ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "instagram_caption_generator": {
+      "name": "Instagram Caption Generator",
+      "description": "Free online instagram caption generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "instagram_content_calendar": {
+      "name": "Instagram Content Calendar",
+      "description": "Free online instagram content calendar for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "instagram_hashtag_generator": {
+      "name": "Instagram Hashtag Generator",
+      "description": "Free online instagram hashtag generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "instagram_hook_generator": {
+      "name": "Instagram Hook Generator",
+      "description": "Free online instagram hook generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "instagram_qa_ideas": {
+      "name": "Instagram Q&A Ideas",
+      "description": "Instagram Q&A Ideas"
+    },
+    "instagram_questions_for_engagement": {
+      "name": "Instagram Questions For Engagement",
+      "description": "Free online instagram questions for engagement for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "instagram_title_generator": {
+      "name": "Instagram Title Generator",
+      "description": "Free online instagram title generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "instagram_username_generator": {
+      "name": "Instagram Username Generator",
+      "description": "Free online instagram username generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "instagram_video_ideas": {
+      "name": "Instagram Video Ideas",
+      "description": "Free online instagram video ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "instagram_video_script_template": {
+      "name": "Instagram Video Script Template",
+      "description": "Free online instagram video script template for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "linkedin_article_ideas": {
+      "name": "LinkedIn Article Ideas",
+      "description": "Free online linkedin article ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "linkedin_bio_ideas": {
+      "name": "LinkedIn Bio Ideas",
+      "description": "Free online linkedin bio ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "linkedin_caption_generator": {
+      "name": "LinkedIn Caption Generator",
+      "description": "Free online linkedin caption generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "linkedin_content_calendar": {
+      "name": "LinkedIn Content Calendar",
+      "description": "Free online linkedin content calendar for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "linkedin_hashtag_generator": {
+      "name": "LinkedIn Hashtag Generator",
+      "description": "Free online linkedin hashtag generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "linkedin_hook_generator": {
+      "name": "LinkedIn Hook Generator",
+      "description": "Free online linkedin hook generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "linkedin_questions_for_engagement": {
+      "name": "LinkedIn Questions For Engagement",
+      "description": "Free online linkedin questions for engagement for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "linkedin_username_generator": {
+      "name": "LinkedIn Username Generator",
+      "description": "Free online linkedin username generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "pinterest_bio_ideas": {
+      "name": "Pinterest Bio Ideas",
+      "description": "Free online pinterest bio ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "pinterest_caption_generator": {
+      "name": "Pinterest Caption Generator",
+      "description": "Free online pinterest caption generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "pinterest_content_calendar": {
+      "name": "Pinterest Content Calendar",
+      "description": "Free online pinterest content calendar for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "pinterest_hashtag_generator": {
+      "name": "Pinterest Hashtag Generator",
+      "description": "Free online pinterest hashtag generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "pinterest_hook_generator": {
+      "name": "Pinterest Hook Generator",
+      "description": "Free online pinterest hook generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "pinterest_questions_for_engagement": {
+      "name": "Pinterest Questions For Engagement",
+      "description": "Free online pinterest questions for engagement for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "pinterest_username_generator": {
+      "name": "Pinterest Username Generator",
+      "description": "Free online pinterest username generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "pinterest_video_ideas": {
+      "name": "Pinterest Video Ideas",
+      "description": "Free online pinterest video ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "pinterest_video_script_template": {
+      "name": "Pinterest Video Script Template",
+      "description": "Free online pinterest video script template for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "tiktok_bio_ideas": {
+      "name": "TikTok Bio Ideas",
+      "description": "Free online tiktok bio ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "tiktok_caption_generator": {
+      "name": "TikTok Caption Generator",
+      "description": "Free online tiktok caption generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "tiktok_content_calendar": {
+      "name": "TikTok Content Calendar",
+      "description": "Free online tiktok content calendar for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "tiktok_hashtag_generator": {
+      "name": "TikTok Hashtag Generator",
+      "description": "Free online tiktok hashtag generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "tiktok_hook_generator": {
+      "name": "TikTok Hook Generator",
+      "description": "Free online tiktok hook generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "tiktok_questions_for_engagement": {
+      "name": "TikTok Questions For Engagement",
+      "description": "Free online tiktok questions for engagement for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "tiktok_title_generator": {
+      "name": "TikTok Title Generator",
+      "description": "Free online tiktok title generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "tiktok_username_generator": {
+      "name": "TikTok Username Generator",
+      "description": "Free online tiktok username generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "tiktok_video_ideas": {
+      "name": "TikTok Video Ideas",
+      "description": "Free online tiktok video ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "tiktok_video_script_template": {
+      "name": "TikTok Video Script Template",
+      "description": "Free online tiktok video script template for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "twitter_bio_ideas": {
+      "name": "Twitter Bio Ideas",
+      "description": "Free online twitter bio ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "twitter_caption_generator": {
+      "name": "Twitter Caption Generator",
+      "description": "Free online twitter caption generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "twitter_content_calendar": {
+      "name": "Twitter Content Calendar",
+      "description": "Free online twitter content calendar for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "twitter_hashtag_generator": {
+      "name": "Twitter Hashtag Generator",
+      "description": "Free online twitter hashtag generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "twitter_hook_generator": {
+      "name": "Twitter Hook Generator",
+      "description": "Free online twitter hook generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "twitter_questions_for_engagement": {
+      "name": "Twitter Questions For Engagement",
+      "description": "Free online twitter questions for engagement for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "twitter_username_generator": {
+      "name": "Twitter Username Generator",
+      "description": "Free online twitter username generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "twitter_video_ideas": {
+      "name": "Twitter Video Ideas",
+      "description": "Free online twitter video ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "twitter_video_script_template": {
+      "name": "Twitter Video Script Template",
+      "description": "Free online twitter video script template for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "youtube_shorts_bio_ideas": {
+      "name": "YouTube Shorts Bio Ideas",
+      "description": "Free online youtube shorts bio ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "youtube_shorts_caption_generator": {
+      "name": "YouTube Shorts Caption Generator",
+      "description": "Free online youtube shorts caption generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "youtube_shorts_content_calendar": {
+      "name": "YouTube Shorts Content Calendar",
+      "description": "Free online youtube shorts content calendar for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "youtube_shorts_hashtag_generator": {
+      "name": "YouTube Shorts Hashtag Generator",
+      "description": "Free online youtube shorts hashtag generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "youtube_shorts_hook_generator": {
+      "name": "YouTube Shorts Hook Generator",
+      "description": "Free online youtube shorts hook generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "youtube_shorts_questions_for_engagement": {
+      "name": "YouTube Shorts Questions For Engagement",
+      "description": "Free online youtube shorts questions for engagement for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "youtube_shorts_title_generator": {
+      "name": "YouTube Shorts Title Generator",
+      "description": "Free online youtube shorts title generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "youtube_shorts_username_generator": {
+      "name": "YouTube Shorts Username Generator",
+      "description": "Free online youtube shorts username generator for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "youtube_shorts_video_ideas": {
+      "name": "YouTube Shorts Video Ideas",
+      "description": "Free online youtube shorts video ideas for social media creators. Generate ready-to-use ideas in seconds."
+    },
+    "youtube_shorts_video_script_template": {
+      "name": "YouTube Shorts Video Script Template",
+      "description": "Free online youtube shorts video script template for social media creators. Generate ready-to-use ideas in seconds."
     }
   },
   "tool_page": {
@@ -3772,5 +4036,12 @@
     "offer_pro_name": "Pro",
     "free_offer_description": "50 free AI credits per month",
     "pro_offer_description": "1,000 AI credits per month"
+  },
+  "ui": {
+    "generating_content": "Generating content with AI...",
+    "generating_hint": "This may take 30-60 seconds",
+    "error_title": "Something went wrong",
+    "error_description": "An unexpected error occurred. Our team has been notified.",
+    "try_again": "Try again"
   }
 }
