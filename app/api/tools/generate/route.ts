@@ -59,6 +59,7 @@ async function checkGuestLimit(ip: string): Promise<{ allowed: boolean }> {
 
 export async function POST(request: NextRequest) {
     let requestLocale: Locale = DEFAULT_LOCALE
+    const startTime = Date.now()
     try {
         // CSRF protection - Ensure production and localhost are allowed
         const origin = request.headers.get('origin')
@@ -276,7 +277,10 @@ export async function POST(request: NextRequest) {
         }
 
         // Generate content
+        const genStart = Date.now()
         const result = await generateContent({ toolSlug, input: generationInput, locale, userPlan, liveContext })
+        const genDuration = Date.now() - genStart
+        console.log(`[PERF] tool=${toolSlug} generation=${genDuration}ms total=${Date.now() - startTime}ms`)
 
         if (result.error) {
             console.error('Generation Result Error:', result.error)
