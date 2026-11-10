@@ -68,7 +68,7 @@ export function ReviewWidget() {
                         onMouseEnter={() => setState('expanded')}
                         className="flex items-center justify-center hover:opacity-80 transition-opacity group"
                     >
-                        <ChevronLeft size={30} className="animate-bounce-h text-brand-600" />
+                        <ChevronLeft size={30} className="animate-bounce-h text-accent-500" />
                     </button>
                 )}
 
@@ -81,7 +81,7 @@ export function ReviewWidget() {
                     {state === 'expanded' && (
                         <button
                             onClick={() => setState('fullOpen')}
-                            className="w-full rounded-sm bg-brand-600 py-2 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:shadow-lg"
+                            className="w-full rounded-sm bg-accent-500 py-2 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:shadow-lg"
                         >
                             {t('leaveReview')}
                         </button>
