@@ -3412,62 +3412,975 @@
     "youtube-shorts-video-ideas_desc": "面向社交媒体创作者的免费在线视频创意生成器。快速生成视频想法。",
     "youtube-shorts-video-ideas_name": "YouTube Shorts 视频创意",
     "youtube-shorts-video-script-template_desc": "面向社交媒体创作者的免费在线视频脚本模板。快速生成完整的脚本。",
-    "youtube-shorts-video-script-template_name": "YouTube Shorts 视频脚本模板"
+    "youtube-shorts-video-script-template_name": "YouTube Shorts 视频脚本模板",
+    "30_day_content_challenge": {
+      "name": "30天内容挑战",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "aesthetic_caption_generator": {
+      "name": "美学 文案生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "aesthetic_instagram_captions": {
+      "name": "美学 小红书 Captions",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "aesthetic_modeling_usernames": {
+      "name": "美学 Modeling Usernames",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "algorithm_trigger_title_maker": {
+      "name": "算法触发 标题制作",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "anime_edit_caption_maker": {
+      "name": "动漫剪辑 文案制作",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "anime_edit_tiktok_captions": {
+      "name": "动漫剪辑 抖音 Captions",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "asmr_video_idea_generator": {
+      "name": "Asmr 视频 Idea 生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "b2b_content_plan_generator": {
+      "name": "B2b 内容计划 生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "b2b_instagram_content_strategy": {
+      "name": "B2b 小红书 Content Strategy",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "beauty_routine_tiktok_ideas": {
+      "name": "美妆日常 抖音 创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "beauty_routine_video_ideas": {
+      "name": "美妆日常 视频创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "best_posting_time": {
+      "name": "Best Time to Post",
+      "description": "Never guess again. Find exactly when your niche is active down to the hour so algorithms reward your timing."
+    },
+    "bio_generator": {
+      "name": "个人简介生成",
+      "description": "Write a captivating bio that converts profile visitors into followers."
+    },
+    "business_bio_generator": {
+      "name": "商业个人简介 生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "caption_generator": {
+      "name": "文案生成",
+      "description": "Generate engaging, viral-ready captions for Instagram, TikTok, and YouTube."
+    },
+    "car_guy_caption_generator": {
+      "name": "Car Guy 文案生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "character_counter": {
+      "name": "Character Counter & Social Media Limits",
+      "description": "Check the exact length of your captions and bio. Stay within the limits of Instagram, TikTok, and Twitter."
+    },
+    "clickbait_title_maker": {
+      "name": "标题党 标题制作",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "competitor_analyzer": {
+      "name": "Competitor Analyzer",
+      "description": "Compare your profile against your competitors to uncover content gaps and strategic advantages."
+    },
+    "compilation_video_title_maker": {
+      "name": "汇编 视频 标题制作",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "content_gap_analyzer": {
+      "name": "Content Gap Analyzer",
+      "description": "Find missing content opportunities with high search volume and low competition in your niche."
+    },
+    "couple_caption_generator": {
+      "name": "情侣 文案生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "crypto_trading_content_plan": {
+      "name": "加密交易 内容计划",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "cta_generator": {
+      "name": "CTA 生成",
+      "description": "Generate engaging call-to-actions that drive clicks and followers."
+    },
+    "dance_trend_predictor": {
+      "name": "舞蹈趋势 Predictor",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "day_in_the_life_script": {
+      "name": "Day In The Life Script",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "day_in_the_life_tiktok_ideas": {
+      "name": "Day In The Life 抖音 创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "digital_nomad_bio_ideas": {
+      "name": "数字游民 个人简介创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "diy_craft_script_idea": {
+      "name": "Diy Craft Script Idea",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "e_commerce_video_ideas": {
+      "name": "电商 视频创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "emoji_generator": {
+      "name": "Emoji 生成",
+      "description": "Suggests the best emojis to enhance your posts or bio in seconds."
+    },
+    "engagement_calculator": {
+      "name": "互动 Calculator",
+      "description": "Analyze instantly if your profile is attractive to algorithms or if you suffer from ghost followers."
+    },
+    "event_planner_content_plan": {
+      "name": "活动策划 内容计划",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "facebook_bio_ideas": {
+      "name": "脸书 个人简介创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "facebook_caption_generator": {
+      "name": "脸书 文案生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "facebook_content_calendar": {
+      "name": "脸书 内容日历",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "facebook_hashtag_generator": {
+      "name": "脸书 话题标签生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "facebook_hook_generator": {
+      "name": "脸书 开场钩子生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "facebook_questions_for_engagement": {
+      "name": "脸书 问题 For 互动",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "facebook_username_generator": {
+      "name": "脸书 用户名生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "facebook_video_ideas": {
+      "name": "脸书 视频创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "facebook_video_script_template": {
+      "name": "脸书 视频 脚本模板",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "faceless_tiktok_account_ideas": {
+      "name": "无脸 抖音 Account 创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "faceless_video_ideas": {
+      "name": "无脸 视频创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "finance_title_generator": {
+      "name": "财经 标题生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "fishing_video_title_maker": {
+      "name": "钓鱼 视频 标题制作",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "fitness_hashtag_generator": {
+      "name": "健身 话题标签生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "food_blogger_hashtag_generator": {
+      "name": "美食博主 话题标签生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "food_blogger_hashtags_instagram": {
+      "name": "美食博主 话题标签s 小红书",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "gaming_idea_generator": {
+      "name": "游戏 Idea 生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "giveaway_caption_generator": {
+      "name": "赠品 文案生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "graphic_design_hashtag_generator": {
+      "name": "平面设计 话题标签生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "gym_bro_hashtag_finder": {
+      "name": "健身房 话题标签 Finder",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "hashtag_generator": {
+      "name": "话题标签生成",
+      "description": "Find the best hashtags for your content to maximize reach and discovery."
+    },
+    "hook_generator": {
+      "name": "开场钩子生成",
+      "description": "Generate powerful opening hooks that stop the scroll and keep viewers watching."
+    },
+    "instagram_caption_generator": {
+      "name": "小红书 文案生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "instagram_hashtag_generator": {
+      "name": "小红书 话题标签生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "instagram_script_generator": {
+      "name": "小红书 脚本生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "pinterest-bio-ideas_name": {
+      "name": "Pinterest 个人简介创意",
+      "description": ""
+    },
+    "pinterest-caption-generator_name": {
+      "name": "Pinterest 文案生成器",
+      "description": ""
+    },
+    "pinterest-content-calendar_name": {
+      "name": "Pinterest 内容日历",
+      "description": ""
+    },
+    "pinterest-hashtag-generator_name": {
+      "name": "Pinterest 话题标签生成器",
+      "description": ""
+    },
+    "pinterest-hook-generator_name": {
+      "name": "Pinterest 开场钩子生成器",
+      "description": ""
+    },
+    "pinterest-questions-for-engagement_name": {
+      "name": "Pinterest Questions For Engagement",
+      "description": ""
+    },
+    "pinterest-username-generator_name": {
+      "name": "Pinterest Username 生成器",
+      "description": ""
+    },
+    "pinterest-video-ideas_name": {
+      "name": "Pinterest Video 创意",
+      "description": ""
+    },
+    "pinterest-video-script-template_name": {
+      "name": "Pinterest Video 脚本 模板",
+      "description": ""
+    },
+    "pinterest_video_ideas": {
+      "name": "品趣 视频创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "pinterest_video_script_template": {
+      "name": "品趣 视频 脚本模板",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "podcast_clip_hook_generator": {
+      "name": "播客片段 开场钩子生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "pov_script_generator": {
+      "name": "Pov 脚本生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "productivity_content_calendar": {
+      "name": "Productivity 内容日历",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "profile_analyzer": {
+      "name": "Profile Analyzer",
+      "description": "Get a brutally honest, AI-powered growth report for your TikTok, Instagram or YouTube profile."
+    },
+    "qa_sticker_idea_library": {
+      "name": "Qa Sticker Idea Library",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "reaction_video_idea_maker": {
+      "name": "反应视频 Idea 制作",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "real_estate_hook_generator": {
+      "name": "房地产 开场钩子生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "real_estate_tiktok_hooks": {
+      "name": "房地产 抖音 开场钩子s",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "reels_script_writer": {
+      "name": "Reels 脚本编写",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "restaurant_reel_storyboards": {
+      "name": "餐厅 Reel Storyboards",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "script_generator": {
+      "name": "脚本生成",
+      "description": "Generate perfectly structured, high-retention video scripts for TikTok and Reels."
+    },
+    "skincare_hashtag_generator": {
+      "name": "护肤 话题标签生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "sneakerhead_script_template": {
+      "name": "球鞋 脚本模板",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "song_promo_campaign_planner": {
+      "name": "歌曲推广 Campaign Planner",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "sports_highlight_title_generator": {
+      "name": "运动集锦 标题生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "story_poll_generator": {
+      "name": "故事投票 生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "storytime_video_hooks": {
+      "name": "故事时间 视频 开场钩子s",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "street_interview_question_generator": {
+      "name": "街头采访 Question 生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tattoo_artist_content_plan": {
+      "name": "纹身艺术 内容计划",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "teacher_advice_hooks": {
+      "name": "教师建议 开场钩子s",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tech_review_script_generator": {
+      "name": "科技评测 脚本生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tech_review_script_template": {
+      "name": "科技评测 脚本模板",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "thrift_haul_idea_generator": {
+      "name": "淘宝收获 Idea 生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok-bio-ideas_name": {
+      "name": "抖音 个人简介创意",
+      "description": ""
+    },
+    "tiktok-caption-generator_desc": {
+      "name": "Automatically generate captions for 抖音 to increase reach.",
+      "description": "为社交媒体创作者提供免费服务。几秒钟生成即用创意。"
+    },
+    "tiktok-caption-generator_name": {
+      "name": "抖音 文案生成器",
+      "description": ""
+    },
+    "tiktok-content-calendar_name": {
+      "name": "抖音 内容日历",
+      "description": ""
+    },
+    "tiktok-hashtag-generator_desc": {
+      "name": "Automatically generate hashtags for 抖音 to increase reach.",
+      "description": "为社交媒体创作者提供免费服务。几秒钟生成即用创意。"
+    },
+    "tiktok-hashtag-generator_name": {
+      "name": "抖音 话题标签生成器",
+      "description": ""
+    },
+    "tiktok-hook-generator_desc": {
+      "name": "Automatically generate hooks for 抖音 to increase reach.",
+      "description": "为社交媒体创作者提供免费服务。几秒钟生成即用创意。"
+    },
+    "tiktok-hook-generator_name": {
+      "name": "抖音 开场钩子生成器",
+      "description": ""
+    },
+    "tiktok-questions-for-engagement_name": {
+      "name": "抖音 Questions For Engagement",
+      "description": ""
+    },
+    "tiktok-title-generator_desc": {
+      "name": "Automatically generate titles for 抖音 to increase reach.",
+      "description": "为社交媒体创作者提供免费服务。几秒钟生成即用创意。"
+    },
+    "tiktok-title-generator_name": {
+      "name": "抖音 Title 生成器",
+      "description": ""
+    },
+    "tiktok-username-generator_desc": {
+      "name": "Automatically generate usernames for 抖音 to increase reach.",
+      "description": "为社交媒体创作者提供免费服务。几秒钟生成即用创意。"
+    },
+    "tiktok-username-generator_name": {
+      "name": "抖音 Username 生成器",
+      "description": ""
+    },
+    "tiktok-video-ideas_name": {
+      "name": "抖音 Video 创意",
+      "description": ""
+    },
+    "tiktok-video-script-template_name": {
+      "name": "抖音 Video 脚本 模板",
+      "description": ""
+    },
+    "tiktok_30_day_challenge_ideas": {
+      "name": "抖音 30 Day Challenge 创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_bio_generator": {
+      "name": "抖音 个人简介生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_bio_ideas": {
+      "name": "抖音 个人简介创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_caption_generator": {
+      "name": "抖音 文案生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_captions_for_couples": {
+      "name": "抖音 Captions For 情侣s",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_content_calendar": {
+      "name": "抖音 内容日历",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_content_idea_generator": {
+      "name": "抖音 内容创意 生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_content_plan_generator": {
+      "name": "抖音 内容计划 生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_dance_trends": {
+      "name": "抖音 舞蹈趋势s",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_engagement_generator": {
+      "name": "抖音 互动生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_hashtag_generator": {
+      "name": "抖音 话题标签生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_hook_generator": {
+      "name": "抖音 开场钩子生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_ideas_for_small_business": {
+      "name": "抖音 创意 For Small Business",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_meme_ideas": {
+      "name": "抖音 Meme 创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_pov_ideas": {
+      "name": "抖音 Pov 创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok_questions_for_engagement": {
+      "name": "抖音 问题 For 互动",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "twitter-bio-ideas_name": {
+      "name": "Twitter 个人简介创意",
+      "description": ""
+    },
+    "twitter-caption-generator_name": {
+      "name": "Twitter 文案生成器",
+      "description": ""
+    },
+    "twitter-content-calendar_name": {
+      "name": "Twitter 内容日历",
+      "description": ""
+    },
+    "twitter-hashtag-generator_name": {
+      "name": "Twitter 话题标签生成器",
+      "description": ""
+    },
+    "twitter-hook-generator_name": {
+      "name": "Twitter 开场钩子生成器",
+      "description": ""
+    },
+    "twitter-questions-for-engagement_name": {
+      "name": "Twitter Questions For Engagement",
+      "description": ""
+    },
+    "twitter-username-generator_name": {
+      "name": "Twitter Username 生成器",
+      "description": ""
+    },
+    "twitter-video-ideas_name": {
+      "name": "Twitter Video 创意",
+      "description": ""
+    },
+    "twitter-video-script-template_name": {
+      "name": "Twitter Video 脚本 模板",
+      "description": ""
+    },
+    "nail-tech-username-maker": {
+      "name": "美甲 用户名制作",
+      "description": "为美甲师创建创意和专业的用户名。"
+    },
+    "outfit-check-caption-generator": {
+      "name": "穿搭 文案生成",
+      "description": "为展示你最好着装而生成时尚文案。"
+    },
+    "pet-influencer-bio-generator": {
+      "name": "宠物达人 个人简介生成",
+      "description": "为你的宠物创建有趣独特的社交媒体个性。"
+    },
+    "photography-username-maker": {
+      "name": "摄影 用户名制作",
+      "description": "艺术专业的名字让你在视觉世界中脱颖而出。"
+    },
+    "pinterest-bio-ideas": {
+      "name": "品趣 个人简介创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "pinterest-caption-generator": {
+      "name": "品趣 文案生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "pinterest-content-calendar": {
+      "name": "品趣 内容日历",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "pinterest-hashtag-generator": {
+      "name": "品趣 话题标签生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "pinterest-hook-generator": {
+      "name": "品趣 开场钩子生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "pinterest-questions-for-engagement": {
+      "name": "品趣 问题 For 互动",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "pinterest-username-generator": {
+      "name": "品趣 用户名生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "pinterest-video-ideas": {
+      "name": "品趣 视频创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "pinterest-video-script-template": {
+      "name": "品趣 视频 脚本模板",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "podcast-clip-hook-generator": {
+      "name": "播客片段 开场钩子生成",
+      "description": "吸引听众进入你完整剧集的直接开场钩子。"
+    },
+    "pov-script-generator": {
+      "name": "视角 脚本生成",
+      "description": "创建可关联和爆款视角情景的原创脚本。"
+    },
+    "productivity-content-calendar": {
+      "name": "Productivity 内容日历",
+      "description": "组织你的发布计划以获得最大效率。"
+    },
+    "qa-sticker-idea-library": {
+      "name": "问答贴纸 Idea Library",
+      "description": "激发社区对话的原创问题创意。"
+    },
+    "reaction-video-idea-maker": {
+      "name": "反应视频 Idea 制作",
+      "description": "找到爆款内容进行反应并触及新观众。"
+    },
+    "real-estate-hook-generator": {
+      "name": "房地产 开场钩子生成",
+      "description": "从第一秒起吸引潜在买家的兴趣。"
+    },
+    "reels-script-writer": {
+      "name": "Reels 脚本编写",
+      "description": "编写针对观众保留优化的动态脚本。"
+    },
+    "restaurant-reel-storyboards": {
+      "name": "餐厅 Reel Storyboards",
+      "description": "规划让你的粉丝流口水的美食镜头。"
+    },
+    "skincare-hashtag-generator": {
+      "name": "护肤 话题标签生成",
+      "description": "最大化你的个人护理和美容日常的影响力。"
+    },
+    "sneakerhead-script-template": {
+      "name": "球鞋 脚本模板",
+      "description": "用专业视频脚本分析运动鞋和城市文化。"
+    },
+    "song-promo-campaign-planner": {
+      "name": "歌曲推广 Campaign Planner",
+      "description": "用触及所有人的内容策略推出你的音乐。"
+    },
+    "sports-highlight-title-generator": {
+      "name": "运动集锦 标题生成",
+      "description": "用史诗标题总结最精彩的比赛时刻。"
+    },
+    "story-poll-generator": {
+      "name": "故事投票 生成",
+      "description": "增加故事中互动性的投票创意。"
+    },
+    "storytime-video-hooks": {
+      "name": "故事时间 视频 开场钩子s",
+      "description": "吸引人的开场让观众投入你的故事。"
+    },
+    "street-interview-question-generator": {
+      "name": "街头采访 Question 生成",
+      "description": "为街头采访的破冰和爆款问题。"
+    },
+    "tattoo-artist-content-plan": {
+      "name": "纹身艺术 内容计划",
+      "description": "展示你的艺术和过程以吸引新客户。"
+    },
+    "teacher-advice-hooks": {
+      "name": "教师建议 开场钩子s",
+      "description": "分享知识和学校相关建议的教育开场钩子。"
+    },
+    "tech-review-script-generator": {
+      "name": "科技评测 脚本生成",
+      "description": "分析最新小工具和软件的详细框架。"
+    },
+    "thrift-haul-idea-generator": {
+      "name": "淘宝收获 Idea 生成",
+      "description": "分享你最好的二手发现的灵感。"
+    },
+    "tiktok-bio-generator": {
+      "name": "抖音 个人简介生成",
+      "description": "Automatically generate bios for TikTok to increase reach."
+    },
+    "tiktok-bio-ideas": {
+      "name": "抖音 个人简介创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok-caption-generator": {
+      "name": "抖音 文案生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok-content-calendar": {
+      "name": "抖音 内容日历",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok-content-idea-generator": {
+      "name": "抖音 内容创意 生成",
+      "description": "Automatically generate content ideas for TikTok to increase reach."
+    },
+    "tiktok-content-plan-generator": {
+      "name": "抖音 内容计划 生成",
+      "description": "Automatically generate content plans for TikTok to increase reach."
+    },
+    "tiktok-engagement-generator": {
+      "name": "抖音 互动生成",
+      "description": "Automatically generate engagement questions for TikTok to increase reach."
+    },
+    "tiktok-hashtag-generator": {
+      "name": "抖音 话题标签生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok-hook-generator": {
+      "name": "抖音 开场钩子生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok-questions-for-engagement": {
+      "name": "抖音 问题 For 互动",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok-script-generator": {
+      "name": "抖音 脚本生成",
+      "description": "Automatically generate video scripts for TikTok to increase reach."
+    },
+    "tiktok-title-generator": {
+      "name": "抖音 标题生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok-username-generator": {
+      "name": "抖音 用户名生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok-video-ideas": {
+      "name": "抖音 视频创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "tiktok-video-script-template": {
+      "name": "抖音 视频 脚本模板",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "top-10-list-script-writer": {
+      "name": "十大清单 脚本编写",
+      "description": "Structured scripts for list videos that keep viewers hooked."
+    },
+    "travel-caption-maker": {
+      "name": "旅行 文案制作",
+      "description": "Describe your adventures with phrases that inspire wanderlust."
+    },
+    "trending-hashtag-finder": {
+      "name": "趋势 话题标签 Finder",
+      "description": "Discover the most effective hashtags to maximize your reach."
+    },
+    "true-crime-script-outline": {
+      "name": "真实犯罪 Script Outline",
+      "description": "Compelling narratives to tell the world's most shocking mysteries."
+    },
+    "twitter-bio-ideas": {
+      "name": "推特 个人简介创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "twitter-caption-generator": {
+      "name": "推特 文案生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "twitter-content-calendar": {
+      "name": "推特 内容日历",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "twitter-hashtag-generator": {
+      "name": "推特 话题标签生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "twitter-hook-generator": {
+      "name": "推特 开场钩子生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "twitter-questions-for-engagement": {
+      "name": "推特 问题 For 互动",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "twitter-username-generator": {
+      "name": "推特 用户名生成",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "twitter-video-ideas": {
+      "name": "推特 视频创意",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "twitter-video-script-template": {
+      "name": "推特 视频 脚本模板",
+      "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
+    },
+    "unboxing-video-hooks": {
+      "name": "开箱 视频 开场钩子s",
+      "description": "Magnetic hooks to build suspense while opening new products."
+    },
+    "viral-hook-generator": {
+      "name": "Viral 开场钩子生成",
+      "description": "Create high-impact viral hooks tailored specifically for your niche."
+    },
+    "vlog-title-generator": {
+      "name": "Vlog 标题生成",
+      "description": "Turn your daily life into exciting content no one wants to miss."
+    },
+    "wedding-bio-generator": {
+      "name": "婚礼 个人简介生成",
+      "description": "Elegant and emotional biographies for wedding-focused accounts."
+    },
+    "youtube-channel-description-generator": {
+      "name": "油管 Channel Description 生成",
+      "description": "Automatically generate bios for YouTube Shorts to increase reach."
+    },
+    "youtube-shorts-content-idea-generator": {
+      "name": "油管 短视频 内容创意 生成",
+      "description": "Automatically generate content ideas for YouTube Shorts to increase reach."
+    },
+    "youtube-shorts-content-plan-generator": {
+      "name": "油管 短视频 内容计划 生成",
+      "description": "Automatically generate content plans for YouTube Shorts to increase reach."
+    },
+    "youtube-shorts-engagement-generator": {
+      "name": "油管 短视频 互动生成",
+      "description": "Automatically generate engagement questions for YouTube Shorts to increase reach."
+    },
+    "youtube-shorts-script-generator": {
+      "name": "油管 短视频 脚本生成",
+      "description": "Automatically generate video scripts for YouTube Shorts to increase reach."
+    },
+    "tech-review-script-template": {
+      "name": "科技评测脚本模板",
+      "description": "为社交媒体创作者免费提供科技评测脚本模板。"
+    },
+    "nail-tech-username-maker_desc": "为美甲专家创意和专业的名字。",
+    "nail-tech-username-maker_name": "美甲师用户名生成器",
+    "outfit-check-caption-generator_desc": "展示最佳造型的时尚字幕。",
+    "outfit-check-caption-generator_name": "服装查看字幕生成器",
+    "pet-influencer-bio-generator_desc": "为您的宠物在社交媒体上创建有趣且独特的个性。",
+    "pet-influencer-bio-generator_name": "宠物网红传记生成器",
+    "photography-username-maker_desc": "艺术和专业名字，在视觉世界中脱颖而出。",
+    "photography-username-maker_name": "摄影用户名生成器",
+    "pinterest-bio-ideas_desc": "为社交媒体创作者生成现成的Pinterest简介创意。",
+    "pinterest-caption-generator_desc": "为社交媒体创作者生成现成的Pinterest字幕。",
+    "pinterest-content-calendar_desc": "为社交媒体创作者生成现成的Pinterest内容日历。",
+    "pinterest-hashtag-generator_desc": "为社交媒体创作者生成现成的Pinterest主题标签。",
+    "pinterest-hook-generator_desc": "为社交媒体创作者生成现成的Pinterest钩子。",
+    "pinterest-questions-for-engagement_desc": "为社交媒体创作者生成现成的Pinterest互动问题。",
+    "pinterest-username-generator_desc": "为社交媒体创作者生成现成的Pinterest用户名。",
+    "pinterest-video-ideas_desc": "为社交媒体创作者生成现成的Pinterest视频创意。",
+    "pinterest-video-script-template_desc": "为社交媒体创作者生成现成的Pinterest视频脚本模板。",
+    "podcast-clip-hook-generator_desc": "直接钩子将听众拉入您的完整剧集。",
+    "podcast-clip-hook-generator_name": "播客片段钩子生成器",
+    "pov-script-generator_desc": "创建可关联且具有病毒式传播的原创\"观点\"脚本。",
+    "pov-script-generator_name": "POV脚本生成器",
+    "productivity-content-calendar_desc": "整理您的发布日程以获得最高效率。",
+    "productivity-content-calendar_name": "生产力内容日历",
+    "qa-sticker-idea-library_desc": "原创问题想法来激发与您社区的对话。",
+    "qa-sticker-idea-library_name": "问答贴纸创意库",
+    "reaction-video-idea-maker_desc": "寻找具有病毒式传播的内容进行反应并触及新受众。",
+    "reaction-video-idea-maker_name": "反应视频想法制造者",
+    "real-estate-hook-generator_desc": "从第一秒钟开始吸引潜在买家的兴趣。",
+    "real-estate-hook-generator_name": "房地产钩子生成器",
+    "reels-script-writer_desc": "编写针对Instagram受众保留而优化的动态脚本。",
+    "reels-script-writer_name": "Reels脚本编写器",
+    "restaurant-reel-storyboards_desc": "计划口水直流的镜头，让您的粉丝渴望更多。",
+    "restaurant-reel-storyboards_name": "餐厅Reel故事板",
+    "skincare-hashtag-generator_desc": "最大化您的个人护理和美容例程的覆盖范围。",
+    "skincare-hashtag-generator_name": "护肤主题标签生成器",
+    "sneakerhead-script-template_desc": "使用专业视频脚本分析运动鞋和城市文化。",
+    "sneakerhead-script-template_name": "运动鞋头脚本模板",
+    "song-promo-campaign-planner_desc": "以覆盖所有人的内容策略推出您的音乐。",
+    "song-promo-campaign-planner_name": "歌曲推广活动计划者",
+    "sports-highlight-title-generator_desc": "用史诗标题总结最精彩比赛的刺激。",
+    "sports-highlight-title-generator_name": "体育亮点标题生成器",
+    "story-poll-generator_desc": "交互式民意调查想法以增加您故事中的互动。",
+    "story-poll-generator_name": "故事民意调查生成器",
+    "storytime-video-hooks_desc": "磁性介绍让观众投入到您的故事中。",
+    "storytime-video-hooks_name": "故事时间视频钩子",
+    "street-interview-question-generator_desc": "为您的街头采访提供破冰和具有病毒式传播的问题。",
+    "street-interview-question-generator_name": "街头采访问题生成器",
+    "tattoo-artist-content-plan_desc": "展示您的艺术和过程以吸引新客户。",
+    "tattoo-artist-content-plan_name": "纹身艺术家内容计划",
+    "teacher-advice-hooks_desc": "教育钩子分享知识和学校相关技巧。",
+    "teacher-advice-hooks_name": "教师建议钩子",
+    "tech-review-script-generator_desc": "分析最新小工具和软件的详细框架。",
+    "tech-review-script-generator_name": "科技评测脚本生成器",
+    "thrift-haul-idea-generator_desc": "灵感分享您最好的二手购物发现。",
+    "thrift-haul-idea-generator_name": "淘宝拖车创意生成器",
+    "tiktok-bio-generator_desc": "自动为TikTok生成简历以增加覆盖范围。",
+    "tiktok-bio-generator_name": "TikTok简历生成器",
+    "tiktok-bio-ideas_desc": "为社交媒体创作者生成现成的TikTok简介创意。",
+    "tiktok-content-calendar_desc": "为社交媒体创作者生成现成的TikTok内容日历。",
+    "tiktok-content-idea-generator_desc": "自动为TikTok生成内容创意以增加覆盖范围。",
+    "tiktok-content-idea-generator_name": "TikTok内容创意生成器",
+    "tiktok-content-plan-generator_desc": "自动为TikTok生成内容计划以增加覆盖范围。",
+    "tiktok-content-plan-generator_name": "TikTok内容计划生成器",
+    "tiktok-engagement-generator_desc": "自动为TikTok生成互动问题以增加覆盖范围。",
+    "tiktok-engagement-generator_name": "TikTok互动生成器",
+    "tiktok-questions-for-engagement_desc": "为社交媒体创作者生成现成的TikTok互动问题。",
+    "tiktok-script-generator_desc": "自动为TikTok生成视频脚本以增加覆盖范围。",
+    "tiktok-script-generator_name": "TikTok脚本生成器",
+    "tiktok-video-ideas_desc": "为社交媒体创作者生成现成的TikTok视频创意。",
+    "tiktok-video-script-template_desc": "为社交媒体创作者生成现成的TikTok视频脚本模板。",
+    "top-10-list-script-writer_desc": "列表视频的结构化脚本保持观众的兴趣。",
+    "top-10-list-script-writer_name": "前10名列表脚本编写器",
+    "travel-caption-maker_desc": "用激发游度的短语描述您的冒险。",
+    "travel-caption-maker_name": "旅行字幕制造者",
+    "trending-hashtag-finder_desc": "发现最有效的主题标签以最大化您的覆盖范围。",
+    "trending-hashtag-finder_name": "趋势主题标签查找器",
+    "true-crime-script-outline_desc": "讲述世界上最令人震惊的神秘故事的引人注目的叙述。",
+    "true-crime-script-outline_name": "真实犯罪脚本大纲",
+    "twitter-bio-ideas_desc": "为社交媒体创作者生成现成的Twitter简介创意。",
+    "twitter-caption-generator_desc": "为社交媒体创作者生成现成的Twitter字幕。",
+    "twitter-content-calendar_desc": "为社交媒体创作者生成现成的Twitter内容日历。",
+    "twitter-hashtag-generator_desc": "为社交媒体创作者生成现成的Twitter主题标签。",
+    "twitter-hook-generator_desc": "为社交媒体创作者生成现成的Twitter钩子。",
+    "twitter-questions-for-engagement_desc": "为社交媒体创作者生成现成的Twitter互动问题。",
+    "twitter-username-generator_desc": "为社交媒体创作者生成现成的Twitter用户名。",
+    "twitter-video-ideas_desc": "为社交媒体创作者生成现成的Twitter视频创意。",
+    "twitter-video-script-template_desc": "为社交媒体创作者生成现成的Twitter视频脚本模板。",
+    "unboxing-video-hooks_desc": "在打开新产品时建立悬念的磁性钩子。",
+    "unboxing-video-hooks_name": "开箱视频钩子",
+    "viral-hook-generator_desc": "创建针对您的利基量身定制的高影响病毒钩子。",
+    "viral-hook-generator_name": "病毒钩子生成器",
+    "vlog-title-generator_desc": "将您的日常生活变成每个人都不想错过的令人兴奋的内容。",
+    "vlog-title-generator_name": "Vlog标题生成器",
+    "wedding-bio-generator_desc": "为婚礼重点账户提供优雅和情感的传记。",
+    "wedding-bio-generator_name": "婚礼传记生成器",
+    "youtube-channel-description-generator_desc": "自动为YouTube Shorts生成简历以增加覆盖范围。",
+    "youtube-channel-description-generator_name": "YouTube频道描述生成器",
+    "youtube-shorts-content-idea-generator_desc": "自动为YouTube Shorts生成内容创意以增加覆盖范围。",
+    "youtube-shorts-content-idea-generator_name": "YouTube Shorts内容创意生成器",
+    "youtube-shorts-content-plan-generator_desc": "自动为YouTube Shorts生成内容计划以增加覆盖范围。",
+    "youtube-shorts-content-plan-generator_name": "YouTube Shorts内容计划生成器",
+    "youtube-shorts-engagement-generator_desc": "自动为YouTube Shorts生成互动问题以增加覆盖范围。",
+    "youtube-shorts-engagement-generator_name": "YouTube Shorts互动生成器",
+    "youtube-shorts-script-generator_desc": "自动为YouTube Shorts生成视频脚本以增加覆盖范围。",
+    "youtube-shorts-script-generator_name": "YouTube Shorts脚本生成器"
   },
   "twitter-caption-generator_name": {
     "name": "Twitter字幕生成器"
   },
   "twitter-caption-generator_desc": {
-    "description": "为社交媒体创作者免费在线Twitter字幕生成器。在几秒钟内生成即用的想法。"
+    "description": "为社交媒体创作者提供免费的推特标题生成器。在几秒钟内生成即用的想法。"
   },
   "twitter-content-calendar_name": {
     "name": "Twitter 内容日历"
   },
   "twitter-content-calendar_desc": {
-    "description": "面向社交媒体创作者的免费在线内容日历。快速生成可立即使用的想法。"
+    "description": "为社交媒体创作者提供免费的推特内容日历。在几秒钟内生成即用的想法。"
   },
   "twitter-hashtag-generator_name": {
     "name": "Twitter 主题标签生成器"
   },
   "twitter-hashtag-generator_desc": {
-    "description": "面向社交媒体创作者的免费在线主题标签生成器。快速生成可立即使用的想法。"
+    "description": "为社交媒体创作者提供免费的推特话题标签生成器。在几秒钟内生成即用的想法。"
   },
   "twitter-hook-generator_name": {
     "name": "Twitter 开场白生成器"
   },
   "twitter-hook-generator_desc": {
-    "description": "面向社交媒体创作者的免费在线开场白生成器。快速生成吸引人的开场白。"
+    "description": "为社交媒体创作者提供免费的推特开场钩子生成器。在几秒钟内生成即用的想法。"
   },
   "twitter-questions-for-engagement_name": {
     "name": "Twitter 互动问题"
   },
   "twitter-questions-for-engagement_desc": {
-    "description": "面向社交媒体创作者的免费在线互动问题生成器。快速生成引人入胜的问题。"
+    "description": "为社交媒体创作者提供免费的推特互动问题生成器。在几秒钟内生成即用的想法。"
   },
   "twitter-username-generator_name": {
     "name": "Twitter 用户名生成器"
   },
   "twitter-username-generator_desc": {
-    "description": "面向社交媒体创作者的免费在线用户名生成器。快速生成独特的用户名。"
+    "description": "为社交媒体创作者提供免费的推特用户名生成器。在几秒钟内生成即用的想法。"
   },
   "twitter-video-ideas_name": {
     "name": "Twitter 视频创意"
   },
   "twitter-video-ideas_desc": {
-    "description": "面向社交媒体创作者的免费在线视频创意生成器。快速生成病毒式视频想法。"
+    "description": "为社交媒体创作者提供免费的推特视频创意。在几秒钟内生成即用的想法。"
   },
   "twitter-video-script-template_name": {
     "name": "Twitter 视频脚本模板"
   },
   "twitter-video-script-template_desc": {
-    "description": "面向社交媒体创作者的免费在线视频脚本模板。快速生成完整的脚本。"
+    "description": "为社交媒体创作者提供免费的推特视频脚本模板。在几秒钟内生成即用的想法。"
   },
-  "unboxing-video-hooks_name": {
-    "name": "开箱视频开场白"
-  },
-  "unboxing-video-hooks_desc": {
-    "description": "面向社交媒体创作者的免费在线开场白生成器。快速生成开箱视频的开场白。"
-  },
+  "unboxing-video-hooks_name": "开箱视频开场钩子",
+  "unboxing-video-hooks_desc": "强大的钩子在打开新产品时营造悬念。",
   "username-generator_name": {
     "name": "用户名生成器"
   },
@@ -3486,12 +4399,8 @@
   "video-predictor_desc": {
     "description": "在发布前预测您的内容走红的可能性。"
   },
-  "viral-hook-generator_name": {
-    "name": "病毒式开场白生成器"
-  },
-  "viral-hook-generator_desc": {
-    "description": "面向社交媒体创作者的免费在线病毒式开场白生成器。快速生成病毒式开场白。"
-  },
+  "viral-hook-generator_name": "病毒式开场钩子生成器",
+  "viral-hook-generator_desc": "为你的利基创建专门定制的高影响力病毒式开场钩子。",
   "viral-trend-detector_name": {
     "name": "病毒式趋势检测器"
   },
@@ -3504,30 +4413,18 @@
   "viral-video-analyzer_desc": {
     "description": "分析任何病毒式视频，揭示其开场白、结构和爆红原因。"
   },
-  "vlog-title-generator_name": {
-    "name": "Vlog 标题生成器"
-  },
-  "vlog-title-generator_desc": {
-    "description": "面向社交媒体创作者的免费在线 Vlog 标题生成器。快速生成病毒式标题。"
-  },
-  "wedding-bio-generator_name": {
-    "name": "婚礼简介生成器"
-  },
-  "wedding-bio-generator_desc": {
-    "description": "面向社交媒体创作者的免费在线婚礼简介生成器。快速生成完整的简介。"
-  },
+  "vlog-title-generator_name": "Vlog标题生成器",
+  "vlog-title-generator_desc": "把你的日常生活变成没人想错过的令人兴奋的内容。",
+  "wedding-bio-generator_name": "婚礼简介生成器",
+  "wedding-bio-generator_desc": "为以婚礼为重点的账户提供优雅和情感化的简历。",
   "wedding-instagram-bio_name": {
     "name": "Instagram 婚礼简介"
   },
   "wedding-instagram-bio_desc": {
     "description": "面向社交媒体创作者的免费在线 Instagram 婚礼简介生成器。快速生成完整的简介。"
   },
-  "youtube-channel-description-generator_name": {
-    "name": "YouTube 频道描述生成器"
-  },
-  "youtube-channel-description-generator_desc": {
-    "description": "面向社交媒体创作者的免费在线频道描述生成器。快速生成完整的描述。"
-  },
+  "youtube-channel-description-generator_name": "YouTube频道描述生成器",
+  "youtube-channel-description-generator_desc": "自动为YouTube短视频生成简介以增加覆盖范围。",
   "youtube-finance-video-titles_name": {
     "name": "YouTube 财务视频标题"
   },
@@ -3564,24 +4461,12 @@
   "youtube-shorts-content-calendar_desc": {
     "description": "面向社交媒体创作者的免费在线内容日历生成器。快速生成完整的日历。"
   },
-  "youtube-shorts-content-idea-generator_name": {
-    "name": "YouTube Shorts 内容创意生成器"
-  },
-  "youtube-shorts-content-idea-generator_desc": {
-    "description": "面向社交媒体创作者的免费在线内容创意生成器。快速生成内容想法。"
-  },
-  "youtube-shorts-content-plan-generator_name": {
-    "name": "YouTube Shorts 内容计划生成器"
-  },
-  "youtube-shorts-content-plan-generator_desc": {
-    "description": "面向社交媒体创作者的免费在线内容计划生成器。快速生成完整的计划。"
-  },
-  "youtube-shorts-engagement-generator_name": {
-    "name": "YouTube Shorts 互动生成器"
-  },
-  "youtube-shorts-engagement-generator_desc": {
-    "description": "面向社交媒体创作者的免费在线互动生成器。快速生成互动想法。"
-  },
+  "youtube-shorts-content-idea-generator_name": "YouTube短视频内容创意生成器",
+  "youtube-shorts-content-idea-generator_desc": "自动为YouTube短视频生成内容创意以增加覆盖范围。",
+  "youtube-shorts-content-plan-generator_name": "YouTube短视频内容计划生成器",
+  "youtube-shorts-content-plan-generator_desc": "自动为YouTube短视频生成内容计划以增加覆盖范围。",
+  "youtube-shorts-engagement-generator_name": "YouTube短视频互动生成器",
+  "youtube-shorts-engagement-generator_desc": "自动为YouTube短视频生成互动问题以增加覆盖范围。",
   "youtube-shorts-gaming-ideas_name": {
     "name": "YouTube Shorts 游戏创意"
   },
@@ -3612,12 +4497,8 @@
   "youtube-shorts-questions-for-engagement_desc": {
     "description": "面向社交媒体创作者的免费在线互动问题生成器。快速生成引人入胜的问题。"
   },
-  "youtube-shorts-script-generator_name": {
-    "name": "YouTube Shorts 脚本生成器"
-  },
-  "youtube-shorts-script-generator_desc": {
-    "description": "面向社交媒体创作者的免费在线脚本生成器。快速生成完整的脚本。"
-  },
+  "youtube-shorts-script-generator_name": "YouTube短视频脚本生成器",
+  "youtube-shorts-script-generator_desc": "自动为YouTube短视频生成视频脚本以增加覆盖范围。",
   "youtube-shorts-title-generator_name": {
     "name": "YouTube Shorts 标题生成器"
   },
@@ -3647,5 +4528,114 @@
   },
   "youtube-vlog-titles_desc": {
     "description": "为社交媒体创作者免费在线YouTube Vlog标题。在几秒钟内生成即用的想法。"
+  },
+  "nail-tech-username-maker_name": "美甲技术员用户名生成器",
+  "nail-tech-username-maker_desc": "为美甲专家创建有创意和专业的名字。",
+  "outfit-check-caption-generator_name": "穿搭检查标题生成器",
+  "outfit-check-caption-generator_desc": "为展示你最好的外观创建时尚标题。",
+  "pet-influencer-bio-generator_name": "宠物博主简介生成器",
+  "pet-influencer-bio-generator_desc": "为你的宠物在社交媒体上创建有趣和独特的个性。",
+  "photography-username-maker_name": "摄影用户名生成器",
+  "photography-username-maker_desc": "艺术和专业的名字让你在视觉世界中脱颖而出。",
+  "pinterest-bio-ideas_desc": {
+    "description": "为社交媒体创作者提供免费的Pinterest简介创意。在几秒钟内生成即用的想法。"
+  },
+  "pinterest-caption-generator_desc": {
+    "description": "为社交媒体创作者提供免费的Pinterest标题生成器。在几秒钟内生成即用的想法。"
+  },
+  "pinterest-content-calendar_desc": {
+    "description": "为社交媒体创作者提供免费的Pinterest内容日历。在几秒钟内生成即用的想法。"
+  },
+  "pinterest-hashtag-generator_desc": {
+    "description": "为社交媒体创作者提供免费的Pinterest话题标签生成器。在几秒钟内生成即用的想法。"
+  },
+  "pinterest-hook-generator_desc": {
+    "description": "为社交媒体创作者提供免费的Pinterest开场钩子生成器。在几秒钟内生成即用的想法。"
+  },
+  "pinterest-questions-for-engagement_desc": {
+    "description": "为社交媒体创作者提供免费的Pinterest互动问题生成器。在几秒钟内生成即用的想法。"
+  },
+  "pinterest-username-generator_desc": {
+    "description": "为社交媒体创作者提供免费的Pinterest用户名生成器。在几秒钟内生成即用的想法。"
+  },
+  "pinterest-video-ideas_desc": {
+    "description": "为社交媒体创作者提供免费的Pinterest视频创意。在几秒钟内生成即用的想法。"
+  },
+  "pinterest-video-script-template_desc": {
+    "description": "为社交媒体创作者提供免费的Pinterest视频脚本模板。在几秒钟内生成即用的想法。"
+  },
+  "podcast-clip-hook-generator_name": "播客片段开场钩子生成器",
+  "podcast-clip-hook-generator_desc": "直接的钩子将听众吸引到你的完整剧集中。",
+  "pov-script-generator_name": "POV脚本生成器",
+  "pov-script-generator_desc": "为创建可关联且病毒式传播的'观点'场景创建原始脚本。",
+  "productivity-content-calendar_name": "生产力内容日历",
+  "productivity-content-calendar_desc": "组织你的发布时间表以获得最高效率。",
+  "qa-sticker-idea-library_name": "Q&A贴纸创意库",
+  "qa-sticker-idea-library_desc": "原始问题创意以激发你社区的对话。",
+  "reaction-video-idea-maker_name": "反应视频创意制作器",
+  "reaction-video-idea-maker_desc": "查找病毒式内容进行反应并覆盖新受众。",
+  "real-estate-hook-generator_name": "房产开场钩子生成器",
+  "real-estate-hook-generator_desc": "从第一秒就吸引潜在买家的兴趣。",
+  "reels-script-writer_name": "短视频脚本编写器",
+  "reels-script-writer_desc": "编写动态脚本以优化Instagram观看次数的保留率。",
+  "restaurant-reel-storyboards_name": "餐厅短视频故事板",
+  "restaurant-reel-storyboards_desc": "规划令人垂涎欲滴的镜头，让你的粉丝渴望更多。",
+  "skincare-hashtag-generator_name": "护肤话题标签生成器",
+  "skincare-hashtag-generator_desc": "最大化你的个人护理和美容例程的覆盖范围。",
+  "sneakerhead-script-template_name": "球鞋爱好者脚本模板",
+  "sneakerhead-script-template_desc": "使用专门的视频脚本分析球鞋和城市文化。",
+  "song-promo-campaign-planner_name": "歌曲推广活动计划器",
+  "song-promo-campaign-planner_desc": "以达到每个人的内容策略推出你的音乐。",
+  "sports-highlight-title-generator_name": "体育亮点标题生成器",
+  "sports-highlight-title-generator_desc": "用史诗标题总结最佳发挥的兴奋。",
+  "story-poll-generator_name": "故事投票生成器",
+  "story-poll-generator_desc": "交互式投票创意以增加你故事中的互动。",
+  "storytime-video-hooks_name": "故事视频开场钩子",
+  "storytime-video-hooks_desc": "强大的介绍让观众投入你的故事。",
+  "street-interview-question-generator_name": "街头采访问题生成器",
+  "street-interview-question-generator_desc": "你街头采访的破冰和病毒式问题。",
+  "tattoo-artist-content-plan_name": "纹身艺术家内容计划",
+  "tattoo-artist-content-plan_desc": "展示你的艺术和过程来吸引新客户。",
+  "teacher-advice-hooks_name": "教师建议开场钩子",
+  "teacher-advice-hooks_desc": "教育钩子以分享知识和学校相关提示。",
+  "tech-review-script-generator_name": "科技评测脚本生成器",
+  "tech-review-script-generator_desc": "分析最新小工具和软件的详细框架。",
+  "thrift-haul-idea-generator_name": "淘旧服装想法生成器",
+  "thrift-haul-idea-generator_desc": "分享你最好的二手购物发现的灵感。",
+  "tiktok-bio-generator_name": "抖音简介生成器",
+  "tiktok-bio-generator_desc": "自动为抖音生成简介以增加覆盖范围。",
+  "tiktok-bio-ideas_desc": {
+    "description": "为社交媒体创作者提供免费的抖音简介创意。在几秒钟内生成即用的想法。"
+  },
+  "tiktok-content-calendar_desc": {
+    "description": "为社交媒体创作者提供免费的抖音内容日历。在几秒钟内生成即用的想法。"
+  },
+  "tiktok-content-idea-generator_name": "抖音内容创意生成器",
+  "tiktok-content-idea-generator_desc": "自动为抖音生成内容创意以增加覆盖范围。",
+  "tiktok-content-plan-generator_name": "抖音内容计划生成器",
+  "tiktok-content-plan-generator_desc": "自动为抖音生成内容计划以增加覆盖范围。",
+  "tiktok-engagement-generator_name": "抖音互动生成器",
+  "tiktok-engagement-generator_desc": "自动为抖音生成互动问题以增加覆盖范围。",
+  "tiktok-questions-for-engagement_desc": {
+    "description": "为社交媒体创作者提供免费的抖音互动问题。在几秒钟内生成即用的想法。"
+  },
+  "tiktok-script-generator_name": "抖音脚本生成器",
+  "tiktok-script-generator_desc": "自动为抖音生成视频脚本以增加覆盖范围。",
+  "tiktok-video-ideas_desc": {
+    "description": "为社交媒体创作者提供免费的抖音视频创意。在几秒钟内生成即用的想法。"
+  },
+  "tiktok-video-script-template_desc": {
+    "description": "为社交媒体创作者提供免费的抖音视频脚本模板。在几秒钟内生成即用的想法。"
+  },
+  "top-10-list-script-writer_name": "十大清单脚本编写器",
+  "top-10-list-script-writer_desc": "列表视频的结构化脚本让观众持续参与。",
+  "travel-caption-maker_name": "旅行标题制作器",
+  "travel-caption-maker_desc": "用激发旅行欲望的短语描述你的冒险。",
+  "trending-hashtag-finder_name": "趋势话题标签查找器",
+  "trending-hashtag-finder_desc": "发现最有效的话题标签以最大化你的覆盖范围。",
+  "true-crime-script-outline_name": "真实犯罪脚本大纲",
+  "true-crime-script-outline_desc": "令人信服的叙述讲述世界上最震惊的谜团。",
+  "twitter-bio-ideas_desc": {
+    "description": "为社交媒体创作者提供免费的推特简介创意。在几秒钟内生成即用的想法。"
   }
 }

@@ -3412,7 +3412,692 @@
     "youtube-shorts-video-ideas_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन वीडियो विचार जनरेटर। सेकंड में तैयार विचार उत्पन्न करें।",
     "youtube-shorts-video-ideas_name": "YouTube Shorts वीडियो विचार",
     "youtube-shorts-video-script-template_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन वीडियो स्क्रिप्ट टेम्पलेट। सेकंड में तैयार स्क्रिप्ट उत्पन्न करें।",
-    "youtube-shorts-video-script-template_name": "YouTube Shorts वीडियो स्क्रिप्ट टेम्पलेट"
+    "youtube-shorts-video-script-template_name": "YouTube Shorts वीडियो स्क्रिप्ट टेम्पलेट",
+    "30_day_content_challenge": {
+      "description": "मुफ़्त ऑनलाइन 30 day content challenge सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "30 Day Content Challenge"
+    },
+    "aesthetic_caption_generator": {
+      "description": "मुफ़्त ऑनलाइन aesthetic caption generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Aesthetic कैप्शन जेनरेटर"
+    },
+    "aesthetic_instagram_captions": {
+      "description": "मुफ़्त ऑनलाइन aesthetic instagram captions सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Aesthetic Instagram कैप्शनs"
+    },
+    "aesthetic_modeling_usernames": {
+      "description": "मुफ़्त ऑनलाइन aesthetic modeling usernames सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Aesthetic Modeling यूजरनेमs"
+    },
+    "algorithm_trigger_title_maker": {
+      "description": "मुफ़्त ऑनलाइन algorithm trigger title maker सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Algorithm Trigger Title मेकर"
+    },
+    "anime_edit_caption_maker": {
+      "description": "मुफ़्त ऑनलाइन anime edit caption maker सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Anime Edit कैप्शन मेकर"
+    },
+    "anime_edit_tiktok_captions": {
+      "description": "मुफ़्त ऑनलाइन anime edit tiktok captions सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Anime Edit TikTok कैप्शनs"
+    },
+    "asmr_video_idea_generator": {
+      "description": "मुफ़्त ऑनलाइन asmr video idea generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Asmr Video Idea जेनरेटर"
+    },
+    "b2b_content_plan_generator": {
+      "description": "मुफ़्त ऑनलाइन b2b content plan generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "B2b Content Plan जेनरेटर"
+    },
+    "b2b_instagram_content_strategy": {
+      "description": "मुफ़्त ऑनलाइन b2b instagram content strategy सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "B2b Instagram Content Strategy"
+    },
+    "beauty_routine_tiktok_ideas": {
+      "description": "मुफ़्त ऑनलाइन beauty routine tiktok ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Beauty Routine TikTok आइडियाज"
+    },
+    "beauty_routine_video_ideas": {
+      "description": "मुफ़्त ऑनलाइन beauty routine video ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Beauty Routine Video आइडियाज"
+    },
+    "best_posting_time": {
+      "name": "Best Time to Post",
+      "description": "Never guess again. Find exactly when your niche is active down to the hour so algorithms reward your timing.",
+      "meta_title": "Best Time to Post on Instagram, TikTok, YouTube | ViralHighlight",
+      "meta_description": "Discover when to upload your content based on your niche and timezone so your viewers see it fast and the algorithm amplifies it."
+    },
+    "bio_generator": {
+      "name": "बायो जेनरेटर",
+      "description": "Write a captivating bio that converts profile visitors into followers.",
+      "meta_title": "Social Media Bio Generator — Write the Perfect Bio | ViralHighlight",
+      "meta_description": "Create a compelling social media bio in seconds. AI-powered bio generator for TikTok, Instagram and YouTube creators."
+    },
+    "business_bio_generator": {
+      "description": "मुफ़्त ऑनलाइन business bio generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Business बायो जेनरेटर"
+    },
+    "caption_generator": {
+      "name": "कैप्शन जेनरेटर",
+      "description": "Generate engaging, viral-ready captions for Instagram, TikTok, and YouTube.",
+      "meta_title": "Caption Generator — Viral Social Media Captions | ViralHighlight",
+      "meta_description": "Create amazing captions for your social media posts in seconds with AI. Maximize engagement and grow your audience."
+    },
+    "car_guy_caption_generator": {
+      "description": "मुफ़्त ऑनलाइन car guy caption generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Car Guy कैप्शन जेनरेटर"
+    },
+    "character_counter": {
+      "name": "Character Counter & Social Media Limits",
+      "description": "Check the exact length of your captions and bio. Stay within the limits of Instagram, TikTok, and Twitter.",
+      "faq_q1": "Why use a character counter?",
+      "faq_a1": "Each social network has its own limits. If you write a post that is too long it will be cut off, and if it is too short, you might not convey your entire message. This tool helps you verify the exact length before posting.",
+      "faq_q2": "How are characters counted?",
+      "faq_a2": "Characters include letters, numbers, punctuation marks, emojis, and spaces. An emoji can count as one or more characters depending on the platform and device.",
+      "meta_title": "Character Counter Tool — Check Length Limits | ViralHighlight",
+      "meta_description": "Free social media character counter for Instagram, TikTok, Twitter and YouTube. Instantly track your text length and stay within limits."
+    },
+    "clickbait_title_maker": {
+      "description": "मुफ़्त ऑनलाइन clickbait title maker सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Clickbait Title मेकर"
+    },
+    "competitor_analyzer": {
+      "name": "Competitor एनालाइजर",
+      "description": "Compare your profile against your competitors to uncover content gaps and strategic advantages.",
+      "meta_title": "Competitor Analyzer — Social Media Analysis | ViralHighlight",
+      "meta_description": "Analyze your competitors on TikTok, Instagram, and YouTube. Find out what they do better and steal their reach."
+    },
+    "compilation_video_title_maker": {
+      "description": "मुफ़्त ऑनलाइन compilation video title maker सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Compilation Video Title मेकर"
+    },
+    "content_gap_analyzer": {
+      "name": "Content Gap एनालाइजर",
+      "description": "Find missing content opportunities with high search volume and low competition in your niche.",
+      "meta_title": "Content Gap Analyzer — Find New Angles | ViralHighlight",
+      "meta_description": "Discover underexplored content ideas your audience is searching for but other creators are ignoring."
+    },
+    "couple_caption_generator": {
+      "description": "मुफ़्त ऑनलाइन couple caption generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Couple कैप्शन जेनरेटर"
+    },
+    "crypto_trading_content_plan": {
+      "description": "मुफ़्त ऑनलाइन crypto trading content plan सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Crypto Trading Content Plan"
+    },
+    "cta_generator": {
+      "name": "CTA जेनरेटर",
+      "description": "Generate engaging call-to-actions that drive clicks and followers.",
+      "meta_title": "Call to Action Generator — Get More Engagement | ViralHighlight",
+      "meta_description": "Generate persuasive and high-converting Call to Action phrases for your social media. Perfect for TikTok, Instagram and YouTube."
+    },
+    "dance_trend_predictor": {
+      "description": "मुफ़्त ऑनलाइन dance trend predictor सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Dance Trend Predictor"
+    },
+    "day_in_the_life_script": {
+      "description": "मुफ़्त ऑनलाइन day in the life script सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Day In The Life स्क्रिप्ट"
+    },
+    "day_in_the_life_tiktok_ideas": {
+      "description": "मुफ़्त ऑनलाइन day in the life tiktok ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Day In The Life TikTok आइडियाज"
+    },
+    "digital_nomad_bio_ideas": {
+      "description": "मुफ़्त ऑनलाइन digital nomad bio ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Digital Nomad बायो आइडियाज"
+    },
+    "diy_craft_script_idea": {
+      "description": "मुफ़्त ऑनलाइन diy craft script idea सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Diy Craft स्क्रिप्ट Idea"
+    },
+    "e_commerce_video_ideas": {
+      "description": "मुफ़्त ऑनलाइन e commerce video ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "E Commerce Video आइडियाज"
+    },
+    "emoji_generator": {
+      "name": "Emoji जेनरेटर",
+      "description": "Suggests the best emojis to enhance your posts or bio in seconds.",
+      "meta_title": "Emoji Generator — Enhance Posts with Emojis | ViralHighlight",
+      "meta_description": "Find the perfect emoji combinations for your social media content instantly. Generate customized emojis for TikTok, Instagram and YouTube."
+    },
+    "engagement_calculator": {
+      "name": "Engagement Calculator",
+      "description": "Analyze instantly if your profile is attractive to algorithms or if you suffer from ghost followers.",
+      "meta_title": "Engagement Rate Calculator for Creators | ViralHighlight",
+      "meta_description": "Find out your true engagement rate on Instagram, TikTok, or YouTube in seconds for free. Perfect for brand deals."
+    },
+    "event_planner_content_plan": {
+      "description": "मुफ़्त ऑनलाइन event planner content plan सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Event Planner Content Plan"
+    },
+    "facebook_bio_ideas": {
+      "name": "Facebook बायो आइडियाज",
+      "description": "मुफ़्त ऑनलाइन facebook bio ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "facebook_caption_generator": {
+      "name": "Facebook कैप्शन जेनरेटर",
+      "description": "मुफ़्त ऑनलाइन facebook caption generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "facebook_content_calendar": {
+      "name": "Facebook Content Calendar",
+      "description": "मुफ़्त ऑनलाइन facebook content calendar सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "facebook_hashtag_generator": {
+      "name": "Facebook हैशटैग जेनरेटर",
+      "description": "मुफ़्त ऑनलाइन facebook hashtag generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "facebook_hook_generator": {
+      "name": "Facebook हुक जेनरेटर",
+      "description": "मुफ़्त ऑनलाइन facebook hook generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "facebook_questions_for_engagement": {
+      "name": "Facebook Questions For Engagement",
+      "description": "मुफ़्त ऑनलाइन facebook questions for engagement सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "facebook_username_generator": {
+      "name": "Facebook यूजरनेम जेनरेटर",
+      "description": "मुफ़्त ऑनलाइन facebook username generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "facebook_video_ideas": {
+      "name": "Facebook Video आइडियाज",
+      "description": "मुफ़्त ऑनलाइन facebook video ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "facebook_video_script_template": {
+      "name": "Facebook Video स्क्रिप्ट Template",
+      "description": "मुफ़्त ऑनलाइन facebook video script template सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "faceless_tiktok_account_ideas": {
+      "description": "मुफ़्त ऑनलाइन faceless tiktok account ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Faceless TikTok Account आइडियाज"
+    },
+    "faceless_video_ideas": {
+      "description": "मुफ़्त ऑनलाइन faceless video ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Faceless Video आइडियाज"
+    },
+    "finance_title_generator": {
+      "description": "मुफ़्त ऑनलाइन finance title generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Finance Title जेनरेटर"
+    },
+    "fishing_video_title_maker": {
+      "description": "मुफ़्त ऑनलाइन fishing video title maker सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Fishing Video Title मेकर"
+    },
+    "fitness_hashtag_generator": {
+      "description": "मुफ़्त ऑनलाइन fitness hashtag generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Fitness हैशटैग जेनरेटर"
+    },
+    "food_blogger_hashtag_generator": {
+      "description": "मुफ़्त ऑनलाइन food blogger hashtag generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Food Blogger हैशटैग जेनरेटर"
+    },
+    "food_blogger_hashtags_instagram": {
+      "description": "मुफ़्त ऑनलाइन food blogger hashtags instagram सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Food Blogger हैशटैगs Instagram"
+    },
+    "gaming_idea_generator": {
+      "description": "मुफ़्त ऑनलाइन gaming idea generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Gaming Idea जेनरेटर"
+    },
+    "giveaway_caption_generator": {
+      "description": "मुफ़्त ऑनलाइन giveaway caption generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Giveaway कैप्शन जेनरेटर"
+    },
+    "graphic_design_hashtag_generator": {
+      "description": "मुफ़्त ऑनलाइन graphic design hashtag generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Graphic Design हैशटैग जेनरेटर"
+    },
+    "gym_bro_hashtag_finder": {
+      "description": "मुफ़्त ऑनलाइन gym bro hashtag finder सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Gym Bro हैशटैग Finder"
+    },
+    "hashtag_generator": {
+      "name": "हैशटैग जेनरेटर",
+      "description": "Find the best hashtags for your content to maximize reach and discovery.",
+      "meta_title": "Hashtag Generator — Find Viral Hashtags | ViralHighlight",
+      "meta_description": "Generate the perfect hashtags for TikTok, Instagram and YouTube. Maximize your reach with AI-powered hashtag suggestions."
+    },
+    "hook_generator": {
+      "name": "हुक जेनरेटर",
+      "description": "Generate powerful opening hooks that stop the scroll and keep viewers watching.",
+      "meta_title": "TikTok Hook Generator — Create Viral Hooks | ViralHighlight",
+      "meta_description": "Generate powerful TikTok hooks in seconds with AI. Stop the scroll and grow your audience. Free hook generator for creators."
+    },
+    "instagram_caption_generator": {
+      "name": "Instagram कैप्शन जेनरेटर",
+      "description": "मुफ़्त ऑनलाइन instagram caption generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "instagram_hashtag_generator": {
+      "name": "Instagram हैशटैग जेनरेटर",
+      "description": "मुफ़्त ऑनलाइन instagram hashtag generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "instagram_script_generator": {
+      "description": "मुफ़्त ऑनलाइन instagram script generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Instagram स्क्रिप्ट जेनरेटर"
+    },
+    "nail-tech-username-maker_desc": "Creative and professional names for manicure experts.",
+    "nail-tech-username-maker_name": "Nail Tech यूजरनेम मेकर",
+    "outfit-check-caption-generator_desc": "Stylish fashion captions for showcasing your best looks.",
+    "outfit-check-caption-generator_name": "Outfit Check कैप्शन जेनरेटर",
+    "pet-influencer-bio-generator_desc": "Create a fun and unique personality for your pet on social media.",
+    "pet-influencer-bio-generator_name": "Pet Influencer बायो जेनरेटर",
+    "photography-username-maker_desc": "Artistic and professional names to stand out in the visual world.",
+    "photography-username-maker_name": "Photography यूजरनेम मेकर",
+    "pinterest-bio-ideas_desc": {
+      "description": "मुफ़्त ऑनलाइन pinterest bio ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "pinterest-bio-ideas_name": {
+      "name": "Pinterest बायो आइडियाज"
+    },
+    "pinterest-caption-generator_desc": {
+      "description": "मुफ़्त ऑनलाइन pinterest caption generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "pinterest-caption-generator_name": {
+      "name": "Pinterest कैप्शन जेनरेटर"
+    },
+    "pinterest-content-calendar_desc": {
+      "description": "मुफ़्त ऑनलाइन pinterest content calendar सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "pinterest-content-calendar_name": {
+      "name": "Pinterest Content Calendar"
+    },
+    "pinterest-hashtag-generator_desc": {
+      "description": "मुफ़्त ऑनलाइन pinterest hashtag generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "pinterest-hashtag-generator_name": {
+      "name": "Pinterest हैशटैग जेनरेटर"
+    },
+    "pinterest-hook-generator_desc": {
+      "description": "मुफ़्त ऑनलाइन pinterest hook generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "pinterest-hook-generator_name": {
+      "name": "Pinterest हुक जेनरेटर"
+    },
+    "pinterest-questions-for-engagement_desc": {
+      "description": "मुफ़्त ऑनलाइन pinterest questions for engagement सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "pinterest-questions-for-engagement_name": {
+      "name": "Pinterest Questions For Engagement"
+    },
+    "pinterest-username-generator_desc": {
+      "description": "मुफ़्त ऑनलाइन pinterest username generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "pinterest-username-generator_name": {
+      "name": "Pinterest यूजरनेम जेनरेटर"
+    },
+    "pinterest-video-ideas_desc": {
+      "description": "मुफ़्त ऑनलाइन pinterest video ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "pinterest-video-ideas_name": {
+      "name": "Pinterest Video आइडियाज"
+    },
+    "pinterest-video-script-template_desc": {
+      "description": "मुफ़्त ऑनलाइन pinterest video script template सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "pinterest-video-script-template_name": {
+      "name": "Pinterest Video स्क्रिप्ट Template"
+    },
+    "pinterest_video_ideas": {
+      "name": "Pinterest Video आइडियाज",
+      "description": "मुफ़्त ऑनलाइन pinterest video ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "pinterest_video_script_template": {
+      "name": "Pinterest Video स्क्रिप्ट Template",
+      "description": "मुफ़्त ऑनलाइन pinterest video script template सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "podcast-clip-hook-generator_desc": "Direct hooks to pull listeners into your full episodes.",
+    "podcast-clip-hook-generator_name": "Podcast Clip हुक जेनरेटर",
+    "podcast_clip_hook_generator": {
+      "description": "मुफ़्त ऑनलाइन podcast clip hook generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Podcast Clip हुक जेनरेटर"
+    },
+    "pov-script-generator_desc": "Original scripts for creating relatable and viral 'Point of View' scenarios.",
+    "pov-script-generator_name": "POV स्क्रिप्ट जेनरेटर",
+    "pov_script_generator": {
+      "description": "मुफ़्त ऑनलाइन pov script generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Pov स्क्रिप्ट जेनरेटर"
+    },
+    "productivity-content-calendar_desc": "Organize your posting schedule for maximum efficiency.",
+    "productivity-content-calendar_name": "Productivity Content Calendar",
+    "productivity_content_calendar": {
+      "description": "मुफ़्त ऑनलाइन productivity content calendar सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Productivity Content Calendar"
+    },
+    "profile_analyzer": {
+      "name": "Profile एनालाइजर",
+      "description": "Get a brutally honest, AI-powered growth report for your TikTok, Instagram or YouTube profile.",
+      "meta_title": "Social Media Profile Analyzer | ViralHighlight",
+      "meta_description": "Get a free AI analysis of your social media profile. Discover your strengths, weaknesses, and a custom growth plan."
+    },
+    "qa-sticker-idea-library_desc": "Original question ideas to spark conversation with your community.",
+    "qa-sticker-idea-library_name": "Q&A Sticker Idea Library",
+    "qa_sticker_idea_library": {
+      "description": "मुफ़्त ऑनलाइन qa sticker idea library सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Qa Sticker Idea Library"
+    },
+    "reaction-video-idea-maker_desc": "Find viral content to react to and reach new audiences.",
+    "reaction-video-idea-maker_name": "Reaction Video Idea मेकर",
+    "reaction_video_idea_maker": {
+      "description": "मुफ़्त ऑनलाइन reaction video idea maker सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Reaction Video Idea मेकर"
+    },
+    "real-estate-hook-generator_desc": "Capture potential buyers' interest from the very first second.",
+    "real-estate-hook-generator_name": "Real Estate हुक जेनरेटर",
+    "real_estate_hook_generator": {
+      "description": "मुफ़्त ऑनलाइन real estate hook generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Real Estate हुक जेनरेटर"
+    },
+    "real_estate_tiktok_hooks": {
+      "description": "मुफ़्त ऑनलाइन real estate tiktok hooks सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Real Estate TikTok हुकs"
+    },
+    "reels-script-writer_desc": "Write dynamic scripts optimized for audience retention on Instagram.",
+    "reels-script-writer_name": "Reels स्क्रिप्ट Writer",
+    "reels_script_writer": {
+      "description": "मुफ़्त ऑनलाइन reels script writer सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Reels स्क्रिप्ट Writer"
+    },
+    "restaurant-reel-storyboards_desc": "Plan mouth-watering shots that leave your followers hungry for more.",
+    "restaurant-reel-storyboards_name": "Restaurant Reel Storyboards",
+    "restaurant_reel_storyboards": {
+      "description": "मुफ़्त ऑनलाइन restaurant reel storyboards सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Restaurant Reel Storyboards"
+    },
+    "script_generator": {
+      "name": "स्क्रिप्ट जेनरेटर",
+      "description": "Generate perfectly structured, high-retention video scripts for TikTok and Reels.",
+      "meta_title": "Video Script Generator — Short Form Scripts | ViralHighlight",
+      "meta_description": "Create high-retention, short-form video scripts instantly. Hook your viewers and keep them watching with AI generated scripts."
+    },
+    "skincare-hashtag-generator_desc": "Maximize the reach of your personal care and beauty routines.",
+    "skincare-hashtag-generator_name": "Skincare हैशटैग जेनरेटर",
+    "skincare_hashtag_generator": {
+      "description": "मुफ़्त ऑनलाइन skincare hashtag generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Skincare हैशटैग जेनरेटर"
+    },
+    "sneakerhead-script-template_desc": "Analyze kicks and urban culture with specialized video scripts.",
+    "sneakerhead-script-template_name": "Sneakerhead स्क्रिप्ट Template",
+    "sneakerhead_script_template": {
+      "description": "मुफ़्त ऑनलाइन sneakerhead script template सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Sneakerhead स्क्रिप्ट Template"
+    },
+    "song-promo-campaign-planner_desc": "Launch your music with a content strategy that reaches everyone.",
+    "song-promo-campaign-planner_name": "Song Promo Campaign Planner",
+    "song_promo_campaign_planner": {
+      "description": "मुफ़्त ऑनलाइन song promo campaign planner सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Song Promo Campaign Planner"
+    },
+    "sports-highlight-title-generator_desc": "Summarize the thrill of the best plays with epic titles.",
+    "sports-highlight-title-generator_name": "Sports Highlight Title जेनरेटर",
+    "sports_highlight_title_generator": {
+      "description": "मुफ़्त ऑनलाइन sports highlight title generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Sports Highlight Title जेनरेटर"
+    },
+    "story-poll-generator_desc": "Interactive poll ideas to increase engagement in your stories.",
+    "story-poll-generator_name": "Story Poll जेनरेटर",
+    "story_poll_generator": {
+      "description": "मुफ़्त ऑनलाइन story poll generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Story Poll जेनरेटर"
+    },
+    "storytime-video-hooks_desc": "Magnetic introductions to get viewers invested in your story.",
+    "storytime-video-hooks_name": "Storytime Video हुकs",
+    "storytime_video_hooks": {
+      "description": "मुफ़्त ऑनलाइन storytime video hooks सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Storytime Video हुकs"
+    },
+    "street-interview-question-generator_desc": "Icebreaker and viral questions for your on-the-street interviews.",
+    "street-interview-question-generator_name": "Street Interview Question जेनरेटर",
+    "street_interview_question_generator": {
+      "description": "मुफ़्त ऑनलाइन street interview question generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Street Interview Question जेनरेटर"
+    },
+    "tattoo-artist-content-plan_desc": "Showcase your art and process to attract new clients.",
+    "tattoo-artist-content-plan_name": "Tattoo Artist Content Plan",
+    "tattoo_artist_content_plan": {
+      "description": "मुफ़्त ऑनलाइन tattoo artist content plan सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Tattoo Artist Content Plan"
+    },
+    "teacher-advice-hooks_desc": "Educational hooks to share knowledge and school-related tips.",
+    "teacher-advice-hooks_name": "Teacher Advice हुकs",
+    "teacher_advice_hooks": {
+      "description": "मुफ़्त ऑनलाइन teacher advice hooks सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Teacher Advice हुकs"
+    },
+    "tech-review-script-generator_desc": "Detailed frameworks for analyzing the latest gadgets and software.",
+    "tech-review-script-generator_name": "Tech Review स्क्रिप्ट जेनरेटर",
+    "tech_review_script_generator": {
+      "description": "मुफ़्त ऑनलाइन tech review script generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Tech Review स्क्रिप्ट जेनरेटर"
+    },
+    "tech_review_script_template": {
+      "description": "मुफ़्त ऑनलाइन tech review script template सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Tech Review स्क्रिप्ट Template"
+    },
+    "thrift-haul-idea-generator_desc": "Inspiration for sharing your best second-hand finds.",
+    "thrift-haul-idea-generator_name": "Thrift Haul Idea जेनरेटर",
+    "thrift_haul_idea_generator": {
+      "description": "मुफ़्त ऑनलाइन thrift haul idea generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "Thrift Haul Idea जेनरेटर"
+    },
+    "tiktok-bio-generator_desc": "Automatically generate bios for TikTok to increase reach.",
+    "tiktok-bio-generator_name": "TikTok बायो जेनरेटर",
+    "tiktok-bio-ideas_desc": {
+      "description": "मुफ़्त ऑनलाइन tiktok bio ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok-bio-ideas_name": {
+      "name": "TikTok बायो आइडियाज"
+    },
+    "tiktok-caption-generator_desc": {
+      "name": "Automatically generate captions for TikTok to increase reach.",
+      "description": "मुफ़्त ऑनलाइन tiktok caption generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok-caption-generator_name": {
+      "name": "TikTok कैप्शन जेनरेटर"
+    },
+    "tiktok-content-calendar_desc": {
+      "description": "मुफ़्त ऑनलाइन tiktok content calendar सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok-content-calendar_name": {
+      "name": "TikTok Content Calendar"
+    },
+    "tiktok-content-idea-generator_desc": "Automatically generate content ideas for TikTok to increase reach.",
+    "tiktok-content-idea-generator_name": "TikTok Content Idea जेनरेटर",
+    "tiktok-content-plan-generator_desc": "Automatically generate content plans for TikTok to increase reach.",
+    "tiktok-content-plan-generator_name": "TikTok Content Plan जेनरेटर",
+    "tiktok-engagement-generator_desc": "Automatically generate engagement questions for TikTok to increase reach.",
+    "tiktok-engagement-generator_name": "TikTok Engagement जेनरेटर",
+    "tiktok-hashtag-generator_desc": {
+      "name": "Automatically generate hashtags for TikTok to increase reach.",
+      "description": "मुफ़्त ऑनलाइन tiktok hashtag generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok-hashtag-generator_name": {
+      "name": "TikTok हैशटैग जेनरेटर"
+    },
+    "tiktok-hook-generator_desc": {
+      "name": "Automatically generate hooks for TikTok to increase reach.",
+      "description": "मुफ़्त ऑनलाइन tiktok hook generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok-hook-generator_name": {
+      "name": "TikTok हुक जेनरेटर"
+    },
+    "tiktok-questions-for-engagement_desc": {
+      "description": "मुफ़्त ऑनलाइन tiktok questions for engagement सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok-questions-for-engagement_name": {
+      "name": "TikTok Questions For Engagement"
+    },
+    "tiktok-script-generator_desc": "Automatically generate video scripts for TikTok to increase reach.",
+    "tiktok-script-generator_name": "TikTok स्क्रिप्ट जेनरेटर",
+    "tiktok-title-generator_desc": {
+      "name": "Automatically generate titles for TikTok to increase reach.",
+      "description": "मुफ़्त ऑनलाइन tiktok title generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok-title-generator_name": {
+      "name": "TikTok Title जेनरेटर"
+    },
+    "tiktok-username-generator_desc": {
+      "name": "Automatically generate usernames for TikTok to increase reach.",
+      "description": "मुफ़्त ऑनलाइन tiktok username generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok-username-generator_name": {
+      "name": "TikTok यूजरनेम जेनरेटर"
+    },
+    "tiktok-video-ideas_desc": {
+      "description": "मुफ़्त ऑनलाइन tiktok video ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok-video-ideas_name": {
+      "name": "TikTok Video आइडियाज"
+    },
+    "tiktok-video-script-template_desc": {
+      "description": "मुफ़्त ऑनलाइन tiktok video script template सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok-video-script-template_name": {
+      "name": "TikTok Video स्क्रिप्ट Template"
+    },
+    "tiktok_30_day_challenge_ideas": {
+      "description": "मुफ़्त ऑनलाइन tiktok 30 day challenge ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "TikTok 30 Day Challenge आइडियाज"
+    },
+    "tiktok_bio_generator": {
+      "description": "मुफ़्त ऑनलाइन tiktok bio generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "TikTok बायो जेनरेटर"
+    },
+    "tiktok_bio_ideas": {
+      "name": "TikTok बायो आइडियाज",
+      "description": "मुफ़्त ऑनलाइन tiktok bio ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok_caption_generator": {
+      "name": "TikTok कैप्शन जेनरेटर",
+      "description": "मुफ़्त ऑनलाइन tiktok caption generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok_captions_for_couples": {
+      "description": "मुफ़्त ऑनलाइन tiktok captions for couples सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "TikTok कैप्शनs For Couples"
+    },
+    "tiktok_content_calendar": {
+      "name": "TikTok Content Calendar",
+      "description": "मुफ़्त ऑनलाइन tiktok content calendar सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok_content_idea_generator": {
+      "description": "मुफ़्त ऑनलाइन tiktok content idea generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "TikTok Content Idea जेनरेटर"
+    },
+    "tiktok_content_plan_generator": {
+      "description": "मुफ़्त ऑनलाइन tiktok content plan generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "TikTok Content Plan जेनरेटर"
+    },
+    "tiktok_dance_trends": {
+      "description": "मुफ़्त ऑनलाइन tiktok dance trends सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "TikTok Dance Trends"
+    },
+    "tiktok_engagement_generator": {
+      "description": "मुफ़्त ऑनलाइन tiktok engagement generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "TikTok Engagement जेनरेटर"
+    },
+    "tiktok_hashtag_generator": {
+      "name": "TikTok हैशटैग जेनरेटर",
+      "description": "मुफ़्त ऑनलाइन tiktok hashtag generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok_hook_generator": {
+      "name": "TikTok हुक जेनरेटर",
+      "description": "मुफ़्त ऑनलाइन tiktok hook generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "tiktok_ideas_for_small_business": {
+      "description": "मुफ़्त ऑनलाइन tiktok ideas for small business सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "TikTok आइडियाज For Small Business"
+    },
+    "tiktok_meme_ideas": {
+      "description": "मुफ़्त ऑनलाइन tiktok meme ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "TikTok Meme आइडियाज"
+    },
+    "tiktok_pov_ideas": {
+      "description": "मुफ़्त ऑनलाइन tiktok pov ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
+      "name": "TikTok Pov आइडियाज"
+    },
+    "tiktok_questions_for_engagement": {
+      "name": "TikTok Questions For Engagement",
+      "description": "मुफ़्त ऑनलाइन tiktok questions for engagement सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "top-10-list-script-writer_desc": "Structured scripts for list videos that keep viewers hooked.",
+    "top-10-list-script-writer_name": "Top 10 List स्क्रिप्ट Writer",
+    "travel-caption-maker_desc": "Describe your adventures with phrases that inspire wanderlust.",
+    "travel-caption-maker_name": "Travel कैप्शन मेकर",
+    "trending-hashtag-finder_desc": "Discover the most effective hashtags to maximize your reach.",
+    "trending-hashtag-finder_name": "Trending हैशटैग Finder",
+    "true-crime-script-outline_desc": "Compelling narratives to tell the world's most shocking mysteries.",
+    "true-crime-script-outline_name": "True Crime स्क्रिप्ट Outline",
+    "twitter-bio-ideas_desc": {
+      "description": "मुफ़्त ऑनलाइन twitter bio ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "twitter-bio-ideas_name": {
+      "name": "Twitter बायो आइडियाज"
+    },
+    "twitter-caption-generator_desc": {
+      "description": "मुफ़्त ऑनलाइन twitter caption generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "twitter-caption-generator_name": {
+      "name": "Twitter कैप्शन जेनरेटर"
+    },
+    "twitter-content-calendar_desc": {
+      "description": "मुफ़्त ऑनलाइन twitter content calendar सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "twitter-content-calendar_name": {
+      "name": "Twitter Content Calendar"
+    },
+    "twitter-hashtag-generator_desc": {
+      "description": "मुफ़्त ऑनलाइन twitter hashtag generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "twitter-hashtag-generator_name": {
+      "name": "Twitter हैशटैग जेनरेटर"
+    },
+    "twitter-hook-generator_desc": {
+      "description": "मुफ़्त ऑनलाइन twitter hook generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "twitter-hook-generator_name": {
+      "name": "Twitter हुक जेनरेटर"
+    },
+    "twitter-questions-for-engagement_desc": {
+      "description": "मुफ़्त ऑनलाइन twitter questions for engagement सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "twitter-questions-for-engagement_name": {
+      "name": "Twitter Questions For Engagement"
+    },
+    "twitter-username-generator_desc": {
+      "description": "मुफ़्त ऑनलाइन twitter username generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "twitter-username-generator_name": {
+      "name": "Twitter यूजरनेम जेनरेटर"
+    },
+    "twitter-video-ideas_desc": {
+      "description": "मुफ़्त ऑनलाइन twitter video ideas सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "twitter-video-ideas_name": {
+      "name": "Twitter Video आइडियाज"
+    },
+    "twitter-video-script-template_desc": {
+      "description": "मुफ़्त ऑनलाइन twitter video script template सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
+    },
+    "twitter-video-script-template_name": {
+      "name": "Twitter Video स्क्रिप्ट Template"
+    },
+    "unboxing-video-hooks_desc": "Magnetic hooks to build suspense while opening new products.",
+    "unboxing-video-hooks_name": "Unboxing Video हुकs",
+    "viral-hook-generator_desc": "Create high-impact viral hooks tailored specifically for your niche.",
+    "viral-hook-generator_name": "Viral हुक जेनरेटर",
+    "vlog-title-generator_desc": "Turn your daily life into exciting content no one wants to miss.",
+    "vlog-title-generator_name": "Vlog Title जेनरेटर",
+    "wedding-bio-generator_desc": "Elegant and emotional biographies for wedding-focused accounts.",
+    "wedding-bio-generator_name": "Wedding बायो जेनरेटर",
+    "youtube-channel-description-generator_desc": "Automatically generate bios for YouTube Shorts to increase reach.",
+    "youtube-channel-description-generator_name": "YouTube Channel Description जेनरेटर",
+    "youtube-shorts-content-idea-generator_desc": "Automatically generate content ideas for YouTube Shorts to increase reach.",
+    "youtube-shorts-content-idea-generator_name": "YouTube Shorts Content Idea जेनरेटर",
+    "youtube-shorts-content-plan-generator_desc": "Automatically generate content plans for YouTube Shorts to increase reach.",
+    "youtube-shorts-content-plan-generator_name": "YouTube Shorts Content Plan जेनरेटर",
+    "youtube-shorts-engagement-generator_desc": "Automatically generate engagement questions for YouTube Shorts to increase reach.",
+    "youtube-shorts-engagement-generator_name": "YouTube Shorts Engagement जेनरेटर",
+    "youtube-shorts-script-generator_desc": "Automatically generate video scripts for YouTube Shorts to increase reach.",
+    "youtube-shorts-script-generator_name": "YouTube Shorts स्क्रिप्ट जेनरेटर"
   },
   "twitter-caption-generator_name": {
     "name": "ट्विटर कैप्शन जनरेटर"
