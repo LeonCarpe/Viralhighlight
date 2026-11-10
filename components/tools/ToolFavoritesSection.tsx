@@ -45,11 +45,11 @@ export function ToolFavoritesSection({
     if (favorites.length === 0) return null
 
     return (
-        <section className="px-4 pt-8 pb-0 sm:px-6">
-            <div className="mx-auto max-w-7xl">
+        <section className="ed-wrap pt-10">
+            <div>
                 <div className="mb-4 flex items-center gap-2">
-                    <Heart className="h-4 w-4 fill-current text-rose-500" />
-                    <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    <Heart className="h-4 w-4 fill-current text-accent-500" />
+                    <h2 className="ed-meta text-zinc-900">
                         {tx('favorites')}
                     </h2>
                 </div>
@@ -58,7 +58,7 @@ export function ToolFavoritesSection({
                         <Link
                             key={tool.slug}
                             href={getToolUrl(locale, tool.slug)}
-                            className="group relative flex flex-col rounded-2xl border border-rose-100 bg-rose-50/40 p-5 transition-all hover:border-rose-200 hover:shadow-sm dark:border-rose-900/30 dark:bg-rose-950/10 dark:hover:border-rose-800/50"
+                            className="group relative flex flex-col border border-zinc-900 bg-white p-5 shadow-[5px_5px_0_rgba(41,40,36,0.12)] transition-transform hover:-translate-y-0.5"
                         >
                             <div className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${tool.color || 'from-indigo-500 to-cyan-500'} text-white shadow-sm group-hover:scale-105 transition-transform`}>
                                 <ToolIcon iconRef={tool.icon} size={16} className="opacity-90" />

@@ -5,15 +5,18 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Metadata } from 'next'
 import { toolList } from '@/lib/tools/registry'
 import { getToolUrl } from '@/lib/utils'
-import { ArrowRight } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import PageHero from '@/components/editorial/PageHero'
 import { ToolIcon } from '@/components/tools/ToolIcon'
 import { getCreditCost } from '@/lib/credits/config'
 import { FavoriteButton } from '@/components/tools/FavoriteButton'
 import { ToolFavoritesSection } from '@/components/tools/ToolFavoritesSection'
 import { BreadcrumbListJsonLd } from '@/components/JsonLd'
 import { alternateLanguages } from '@/lib/i18n/locales'
+
+const ACCENT_CYCLE = 7
+const ACCENTS: Record<number, string> = { 0: 'bg-brand-300 hover:bg-brand-300', 3: 'bg-accent-500 hover:bg-accent-500' }
 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
@@ -48,61 +51,62 @@ export default function ToolsPage(props: { params: Promise<{ locale: string }> }
     const tPage = useTranslations('tools_page')
     const tCommon = useTranslations('common')
     const tx = useTranslations('breadcrumbs')
+    const tHome = useTranslations('tools_section_home')
+    const tLanding = useTranslations('landing')
+    const total = String(toolList.length).padStart(2, '0')
 
     const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
     return (
-        <div className="min-h-screen bg-white">
+        <div className="min-h-screen bg-[#f1eee7]">
             <BreadcrumbListJsonLd items={[
                 { name: tx('home'), url: `${BASE_URL}/${locale}` },
                 { name: tx('tools'), url: `${BASE_URL}/${locale}/tools` },
             ]} />
             <Navbar />
-            <section className="border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white px-4 py-12 text-center sm:px-6">
-                <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">
-                    {tPage('title')}
-                </h1>
-                <p className="mt-3 text-slate-500">
-                    {tPage('subtitle')}
-                </p>
-            </section>
-            <ToolFavoritesSection tools={toolList} locale={locale} />
-            <section className="px-4 py-16 sm:px-6">
-                <div className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    {toolList.map((tool, i) => {
-                        const translationKey = tool.nameKey.replace('tools.', '').replace('.name', '')
-                        const creditCost = getCreditCost(tool.slug)
-                        return (
-                            <div key={`${tool.slug}-${i}`} className="relative group">
-                                <Link
-                                    href={getToolUrl(locale, tool.slug)}
-                                    className="card-hover flex flex-col border border-slate-50 p-6 rounded-2xl"
-                                >
-                                    <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${tool.color || 'from-indigo-500 to-cyan-500'} text-white shadow-sm group-hover:scale-105 transition-transform`}>
-                                        <ToolIcon iconRef={tool.icon} size={24} className="opacity-90" />
-                                    </div>
-                                    <h2 className="font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
-                                        {t(`${translationKey}.name` as any)}
-                                    </h2>
-                                    <p className="mt-1.5 text-sm text-slate-500 line-clamp-3">
-                                        {t(`${translationKey}.description` as any)}
-                                    </p>
-                                    <div className="mt-4 flex items-center justify-between">
-                                        <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 border border-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
-                                            ⚡ {tCommon('credit_count', { count: creditCost })}
+            <main id="main-content">
+                <PageHero
+                    eyebrow={tHome('label')}
+                    title={tPage('title')}
+                    lede={tPage('subtitle')}
+                    image={{ src: '/img/ordenador.png', width: 441, height: 313 }}
+                    stripLeft={tLanding('strip_heading')}
+                    stripRight={`01 — ${total}`}
+                />
+                <ToolFavoritesSection tools={toolList} locale={locale} />
+                <section className="ed-wrap py-14">
+                    <div className="ed-grid sm:grid-cols-2 lg:grid-cols-4">
+                        {toolList.map((tool, i) => {
+                            const translationKey = tool.nameKey.replace('tools.', '').replace('.name', '')
+                            const creditCost = getCreditCost(tool.slug)
+                            const accent = ACCENTS[i % ACCENT_CYCLE] ?? ''
+                            return (
+                                <div key={`${tool.slug}-${i}`} className="group relative">
+                                    <Link href={getToolUrl(locale, tool.slug)} className={`ed-cell h-full min-h-[250px] ${accent}`}>
+                                        <span className="ed-meta text-zinc-700">{String(i + 1).padStart(2, '0')}</span>
+                                        <span className="mt-6 text-zinc-900">
+                                            <ToolIcon iconRef={tool.icon} size={24} />
                                         </span>
-                                        <div className="flex items-center gap-1 text-sm font-semibold text-brand-600">
-                                            {tCommon('use_free')}
-                                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                        <h2 className="mt-4 font-display text-xl font-bold leading-[1.05] tracking-[-0.05em] text-zinc-900">
+                                            {t(`${translationKey}.name` as any)}
+                                        </h2>
+                                        <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-zinc-700">
+                                            {t(`${translationKey}.description` as any)}
+                                        </p>
+                                        <div className="mt-auto flex items-center justify-between pt-6">
+                                            <span className="ed-tag-dark">{tCommon('credit_count', { count: creditCost })}</span>
+                                            <span className="text-xs font-extrabold text-zinc-900">
+                                                {tCommon('use_free')} <span aria-hidden="true">↗</span>
+                                            </span>
                                         </div>
-                                    </div>
-                                </Link>
-                                <FavoriteButton slug={tool.slug} />
-                            </div>
-                        )
-                    })}
-                </div>
-            </section>
+                                    </Link>
+                                    <FavoriteButton slug={tool.slug} />
+                                </div>
+                            )
+                        })}
+                    </div>
+                </section>
+            </main>
             <Footer />
         </div>
     )

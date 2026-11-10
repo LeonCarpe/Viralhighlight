@@ -67,13 +67,13 @@ function renderMarkdown(md: string): string {
         // hr
         .replace(/^---$/gm, '<hr class="my-8 border-slate-200 dark:border-slate-700" />')
         // blockquote
-        .replace(/^> (.+)$/gm, '<blockquote class="border-l-4 border-brand-500 pl-4 italic text-slate-600 dark:text-slate-400 my-4">$1</blockquote>')
+        .replace(/^> (.+)$/gm, '<blockquote class="border-l-4 border-accent-500 pl-4 italic text-slate-600 dark:text-slate-400 my-4">$1</blockquote>')
         // bold
         .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-slate-900 dark:text-white">$1</strong>')
         // inline code
         .replace(/`(.+?)`/g, '<code class="bg-slate-100 dark:bg-slate-800 text-brand-600 px-1.5 py-0.5 rounded text-sm font-mono">$1</code>')
         // links [text](url)
-        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-brand-600 underline hover:text-brand-700">$1</a>')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="font-semibold text-zinc-900 underline decoration-accent-500 decoration-2 underline-offset-2 hover:text-accent-700">$1</a>')
         // table header
         .replace(/\|(.+)\|\n\|[-| ]+\|\n((?:\|.+\|\n?)*)/g, (_, header, rows) => {
             const ths = header.split('|').filter(Boolean).map((h: string) =>
@@ -88,7 +88,7 @@ function renderMarkdown(md: string): string {
             return `<div class="overflow-x-auto my-6"><table class="w-full border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`
         })
         // bullet list items (→ or -)
-        .replace(/^[→\-] (.+)$/gm, '<li class="flex gap-2 text-slate-600 dark:text-slate-400"><span class="text-brand-500 mt-1 shrink-0">→</span><span>$1</span></li>')
+        .replace(/^[→\-] (.+)$/gm, '<li class="flex gap-2 text-slate-600 dark:text-slate-400"><span class="text-accent-600 mt-1 shrink-0">→</span><span>$1</span></li>')
         // numbered list
         .replace(/^\d+\. (.+)$/gm, '<li class="text-slate-600 dark:text-slate-400 ml-4 list-decimal">$1</li>')
         // wrap consecutive <li> in <ul>
@@ -120,7 +120,7 @@ export default async function BlogPostPage(props: Props) {
     const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
     return (
-        <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
+        <div className="flex min-h-screen flex-col bg-[#f1eee7]">
             <ArticleJsonLd
                 title={post.title}
                 description={post.excerpt}
@@ -136,17 +136,22 @@ export default async function BlogPostPage(props: Props) {
             <Navbar />
             <main className="flex-grow">
                 {/* Cover */}
-                <div className={`bg-gradient-to-br ${post.coverGradient} py-20`}>
-                    <div className="mx-auto max-w-3xl px-4 sm:px-6">
-                        <Link href={`/${locale}/blog`} className="inline-flex items-center gap-1.5 text-white/70 hover:text-white text-sm mb-8 transition-colors">
-                            <ArrowLeft size={14} /> {t('back')}
+                <div className="bg-zinc-900 text-zinc-50">
+                    <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
+                        <Link
+                            href={`/${locale}/blog`}
+                            className="ed-meta mb-10 inline-flex items-center gap-1.5 text-zinc-400 transition-colors hover:text-white"
+                        >
+                            <ArrowLeft size={12} /> {t('back')}
                         </Link>
-                        <span className="inline-block text-xs font-bold uppercase tracking-widest text-white/80 bg-white/10 px-3 py-1 rounded-full mb-4">
-                            {post.category}
-                        </span>
-                        <h1 className="text-3xl font-extrabold text-white sm:text-4xl leading-tight">{post.title}</h1>
-                        <div className="mt-6 flex items-center gap-4 text-white/70 text-sm">
-                            <span className="flex items-center gap-1.5"><Clock size={14} /> {t('min_read', { minutes: post.readTime })}</span>
+                        <div>
+                            <span className="ed-tag">{post.category}</span>
+                        </div>
+                        <h1 className="mt-6 font-display text-4xl font-bold leading-[0.95] tracking-[-0.06em] text-white sm:text-6xl">
+                            {post.title}
+                        </h1>
+                        <div className="ed-meta mt-8 flex items-center gap-4 text-zinc-400">
+                            <span className="flex items-center gap-1.5"><Clock size={12} /> {t('min_read', { minutes: post.readTime })}</span>
                             <span>{new Date(post.publishedAt).toLocaleDateString(LOCALE_TAGS[toLocale(locale)], { month: 'long', day: 'numeric', year: 'numeric' })}</span>
                         </div>
                     </div>
@@ -162,14 +167,14 @@ export default async function BlogPostPage(props: Props) {
                     {/* Navigation */}
                     <div className="mt-16 grid gap-4 border-t border-slate-200 dark:border-slate-700 pt-12 sm:grid-cols-2">
                         {prev && (
-                            <Link href={`/${locale}/blog/${prev.slug}`} className="group flex flex-col gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 hover:border-brand-300 transition-colors">
-                                <span className="text-xs text-slate-400 flex items-center gap-1"><ArrowLeft size={12} /> {t('previous')}</span>
+                            <Link href={`/${locale}/blog/${prev.slug}`} className="group flex flex-col gap-2 border border-zinc-900 bg-white p-5 transition-transform hover:-translate-y-0.5 hover:shadow-[5px_5px_0_rgba(41,40,36,0.16)]">
+                                <span className="ed-meta flex items-center gap-1"><ArrowLeft size={12} /> {t('previous')}</span>
                                 <span className="font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 transition-colors line-clamp-2 text-sm">{prev.title}</span>
                             </Link>
                         )}
                         {next && (
-                            <Link href={`/${locale}/blog/${next.slug}`} className="group flex flex-col gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 hover:border-brand-300 transition-colors sm:text-right sm:items-end">
-                                <span className="text-xs text-slate-400 flex items-center gap-1">{t('next')} <ArrowRight size={12} /></span>
+                            <Link href={`/${locale}/blog/${next.slug}`} className="group flex flex-col gap-2 border border-zinc-900 bg-white p-5 transition-transform hover:-translate-y-0.5 hover:shadow-[5px_5px_0_rgba(41,40,36,0.16)] sm:items-end sm:text-right">
+                                <span className="ed-meta flex items-center gap-1">{t('next')} <ArrowRight size={12} /></span>
                                 <span className="font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 transition-colors line-clamp-2 text-sm">{next.title}</span>
                             </Link>
                         )}

@@ -2,6 +2,7 @@
 
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import PageHero from '@/components/editorial/PageHero'
 import ViralAccountSearch from '@/components/viral-radar/ViralAccountSearch'
 import ViralRadarAlertCard, { type ViralNotifItem } from '@/components/dashboard/ViralRadarAlertCard'
 import { Plus, Shield, Bell, Flame, Zap, X, Trash2, Target, Activity } from 'lucide-react'
@@ -116,7 +117,7 @@ export default function ViralRadarPage() {
     }
 
     return (
-        <div className="flex min-h-screen flex-col bg-slate-50">
+        <div className="flex min-h-screen flex-col bg-[#f1eee7]">
             <Navbar />
             <main className="flex-grow">
                 {/* Free user banner */}
@@ -137,24 +138,18 @@ export default function ViralRadarPage() {
                     </div>
                 )}
 
-                {/* Page header */}
-                <div className="bg-brand-900 pt-20 pb-10 text-white">
-                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-800/50 text-brand-200 text-xs font-bold uppercase tracking-wider mb-3 border border-brand-700/50">
-                            <Shield className="w-3.5 h-3.5" />
-                            {tx('viral_analysis')}
-                        </div>
-                        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-1">
-                            Viral Radar{' '}
-                            <span className="text-brand-400">
-                                {tx('analyze_any_account')}
-                            </span>
-                        </h1>
-                        <p className="text-brand-100/80 text-base max-w-xl">
-                            {tx('search_any_account_discover_their_viral')}
-                        </p>
-                    </div>
-                </div>
+                <PageHero
+                    dark
+                    size="md"
+                    eyebrow={tx('viral_analysis')}
+                    title={
+                        <>
+                            Viral Radar <span style={{ color: '#c8f451' }}>{tx('analyze_any_account')}</span>
+                        </>
+                    }
+                    lede={tx('search_any_account_discover_their_viral')}
+                    image={{ src: '/img/redes2.png', width: 286, height: 380 }}
+                />
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 

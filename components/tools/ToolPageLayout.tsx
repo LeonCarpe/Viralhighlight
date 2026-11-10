@@ -11,12 +11,12 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { ToolResultsView } from './ToolResultsView'
 import { ToolIcon } from './ToolIcon'
-import { ArrowRight } from 'lucide-react'
 import { useCreditStore } from '@/lib/credits/credit-store'
 import { getCreditCost } from '@/lib/credits/config'
 import { toast } from 'sonner'
 import { FAQPageJsonLd, WebApplicationJsonLd, BreadcrumbListJsonLd, HowToJsonLd } from '@/components/JsonLd'
 import CreditsBadge from '@/components/credits/CreditsBadge'
+import PageHero from '@/components/editorial/PageHero'
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
@@ -65,7 +65,7 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
         category: 'general',
         isPremium: false,
         icon: 'Wand2',
-        color: 'from-violet-500 to-purple-500',
+        color: 'from-zinc-900 to-zinc-900',
     }
 
     const toolNameKey = resolvedTool.nameKey.split('.')[1]
@@ -142,6 +142,10 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
         setTimeout(() => setCopiedIndex(null), 2000)
     }
 
+    const toolNumber = String(toolList.findIndex(item => item.slug === resolvedTool.slug) + 1).padStart(2, '0')
+    const creditCost = tool?.slug ? getCreditCost(tool.slug) : null
+    const creditLabel = creditCost === null ? null : `${creditCost} ${creditCost === 1 ? tx('credit') : tx('credits')} ${tx('per_generation')}`
+
     const relatedSlugs = RELATED_MAPPING[resolvedTool.slug] || []
     const relatedTools =
         relatedSlugs.length > 0
@@ -149,7 +153,7 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
             : toolList.filter(t => t.slug !== resolvedTool.slug).slice(0, 3)
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-zinc-950">
+        <div className="min-h-screen bg-[#f1eee7]">
             <FAQPageJsonLd faqs={faq || []} />
             <WebApplicationJsonLd
                 name={toolName}
@@ -167,73 +171,46 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
             <Navbar />
 
             {/* ── Header ── */}
-            <section className="border-b border-slate-200 bg-white px-4 py-8 sm:px-6 dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="mx-auto max-w-7xl flex items-center gap-4">
-                    <div
-                        className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${resolvedTool.color} shadow-sm border border-slate-100`}
-                    >
-                        <ToolIcon iconRef={resolvedTool.icon} className="text-white" size={24} />
+            <PageHero
+                size="md"
+                eyebrow={`${tx('tools')} / ${toolNumber}`}
+                title={toolName}
+                lede={toolDescription}
+                art={
+                    <div className="page-hero-icon">
+                        <ToolIcon iconRef={resolvedTool.icon} size={48} />
                     </div>
-                    <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
-                            {toolName}
-                        </h1>
-                        <p className="mt-1 text-sm text-slate-500 dark:text-zinc-600">{toolDescription}</p>
-                    </div>
-                </div>
-            </section>
+                }
+                stripLeft={creditLabel}
+                stripRight="TikTok · Instagram · YouTube"
+            />
 
             {/* ── Main content ── */}
-            <section className="px-4 py-8 sm:px-6" id="main-content">
-                <div className="mx-auto max-w-7xl grid gap-8 lg:grid-cols-12">
+            <section className="ed-wrap py-12" id="main-content">
+                <div className="grid gap-10 lg:grid-cols-12">
                     {/* Left: Form (sticky) */}
                     <div className="lg:col-span-4 max-lg:order-1">
-                        <div className="sticky top-24 space-y-4">
-                            <div className="card p-5 shadow-sm border-slate-200 dark:border-zinc-800">
+                        <div className="sticky top-28 space-y-5">
+                            <div className="ed-panel p-5">
                                 <FormComponent onSubmit={handleGenerate} loading={loading} />
 
                                 {/* Advanced options */}
-                                <div className="mt-4 pt-4 border-t border-slate-100 dark:border-zinc-800">
+                                <div className="mt-4 border-t border-zinc-900/20 pt-4">
                                     <button
                                         type="button"
                                         onClick={() => setAdvancedOpen(v => !v)}
-                                        className="flex w-full items-center justify-between text-xs font-semibold text-slate-500 hover:text-slate-700 transition-colors dark:text-zinc-600 dark:hover:text-zinc-200"
+                                        className="ed-meta flex w-full items-center justify-between text-zinc-700 transition-colors hover:text-zinc-900"
                                     >
-                                        <span className="flex items-center gap-1.5">
-                                            <svg
-                                                className="h-3.5 w-3.5"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                viewBox="0 0 24 24"
-                                            >
-                                                <path
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                    strokeWidth="2"
-                                                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
-                                                />
-                                            </svg>
-                                            {t('form.advanced_label' as any)}
+                                        <span>{t('form.advanced_label' as any)}</span>
+                                        <span className={`text-sm transition-transform ${advancedOpen ? 'rotate-180' : ''}`} aria-hidden="true">
+                                            ⌄
                                         </span>
-                                        <svg
-                                            className={`h-3.5 w-3.5 transition-transform ${advancedOpen ? 'rotate-180' : ''}`}
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth="2"
-                                                d="M19 9l-7 7-7-7"
-                                            />
-                                        </svg>
                                     </button>
 
                                     {advancedOpen && (
                                         <div className="mt-3 space-y-3 animate-fade-in">
                                             <div>
-                                                <label htmlFor="advanced-goal" className="mb-1 block text-xs font-semibold text-slate-600 dark:text-zinc-600">
+                                                <label htmlFor="advanced-goal" className="mb-1 block text-xs font-semibold text-zinc-700">
                                                     {t('form.goal_label' as any)}
                                                 </label>
                                                 <select
@@ -245,21 +222,15 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                                                 >
                                                     <option value="">{t('form.goal_default' as any)}</option>
                                                     <option value="go viral">{t('form.goal_viral' as any)}</option>
-                                                    <option value="gain followers">
-                                                        {t('form.goal_followers' as any)}
-                                                    </option>
-                                                    <option value="increase engagement">
-                                                        {t('form.goal_engagement' as any)}
-                                                    </option>
+                                                    <option value="gain followers">{t('form.goal_followers' as any)}</option>
+                                                    <option value="increase engagement">{t('form.goal_engagement' as any)}</option>
                                                     <option value="drive sales">{t('form.goal_sales' as any)}</option>
-                                                    <option value="educate my audience">
-                                                        {t('form.goal_educate' as any)}
-                                                    </option>
+                                                    <option value="educate my audience">{t('form.goal_educate' as any)}</option>
                                                     <option value="entertain">{t('form.goal_entertain' as any)}</option>
                                                 </select>
                                             </div>
                                             <div>
-                                                <label htmlFor="advanced-extra" className="mb-1 block text-xs font-semibold text-slate-600 dark:text-zinc-600">
+                                                <label htmlFor="advanced-extra" className="mb-1 block text-xs font-semibold text-zinc-700">
                                                     {t('form.extra_label' as any)}
                                                 </label>
                                                 <textarea
@@ -277,53 +248,26 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                                 </div>
                             </div>
 
-                            {/* Credit cost for this tool */}
-                            {tool?.slug && (
-                                <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-500 px-1">
-                                    <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 border border-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-brand-950 dark:border-brand-900 dark:text-brand-400">
-                                        ⚡ {getCreditCost(tool.slug)}{' '}
-                                        {getCreditCost(tool.slug) === 1
-                                            ? tx('credit')
-                                            : tx('credits')}
-                                    </span>
-                                    {tx('per_generation')}
-                                </p>
-                            )}
-
                             {/* Credits badge */}
                             <CreditsBadge />
 
                             {/* Related tools sidebar */}
-                            <div className="hidden lg:block card shadow-sm border-slate-200 dark:border-zinc-800">
-                                <h3 className="text-sm font-semibold text-slate-900 mb-4 px-1 dark:text-zinc-100">
-                                    {t('related_tools')}
-                                </h3>
-                                <div className="space-y-3">
+                            <div className="hidden lg:block">
+                                <h3 className="ed-eyebrow mb-3 text-zinc-900">{t('related_tools')}</h3>
+                                <div className="border-t border-zinc-900/20">
                                     {relatedTools.map(related => {
                                         const relatedNameKey = related.nameKey.split('.')[1]
                                         return (
                                             <Link
                                                 key={related.slug}
                                                 href={getToolUrl(locale, related.slug)}
-                                                className="group flex items-center gap-3 rounded-xl border border-slate-100 p-3 hover:border-brand-200 hover:bg-brand-50/50 transition-all dark:border-zinc-800 dark:hover:border-brand-800 dark:hover:bg-brand-950/30"
+                                                className="ed-row px-2 text-zinc-900 transition-colors hover:bg-white"
                                             >
-                                                <div
-                                                    className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${related.color} text-white shadow-sm`}
-                                                >
-                                                    <ToolIcon iconRef={related.icon} size={16} />
-                                                </div>
-                                                <div className="flex-1 min-w-0">
-                                                    <p className="text-sm font-bold text-slate-900 truncate group-hover:text-brand-700 dark:text-zinc-100 dark:group-hover:text-brand-400">
-                                                        {tTools(`${relatedNameKey}.name` as any)}
-                                                    </p>
-                                                    <p className="text-[10px] text-slate-500 truncate uppercase tracking-wider font-medium dark:text-zinc-500">
-                                                        {related.slug.split('-').join(' ')}
-                                                    </p>
-                                                </div>
-                                                <ArrowRight
-                                                    className="w-4 h-4 text-slate-300 group-hover:text-brand-500 group-hover:translate-x-1 transition-all dark:text-zinc-600 dark:group-hover:text-brand-400"
-                                                    aria-hidden="true"
-                                                />
+                                                <ToolIcon iconRef={related.icon} size={24} />
+                                                <span className="flex-1 truncate font-display text-sm font-bold tracking-[-0.04em]">
+                                                    {tTools(`${relatedNameKey}.name` as any)}
+                                                </span>
+                                                <span aria-hidden="true">↗</span>
                                             </Link>
                                         )
                                     })}
@@ -338,19 +282,15 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                         {error && (
                             <div
                                 role="alert"
-                                className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 animate-fade-in shadow-sm flex items-start gap-3"
+                                className="flex items-start gap-3 border border-red-300 bg-red-50 p-4 text-sm text-red-800 animate-fade-in"
                             >
-                                <div className="mt-0.5 whitespace-nowrap rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-600 border border-red-200">
-                                    !
-                                </div>
+                                <div className="mt-0.5 bg-red-600 px-2 py-0.5 font-mono text-xs font-bold text-white">!</div>
                                 <div className="flex-1">
                                     {error}
                                     {lastFormInput.current && (
                                         <button
                                             type="button"
-                                            onClick={() =>
-                                                lastFormInput.current && handleGenerate(lastFormInput.current)
-                                            }
+                                            onClick={() => lastFormInput.current && handleGenerate(lastFormInput.current)}
                                             className="mt-2 block font-semibold underline underline-offset-2 hover:text-red-900"
                                         >
                                             {tx('try_again')}
@@ -364,17 +304,14 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                         {loading && (
                             <div className="space-y-4 animate-pulse" aria-label={tx('loading_results')} aria-busy="true">
                                 {[1, 2, 3, 4, 5].map(i => (
-                                    <div
-                                        key={i}
-                                        className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
-                                    >
-                                        <div className="flex justify-between items-start mb-3">
-                                            <div className="h-4 w-1/4 rounded-md bg-slate-100" />
-                                            <div className="h-8 w-20 rounded-md bg-slate-50" />
+                                    <div key={i} className="border border-zinc-900/20 bg-white p-5">
+                                        <div className="mb-3 flex items-start justify-between">
+                                            <div className="h-4 w-1/4 bg-zinc-100" />
+                                            <div className="h-8 w-20 bg-zinc-50" />
                                         </div>
                                         <div className="space-y-2">
-                                            <div className="h-4 w-full rounded-md bg-slate-100" />
-                                            <div className="h-4 w-3/4 rounded-md bg-slate-100" />
+                                            <div className="h-4 w-full bg-zinc-100" />
+                                            <div className="h-4 w-3/4 bg-zinc-100" />
                                         </div>
                                     </div>
                                 ))}
@@ -383,34 +320,28 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
 
                         {/* Empty state */}
                         {!loading && results.length === 0 && !error && (
-                            <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-white p-12 text-center shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
-                                <div
-                                    className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${resolvedTool.color} opacity-50 grayscale text-2xl`}
-                                >
+                            <div className="border border-dashed border-zinc-900/40 p-12 text-center">
+                                <div className="mx-auto mb-5 flex h-14 w-14 -rotate-6 items-center justify-center bg-brand-300 text-zinc-900 shadow-[5px_5px_0_rgba(41,40,36,0.16)]">
                                     <ToolIcon iconRef={resolvedTool.icon} size={24} />
                                 </div>
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100">
+                                <h3 className="font-display text-2xl font-bold tracking-[-0.05em] text-zinc-900">
                                     {tUi('ready_title')}
                                 </h3>
-                                <p className="mt-2 text-sm text-slate-500 max-w-sm mx-auto dark:text-zinc-600">
-                                    {tUi('ready_desc')}
-                                </p>
+                                <p className="mx-auto mt-2 max-w-sm text-sm text-zinc-600">{tUi('ready_desc')}</p>
                             </div>
                         )}
 
                         {/* Results */}
                         {results.length > 0 && !loading && (
                             <div className="animate-slide-up space-y-6">
-                                <div className="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-zinc-800">
-                                    <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2 dark:text-zinc-100">
+                                <div className="flex items-center justify-between border-b border-zinc-900/20 pb-3">
+                                    <h2 className="flex items-center gap-3 font-display text-2xl font-bold tracking-[-0.05em] text-zinc-900">
                                         {t('results_title')}
-                                        <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-700">
-                                            {results.length}
-                                        </span>
+                                        <span className="ed-tag">{results.length}</span>
                                     </h2>
                                     <button
                                         onClick={() => setResults([])}
-                                        className="flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors dark:text-zinc-600 dark:hover:text-zinc-100 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                                        className="flex items-center gap-1.5 border border-zinc-900 px-3 py-1.5 text-xs font-bold text-zinc-900 transition-colors hover:bg-white"
                                     >
                                         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                                         {t('regenerate')}
@@ -431,22 +362,17 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
 
                         {/* Examples + FAQ */}
                         {(examples?.length > 0 || faq?.length > 0) && (
-                            <div className="grid gap-8 lg:grid-cols-2 mt-12 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
+                            <div className="grid gap-10 pt-6 lg:grid-cols-2">
                                 {examples?.length > 0 && (
                                     <div>
-                                        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 dark:text-zinc-100 dark:border-zinc-800">
-                                            <span className="text-brand-500" aria-hidden="true">
-                                                ✨
-                                            </span>
-                                            {t('examples_title')}
-                                        </h3>
-                                        <div className="space-y-3">
+                                        <h3 className="ed-eyebrow mb-4 text-zinc-900">{t('examples_title')}</h3>
+                                        <div className="border-t border-zinc-900/20">
                                             {examples.map((ex, i) => (
-                                                <div
-                                                    key={i}
-                                                    className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-sm text-slate-700 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-300"
-                                                >
-                                                    {ex}
+                                                <div key={i} className="ed-row items-start text-sm text-zinc-800">
+                                                    <span className="mt-0.5 font-mono text-xs text-accent-600">
+                                                        {String(i + 1).padStart(2, '0')}
+                                                    </span>
+                                                    <span>{ex}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -455,33 +381,17 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
 
                                 {faq?.length > 0 && (
                                     <div>
-                                        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 dark:text-zinc-100 dark:border-zinc-800">
-                                            <span className="text-brand-500" aria-hidden="true">
-                                                ❓
-                                            </span>
-                                            {t('faq_title')}
-                                        </h3>
-                                        <div className="space-y-4">
+                                        <h3 className="ed-eyebrow mb-4 text-zinc-900">{t('faq_title')}</h3>
+                                        <div className="border-t border-zinc-900/20">
                                             {faq.map((item, i) => (
-                                                <details key={i} className="group">
-                                                    <summary className="flex cursor-pointer items-center justify-between font-semibold text-slate-900 hover:text-brand-600 dark:text-zinc-100 dark:hover:text-brand-400">
+                                                <details key={i} className="group border-b border-zinc-900/20 py-4">
+                                                    <summary className="flex cursor-pointer items-center justify-between gap-4 font-display font-bold tracking-[-0.03em] text-zinc-900">
                                                         {item.q}
-                                                        <svg
-                                                            aria-hidden="true"
-                                                            className="transition group-open:rotate-180 flex-shrink-0"
-                                                            fill="none"
-                                                            height="20"
-                                                            viewBox="0 0 24 24"
-                                                            width="20"
-                                                            stroke="currentColor"
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                            strokeWidth="1.5"
-                                                        >
-                                                            <path d="M6 9l6 6 6-6" />
-                                                        </svg>
+                                                        <span className="flex-shrink-0 text-lg transition group-open:rotate-45" aria-hidden="true">
+                                                            ＋
+                                                        </span>
                                                     </summary>
-                                                    <p className="mt-2 text-sm text-slate-600 leading-relaxed group-open:animate-fade-in dark:text-zinc-600">
+                                                    <p className="mt-2 text-sm leading-relaxed text-zinc-600 group-open:animate-fade-in">
                                                         {item.a}
                                                     </p>
                                                 </details>
@@ -494,10 +404,8 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
 
                         {/* SEO text */}
                         {seoText && (
-                            <div className="mt-8 rounded-2xl bg-brand-50/50 p-8 border border-brand-100 dark:bg-brand-950/20 dark:border-brand-900/50">
-                                <div className="prose prose-slate max-w-none text-sm text-slate-600 leading-relaxed dark:text-zinc-600">
-                                    {seoText}
-                                </div>
+                            <div className="bg-brand-300 p-8 text-sm leading-relaxed text-zinc-900 shadow-[8px_10px_0_rgba(41,40,36,0.12)]">
+                                {seoText}
                             </div>
                         )}
                     </div>

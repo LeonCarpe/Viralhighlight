@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import PageHero from '@/components/editorial/PageHero'
 import { notificationsDB, viralRadarAlertsDB, ViralRadarNotification, ViralRadarAlert } from '@/lib/alerts/viral-radar-db'
 import ViralRadarAlertCard from '@/components/dashboard/ViralRadarAlertCard'
 import { Plus, Search, Shield, Target, TrendingUp, Users, Bell } from 'lucide-react'
@@ -14,35 +15,26 @@ export default function SpyAgentPage() {
     const [notifications, setNotifications] = useState<ViralRadarNotification[]>(notificationsDB)
 
     return (
-        <div className="flex min-h-screen flex-col bg-slate-50">
+        <div className="flex min-h-screen flex-col bg-[#f1eee7]">
             <Navbar />
             <main className="flex-grow">
-                {/* Header Banner */}
-                <div className="bg-brand-900 pt-20 pb-24 text-white">
-                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                            <div>
-                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-800/50 text-brand-200 text-xs font-bold uppercase tracking-wider mb-4 border border-brand-700/50">
-                                    <Shield className="w-3.5 h-3.5" />
-                                    {t('autonomous_tracking')}
-                                </div>
-                                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-2">
-                                    {t('title')} <span className="text-brand-400">{t('alerts_subtitle')}</span>
-                                </h1>
-                                <p className="text-brand-100/80 text-lg max-w-xl">
-                                    {t('description')}
-                                </p>
-                            </div>
+                <PageHero
+                    dark
+                    size="md"
+                    eyebrow={t('autonomous_tracking')}
+                    title={
+                        <>
+                            {t('title')} <span style={{ color: '#c8f451' }}>{t('alerts_subtitle')}</span>
+                        </>
+                    }
+                    lede={t('description')}
+                >
+                    <button className="button button-lime">
+                        {t('new_tracker')} <span>↗</span>
+                    </button>
+                </PageHero>
 
-                            <button className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-brand-900 shadow-lg hover:bg-slate-50 transition-all hover:scale-[1.02]">
-                                <Plus className="w-4 h-4" />
-                                {t('new_tracker')}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-12 mb-20">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-12 mb-20">
                     <div className="grid lg:grid-cols-3 gap-8">
 
                         {/* Feed Column */}

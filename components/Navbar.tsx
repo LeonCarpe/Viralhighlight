@@ -1,12 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { Menu, X, ChevronDown, LogOut, LayoutDashboard, History, BookOpen } from 'lucide-react'
 import { useSession, signOut } from 'next-auth/react'
 import LanguageMenu from '@/components/LanguageMenu'
+import BrandMark from '@/components/BrandMark'
 
 export default function Navbar() {
     const t = useTranslations('nav')
@@ -54,9 +54,10 @@ export default function Navbar() {
         <header
             className={`sticky top-0 z-50 transition-all duration-200 ${
                 scrolled
-                    ? 'border-b border-zinc-200/80 bg-white/95 shadow-xs backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/95'
-                    : 'border-b border-transparent bg-white/80 backdrop-blur-md dark:bg-zinc-950/80'
+                    ? 'border-b border-[#292824]/20 bg-[#f1eee7]/95 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/95'
+                    : 'border-b border-[#292824]/20 bg-[#f1eee7] dark:border-zinc-800/80 dark:bg-zinc-950'
             }`}
+            style={{ fontFamily: 'var(--font-vh-body), sans-serif' }}
         >
             <a
                 href="#main-content"
@@ -66,46 +67,41 @@ export default function Navbar() {
             </a>
 
             <nav
-                className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6"
+                className="mx-auto flex h-[68px] max-w-[1380px] items-center justify-between px-4 sm:px-6 md:h-[82px] lg:px-10"
                 aria-label={tx('main_navigation')}
             >
                 {/* Logo */}
                 <Link
                     href={`/${locale}`}
                     aria-label={tx('home_link')}
-                    className="flex items-end gap-2.5 transition-opacity hover:opacity-85"
+                    className="flex items-center gap-2.5 text-[#292824] transition-opacity hover:opacity-85 dark:text-zinc-50"
                 >
-                    <span className="text-[30px] font-bold leading-none tracking-tight text-zinc-950 dark:text-zinc-50">
-                        Viral<span className="text-brand-600">Highlight</span>
+                    <BrandMark className="h-7 w-auto" />
+                    <span
+                        className="text-xl font-bold leading-none tracking-[-1.2px]"
+                        style={{ fontFamily: 'var(--font-vh-display), sans-serif' }}
+                    >
+                        viral<span className="font-normal">highlight</span>
                     </span>
-                    <Image
-                        src="/img/Logo.png"
-                        alt=""
-                        width={56}
-                        height={56}
-                        className="h-14 w-14 object-contain"
-                        priority
-                        aria-hidden="true"
-                    />
                 </Link>
 
                 {/* Desktop nav */}
                 <div className="hidden items-center gap-0.5 md:flex">
                     <Link
                         href={`/${locale}/tools`}
-                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                        className="px-3.5 py-2 text-xs font-bold text-[#292824] transition-opacity hover:opacity-55 dark:text-zinc-300"
                     >
                         {t('tools')}
                     </Link>
                     <Link
                         href={`/${locale}/blog`}
-                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                        className="px-3.5 py-2 text-xs font-bold text-[#292824] transition-opacity hover:opacity-55 dark:text-zinc-300"
                     >
                         {t('blog')}
                     </Link>
                     <Link
                         href={`/${locale}/pricing`}
-                        className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                        className="px-3.5 py-2 text-xs font-bold text-[#292824] transition-opacity hover:opacity-55 dark:text-zinc-300"
                     >
                         {t('pricing')}
                     </Link>
@@ -188,12 +184,15 @@ export default function Navbar() {
                         <>
                             <Link
                                 href={`/${locale}/login`}
-                                className="rounded-md px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                                className="px-3.5 py-2 text-xs font-bold text-[#292824] transition-opacity hover:opacity-55 dark:text-zinc-300"
                             >
                                 {t('login')}
                             </Link>
-                            <Link href={`/${locale}/signup`} className="btn-primary py-2 text-sm">
-                                {t('signup')}
+                            <Link
+                                href={`/${locale}/signup`}
+                                className="inline-flex min-h-10 items-center gap-4 rounded-sm bg-[#292824] px-4 text-xs font-extrabold text-[#fffdf8] transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_rgba(41,40,36,0.16)] dark:bg-[#c8f451] dark:text-[#292824]"
+                            >
+                                {t('signup')} <span aria-hidden="true">↗</span>
                             </Link>
                         </>
                     )}
@@ -219,7 +218,7 @@ export default function Navbar() {
             {mobileOpen && (
                 <div
                     id="mobile-menu"
-                    className="border-t border-zinc-100 bg-white px-4 pb-5 pt-3 md:hidden dark:border-zinc-800 dark:bg-zinc-950"
+                    className="border-t border-[#292824]/20 bg-[#f1eee7] px-4 pb-5 pt-3 md:hidden dark:border-zinc-800 dark:bg-zinc-950"
                     role="dialog"
                     aria-modal="true"
                     aria-label={tx('mobile_navigation')}

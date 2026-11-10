@@ -4,9 +4,10 @@ import { useTranslations } from 'next-intl'
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { BookmarkCheck, Bookmark, Trash2, ExternalLink, Library, ArrowRight, Eye, Heart, Share2 } from 'lucide-react'
+import { Bookmark, Trash2, ExternalLink, Library, ArrowRight, Eye, Heart, Share2 } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import PageHero from '@/components/editorial/PageHero'
 import { viralLibraryDB, type ScrapedVideo } from '@/lib/data/viral-library-db'
 import PostDetailModal from '@/components/viral-library/PostDetailModal'
 
@@ -77,27 +78,16 @@ export default function SavedInspirationPage() {
     }
 
     return (
-        <div className="min-h-screen bg-slate-50">
+        <div className="min-h-screen bg-[#f1eee7]">
             <Navbar />
 
-            {/* Header */}
-            <div className="bg-white border-b border-slate-100">
-                <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8">
-                    <div className="flex items-center gap-3 mb-2">
-                        <div className="w-10 h-10 bg-brand-100 rounded-2xl flex items-center justify-center">
-                            <BookmarkCheck className="w-5 h-5 text-brand-600" />
-                        </div>
-                        <div>
-                            <h1 className="text-2xl font-extrabold text-slate-900">{t('title')}</h1>
-                            <p className="text-sm text-slate-500">
-                                {savedPosts.length === 0
-                                    ? t('no_posts')
-                                    : t('count_label', { count: savedPosts.length })}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <PageHero
+                size="md"
+                eyebrow="Dashboard"
+                title={t('title')}
+                lede={savedPosts.length === 0 ? t('no_posts') : t('count_label', { count: savedPosts.length })}
+                image={{ src: '/img/chica_chat.png', width: 356, height: 312 }}
+            />
 
             <main className="mx-auto max-w-5xl px-4 sm:px-6 py-10">
                 {loading ? (

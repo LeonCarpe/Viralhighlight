@@ -7,9 +7,11 @@ import { unstable_cache } from 'next/cache'
 import { sql } from '@/lib/db'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import PageHero from '@/components/editorial/PageHero'
 import Link from 'next/link'
-import { Clock, Sparkles, Copy, ExternalLink } from 'lucide-react'
+import { Clock, Sparkles, ExternalLink } from 'lucide-react'
 import { formatTimeAgo } from '@/lib/i18n/relative-time'
+import { CopyButton } from '@/components/history/CopyButton'
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await props.params
@@ -28,9 +30,11 @@ interface HistoryEntry {
 }
 
 function formatToolName(slug: string): string {
-    return slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+    return slug
+        .split('-')
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ')
 }
-
 
 const getHistory = unstable_cache(
     async (userId: string) => {
@@ -48,11 +52,9 @@ const getHistory = unstable_cache(
 )
 
 export default async function HistoryPage(props: { params: Promise<{ locale: string }> }) {
-    const params = await props.params;
+    const params = await props.params
 
-    const {
-        locale
-    } = params;
+    const { locale } = params
     const tx = await getTranslations({ locale, namespace: 'history_page' })
 
     const session = await getServerSession(authOptions)
@@ -66,19 +68,24 @@ export default async function HistoryPage(props: { params: Promise<{ locale: str
     }
 
     return (
-        <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
+        <div className="flex min-h-screen flex-col bg-[#f1eee7]">
             <Navbar />
             <main className="flex-grow">
-                <div className="mx-auto max-w-4xl px-4 sm:px-6 py-12">
-                    <div className="mb-8">
-                        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">{tx('generation_history')}</h1>
-                        <p className="mt-2 text-slate-500 dark:text-slate-400">{tx('your_last_50_ai_generated_results')}</p>
-                    </div>
-
+                <PageHero
+                    size="md"
+                    eyebrow="Dashboard"
+                    title={tx('generation_history')}
+                    lede={tx('your_last_50_ai_generated_results')}
+                    stripLeft={`${history.length} / 50`}
+                    stripRight="ViralHighlight"
+                />
+                <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
                     {history.length === 0 ? (
                         <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-16 text-center">
                             <Sparkles className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600 mb-4" />
-                            <h2 className="text-lg font-bold text-slate-700 dark:text-slate-300">{tx('no_generations_yet')}</h2>
+                            <h2 className="text-lg font-bold text-slate-700 dark:text-slate-300">
+                                {tx('no_generations_yet')}
+                            </h2>
                             <p className="mt-2 text-sm text-slate-400">{tx('use_any_tool_and_your_results')}</p>
                             <Link href={`/${locale}/tools`} className="btn-primary mt-6 inline-flex">
                                 {tx('browse_tools')}
@@ -94,7 +101,10 @@ export default async function HistoryPage(props: { params: Promise<{ locale: str
                                     .slice(0, 120)
 
                                 return (
-                                    <div key={entry.id} className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
+                                    <div
+                                        key={entry.id}
+                                        className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6"
+                                    >
                                         <div className="flex items-start justify-between gap-4 flex-wrap">
                                             <div>
                                                 <div className="flex items-center gap-2">
@@ -102,9 +112,12 @@ export default async function HistoryPage(props: { params: Promise<{ locale: str
                                                         {formatToolName(entry.tool_slug)}
                                                     </span>
                                                     <span className="text-xs text-slate-400 flex items-center gap-1">
-                                                        <Clock size={11} /> {formatTimeAgo(entry.created_at, locale, tx('just_now'))}
+                                                        <Clock size={11} />{' '}
+                                                        {formatTimeAgo(entry.created_at, locale, tx('just_now'))}
                                                     </span>
-                                                    <span className="text-xs text-slate-400">{entry.credits_used} credit{entry.credits_used !== 1 ? 's' : ''}</span>
+                                                    <span className="text-xs text-slate-400">
+                                                        {entry.credits_used} credit{entry.credits_used !== 1 ? 's' : ''}
+                                                    </span>
                                                 </div>
                                                 {inputSummary && (
                                                     <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 italic line-clamp-1">
@@ -122,19 +135,18 @@ export default async function HistoryPage(props: { params: Promise<{ locale: str
 
                                         <div className="mt-4 space-y-2">
                                             {entry.results.slice(0, 3).map((result, i) => (
-                                                <div key={i} className="group flex items-start gap-3 rounded-xl bg-slate-50 dark:bg-slate-800 px-4 py-3 text-sm text-slate-700 dark:text-slate-300">
+                                                <div
+                                                    key={i}
+                                                    className="group flex items-start gap-3 rounded-xl bg-slate-50 dark:bg-slate-800 px-4 py-3 text-sm text-slate-700 dark:text-slate-300"
+                                                >
                                                     <span className="flex-1 line-clamp-2">{result}</span>
-                                                    <button
-                                                        onClick={() => navigator.clipboard.writeText(result)}
-                                                        className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0 text-slate-400 hover:text-brand-600"
-                                                        title={tx('copy')}
-                                                    >
-                                                        <Copy size={13} />
-                                                    </button>
+                                                    <CopyButton text={result} title={tx('copy')} />
                                                 </div>
                                             ))}
                                             {entry.results.length > 3 && (
-                                                <p className="text-xs text-slate-400 pl-4">{tx('more_results', { count: entry.results.length - 3 })}</p>
+                                                <p className="text-xs text-slate-400 pl-4">
+                                                    {tx('more_results', { count: entry.results.length - 3 })}
+                                                </p>
                                             )}
                                         </div>
                                     </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { DM_Mono, DM_Sans, Space_Grotesk } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { LOCALES, LOCALE_TAGS, toLocale } from '@/lib/i18n/locales'
@@ -18,11 +18,15 @@ import Script from 'next/script'
 import { Toaster } from 'sonner'
 import '../globals.css'
 
-const inter = Inter({
-    subsets: ['latin', 'latin-ext', 'cyrillic'],
+const displayFont = Space_Grotesk({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-vh-display' })
+const bodyFont = DM_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-vh-body' })
+const monoFont = DM_Mono({
+    subsets: ['latin', 'latin-ext'],
+    weight: ['400', '500'],
     display: 'swap',
-    variable: '--font-inter',
+    variable: '--font-vh-mono',
 })
+const fontVariables = [displayFont, bodyFont, monoFont].map(font => font.variable).join(' ')
 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
@@ -64,8 +68,8 @@ export default async function LocaleLayout(props: { children: React.ReactNode; p
     const messages = await getMessages()
 
     return (
-        <html lang={LOCALE_TAGS[toLocale(locale)]} className={inter.variable} suppressHydrationWarning>
-            <body className={inter.className}>
+        <html lang={LOCALE_TAGS[toLocale(locale)]} className={fontVariables} suppressHydrationWarning>
+            <body className={bodyFont.className}>
                 <ThemeProvider>
                     <OrganizationJsonLd />
                     <SessionProvider>

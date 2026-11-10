@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #09090b;
-  --muted: #71717a;
-  --border: #e4e4e7;
-  --surface: #fafafa;
-  --surface-2: #f4f4f5;
-  --radius: 0.5rem;
+  --background: #f1eee7;
+  --foreground: #292824;
+  --muted: #77736b;
+  --border: #d9d2c5;
+  --surface: #fffdf8;
+  --surface-2: #e7e1d6;
+  --radius: 2px;
 }
 
 * {
@@ -25,7 +25,7 @@ html {
 }
 
 body {
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-vh-body), system-ui, sans-serif;
   background: var(--background);
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
@@ -39,9 +39,14 @@ body {
     line-height: 1.2;
   }
 
+  h1, h2, h3 {
+    font-family: var(--font-vh-display), system-ui, sans-serif;
+    letter-spacing: -0.045em;
+  }
+
   ::selection {
-    background-color: rgba(99, 102, 241, 0.15);
-    color: inherit;
+    background-color: #c8f451;
+    color: #292824;
   }
 }
 
@@ -157,7 +162,7 @@ body {
   }
 
   .badge-instagram {
-    @apply badge bg-gradient-to-r from-purple-500 to-pink-500 text-white;
+    @apply badge bg-pink-600 text-white;
   }
 
   .badge-youtube {
@@ -165,7 +170,7 @@ body {
   }
 
   .badge-premium {
-    @apply badge bg-gradient-to-r from-amber-400 to-orange-400 text-white shadow-xs;
+    @apply badge bg-accent-500 text-zinc-900;
   }
 
   .badge-success {
@@ -208,7 +213,7 @@ body {
   }
 
   .label {
-    @apply text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500;
+    @apply font-mono text-[11px] font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-500;
   }
 
   /* ── Section layout ── */
@@ -250,16 +255,80 @@ body {
 
   /* ── Gradient text ── */
   .gradient-text {
-    @apply bg-gradient-to-r from-brand-500 to-accent-500 bg-clip-text text-transparent;
+    @apply text-accent-600;
   }
 
   .gradient-text-light {
-    @apply bg-gradient-to-r from-brand-300 to-accent-300 bg-clip-text text-transparent;
+    @apply text-brand-300;
   }
 
   /* ── Tool & Result cards ── */
   .result-card {
     @apply card p-4 hover:border-brand-200;
+  }
+
+  /* ── Editorial system (shared with the landing) ── */
+  .ed-wrap {
+    @apply mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10;
+  }
+
+  .ed-eyebrow {
+    @apply flex items-center gap-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em];
+  }
+
+  .ed-eyebrow::before {
+    content: "";
+    @apply inline-block h-0.5 w-6 flex-shrink-0 bg-accent-500;
+  }
+
+  .ed-h2 {
+    @apply font-display text-4xl font-bold leading-[0.92] tracking-[-0.07em] sm:text-5xl lg:text-6xl;
+  }
+
+  .ed-meta {
+    @apply font-mono text-[10px] uppercase tracking-[0.08em] text-zinc-500;
+  }
+
+  .ed-tag {
+    @apply inline-block bg-brand-300 px-2 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.08em] text-zinc-900;
+  }
+
+  .ed-tag-dark {
+    @apply inline-block bg-zinc-900 px-2 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.08em] text-brand-300;
+  }
+
+  .ed-btn {
+    @apply inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-6 rounded-sm px-6 text-xs font-extrabold transition duration-200;
+    @apply hover:-translate-y-[3px] hover:shadow-[5px_5px_0_rgba(41,40,36,0.16)];
+    @apply disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .ed-btn-lime {
+    @apply ed-btn bg-brand-300 text-zinc-900;
+  }
+
+  .ed-btn-dark {
+    @apply ed-btn bg-zinc-900 text-white;
+  }
+
+  .ed-btn-line {
+    @apply ed-btn border border-zinc-900 text-zinc-900;
+  }
+
+  .ed-grid {
+    @apply grid border-l border-t border-zinc-900/20;
+  }
+
+  .ed-cell {
+    @apply relative flex flex-col border-b border-r border-zinc-900/20 p-6 transition-colors duration-200 hover:bg-white;
+  }
+
+  .ed-panel {
+    @apply border border-zinc-900 bg-white shadow-[8px_10px_0_rgba(41,40,36,0.12)];
+  }
+
+  .ed-row {
+    @apply flex items-center gap-4 border-b border-zinc-900/20 py-3.5;
   }
 
   /* ── Misc ── */
@@ -302,10 +371,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
+  background: #c5bdaf;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1aa;
+  background: #a39c90;
 }
