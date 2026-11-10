@@ -161,7 +161,9 @@
       "generic": "Une erreur s'est produite"
     },
     "login_meta_title": "Se connecter",
-    "signup_meta_title": "S'inscrire"
+    "signup_meta_title": "S'inscrire",
+    "invalid_json": "Corps de la requête invalide",
+    "invalid_input": "Saisie invalide. Vérifiez votre e-mail, votre mot de passe (8 caractères minimum) et votre nom."
   },
   "library_categories": {
     "hooks": {
@@ -1931,23 +1933,23 @@
     "other": "Other"
   },
   "footer": {
-    "tagline": "AI-powered tools for social media creators. Go viral, faster.",
-    "platform": "Platform",
+    "tagline": "Des outils propulsés par l'IA pour les créateurs de réseaux sociaux. Devenez viral, plus vite.",
+    "platform": "Plateforme",
     "tools": "Outils",
-    "top_tools": "Top Tools",
-    "resources": "Resources",
-    "company": "Company",
+    "top_tools": "Outils populaires",
+    "resources": "Ressources",
+    "company": "Entreprise",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation",
     "contact": "Contact",
     "pricing": "Tarification",
-    "rights": "All rights reserved.",
-    "made_by": "Made by <link>Leon Carpe Studios</link>",
+    "rights": "Tous droits réservés.",
+    "made_by": "Créé par <link>Leon Carpe Studios</link>",
     "dashboard": "Tableau de bord",
-    "more": "More",
+    "more": "Plus",
     "contact_heading": "Contact",
-    "home_link": "ViralHighlight home",
-    "languages": "Languages"
+    "home_link": "Accueil ViralHighlight",
+    "languages": "Langues"
   },
   "seo": {
     "site_name": "ViralHighlight",
@@ -2042,7 +2044,14 @@
       "n16_changes_to_terms": "16. Changes to Terms",
       "we_may_update_these_terms_periodically": "We may update these Terms periodically. We will notify you of material changes by email at least 30 days before the effective date. Continued use of the Service after that date constitutes acceptance of the new terms. If you do not agree with the changes, you must cancel your subscription and stop using the Service before the effective date.",
       "n17_contact": "17. Contact",
-      "if_you_have_questions_about_these": "If you have questions about these Terms of Service, contact us at:"
+      "if_you_have_questions_about_these": "If you have questions about these Terms of Service, contact us at:",
+      "n17_account_deletion_policy": "17. Politique de suppression de compte",
+      "free_plan_accounts_inactive_for_30": "Les comptes du plan gratuit inactifs pendant 30 jours seront automatiquement supprimés, ainsi que toutes les données associées, y compris l'historique des générations et les contenus enregistrés. Les abonnements Pro ne sont jamais supprimés pour cause d'inactivité.",
+      "inactivity_is_defined_as_no_login": "L'inactivité se définit par l'absence de connexion, d'utilisation des outils ou de mise à jour du compte.",
+      "n18_free_tool_usage_limit": "18. Limite d'utilisation gratuite des outils",
+      "guests_without_an_account_may_use": "Les invités sans compte peuvent utiliser une génération gratuite d'outil par adresse IP (à vie). Ensuite, les invités doivent s'inscrire ou se connecter pour continuer à utiliser les outils.",
+      "this_limit_prevents_abuse_and_ensures": "Cette limite prévient les abus et garantit un accès équitable au Service.",
+      "n19_contact": "19. Contact"
     },
     "privacy_page": {
       "privacy_policy_viralhighlight": "Privacy Policy | ViralHighlight",
@@ -2771,7 +2780,9 @@
     "read_article": "Read article",
     "back": "Back to Blog",
     "previous": "Précédent",
-    "next": "Suivant"
+    "next": "Suivant",
+    "breadcrumb_label": "Blog",
+    "hero_eyebrow": "Blog"
   },
   "howto": {
     "name": "How to use {tool}",
@@ -3298,30 +3309,31 @@
     "plan_free": "Free"
   },
   "onboarding_modal": {
-    "welcome_to_viralhighlight": "Welcome to ViralHighlight",
-    "everything_you_need_to_get_started": "Everything you need to get started",
-    "ai_content_tools": "AI content tools",
-    "generate_hooks_scripts_video_ideas_and": "Generate hooks, scripts, video ideas and more in seconds.",
-    "n50_free_credits_every_month": "50 free credits every month",
-    "each_tool_uses_4_20_credits": "Each tool uses 4–20 credits. Credits reset monthly.",
-    "viral_library": "Bibliothèque Virale",
-    "explore_proven_viral_patterns_from_top": "Explore proven viral patterns from top posts.",
-    "generation_history": "Generation history",
-    "access_everything_you_ve_generated_from": "Access everything you've generated from your dashboard.",
-    "start_creating": "Start creating",
-    "maybe_later": "Maybe later",
+    "welcome_to_viralhighlight": "Bienvenue sur ViralHighlight",
+    "everything_you_need_to_get_started": "Tout ce dont vous avez besoin pour commencer",
+    "ai_content_tools": "Outils de contenu IA",
+    "generate_hooks_scripts_video_ideas_and": "Générez des accroches, des scripts, des idées de vidéos et plus encore en quelques secondes.",
+    "n50_free_credits_every_month": "50 crédits gratuits chaque mois",
+    "each_tool_uses_4_20_credits": "Chaque outil utilise 4 à 20 crédits. Les crédits se renouvellent chaque mois.",
+    "viral_library": "Bibliothèque virale",
+    "explore_proven_viral_patterns_from_top": "Explorez les schémas viraux éprouvés des meilleures publications.",
+    "generation_history": "Historique des générations",
+    "access_everything_you_ve_generated_from": "Retrouvez tout ce que vous avez généré depuis votre tableau de bord.",
+    "start_creating": "Commencer à créer",
+    "maybe_later": "Plus tard",
     "close": "Fermer"
   },
   "navbar": {
-    "history": "History",
-    "sign_out": "Sign out",
-    "main_navigation": "Main navigation",
-    "home_link": "ViralHighlight home",
-    "close_menu": "Close menu",
-    "open_menu": "Open menu",
-    "mobile_navigation": "Mobile navigation",
+    "history": "Historique",
+    "sign_out": "Se déconnecter",
+    "main_navigation": "Navigation principale",
+    "home_link": "Accueil ViralHighlight",
+    "close_menu": "Fermer le menu",
+    "open_menu": "Ouvrir le menu",
+    "mobile_navigation": "Navigation mobile",
     "plan_pro": "Pro",
-    "plan_free": "Free"
+    "plan_free": "Gratuit",
+    "pro_label": "Pro"
   },
   "survey": {
     "title": "Partagez vos commentaires",
@@ -3335,7 +3347,7 @@
     "select_rating": "Veuillez sélectionner une note",
     "success": "Merci pour vos commentaires!",
     "error": "Erreur lors de l'envoi du sondage",
-    "stars": "{count} of 5 stars"
+    "stars": "{count} sur 5 étoiles"
   },
   "generic_tool_page": {
     "seo": {
@@ -3397,13 +3409,14 @@
   "dashboard_page": {
     "use_now": "Utiliser maintenant",
     "meta_title": "Dashboard — ViralHighlight",
-    "meta_description": "Votre tableau de bord de générateur IA."
+    "meta_description": "Votre tableau de bord de générateur IA.",
+    "page_eyebrow": "Tableau de bord"
   },
   "home_meta": {
     "viralhighlight_ai_tools_for_social_media": "ViralHighlight — Outils IA pour les créateurs de médias sociaux"
   },
   "pricing_page": {
-    "failed_to_process_payment": "Failed to process payment",
+    "failed_to_process_payment": "Échec du traitement du paiement",
     "simple_pricing": "Prix simples",
     "choose_the_plan_that_best_fits": "Choisissez le plan qui correspond le mieux à vos besoins de création de contenu.",
     "free_version": "Version gratuite",
@@ -3414,15 +3427,18 @@
     "standard_support": "Support standard",
     "start_for_free": "Commencer gratuitement",
     "popular": "Populaire",
-    "credits": "Credits",
-    "one_time": "one-time",
-    "perfect_for_creators_who_need_an": "Perfect for creators who need an extra boost for their social media.",
-    "n1_000_immediate_credits": "1,000 Immediate credits",
-    "valid_for_all_tools": "Valid for all tools",
-    "never_expires": "Never expires",
-    "priority_support": "Priority support",
-    "buy_now": "Buy Now",
-    "secure_payment_processed_by_stripe": "Secure payment processed by Stripe"
+    "credits": "Crédits",
+    "one_time": "paiement unique",
+    "perfect_for_creators_who_need_an": "Idéal pour les créateurs qui ont besoin d'un coup de pouce supplémentaire pour leurs réseaux sociaux.",
+    "n1_000_immediate_credits": "1 000 crédits immédiats",
+    "valid_for_all_tools": "Valable pour tous les outils",
+    "never_expires": "N'expire jamais",
+    "priority_support": "Support prioritaire",
+    "buy_now": "Acheter maintenant",
+    "secure_payment_processed_by_stripe": "Paiement sécurisé traité par Stripe",
+    "price_free": "{amount, number, ::currency/EUR}",
+    "credits_amount": "{count, number}",
+    "price_one_time": "{amount, number, ::currency/EUR}"
   },
   "viral_radar_page": {
     "upgrade_to_pro_to_track_accounts": "Upgrade to Pro to track accounts and receive real-time viral alerts.",
@@ -3728,5 +3744,23 @@
     "submit": "Envoyer",
     "close": "Fermer",
     "thanks": "Merci !"
+  },
+  "json_ld": {
+    "org_description": "Outils de création de contenu propulsés par l'IA pour les créateurs de réseaux sociaux. Générez des accroches, des scripts, des légendes, des hashtags et des idées de vidéos pour TikTok, Instagram et YouTube.",
+    "feature_hooks": "Générateur d'accroches IA — 15 modèles d'accroches virales",
+    "feature_video_ideas": "Générateur d'idées de vidéos — 12 formats de contenu viral",
+    "feature_scripts": "Générateur de scripts — scripts vidéo complets avec accroches et CTA",
+    "feature_captions": "Générateur de légendes — légendes optimisées pour les enregistrements et les partages",
+    "feature_hashtags": "Générateur de hashtags — ensembles de hashtags ciblés par niche",
+    "feature_bios": "Générateur de bios — bios de réseaux sociaux à fort taux de conversion",
+    "feature_titles": "Générateur de titres — titres YouTube et TikTok optimisés pour le clic",
+    "feature_trends": "Détecteur de tendances virales — signaux de tendance par niche propulsés par l'IA",
+    "feature_library": "Bibliothèque virale — parcourez des schémas de publications virales éprouvés",
+    "feature_niche_finder": "Chercheur de niche — évaluez la viabilité et la monétisation d'une niche",
+    "feature_engagement": "Calculateur d'engagement — prédisez la performance de votre contenu",
+    "free_plan": "Plan gratuit",
+    "pro_plan": "Plan Pro",
+    "free_plan_description": "Crédits IA gratuits pour démarrer, accès à tous les outils",
+    "pro_plan_description": "1 000 crédits IA, support prioritaire, historique complet"
   }
 }
