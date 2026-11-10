@@ -1,6 +1,9 @@
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import { ArrowLeft, ExternalLink, Copy } from 'lucide-react';
+import { Copy } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import PageHero from '@/components/editorial/PageHero';
 import { notFound } from 'next/navigation';
 import fs from 'fs';
 import path from 'path';
@@ -95,45 +98,32 @@ export default async function NichePage(
     const categoryTitle = t(`${config.id.replace(/-/g, '_')}.title` as any);
 
     return (
-        <div className="min-h-screen bg-[#FDFCFB] pt-32 pb-20 px-4 md:px-8">
-            <div className="max-w-6xl mx-auto">
-                <Link
-                    href={`/${locale}/viral-library/${category}`}
-                    className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-black mb-12 transition-colors group"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-                    {categoryTitle}
-                </Link>
+        <div className="min-h-screen bg-[#f1eee7]">
+            <Navbar />
+            <main id="main-content">
+                <PageHero
+                    size="md"
+                    eyebrow={`${categoryTitle} / ${nicheName}`}
+                    title={`Viral ${nicheName} ${categoryTitle}`}
+                    lede={tx('intro', { category: categoryTitle.toLowerCase(), niche: nicheName })}
+                    stripLeft={<Link href={`/${locale}/viral-library/${category}`}>← {categoryTitle}</Link>}
+                    stripRight={`01 — ${String(items.length).padStart(2, '0')}`}
+                />
 
-                <div className="mb-16">
-                    <div className="flex items-center gap-3 mb-4">
-                        <span className="px-4 py-1 bg-black text-white text-xs font-bold rounded-full uppercase tracking-widest">
-                            {categoryTitle}
-                        </span>
-                        <span className="text-gray-400">•</span>
-                        <span className="text-gray-500 font-medium">{nicheName}</span>
-                    </div>
-                    <h1 className="text-4xl md:text-5xl font-bold text-black mb-6 tracking-tight">
-                        Viral {nicheName} {categoryTitle}
-                    </h1>
-                    <p className="text-xl text-gray-600 max-w-2xl leading-relaxed">
-                        {tx('intro', { category: categoryTitle.toLowerCase(), niche: nicheName })}
-                    </p>
-                </div>
-
-                <div className="grid grid-cols-1 gap-6">
+                <section className="ed-wrap py-14">
+                <div className="border-t border-zinc-900/20">
                     {items.map((item, idx) => (
                         <div
                             key={idx}
-                            className="bg-white border border-gray-200 rounded-[2rem] p-8 hover:border-black transition-all group"
+                            className="group border-b border-zinc-900/20 px-2 py-8 transition-colors hover:bg-white sm:px-6"
                         >
                             {category === 'hooks' && (
                                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                                     <div className="flex-1">
-                                        <span className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 block">{tx('topic', { topic: item.topic })}</span>
-                                        <p className="text-2xl font-bold text-black leading-tight">"{item.hook}"</p>
+                                        <span className="ed-meta mb-3 block">{tx('topic', { topic: item.topic })}</span>
+                                        <p className="font-display text-2xl font-bold leading-tight tracking-[-0.04em] text-zinc-900 sm:text-3xl">"{item.hook}"</p>
                                     </div>
-                                    <button className="flex items-center gap-2 px-6 py-3 bg-gray-50 hover:bg-black hover:text-white rounded-full transition-all text-sm font-bold self-start md:self-center">
+                                    <button className="flex items-center gap-2 self-start border border-zinc-900 px-5 py-2.5 text-xs font-extrabold text-zinc-900 transition-colors hover:bg-zinc-900 hover:text-white md:self-center">
                                         <Copy className="w-4 h-4" />
                                         {tx('copy_hook')}
                                     </button>
@@ -143,18 +133,18 @@ export default async function NichePage(
                             {category === 'video-ideas' && (
                                 <div className="flex flex-col gap-4">
                                     <div className="flex items-center gap-2">
-                                        <span className="px-3 py-1 bg-purple-50 text-purple-600 text-[10px] font-bold rounded-full uppercase tracking-wider">{item.format}</span>
+                                        <span className="ed-tag">{item.format}</span>
                                     </div>
-                                    <h3 className="text-2xl font-bold text-black leading-tight">"{item.hook}"</h3>
+                                    <h3 className="font-display text-2xl font-bold leading-tight tracking-[-0.04em] text-zinc-900 sm:text-3xl">"{item.hook}"</h3>
                                     <p className="text-gray-600 text-lg leading-relaxed">{item.videoIdea}</p>
                                 </div>
                             )}
 
                             {category === 'hashtags' && (
                                 <div className="flex items-center justify-between">
-                                    <span className="text-2xl font-bold text-black tracking-tight">{item.hashtag}</span>
-                                    <span className={`px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest ${item.competition === 'popular' ? 'bg-red-50 text-red-600' :
-                                            item.competition === 'medium' ? 'bg-orange-50 text-orange-600' : 'bg-green-50 text-green-600'
+                                    <span className="font-display text-2xl font-bold tracking-[-0.04em] text-zinc-900">{item.hashtag}</span>
+                                    <span className={`px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] ${item.competition === 'popular' ? 'bg-zinc-900 text-brand-300' :
+                                            item.competition === 'medium' ? 'bg-accent-500 text-zinc-900' : 'bg-brand-300 text-zinc-900'
                                         }`}>
                                         {item.competition}
                                     </span>
@@ -163,9 +153,9 @@ export default async function NichePage(
 
                             {category === 'script-frameworks' && (
                                 <div className="flex flex-col gap-6">
-                                    <h3 className="text-2xl font-bold text-black">{item.structureName}</h3>
-                                    <div className="bg-gray-50 rounded-2xl p-6">
-                                        <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">{tx('content_flow')}</p>
+                                    <h3 className="font-display text-2xl font-bold tracking-[-0.04em] text-zinc-900">{item.structureName}</h3>
+                                    <div className="bg-zinc-100 p-6">
+                                        <p className="ed-meta mb-4">{tx('content_flow')}</p>
                                         <ul className="space-y-3">
                                             {item.contentFlow.map((step: string, sIdx: number) => (
                                                 <li key={sIdx} className="flex gap-3 text-gray-700">
@@ -181,14 +171,14 @@ export default async function NichePage(
 
                             {category === 'content-plans' && (
                                 <div className="flex flex-col md:flex-row gap-6">
-                                    <div className="w-16 h-16 bg-black text-white rounded-2xl flex items-center justify-center flex-shrink-0">
+                                    <div className="flex h-16 w-16 flex-shrink-0 -rotate-3 items-center justify-center bg-brand-300 font-display text-zinc-900">
                                         <span className="text-2xl font-bold">D{item.day}</span>
                                     </div>
                                     <div className="flex-1">
                                         <div className="flex items-center gap-2 mb-2">
-                                            <span className="px-3 py-1 bg-blue-50 text-blue-600 text-[10px] font-bold rounded-full uppercase tracking-wider">{item.format}</span>
+                                            <span className="ed-tag">{item.format}</span>
                                         </div>
-                                        <h3 className="text-xl font-bold text-black mb-2">{item.hook}</h3>
+                                        <h3 className="mb-2 font-display text-xl font-bold tracking-[-0.04em] text-zinc-900">{item.hook}</h3>
                                         <p className="text-gray-600 leading-relaxed">{item.idea}</p>
                                     </div>
                                 </div>
@@ -197,29 +187,24 @@ export default async function NichePage(
                     ))}
                 </div>
 
-                <div className="mt-24 p-12 bg-white border border-gray-100 rounded-[2.5rem] text-center relative overflow-hidden shadow-sm">
-                    <h2 className="text-3xl font-bold mb-6 tracking-tight text-black">
-                        {tx('automate', { niche: nicheName })}
-                    </h2>
-                    <p className="text-gray-600 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
-                        {tx('stop_guessing_use_our_ai_tools')}
-                    </p>
-                    <div className="flex flex-col sm:flex-row justify-center gap-4">
-                        <Link
-                            href={`/${locale}/tools`}
-                            className="inline-flex items-center justify-center bg-black text-white px-10 py-5 rounded-full font-bold hover:bg-gray-800 transition-all"
-                        >
-                            {tx('all_ai_tools')}
-                        </Link>
-                        <Link
-                            href={`/${locale}/tools/hook-generator`}
-                            className="inline-flex items-center justify-center bg-white border border-gray-200 text-black px-10 py-5 rounded-full font-bold hover:border-black transition-all"
-                        >
-                            {tx('generate_custom_hooks')}
-                        </Link>
+                </section>
+
+                <section className="bg-accent-500 py-20 text-zinc-900">
+                    <div className="ed-wrap">
+                        <h2 className="ed-h2 max-w-3xl">{tx('automate', { niche: nicheName })}</h2>
+                        <p className="mt-5 max-w-xl text-sm leading-relaxed">{tx('stop_guessing_use_our_ai_tools')}</p>
+                        <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+                            <Link href={`/${locale}/tools`} className="ed-btn-dark">
+                                {tx('all_ai_tools')} <span aria-hidden="true">↗</span>
+                            </Link>
+                            <Link href={`/${locale}/tools/hook-generator`} className="ed-btn-line">
+                                {tx('generate_custom_hooks')} <span aria-hidden="true">↗</span>
+                            </Link>
+                        </div>
                     </div>
-                </div>
-            </div>
+                </section>
+            </main>
+            <Footer />
         </div>
     );
 }

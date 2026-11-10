@@ -1,6 +1,8 @@
 import { getTranslations } from 'next-intl/server'
 import Link from 'next/link'
-import { ChevronRight, ArrowLeft } from 'lucide-react'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+import PageHero from '@/components/editorial/PageHero'
 import { notFound, redirect } from 'next/navigation'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
@@ -81,53 +83,53 @@ export default async function CategoryPage(props: { params: Promise<{ locale: st
     const categoryDescription = t(`${config.id.replace(/-/g, '_')}.description` as any)
 
     return (
-        <div className="min-h-screen bg-[#FDFCFB] pt-32 pb-20 px-4 md:px-8">
-            <div className="max-w-6xl mx-auto">
-                <Link
-                    href={`/${locale}/viral-library`}
-                    className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-black mb-12 transition-colors group"
-                >
-                    <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-                    {navT('viral_library')}
-                </Link>
-
-                <div className="mb-16">
-                    <h1 className="text-4xl md:text-5xl font-bold text-black mb-6 tracking-tight">{categoryTitle}</h1>
-                    <p className="text-xl text-gray-600 max-w-2xl leading-relaxed">{categoryDescription}</p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {groups.map(group => (
-                        <Link
-                            key={group}
-                            href={`/${locale}/viral-library/${category}/${group.toLowerCase().replace(/\s+/g, '-')}`}
-                            className="bg-white border border-gray-200 rounded-3xl p-8 hover:border-black transition-all hover:shadow-xl group"
-                        >
-                            <div className="flex justify-between items-center">
-                                <span className="text-xl font-bold text-black">{group}</span>
-                                <ChevronRight className="w-6 h-6 text-gray-300 group-hover:text-black transition-colors" />
-                            </div>
+        <div className="min-h-screen bg-[#f1eee7]">
+            <Navbar />
+            <main id="main-content">
+                <PageHero
+                    size="md"
+                    eyebrow={navT('viral_library')}
+                    title={categoryTitle}
+                    lede={categoryDescription}
+                    stripLeft={
+                        <Link href={`/${locale}/viral-library`}>
+                            ← {navT('viral_library')}
                         </Link>
-                    ))}
-                </div>
+                    }
+                    stripRight={`01 — ${String(groups.length).padStart(2, '0')}`}
+                />
 
-                <div className="mt-24 p-12 bg-black rounded-[2.5rem] text-center text-white relative overflow-hidden">
-                    <div className="relative z-10">
-                        <h2 className="text-3xl font-bold mb-6 italic tracking-tight">
-                            {tx('need_custom', { category: categoryTitle.toLowerCase() })}
-                        </h2>
-                        <p className="text-gray-400 text-lg mb-10 max-w-xl mx-auto">
+                <section className="ed-wrap py-14">
+                    <div className="ed-grid md:grid-cols-2 lg:grid-cols-3">
+                        {groups.map((group, i) => (
+                            <Link
+                                key={group}
+                                href={`/${locale}/viral-library/${category}/${group.toLowerCase().replace(/\s+/g, '-')}`}
+                                className="ed-cell min-h-[130px] justify-between text-zinc-900"
+                            >
+                                <span className="ed-meta">{String(i + 1).padStart(2, '0')}</span>
+                                <span className="flex items-end justify-between gap-4">
+                                    <span className="font-display text-2xl font-bold leading-none tracking-[-0.05em]">{group}</span>
+                                    <span aria-hidden="true">↗</span>
+                                </span>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="bg-zinc-900 py-20 text-zinc-50">
+                    <div className="ed-wrap">
+                        <h2 className="ed-h2 max-w-3xl">{tx('need_custom', { category: categoryTitle.toLowerCase() })}</h2>
+                        <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-400">
                             {tx('our_ai_tools_can_generate_thousands')}
                         </p>
-                        <Link
-                            href={`/${locale}/tools`}
-                            className="inline-block bg-white text-black px-10 py-5 rounded-full font-bold hover:bg-gray-100 transition-all hover:scale-105"
-                        >
-                            {tx('explore_ai_tools')}
+                        <Link href={`/${locale}/tools`} className="ed-btn-lime mt-8">
+                            {tx('explore_ai_tools')} <span aria-hidden="true">↗</span>
                         </Link>
                     </div>
-                </div>
-            </div>
+                </section>
+            </main>
+            <Footer />
         </div>
     )
 }

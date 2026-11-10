@@ -1,6 +1,9 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
+import BrandMark from '@/components/BrandMark'
+
+const DISPLAY_FONT = { fontFamily: 'var(--font-vh-display), sans-serif' }
+const MONO_FONT = { fontFamily: 'var(--font-vh-mono), monospace' }
 
 export default function Footer() {
     const t = useTranslations('footer')
@@ -37,53 +40,52 @@ export default function Footer() {
 
     return (
         <footer
-            className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950"
+            className="bg-[#1e1d1a] text-[#f1eee7]"
+            style={{ fontFamily: 'var(--font-vh-body), sans-serif' }}
             role="contentinfo"
         >
-            <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-                <div className="grid grid-cols-2 gap-6 sm:grid-cols-5">
+            <div className="mx-auto max-w-[1380px] px-4 pb-5 pt-14 sm:px-6 lg:px-10">
+                <div className="grid grid-cols-2 gap-8 pb-12 sm:grid-cols-5">
                     {/* Brand */}
                     <div className="col-span-2 sm:col-span-1">
                         <Link
                             href={`/${locale}`}
                             aria-label={t('home_link')}
-                            className="flex items-end gap-1.5 transition-opacity hover:opacity-80"
+                            className="flex items-center gap-2.5 transition-opacity hover:opacity-80"
                         >
-                            <span className="text-base font-bold leading-none tracking-tight text-zinc-950 dark:text-zinc-50">
-                                Viral<span className="text-brand-600">Highlight</span>
+                            <BrandMark className="h-7 w-auto" />
+                            <span className="text-xl font-bold leading-none tracking-[-1.2px]" style={DISPLAY_FONT}>
+                                viral<span className="font-normal">highlight</span>
                             </span>
-                            <Image
-                                src="/img/Logo.png"
-                                alt=""
-                                width={24}
-                                height={24}
-                                className="h-6 w-6 object-contain"
-                                aria-hidden="true"
-                            />
                         </Link>
-                        <p className="mt-2 text-[11px] text-zinc-600 leading-relaxed">{t('tagline')}</p>
+                        <p className="mt-4 text-[15px] font-medium leading-snug text-[#aaa69d]" style={DISPLAY_FONT}>
+                            {t('tagline')}
+                        </p>
                     </div>
 
                     {/* 4 link columns */}
                     {cols.map(col => (
                         <div key={col.heading}>
-                            <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-600">
+                            <p
+                                className="mb-3 text-[10px] uppercase tracking-[0.1em] text-[#817d74]"
+                                style={MONO_FONT}
+                            >
                                 {col.heading}
                             </p>
-                            <ul className="flex flex-col gap-1.5">
+                            <ul className="flex flex-col gap-2.5">
                                 {col.links.map(link => (
                                     <li key={link.href}>
                                         {'external' in link && link.external ? (
                                             <a
                                                 href={link.href}
-                                                className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-600 dark:hover:text-zinc-200"
+                                                className="text-xs transition-opacity hover:opacity-55"
                                             >
                                                 {link.label}
                                             </a>
                                         ) : (
                                             <Link
                                                 href={link.href}
-                                                className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-600 dark:hover:text-zinc-200"
+                                                className="text-xs transition-opacity hover:opacity-55"
                                             >
                                                 {link.label}
                                             </Link>
@@ -95,18 +97,21 @@ export default function Footer() {
                     ))}
                 </div>
 
-                <div className="mt-6 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-                    <p className="text-center text-[11px] text-zinc-600">
+                <div
+                    className="flex flex-wrap justify-between gap-x-5 gap-y-2 border-t border-[#45423c] pt-4 text-[10px] uppercase tracking-[0.06em] text-[#817d74]"
+                    style={MONO_FONT}
+                >
+                    <p>
                         &copy; {new Date().getFullYear()} ViralHighlight. {t('rights')}
                     </p>
-                    <p className="mt-1 text-center text-[11px] text-zinc-500 dark:text-zinc-500">
+                    <p>
                         {t.rich('made_by', {
                             link: chunks => (
                                 <a
                                     href="https://leoncarpe.com"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="font-medium text-zinc-700 underline decoration-zinc-400 underline-offset-2 transition-colors hover:text-brand-600 dark:text-zinc-400 dark:hover:text-brand-400"
+                                    className="text-[#f1eee7] underline underline-offset-2 transition-colors hover:text-[#c8f451]"
                                 >
                                     {chunks}
                                 </a>

@@ -19,12 +19,13 @@ export interface CarouselTool {
 
 interface ToolsCarouselProps {
     tools: CarouselTool[]
-    dark?: boolean
 }
 
 const SPEED = 0.6 // px per frame at 60 fps
+const ACCENT_CYCLE = 6
+const ACCENTS: Record<number, string> = { 0: 'strip-tool-lime', 2: 'strip-tool-orange' }
 
-export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProps) {
+export default function ToolsCarousel({ tools }: ToolsCarouselProps) {
     const tx = useTranslations('tools_carousel')
     const containerRef = useRef<HTMLDivElement>(null)
     const pausedRef = useRef(false)
@@ -42,8 +43,6 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
     useEffect(() => setExpanded(true), [])
     const tripled = [...tools, ...tools, ...tools]
     const list = expanded ? tripled : tools
-
-    const fadeMaskFrom = dark ? 'from-zinc-950' : 'from-white'
 
     useEffect(() => {
         const container = containerRef.current
@@ -92,7 +91,6 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
         didDrag.current = false
         dragStartX.current = e.clientX
         scrollStartLeft.current = containerRef.current?.scrollLeft ?? 0
-        if (containerRef.current) containerRef.current.style.cursor = 'grabbing'
     }, [])
 
     const onPointerMove = useCallback((e: React.PointerEvent) => {
@@ -105,24 +103,14 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
     const onPointerUp = useCallback((e: React.PointerEvent) => {
         isDragging.current = false
         containerRef.current?.releasePointerCapture(e.pointerId)
-        if (containerRef.current) containerRef.current.style.cursor = 'grab'
         if (!containerRef.current?.matches(':hover')) pausedRef.current = false
     }, [])
 
     return (
-        <div className="relative">
-            {/* Masks outside the scrollable container — stay fixed at edges */}
-            <div
-                className={`pointer-events-none absolute left-0 top-0 z-10 h-full w-24 bg-gradient-to-r ${fadeMaskFrom} to-transparent`}
-            />
-            <div
-                className={`pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l ${fadeMaskFrom} to-transparent`}
-            />
-
+        <div className="tool-marquee">
             <div
                 ref={containerRef}
-                className="overflow-x-auto scrollbar-none"
-                style={{ cursor: 'grab' }}
+                className="tool-marquee-track"
                 onMouseEnter={() => {
                     pausedRef.current = true
                 }}
@@ -134,59 +122,42 @@ export default function ToolsCarousel({ tools, dark = false }: ToolsCarouselProp
                 onPointerUp={onPointerUp}
                 onPointerCancel={onPointerUp}
             >
-                <div className="flex gap-4 px-2 py-4" style={{ width: 'max-content', userSelect: 'none' }}>
+                <div className="tool-marquee-row">
                     {list.map((tool, i) => {
                         // Only the middle third is accessible to keyboard/screen readers
                         const isMiddle = !expanded || (i >= tools.length && i < tools.length * 2)
+                        // Accent by position within one set, so colours do not jump when the loop wraps
+                        const accent = ACCENTS[(i % tools.length) % ACCENT_CYCLE] ?? ''
                         return (
                             <a
                                 key={`${tool.slug}-${i}`}
-                                href={didDrag.current ? '#' : tool.href}
+                                href={tool.href}
+                                onClick={e => {
+                                    if (didDrag.current) e.preventDefault()
+                                }}
                                 tabIndex={isMiddle ? 0 : -1}
                                 aria-hidden={!isMiddle}
                                 draggable={false}
-                                className={`group flex w-52 shrink-0 flex-col gap-3 rounded-xl border p-4 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
-                                    dark
-                                        ? 'border-white/10 bg-white/5 hover:border-brand-500/50 hover:bg-white/[0.08]'
-                                        : 'border-zinc-200 bg-white shadow-card hover:border-brand-300 hover:shadow-card-hover'
-                                }`}
+                                title={tool.description}
+                                className={`strip-tool ${accent}`}
                             >
-                                <div className="flex items-center gap-3">
-                                    <div
-                                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${tool.color} shadow-sm`}
-                                    >
-                                        <ToolIcon iconRef={tool.icon} size={16} className="text-white" />
-                                    </div>
-                                    <div className="flex flex-col gap-0.5">
-                                        <span
-                                            className={`text-sm font-semibold leading-tight transition-colors ${dark ? 'text-white/90 group-hover:text-brand-400' : 'text-zinc-900 group-hover:text-brand-600'}`}
-                                        >
-                                            {tool.name}
-                                        </span>
-                                        {tool.isPremium && (
-                                            <span className="badge-premium text-[10px] px-1.5 py-0">{tx('pro')}</span>
-                                        )}
-                                    </div>
-                                </div>
-                                <p
-                                    className={`text-xs leading-relaxed line-clamp-2 ${dark ? 'text-white/40' : 'text-zinc-600'}`}
-                                >
-                                    {tool.description}
-                                </p>
+                                <span className="strip-icon">
+                                    <ToolIcon iconRef={tool.icon} size={24} />
+                                </span>
+                                <span className="strip-tool-name">
+                                    {tool.name}
+                                    {tool.isPremium && (
+                                        <>
+                                            <br />
+                                            <span className="strip-pro">{tx('pro')}</span>
+                                        </>
+                                    )}
+                                </span>
+                                <span className="strip-arrow">↗</span>
                             </a>
                         )
                     })}
                 </div>
-
-                <style>{`
-                    .scrollbar-none {
-                        scrollbar-width: none;
-                        -ms-overflow-style: none;
-                    }
-                    .scrollbar-none::-webkit-scrollbar {
-                        display: none;
-                    }
-                `}</style>
             </div>
         </div>
     )

@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import PageHero from '@/components/editorial/PageHero'
 import { blogPosts, getLocalizedPost } from '@/lib/blog/posts'
 import { BreadcrumbListJsonLd } from '@/components/JsonLd'
 import { Clock, ArrowRight } from 'lucide-react'
@@ -39,7 +40,7 @@ export default async function BlogPage(props: { params: Promise<{ locale: string
     const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
 
     return (
-        <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
+        <div className="flex min-h-screen flex-col bg-[#f1eee7]">
             <BreadcrumbListJsonLd
                 items={[
                     { name: t('home'), url: `${BASE_URL}/${locale}` },
@@ -47,46 +48,36 @@ export default async function BlogPage(props: { params: Promise<{ locale: string
                 ]}
             />
             <Navbar />
-            <main className="flex-grow">
-                {/* Header */}
-                <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 py-16">
-                    <div className="mx-auto max-w-7xl px-4 sm:px-6">
-                        <div className="max-w-2xl">
-                            <p className="text-sm font-bold uppercase tracking-widest text-brand-600 mb-3">{t('eyebrow')}</p>
-                            <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-                                {t('heading')}
-                            </h1>
-                            <p className="mt-4 text-xl text-slate-600 dark:text-slate-400">
-                                {t('subheading')}
-                            </p>
-                        </div>
-                    </div>
-                </div>
+            <main className="flex-grow" id="main-content">
+                <PageHero
+                    eyebrow={t('eyebrow')}
+                    title={t('heading')}
+                    lede={t('subheading')}
+                    image={{ src: '/img/notas.png', width: 374, height: 359 }}
+                    stripLeft="Blog"
+                    stripRight={`01 — ${String(blogPosts.length).padStart(2, '0')}`}
+                />
 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
+                <div className="ed-wrap py-14">
                     {/* Featured post */}
                     <Link
                         href={`/${locale}/blog/${featured.slug}`}
-                        className="group mb-16 grid gap-0 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-shadow lg:grid-cols-2"
+                        className="ed-panel group mb-14 grid overflow-hidden transition-transform hover:-translate-y-1 lg:grid-cols-2"
                     >
-                        <div
-                            className={`flex items-center justify-center bg-gradient-to-br ${featured.coverGradient} p-16 min-h-[220px]`}
-                        >
-                            <span className="text-6xl font-black text-white/20 uppercase tracking-tighter leading-none text-center">
+                        <div className={`flex min-h-[260px] items-end bg-gradient-to-br ${featured.coverGradient} p-8`}>
+                            <span className="font-display text-5xl font-bold uppercase leading-[0.85] tracking-[-0.07em] text-white sm:text-7xl">
                                 {featured.category}
                             </span>
                         </div>
-                        <div className="flex flex-col justify-center p-8">
-                            <span className="text-xs font-bold uppercase tracking-widest text-brand-600 mb-3">
-                                {featured.category}
-                            </span>
-                            <h2 className="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 transition-colors">
+                        <div className="flex flex-col justify-center p-8 lg:p-12">
+                            <span className="ed-tag self-start">{featured.category}</span>
+                            <h2 className="mt-5 font-display text-3xl font-bold leading-[0.95] tracking-[-0.06em] text-zinc-900 sm:text-4xl">
                                 {featured.title}
                             </h2>
-                            <p className="mt-3 text-slate-500 dark:text-slate-400 line-clamp-3">{featured.excerpt}</p>
-                            <div className="mt-6 flex items-center gap-4 text-sm text-slate-400">
+                            <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-zinc-600">{featured.excerpt}</p>
+                            <div className="ed-meta mt-6 flex items-center gap-4">
                                 <span className="flex items-center gap-1.5">
-                                    <Clock size={14} /> {t('min_read', { minutes: featured.readTime })}
+                                    <Clock size={12} /> {t('min_read', { minutes: featured.readTime })}
                                 </span>
                                 <span>
                                     {new Date(featured.publishedAt).toLocaleDateString(dateTag, {
@@ -96,41 +87,33 @@ export default async function BlogPage(props: { params: Promise<{ locale: string
                                     })}
                                 </span>
                             </div>
-                            <div className="mt-4 flex items-center gap-1 text-brand-600 font-semibold text-sm">
-                                {t('read_article')}{' '}
-                                <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform ml-1" />
-                            </div>
+                            <span className="mt-6 inline-flex items-center gap-3 self-start border-b border-zinc-900 pb-1.5 text-xs font-extrabold text-zinc-900">
+                                {t('read_article')} <span aria-hidden="true">↗</span>
+                            </span>
                         </div>
                     </Link>
 
                     {/* Post grid */}
-                    <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                        {rest.map(post => (
-                            <Link
-                                key={post.slug}
-                                href={`/${locale}/blog/${post.slug}`}
-                                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-shadow"
-                            >
-                                <div
-                                    className={`flex items-center justify-center bg-gradient-to-br ${post.coverGradient} p-10 h-36`}
-                                >
-                                    <span className="text-3xl font-black text-white/20 uppercase tracking-tighter">
+                    <div className="ed-grid sm:grid-cols-2 lg:grid-cols-3">
+                        {rest.map((post, i) => (
+                            <Link key={post.slug} href={`/${locale}/blog/${post.slug}`} className="ed-cell group p-0">
+                                <div className={`flex h-36 items-end bg-gradient-to-br ${post.coverGradient} p-5`}>
+                                    <span className="font-display text-3xl font-bold uppercase leading-[0.85] tracking-[-0.07em] text-white">
                                         {post.category}
                                     </span>
                                 </div>
-                                <div className="flex flex-col flex-1 p-6">
-                                    <span className="text-xs font-bold uppercase tracking-widest text-brand-600 mb-2">
-                                        {post.category}
-                                    </span>
-                                    <h2 className="font-bold text-slate-900 dark:text-white group-hover:text-brand-600 transition-colors line-clamp-2">
+                                <div className="flex flex-1 flex-col p-6">
+                                    <div className="ed-meta flex items-center justify-between">
+                                        <span>{String(i + 2).padStart(2, '0')}</span>
+                                        <span>{post.category}</span>
+                                    </div>
+                                    <h2 className="mt-4 line-clamp-3 font-display text-xl font-bold leading-[1.05] tracking-[-0.05em] text-zinc-900">
                                         {post.title}
                                     </h2>
-                                    <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2 flex-1">
-                                        {post.excerpt}
-                                    </p>
-                                    <div className="mt-4 flex items-center gap-3 text-xs text-slate-400">
+                                    <p className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-zinc-600">{post.excerpt}</p>
+                                    <div className="ed-meta mt-5 flex items-center justify-between">
                                         <span className="flex items-center gap-1">
-                                            <Clock size={12} /> {t('minutes_short', { minutes: post.readTime })}
+                                            <Clock size={11} /> {t('minutes_short', { minutes: post.readTime })}
                                         </span>
                                         <span>
                                             {new Date(post.publishedAt).toLocaleDateString(dateTag, {

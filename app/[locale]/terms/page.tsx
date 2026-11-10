@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import PageHero from '@/components/editorial/PageHero'
 import { Metadata } from 'next'
 
 export const dynamic = 'force-static'
@@ -30,18 +31,19 @@ export default async function TermsPage(props: { params: Promise<{ locale: strin
     const tx = await getTranslations('legal.terms_page')
 
     return (
-        <div className="flex min-h-screen flex-col bg-white dark:bg-slate-950">
+        <div className="flex min-h-screen flex-col bg-[#f1eee7]">
             <Navbar />
-            <main className="flex-grow">
-                <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
-                    <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-                        {tx('terms_of_service')}
-                    </h1>
-                    <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
-                        {tx('last_updated_may_30_2026')}
-                    </p>
+            <main className="flex-grow" id="main-content">
+                <PageHero
+                    size="md"
+                    eyebrow="Legal"
+                    title={tx('terms_of_service')}
+                    stripLeft={tx('last_updated_may_30_2026')}
+                    stripRight="ViralHighlight"
+                />
+                <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
 
-                    <div className="mt-10 space-y-10 text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <div className="space-y-10 text-slate-600 leading-relaxed">
 
                         {/* 1 */}
                         <section>
