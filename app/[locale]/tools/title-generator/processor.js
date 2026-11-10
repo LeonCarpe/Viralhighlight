@@ -50,7 +50,7 @@ export const parseOutput = (output) => {
     return output.split('\n')
         .map(line => line.trim())
         .filter(line => line.length > 15)
-        .map(line => line.replace(/^[\d.\-*•→»]\s*/, '').trim())
+        .map(line => line.replace(/^(?:\d+[.)]|[-*•→»])\s*/, '').trim())
         .filter(line => line.length > 15 && !line.match(/^(SPECIFIC|COUNTER|NUMBER|IDENTITY|COMPARISON|FORBIDDEN|URGENCY|DATA|AUDIENCE|SELF|Formula|Platform|BANNED|Generate|Content|Viral)/i))
         .slice(0, 10);
 };

@@ -75,7 +75,12 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
 
     const lastFormInput = useRef<Record<string, string> | null>(null)
 
+    const inFlight = useRef(false)
+
     const handleGenerate = async (formInput: Record<string, string>) => {
+        // Ref (not state) so two synchronous submits in the same tick cannot both pass
+        if (inFlight.current) return
+        inFlight.current = true
         lastFormInput.current = formInput
         const input: Record<string, string> = { ...formInput }
         if (goal) input.goal = goal
@@ -88,29 +93,23 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
             const res = await fetch('/api/tools/generate', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ toolSlug: resolvedTool.slug, input, locale }),
+                body: JSON.stringify({ toolSlug: resolvedTool.slug, input, locale, requestId: crypto.randomUUID() }),
             })
 
             const data = await res.json()
 
             if (res.status === 401) {
-                setError(
-                    tx('please_sign_in_to_use_this')
-                )
+                setError(tx('please_sign_in_to_use_this'))
                 return
             }
 
             if (data.error === 'guest_limit_reached') {
-                setError(
-                    tx('you_have_reached_the_2_free')
-                )
+                setError(tx('you_have_reached_the_2_free'))
                 return
             }
 
             if (res.status === 429 || data.error === 'insufficient_credits') {
-                setError(
-                    tx('no_credits_left_upgrade_your_plan')
-                )
+                setError(tx('no_credits_left_upgrade_your_plan'))
                 return
             }
 
@@ -132,6 +131,7 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
         } catch {
             setError(t('error_generic'))
         } finally {
+            inFlight.current = false
             setLoading(false)
         }
     }
@@ -144,7 +144,10 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
 
     const toolNumber = String(toolList.findIndex(item => item.slug === resolvedTool.slug) + 1).padStart(2, '0')
     const creditCost = tool?.slug ? getCreditCost(tool.slug) : null
-    const creditLabel = creditCost === null ? null : `${creditCost} ${creditCost === 1 ? tx('credit') : tx('credits')} ${tx('per_generation')}`
+    const creditLabel =
+        creditCost === null
+            ? null
+            : `${creditCost} ${creditCost === 1 ? tx('credit') : tx('credits')} ${tx('per_generation')}`
 
     const relatedSlugs = RELATED_MAPPING[resolvedTool.slug] || []
     const relatedTools =
@@ -202,7 +205,10 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                                         className="ed-meta flex w-full items-center justify-between text-zinc-700 transition-colors hover:text-zinc-900"
                                     >
                                         <span>{t('form.advanced_label' as any)}</span>
-                                        <span className={`text-sm transition-transform ${advancedOpen ? 'rotate-180' : ''}`} aria-hidden="true">
+                                        <span
+                                            className={`text-sm transition-transform ${advancedOpen ? 'rotate-180' : ''}`}
+                                            aria-hidden="true"
+                                        >
                                             ⌄
                                         </span>
                                     </button>
@@ -210,7 +216,10 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                                     {advancedOpen && (
                                         <div className="mt-3 space-y-3 animate-fade-in">
                                             <div>
-                                                <label htmlFor="advanced-goal" className="mb-1 block text-xs font-semibold text-zinc-700">
+                                                <label
+                                                    htmlFor="advanced-goal"
+                                                    className="mb-1 block text-xs font-semibold text-zinc-700"
+                                                >
                                                     {t('form.goal_label' as any)}
                                                 </label>
                                                 <select
@@ -222,15 +231,24 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                                                 >
                                                     <option value="">{t('form.goal_default' as any)}</option>
                                                     <option value="go viral">{t('form.goal_viral' as any)}</option>
-                                                    <option value="gain followers">{t('form.goal_followers' as any)}</option>
-                                                    <option value="increase engagement">{t('form.goal_engagement' as any)}</option>
+                                                    <option value="gain followers">
+                                                        {t('form.goal_followers' as any)}
+                                                    </option>
+                                                    <option value="increase engagement">
+                                                        {t('form.goal_engagement' as any)}
+                                                    </option>
                                                     <option value="drive sales">{t('form.goal_sales' as any)}</option>
-                                                    <option value="educate my audience">{t('form.goal_educate' as any)}</option>
+                                                    <option value="educate my audience">
+                                                        {t('form.goal_educate' as any)}
+                                                    </option>
                                                     <option value="entertain">{t('form.goal_entertain' as any)}</option>
                                                 </select>
                                             </div>
                                             <div>
-                                                <label htmlFor="advanced-extra" className="mb-1 block text-xs font-semibold text-zinc-700">
+                                                <label
+                                                    htmlFor="advanced-extra"
+                                                    className="mb-1 block text-xs font-semibold text-zinc-700"
+                                                >
                                                     {t('form.extra_label' as any)}
                                                 </label>
                                                 <textarea
@@ -284,13 +302,17 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                                 role="alert"
                                 className="flex items-start gap-3 border border-red-300 bg-red-50 p-4 text-sm text-red-800 animate-fade-in"
                             >
-                                <div className="mt-0.5 bg-red-600 px-2 py-0.5 font-mono text-xs font-bold text-white">!</div>
+                                <div className="mt-0.5 bg-red-600 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                                    !
+                                </div>
                                 <div className="flex-1">
                                     {error}
                                     {lastFormInput.current && (
                                         <button
                                             type="button"
-                                            onClick={() => lastFormInput.current && handleGenerate(lastFormInput.current)}
+                                            onClick={() =>
+                                                lastFormInput.current && handleGenerate(lastFormInput.current)
+                                            }
                                             className="mt-2 block font-semibold underline underline-offset-2 hover:text-red-900"
                                         >
                                             {tx('try_again')}
@@ -302,7 +324,11 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
 
                         {/* Loading state */}
                         {loading && (
-                            <div className="flex flex-col items-center justify-center py-12 gap-4" aria-label={tx('loading_results')} aria-busy="true">
+                            <div
+                                className="flex flex-col items-center justify-center py-12 gap-4"
+                                aria-label={tx('loading_results')}
+                                aria-busy="true"
+                            >
                                 <div className="relative w-10 h-10">
                                     <div className="absolute inset-0 border-4 border-zinc-200 rounded-full"></div>
                                     <div className="absolute inset-0 border-4 border-transparent border-t-zinc-900 rounded-full animate-spin"></div>
@@ -381,7 +407,10 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                                                 <details key={i} className="group border-b border-zinc-900/20 py-4">
                                                     <summary className="flex cursor-pointer items-center justify-between gap-4 font-display font-bold tracking-[-0.03em] text-zinc-900">
                                                         {item.q}
-                                                        <span className="flex-shrink-0 text-lg transition group-open:rotate-45" aria-hidden="true">
+                                                        <span
+                                                            className="flex-shrink-0 text-lg transition group-open:rotate-45"
+                                                            aria-hidden="true"
+                                                        >
                                                             ＋
                                                         </span>
                                                     </summary>

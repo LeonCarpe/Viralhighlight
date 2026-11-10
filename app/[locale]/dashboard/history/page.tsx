@@ -3,7 +3,6 @@ import { Metadata } from 'next'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { redirect } from 'next/navigation'
-import { unstable_cache } from 'next/cache'
 import { sql } from '@/lib/db'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -36,20 +35,17 @@ function formatToolName(slug: string): string {
         .join(' ')
 }
 
-const getHistory = unstable_cache(
-    async (userId: string) => {
-        const rows = await sql`
-            SELECT id, tool_slug, input_data, results, locale, credits_used, created_at
-            FROM generation_history
-            WHERE user_id = ${userId}
-            ORDER BY created_at DESC
-            LIMIT 50
-        `
-        return rows as unknown as HistoryEntry[]
-    },
-    ['generation-history'],
-    { revalidate: 60, tags: ['history'] }
-)
+// Uncached: a new generation must show up immediately (bounded by LIMIT 50)
+async function getHistory(userId: string): Promise<HistoryEntry[]> {
+    const rows = await sql`
+        SELECT id, tool_slug, input_data, results, locale, credits_used, created_at
+        FROM generation_history
+        WHERE user_id = ${userId}
+        ORDER BY created_at DESC
+        LIMIT 50
+    `
+    return rows as unknown as HistoryEntry[]
+}
 
 export default async function HistoryPage(props: { params: Promise<{ locale: string }> }) {
     const params = await props.params

@@ -46,5 +46,5 @@ export const CREDIT_PACK_PRICE_ID = 'price_1T9UC00W42iTwDzWOmMcGDp0'
 export const CREDIT_PACK_AMOUNT = 1000
 
 export function getCreditCost(toolSlug: string): number {
-    return TOOL_CREDIT_COST[toolSlug] ?? DEFAULT_CREDIT_COST
+    return Object.hasOwn(TOOL_CREDIT_COST, toolSlug) ? TOOL_CREDIT_COST[toolSlug] : DEFAULT_CREDIT_COST
 }

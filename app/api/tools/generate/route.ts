@@ -34,6 +34,18 @@ function checkRateLimit(userId: string): { allowed: boolean; retryAfter?: number
     return { allowed: true }
 }
 
+// Request dedup: remembers recent request IDs per user (in-memory, per instance)
+const seenRequests = new Map<string, number>()
+const DEDUP_WINDOW_MS = 30_000
+
+function isDuplicateRequest(key: string): boolean {
+    const now = Date.now()
+    for (const [k, expiresAt] of seenRequests) if (expiresAt <= now) seenRequests.delete(k)
+    if (seenRequests.has(key)) return true
+    seenRequests.set(key, now + DEDUP_WINDOW_MS)
+    return false
+}
+
 // ── Guest (unauthenticated) usage ─────────────────────────────────────────────
 // Tools costing 4 credits get 1 free use lifetime per IP, no login required.
 // Tracked in DB table `guest_usage` — persistent across restarts.
@@ -87,11 +99,21 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
         }
 
-        const { toolSlug, input, locale = 'en' } = body
+        if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+            return NextResponse.json({ error: 'Invalid body' }, { status: 400 })
+        }
+        const { toolSlug, input, locale = 'en', requestId } = body
 
         // Input validation (shared between guest and authenticated paths)
-        if (!toolSlug || !input) {
+        if (typeof toolSlug !== 'string' || !toolSlug || !input) {
             return NextResponse.json({ error: 'Missing toolSlug or input' }, { status: 400 })
+        }
+        if (typeof input !== 'object' || Array.isArray(input)) {
+            return NextResponse.json({ error: 'Input must be an object' }, { status: 400 })
+        }
+        const hasContent = Object.values(input).some(v => typeof v === 'string' && v.trim().length > 0)
+        if (!hasContent) {
+            return NextResponse.json({ error: 'Input is blank' }, { status: 400 })
         }
         if (!isLocale(locale)) {
             return NextResponse.json({ error: 'Invalid locale' }, { status: 400 })
@@ -176,6 +198,13 @@ export async function POST(request: NextRequest) {
                 { error: 'rate_limit', message: t('rate_limit') },
                 { status: 429, headers: { 'Retry-After': String(rateCheck.retryAfter) } }
             )
+        }
+
+        // Dedup: the same requestId from the same user is processed once (double submit / retry)
+        if (typeof requestId === 'string' && requestId.length > 0 && requestId.length <= 100) {
+            if (isDuplicateRequest(`${userId}:${requestId}`)) {
+                return NextResponse.json({ error: 'duplicate_request' }, { status: 409 })
+            }
         }
 
         console.log(`Generating content for tool: ${toolSlug}, userId: ${userId}, plan: ${userPlan}`)

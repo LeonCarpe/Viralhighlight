@@ -5,15 +5,27 @@ import { z } from 'zod'
 import { sendWelcomeEmail } from '@/lib/email'
 import { DEFAULT_LOCALE, LOCALES } from '@/lib/i18n/locales'
 import { getServerTranslator } from '@/lib/i18n/messages'
+import { consumeRateLimit, getClientIp } from '@/lib/rate-limit'
+
+const SIGNUP_MAX_PER_IP = 5
+const SIGNUP_WINDOW_MS = 60 * 60 * 1000
 
 const schema = z.object({
-    email: z.string().email(),
+    email: z.string().trim().toLowerCase().email(),
     password: z.string().min(8),
     name: z.string().min(1).max(100),
     locale: z.enum(LOCALES).default(DEFAULT_LOCALE),
 })
 
 export async function POST(request: NextRequest) {
+    const limit = consumeRateLimit(`signup:${getClientIp(request)}`, SIGNUP_MAX_PER_IP, SIGNUP_WINDOW_MS)
+    if (!limit.allowed) {
+        return NextResponse.json(
+            { error: 'rate_limit' },
+            { status: 429, headers: { 'Retry-After': String(limit.retryAfter) } }
+        )
+    }
+
     const body = await request.json().catch(() => null)
     const requestedLocale = LOCALES.find(l => l === body?.locale) ?? DEFAULT_LOCALE
     if (!body) {
@@ -29,7 +41,7 @@ export async function POST(request: NextRequest) {
 
     const { email, password, name, locale } = parsed.data
 
-    const existing = await sql`SELECT id FROM users WHERE email = ${email} LIMIT 1`
+    const existing = await sql`SELECT id FROM users WHERE LOWER(email) = ${email} LIMIT 1`
     if (existing.length > 0) {
         const t = await getServerTranslator(locale, 'api_errors')
         return NextResponse.json({ error: t('email_in_use') }, { status: 409 })

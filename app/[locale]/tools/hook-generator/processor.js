@@ -84,7 +84,7 @@ export const parseOutput = (output) => {
     return output.split('\n')
         .map(line => line.trim())
         .filter(line => line.length > 10 && !line.match(/^(HOOK|Framework|Rule|Note|Platform|Generate|Use |CONTENT|VIRAL|NON-NEG|Counter|Specific|Pattern|Forbidden|Before|Relatable|Brutal|Countdown|Authority|Identity|Embarrass|Prediction|Insider|Myth|Re-watch|Example|The |This is the)/i))
-        .map(line => line.replace(/^[\d.\-*•→»]\s*/, '').trim())
+        .map(line => line.replace(/^(?:\d+[.)]|[-*•→»])\s*/, '').trim())
         .filter(line => line.length > 10)
         .slice(0, 15);
 };

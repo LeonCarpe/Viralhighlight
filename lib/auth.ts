@@ -25,7 +25,7 @@ export const authOptions: NextAuthOptions = {
                 const rows = await sql`
                     SELECT id, email, name, password_hash, plan, stripe_customer_id
                     FROM users
-                    WHERE email = ${credentials.email}
+                    WHERE LOWER(email) = ${String(credentials.email).trim().toLowerCase()}
                     LIMIT 1
                 `
 

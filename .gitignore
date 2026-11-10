@@ -10,3 +10,7 @@ build
 skills/
 CLAUDE.md
 .vercel
+
+# playwright
+/test-results/
+/playwright-report/

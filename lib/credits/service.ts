@@ -22,12 +22,20 @@ export async function getCredits(userId: string): Promise<CreditInfo> {
     }
 }
 
+function assertValidCost(cost: number): void {
+    // Negative costs would mint credits; fractional/NaN/Infinity corrupt integer balances
+    if (!Number.isInteger(cost) || cost <= 0) throw new Error(`Invalid credit amount: ${cost}`)
+}
+
 export async function checkAndDeductCredits(
     userId: string,
     cost: number,
     tool: string,
     modelUsed: string
 ): Promise<{ ok: boolean; remaining: number }> {
+    assertValidCost(cost)
+    if (!userId || !userId.trim()) throw new Error('Invalid userId')
+
     // Atomic check + deduct in a single query to avoid race conditions
     // Monthly credits are spent first, then the pack balance
     const rows = await sql`
@@ -49,17 +57,25 @@ export async function checkAndDeductCredits(
         return { ok: false, remaining: current[0]?.remaining ?? 0 }
     }
 
-    // Log the usage
-    await sql`
-        INSERT INTO usage_log (user_id, action, tool, credits_cost, model_used)
-        VALUES (${userId}, 'generate', ${tool}, ${cost}, ${modelUsed})
-    `
+    // Log the usage; if it fails, give the credits back so a failed log never costs the user
+    try {
+        await sql`
+            INSERT INTO usage_log (user_id, action, tool, credits_cost, model_used)
+            VALUES (${userId}, 'generate', ${tool}, ${cost}, ${modelUsed})
+        `
+    } catch (err) {
+        await refundCredits(userId, cost).catch((refundErr: unknown) =>
+            console.error('[Credits] Refund after usage_log failure failed for user', userId, refundErr)
+        )
+        throw err
+    }
 
     return { ok: true, remaining: rows[0].remaining }
 }
 
 // Refunds go to the monthly balance: the deduction doesn't record which balance paid for it
 export async function refundCredits(userId: string, cost: number): Promise<void> {
+    assertValidCost(cost)
     await sql`
         UPDATE users
         SET credits_remaining = credits_remaining + ${cost}, credits_used = credits_used - ${cost}, updated_at = NOW()
