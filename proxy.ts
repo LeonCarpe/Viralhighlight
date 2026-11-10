@@ -25,8 +25,6 @@ function isAuthPage(pathname: string): boolean {
 // Viral Radar is disabled in production: its pages and APIs answer 404
 const VIRAL_RADAR_PATH = /^\/(dashboard\/viral-radar|api\/viral-radar)(\/|$)/
 
-const BLOCKED_COUNTRIES = ['CN', 'SG', 'HK', 'TW']
-
 // Rate limiting for bot detection (requests without referrer)
 const REQUEST_COUNTS = new Map<string, { count: number; resetAt: number }>()
 const RATE_LIMIT_THRESHOLD = 10
@@ -53,12 +51,6 @@ function checkRateLimit(ip: string): boolean {
 
 export async function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl
-
-    // Block traffic from data center regions (reduce bot scraping)
-    const country = request.headers.get('x-vercel-ip-country') || ''
-    if (BLOCKED_COUNTRIES.includes(country) && !pathname.startsWith('/api/')) {
-        return new NextResponse('Access denied', { status: 403 })
-    }
 
     // Rate limit bots: block IPs without referrer making >10 requests/min (except known bots like Googlebot)
     const referrer = request.headers.get('referer') || ''
