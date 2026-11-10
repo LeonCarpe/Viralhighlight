@@ -16,12 +16,17 @@ const bounceHorizontalStyle = `
 
 export function ReviewWidget() {
     const t = useTranslations('reviews')
+    const [mounted, setMounted] = useState(false)
     const [state, setState] = useState<'closed' | 'expanded' | 'fullOpen'>('closed')
     const [rating, setRating] = useState(0)
     const [comment, setComment] = useState('')
     const [loading, setLoading] = useState(false)
     const [success, setSuccess] = useState(false)
     const isOpen = state !== 'closed'
+
+    useEffect(() => {
+        setMounted(true)
+    }, [])
 
     async function handleSubmit() {
         if (rating === 0 || !comment.trim()) return
@@ -48,6 +53,8 @@ export function ReviewWidget() {
             setLoading(false)
         }
     }
+
+    if (!mounted) return null
 
     return (
         <>
