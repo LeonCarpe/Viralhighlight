@@ -26,6 +26,10 @@ export function ReviewWidget() {
 
     useEffect(() => {
         setMounted(true)
+        const style = document.createElement('style')
+        style.textContent = bounceHorizontalStyle
+        document.head.appendChild(style)
+        return () => style.remove()
     }, [])
 
     async function handleSubmit() {
@@ -58,7 +62,6 @@ export function ReviewWidget() {
 
     return (
         <>
-            <style>{bounceHorizontalStyle}</style>
             <div className="fixed bottom-[17%] right-0 z-40">
                 {state === 'closed' && (
                     <button
