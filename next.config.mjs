@@ -76,15 +76,15 @@ const nextConfig = {
         ],
       },
       {
-        source: "/(en|es)/(tools|blog)/:path*",
+        source: "/(en|es|it|pt|fr|de|zh|hi|ru)/(tools|blog)/:path*",
         headers: [
-          { key: "Cache-Control", value: "public, s-maxage=7200, stale-while-revalidate=86400" },
+          { key: "Cache-Control", value: "public, s-maxage=0, stale-while-revalidate=0" },
         ],
       },
       {
-        source: "/(en|es)",
+        source: "/(en|es|it|pt|fr|de|zh|hi|ru)",
         headers: [
-          { key: "Cache-Control", value: "public, s-maxage=7200, stale-while-revalidate=86400" },
+          { key: "Cache-Control", value: "public, s-maxage=0, stale-while-revalidate=0" },
         ],
       },
     ]
