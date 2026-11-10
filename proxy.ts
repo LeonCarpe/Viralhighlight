@@ -25,7 +25,29 @@ function isAuthPage(pathname: string): boolean {
 // Viral Radar is disabled in production: its pages and APIs answer 404
 const VIRAL_RADAR_PATH = /^\/(dashboard\/viral-radar|api\/viral-radar)(\/|$)/
 
-const BLOCKED_COUNTRIES = ['CN', 'SG', 'HK', 'TW', 'FR', 'ES', 'BE', 'DE', 'NL', 'IT', 'PL']
+const BLOCKED_COUNTRIES = ['CN', 'SG', 'HK', 'TW']
+
+// Rate limiting for bot detection (requests without referrer)
+const REQUEST_COUNTS = new Map<string, { count: number; resetAt: number }>()
+const RATE_LIMIT_THRESHOLD = 10
+const RATE_LIMIT_WINDOW_MS = 60_000 // 1 minute
+
+function isGoogleBot(userAgent: string): boolean {
+    return /Googlebot|Google-Read-Aloud|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp|Telegram|Slack|curl|wget/i.test(userAgent)
+}
+
+function checkRateLimit(ip: string): boolean {
+    const now = Date.now()
+    const record = REQUEST_COUNTS.get(ip)
+
+    if (!record || now > record.resetAt) {
+        REQUEST_COUNTS.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
+        return true
+    }
+
+    record.count++
+    return record.count <= RATE_LIMIT_THRESHOLD
+}
 
 export async function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl
@@ -34,6 +56,17 @@ export async function proxy(request: NextRequest) {
     const country = request.headers.get('x-vercel-ip-country') || ''
     if (BLOCKED_COUNTRIES.includes(country) && !pathname.startsWith('/api/')) {
         return new NextResponse('Access denied', { status: 403 })
+    }
+
+    // Rate limit bots: block IPs without referrer making >10 requests/min (except known bots like Googlebot)
+    const referrer = request.headers.get('referer') || ''
+    const userAgent = request.headers.get('user-agent') || ''
+    const ip = request.ip || request.headers.get('x-forwarded-for') || 'unknown'
+
+    if (!referrer && !isGoogleBot(userAgent) && !pathname.startsWith('/api/')) {
+        if (!checkRateLimit(ip)) {
+            return new NextResponse('Too many requests', { status: 429 })
+        }
     }
 
     if (VIRAL_RADAR_PATH.test(stripLocale(pathname))) {
