@@ -162,7 +162,9 @@
       "generic": "Algo deu errado"
     },
     "login_meta_title": "Entrar",
-    "signup_meta_title": "Inscrever-se"
+    "signup_meta_title": "Inscrever-se",
+    "invalid_json": "Corpo da requisição inválido",
+    "invalid_input": "Dados inválidos. Verifique seu e-mail, senha (mín. 8 caracteres) e nome."
   },
   "library_categories": {
     "hooks": {
@@ -2772,7 +2774,9 @@
     "read_article": "Read article",
     "back": "Back to Blog",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "breadcrumb_label": "Blog",
+    "hero_eyebrow": "Blog"
   },
   "howto": {
     "name": "How to use {tool}",
@@ -3322,7 +3326,8 @@
     "open_menu": "Abrir menu",
     "mobile_navigation": "Navegação móvel",
     "plan_pro": "Pro",
-    "plan_free": "Grátis"
+    "plan_free": "Grátis",
+    "pro_label": "Pro"
   },
   "survey": {
     "title": "Compartilhe seu feedback",
@@ -3398,7 +3403,8 @@
   "dashboard_page": {
     "use_now": "Use Now",
     "meta_title": "Dashboard — ViralHighlight",
-    "meta_description": "Your AI generator dashboard."
+    "meta_description": "Your AI generator dashboard.",
+    "page_eyebrow": "Painel"
   },
   "home_meta": {
     "viralhighlight_ai_tools_for_social_media": "ViralHighlight — AI Tools for Social Media Creators"
@@ -3423,7 +3429,10 @@
     "never_expires": "Nunca expira",
     "priority_support": "Suporte prioritário",
     "buy_now": "Compre Agora",
-    "secure_payment_processed_by_stripe": "Pagamento seguro processado por Stripe"
+    "secure_payment_processed_by_stripe": "Pagamento seguro processado por Stripe",
+    "price_free": "{amount, number, ::currency/EUR}",
+    "credits_amount": "{count, number}",
+    "price_one_time": "{amount, number, ::currency/EUR}"
   },
   "viral_radar_page": {
     "upgrade_to_pro_to_track_accounts": "Upgrade to Pro to track accounts and receive real-time viral alerts.",
@@ -3729,5 +3738,23 @@
     "submit": "Enviar",
     "close": "Fechar",
     "thanks": "Obrigado!"
+  },
+  "json_ld": {
+    "org_description": "Ferramentas de criação de conteúdo com IA para criadores de redes sociais. Gere hooks, roteiros, legendas, hashtags e ideias de vídeo para TikTok, Instagram e YouTube.",
+    "feature_hooks": "Gerador de hooks com IA — 15 frameworks de hooks virais",
+    "feature_video_ideas": "Gerador de ideias de vídeo — 12 formatos de conteúdo viral",
+    "feature_scripts": "Gerador de roteiros — roteiros completos com hooks e CTAs",
+    "feature_captions": "Gerador de legendas — legendas otimizadas para salvamentos e compartilhamentos",
+    "feature_hashtags": "Gerador de hashtags — conjuntos de hashtags voltados ao nicho",
+    "feature_bios": "Gerador de bios — bios de redes sociais de alta conversão",
+    "feature_titles": "Gerador de títulos — títulos de YouTube e TikTok otimizados para cliques",
+    "feature_trends": "Detector de tendências virais — sinais de tendência por nicho com IA",
+    "feature_library": "Biblioteca viral — explore padrões de posts virais comprovados",
+    "feature_niche_finder": "Niche Finder — avalie a viabilidade e a monetização de um nicho",
+    "feature_engagement": "Calculadora de engajamento — preveja o desempenho do conteúdo",
+    "free_plan": "Plano Gratuito",
+    "pro_plan": "Plano Pro",
+    "free_plan_description": "Créditos de IA gratuitos para começar, acesso a todas as ferramentas",
+    "pro_plan_description": "1.000 créditos de IA, suporte prioritário, histórico completo"
   }
 }

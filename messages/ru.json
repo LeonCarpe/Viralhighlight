@@ -161,7 +161,9 @@
       "generic": "Что-то пошло не так"
     },
     "login_meta_title": "Вход",
-    "signup_meta_title": "Регистрация"
+    "signup_meta_title": "Регистрация",
+    "invalid_json": "Недопустимое тело запроса",
+    "invalid_input": "Неверные данные. Проверьте email, пароль (минимум 8 символов) и имя."
   },
   "library_categories": {
     "hooks": {
@@ -2771,7 +2773,9 @@
     "read_article": "Прочитать статью",
     "back": "Вернуться в блог",
     "previous": "Предыдущая",
-    "next": "Следующая"
+    "next": "Следующая",
+    "breadcrumb_label": "Блог",
+    "hero_eyebrow": "Блог"
   },
   "howto": {
     "name": "How to use {tool}",
@@ -3321,7 +3325,8 @@
     "open_menu": "Открыть меню",
     "mobile_navigation": "Мобильная навигация",
     "plan_pro": "Pro",
-    "plan_free": "Бесплатная версия"
+    "plan_free": "Бесплатная версия",
+    "pro_label": "Pro"
   },
   "survey": {
     "title": "Поделитесь своим мнением",
@@ -3397,7 +3402,8 @@
   "dashboard_page": {
     "use_now": "Use Now",
     "meta_title": "Dashboard — ViralHighlight",
-    "meta_description": "Your AI generator dashboard."
+    "meta_description": "Your AI generator dashboard.",
+    "page_eyebrow": "Дашборд"
   },
   "home_meta": {
     "viralhighlight_ai_tools_for_social_media": "ViralHighlight — AI Tools for Social Media Creators"
@@ -3422,7 +3428,10 @@
     "never_expires": "Никогда не истекают",
     "priority_support": "Приоритетная поддержка",
     "buy_now": "Купить сейчас",
-    "secure_payment_processed_by_stripe": "Безопасный платёж обработан Stripe"
+    "secure_payment_processed_by_stripe": "Безопасный платёж обработан Stripe",
+    "price_free": "{amount, number, ::currency/EUR}",
+    "credits_amount": "{count, number}",
+    "price_one_time": "{amount, number, ::currency/EUR}"
   },
   "viral_radar_page": {
     "upgrade_to_pro_to_track_accounts": "Upgrade to Pro to track accounts and receive real-time viral alerts.",
@@ -3728,5 +3737,23 @@
     "submit": "Отправить",
     "close": "Закрыть",
     "thanks": "Спасибо!"
+  },
+  "json_ld": {
+    "org_description": "Инструменты создания контента на основе ИИ для авторов соцсетей. Генерируйте хуки, сценарии, подписи, хештеги и идеи для видео в TikTok, Instagram и YouTube.",
+    "feature_hooks": "ИИ-генератор хуков — 15 вирусных фреймворков хуков",
+    "feature_video_ideas": "Генератор идей для видео — 12 вирусных форматов контента",
+    "feature_scripts": "Генератор сценариев — полные сценарии видео с хуками и призывами к действию",
+    "feature_captions": "Генератор подписей — подписи, оптимизированные для сохранений и репостов",
+    "feature_hashtags": "Генератор хештегов — наборы хештегов для вашей ниши",
+    "feature_bios": "Генератор био — высококонверсионные био для соцсетей",
+    "feature_titles": "Генератор заголовков — заголовки для YouTube и TikTok, оптимизированные под клики",
+    "feature_trends": "Детектор вирусных трендов — ИИ-сигналы трендов по нишам",
+    "feature_library": "Вирусная библиотека — изучайте проверенные паттерны вирусных постов",
+    "feature_niche_finder": "Поиск ниши — оцените жизнеспособность и монетизацию ниши",
+    "feature_engagement": "Калькулятор вовлечённости — прогнозируйте эффективность контента",
+    "free_plan": "Бесплатный план",
+    "pro_plan": "План Pro",
+    "free_plan_description": "Бесплатные ИИ-кредиты для старта, доступ ко всем инструментам",
+    "pro_plan_description": "1000 ИИ-кредитов, приоритетная поддержка, полная история"
   }
 }

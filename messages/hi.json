@@ -2773,7 +2773,9 @@
     "read_article": "Read article",
     "back": "Back to Blog",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "breadcrumb_label": "ब्लॉग",
+    "hero_eyebrow": "ब्लॉग"
   },
   "howto": {
     "name": "How to use {tool}",
@@ -3400,7 +3402,8 @@
   "dashboard_page": {
     "use_now": "Use Now",
     "meta_title": "Dashboard — ViralHighlight",
-    "meta_description": "Your AI generator dashboard."
+    "meta_description": "Your AI generator dashboard.",
+    "page_eyebrow": "डैशबोर्ड"
   },
   "home_meta": {
     "viralhighlight_ai_tools_for_social_media": "ViralHighlight — AI Tools for Social Media Creators"
@@ -3734,5 +3737,23 @@
     "submit": "भेजें",
     "close": "बंद करें",
     "thanks": "धन्यवाद!"
+  },
+  "json_ld": {
+    "org_description": "सोशल मीडिया क्रिएटर्स के लिए AI-संचालित कंटेंट क्रिएशन टूल्स। TikTok, Instagram और YouTube के लिए हुक, स्क्रिप्ट, कैप्शन, हैशटैग और वीडियो आइडिया बनाएं।",
+    "feature_hooks": "AI हुक जनरेटर — 15 वायरल हुक फ्रेमवर्क",
+    "feature_video_ideas": "वीडियो आइडिया जनरेटर — 12 वायरल कंटेंट फॉर्मेट",
+    "feature_scripts": "स्क्रिप्ट जनरेटर — हुक और CTA के साथ पूरी वीडियो स्क्रिप्ट",
+    "feature_captions": "कैप्शन जनरेटर — सेव और शेयर के लिए ऑप्टिमाइज़ किए गए कैप्शन",
+    "feature_hashtags": "हैशटैग जनरेटर — नीश-टार्गेटेड हैशटैग सेट",
+    "feature_bios": "बायो जनरेटर — हाई-कन्वर्टिंग सोशल मीडिया बायो",
+    "feature_titles": "टाइटल जनरेटर — क्लिक के लिए ऑप्टिमाइज़ किए गए YouTube और TikTok टाइटल",
+    "feature_trends": "वायरल ट्रेंड डिटेक्टर — नीश के अनुसार AI-संचालित ट्रेंड सिग्नल",
+    "feature_library": "वायरल लाइब्रेरी — सिद्ध वायरल पोस्ट पैटर्न ब्राउज़ करें",
+    "feature_niche_finder": "नीश फाइंडर — नीश की व्यवहार्यता और मुद्रीकरण का मूल्यांकन करें",
+    "feature_engagement": "एंगेजमेंट कैलकुलेटर — कंटेंट के प्रदर्शन का अनुमान लगाएं",
+    "free_plan": "फ्री प्लान",
+    "pro_plan": "प्रो प्लान",
+    "free_plan_description": "शुरू करने के लिए मुफ्त AI क्रेडिट, सभी टूल्स तक पहुंच",
+    "pro_plan_description": "1,000 AI क्रेडिट, प्राथमिकता सपोर्ट, पूरी हिस्ट्री"
   }
 }

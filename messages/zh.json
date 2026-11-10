@@ -2773,7 +2773,9 @@
     "read_article": "阅读文章",
     "back": "Back to Blog",
     "previous": "上一个",
-    "next": "下一个"
+    "next": "下一个",
+    "breadcrumb_label": "博客",
+    "hero_eyebrow": "博客"
   },
   "howto": {
     "name": "How to use {tool}",
@@ -3400,7 +3402,8 @@
   "dashboard_page": {
     "use_now": "Use Now",
     "meta_title": "Dashboard — ViralHighlight",
-    "meta_description": "Your AI generator dashboard."
+    "meta_description": "Your AI generator dashboard.",
+    "page_eyebrow": "仪表盘"
   },
   "home_meta": {
     "viralhighlight_ai_tools_for_social_media": "ViralHighlight — AI Tools for Social Media Creators"
@@ -3734,5 +3737,23 @@
     "submit": "提交",
     "close": "关闭",
     "thanks": "谢谢！"
+  },
+  "json_ld": {
+    "org_description": "面向社交媒体创作者的 AI 内容创作工具。为 TikTok、Instagram 和 YouTube 生成钩子、脚本、文案、话题标签和视频创意。",
+    "feature_hooks": "AI 钩子生成器 — 15 种爆款钩子框架",
+    "feature_video_ideas": "视频创意生成器 — 12 种爆款内容形式",
+    "feature_scripts": "脚本生成器 — 含钩子和行动号召的完整视频脚本",
+    "feature_captions": "文案生成器 — 为收藏和分享优化的文案",
+    "feature_hashtags": "话题标签生成器 — 针对细分领域的标签组合",
+    "feature_bios": "简介生成器 — 高转化的社交媒体简介",
+    "feature_titles": "标题生成器 — 为点击优化的 YouTube 和 TikTok 标题",
+    "feature_trends": "爆款趋势检测器 — 按细分领域的 AI 趋势信号",
+    "feature_library": "爆款库 — 浏览经过验证的爆款帖子模式",
+    "feature_niche_finder": "细分领域查找器 — 评估细分领域的可行性与变现潜力",
+    "feature_engagement": "互动率计算器 — 预测内容表现",
+    "free_plan": "免费版",
+    "pro_plan": "专业版",
+    "free_plan_description": "免费 AI 积分即可开始，可使用所有工具",
+    "pro_plan_description": "1,000 AI 积分、优先支持、完整历史记录"
   }
 }
