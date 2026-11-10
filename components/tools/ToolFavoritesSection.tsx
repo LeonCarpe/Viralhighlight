@@ -15,14 +15,6 @@ function readFavorites(): string[] {
     try { return JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]') } catch { return [] }
 }
 
-function slugToLabel(nameKey: string): string {
-    return nameKey
-        .replace('tools.', '')
-        .replace('.name', '')
-        .replace(/_/g, ' ')
-        .replace(/\b\w/g, c => c.toUpperCase())
-}
-
 export function ToolFavoritesSection({
     tools,
     locale,
@@ -31,6 +23,7 @@ export function ToolFavoritesSection({
     locale: string
 }) {
     const tx = useTranslations('tool_favorites_section')
+    const tTools = useTranslations()
     const [favSlugs, setFavSlugs] = useState<string[]>([])
 
     const sync = useCallback(() => setFavSlugs(readFavorites()), [])
@@ -41,7 +34,7 @@ export function ToolFavoritesSection({
         return () => window.removeEventListener('vhl-favorites-changed', sync)
     }, [sync])
 
-    const favorites = tools.filter(t => favSlugs.includes(t.slug))
+    const favorites = tools.filter(tool => favSlugs.includes(tool.slug))
     if (favorites.length === 0) return null
 
     return (
@@ -64,10 +57,10 @@ export function ToolFavoritesSection({
                                 <ToolIcon iconRef={tool.icon} size={16} className="opacity-90" />
                             </div>
                             <p className="font-bold text-sm text-zinc-900 dark:text-zinc-50 group-hover:text-brand-600 transition-colors">
-                                {slugToLabel(tool.nameKey)}
+                                {tTools(tool.nameKey)}
                             </p>
                             <p className="mt-1 text-xs text-zinc-500 line-clamp-2 leading-relaxed dark:text-zinc-600">
-                                {slugToLabel(tool.descriptionKey)}
+                                {tTools(tool.descriptionKey)}
                             </p>
                             <span className="mt-3 inline-flex w-fit items-center gap-1 rounded-full bg-brand-50 border border-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-brand-950 dark:border-brand-900 dark:text-brand-400">
                                 ⚡ {getCreditCost(tool.slug)} cr

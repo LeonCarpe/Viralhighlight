@@ -126,7 +126,7 @@ export default function Navbar() {
                                 <span className="max-w-[100px] truncate">{firstName}</span>
                                 {isPro && (
                                     <span className="rounded-full bg-brand-100 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-brand-700">
-                                        Pro
+                                        {tx('pro_label')}
                                     </span>
                                 )}
                                 <ChevronDown

@@ -1,5 +1,4 @@
 'use client'
-export const revalidate = 0
 
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/Navbar'
@@ -75,7 +74,7 @@ export default function PricingPage() {
                             </div>
                             <h3>{tx('free_version')}</h3>
                             <div className="price-amount">
-                                0€<span> / {tx('forever')}</span>
+                                {tx('price_free', { amount: 0 })}<span> / {tx('forever')}</span>
                             </div>
                             <p>{tx('perfect_for_trying_our_tools_and')}</p>
                             <ul>
@@ -94,9 +93,9 @@ export default function PricingPage() {
                                 <span className="price-symbol">✳</span>
                             </div>
                             <span className="price-label">{tx('popular')}</span>
-                            <h3>1,000 {tx('credits')}</h3>
+                            <h3>{tx('credits_amount', { count: 1000 })} {tx('credits')}</h3>
                             <div className="price-amount">
-                                2,99€<span> / {tx('one_time')}</span>
+                                {tx('price_one_time', { amount: 2.99 })}<span> / {tx('one_time')}</span>
                             </div>
                             <p>{tx('perfect_for_creators_who_need_an')}</p>
                             <ul>

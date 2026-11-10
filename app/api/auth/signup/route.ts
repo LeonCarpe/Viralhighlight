@@ -15,11 +15,16 @@ const schema = z.object({
 
 export async function POST(request: NextRequest) {
     const body = await request.json().catch(() => null)
-    if (!body) return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
+    const requestedLocale = LOCALES.find(l => l === body?.locale) ?? DEFAULT_LOCALE
+    if (!body) {
+        const tAuth = await getServerTranslator(requestedLocale, 'auth')
+        return NextResponse.json({ error: tAuth('invalid_json') }, { status: 400 })
+    }
 
     const parsed = schema.safeParse(body)
     if (!parsed.success) {
-        return NextResponse.json({ error: parsed.error.flatten() }, { status: 422 })
+        const tAuth = await getServerTranslator(requestedLocale, 'auth')
+        return NextResponse.json({ error: tAuth('invalid_input') }, { status: 422 })
     }
 
     const { email, password, name, locale } = parsed.data

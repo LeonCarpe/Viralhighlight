@@ -161,7 +161,9 @@
       "generic": "Something went wrong"
     },
     "login_meta_title": "Log in",
-    "signup_meta_title": "Sign up"
+    "signup_meta_title": "Sign up",
+    "invalid_json": "Invalid request body",
+    "invalid_input": "Invalid input. Check your email, password (min 8 characters) and name."
   },
   "library_categories": {
     "hooks": {
@@ -2777,7 +2779,9 @@
     "read_article": "Read article",
     "back": "Back to Blog",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "breadcrumb_label": "Blog",
+    "hero_eyebrow": "Blog"
   },
   "howto": {
     "name": "How to use {tool}",
@@ -3327,7 +3331,8 @@
     "open_menu": "Open menu",
     "mobile_navigation": "Mobile navigation",
     "plan_pro": "Pro",
-    "plan_free": "Free"
+    "plan_free": "Free",
+    "pro_label": "Pro"
   },
   "survey": {
     "title": "Share your feedback",
@@ -3403,7 +3408,8 @@
   "dashboard_page": {
     "use_now": "Use Now",
     "meta_title": "Dashboard — ViralHighlight",
-    "meta_description": "Your AI generator dashboard."
+    "meta_description": "Your AI generator dashboard.",
+    "page_eyebrow": "Dashboard"
   },
   "home_meta": {
     "viralhighlight_ai_tools_for_social_media": "ViralHighlight — AI Tools for Social Media Creators"
@@ -3428,7 +3434,10 @@
     "never_expires": "Never expires",
     "priority_support": "Priority support",
     "buy_now": "Buy Now",
-    "secure_payment_processed_by_stripe": "Secure payment processed by Stripe"
+    "secure_payment_processed_by_stripe": "Secure payment processed by Stripe",
+    "price_free": "{amount, number, ::currency/EUR}",
+    "credits_amount": "{count, number}",
+    "price_one_time": "{amount, number, ::currency/EUR}"
   },
   "viral_radar_page": {
     "upgrade_to_pro_to_track_accounts": "Upgrade to Pro to track accounts and receive real-time viral alerts.",
@@ -3734,5 +3743,23 @@
     "submit": "Submit",
     "close": "Close",
     "thanks": "Thank you!"
+  },
+  "json_ld": {
+    "org_description": "AI-powered content creation tools for social media creators. Generate hooks, scripts, captions, hashtags, and video ideas for TikTok, Instagram, and YouTube.",
+    "feature_hooks": "AI Hook Generator — 15 viral hook frameworks",
+    "feature_video_ideas": "Video Ideas Generator — 12 viral content formats",
+    "feature_scripts": "Script Generator — full video scripts with hooks and CTAs",
+    "feature_captions": "Caption Generator — captions optimized for saves and shares",
+    "feature_hashtags": "Hashtag Generator — niche-targeted hashtag sets",
+    "feature_bios": "Bio Generator — high-converting social media bios",
+    "feature_titles": "Title Generator — click-optimized YouTube and TikTok titles",
+    "feature_trends": "Viral Trend Detector — AI-powered trend signals by niche",
+    "feature_library": "Viral Library — browse proven viral post patterns",
+    "feature_niche_finder": "Niche Finder — evaluate niche viability and monetization",
+    "feature_engagement": "Engagement Calculator — predict content performance",
+    "free_plan": "Free Plan",
+    "pro_plan": "Pro Plan",
+    "free_plan_description": "Free AI credits to start, access to all tools",
+    "pro_plan_description": "1,000 AI credits, priority support, full history"
   }
 }

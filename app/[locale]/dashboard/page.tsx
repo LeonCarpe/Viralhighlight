@@ -37,7 +37,7 @@ export default async function DashboardPage(props: { params: Promise<{ locale: s
             <main className="flex-grow" id="main-content">
                 <PageHero
                     size="md"
-                    eyebrow="Dashboard"
+                    eyebrow={tx('page_eyebrow')}
                     title={
                         <>
                             {t('welcome')}{' '}

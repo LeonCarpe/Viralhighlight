@@ -44,7 +44,7 @@ export default async function BlogPage(props: { params: Promise<{ locale: string
             <BreadcrumbListJsonLd
                 items={[
                     { name: t('home'), url: `${BASE_URL}/${locale}` },
-                    { name: 'Blog', url: `${BASE_URL}/${locale}/blog` },
+                    { name: t('breadcrumb_label'), url: `${BASE_URL}/${locale}/blog` },
                 ]}
             />
             <Navbar />
@@ -54,7 +54,7 @@ export default async function BlogPage(props: { params: Promise<{ locale: string
                     title={t('heading')}
                     lede={t('subheading')}
                     image={{ src: '/img/notas.png', width: 374, height: 359 }}
-                    stripLeft="Blog"
+                    stripLeft={t('hero_eyebrow')}
                     stripRight={`01 — ${String(blogPosts.length).padStart(2, '0')}`}
                 />
 

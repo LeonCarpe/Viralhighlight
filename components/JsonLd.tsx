@@ -4,6 +4,7 @@ const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com
 const LOGO_URL = `${BASE_URL}/img/Logo.png`
 
 export function OrganizationJsonLd() {
+    const t = useTranslations('json_ld')
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
@@ -15,7 +16,7 @@ export function OrganizationJsonLd() {
             width: 512,
             height: 512,
         },
-        description: 'AI-powered content creation tools for social media creators. Generate hooks, scripts, captions, hashtags, and video ideas for TikTok, Instagram, and YouTube.',
+        description: t('org_description'),
         email: 'hola@viralhighlight.com',
         foundingDate: '2024',
         contactPoint: {
@@ -37,6 +38,7 @@ export function OrganizationJsonLd() {
 }
 
 export function SoftwareApplicationJsonLd() {
+    const t = useTranslations('json_ld')
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
@@ -48,32 +50,32 @@ export function SoftwareApplicationJsonLd() {
         inLanguage: LOCALES.map(locale => LOCALE_TAGS[locale]),
         isAccessibleForFree: true,
         featureList: [
-            'AI Hook Generator — 15 viral hook frameworks',
-            'Video Ideas Generator — 12 viral content formats',
-            'Script Generator — full video scripts with hooks and CTAs',
-            'Caption Generator — captions optimized for saves and shares',
-            'Hashtag Generator — niche-targeted hashtag sets',
-            'Bio Generator — high-converting social media bios',
-            'Title Generator — click-optimized YouTube and TikTok titles',
-            'Viral Trend Detector — AI-powered trend signals by niche',
-            'Viral Library — browse proven viral post patterns',
-            'Niche Finder — evaluate niche viability and monetization',
-            'Engagement Calculator — predict content performance',
+            t('feature_hooks'),
+            t('feature_video_ideas'),
+            t('feature_scripts'),
+            t('feature_captions'),
+            t('feature_hashtags'),
+            t('feature_bios'),
+            t('feature_titles'),
+            t('feature_trends'),
+            t('feature_library'),
+            t('feature_niche_finder'),
+            t('feature_engagement'),
         ],
         offers: [
             {
                 '@type': 'Offer',
-                name: 'Free Plan',
+                name: t('free_plan'),
                 price: '0',
                 priceCurrency: 'EUR',
-                description: '50 free AI credits per month, access to all tools',
+                description: t('free_plan_description'),
             },
             {
                 '@type': 'Offer',
-                name: 'Pro Plan',
+                name: t('pro_plan'),
                 price: '2.99',
                 priceCurrency: 'EUR',
-                description: '1,000 AI credits per month, priority generation, full history — billed monthly',
+                description: t('pro_plan_description'),
             },
         ],
         publisher: {
