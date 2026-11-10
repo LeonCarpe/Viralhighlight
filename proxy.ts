@@ -55,7 +55,7 @@ export async function proxy(request: NextRequest) {
     // Rate limit bots: block IPs without referrer making >10 requests/min (except known bots like Googlebot)
     const referrer = request.headers.get('referer') || ''
     const userAgent = request.headers.get('user-agent') || ''
-    const ip = request.ip || request.headers.get('x-forwarded-for') || 'unknown'
+    const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0] || 'unknown'
 
     if (!referrer && !isGoogleBot(userAgent) && !pathname.startsWith('/api/')) {
         if (!checkRateLimit(ip)) {
