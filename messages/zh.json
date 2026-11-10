@@ -3754,6 +3754,17 @@
     "free_plan": "免费版",
     "pro_plan": "专业版",
     "free_plan_description": "免费 AI 积分即可开始，可使用所有工具",
-    "pro_plan_description": "1,000 AI 积分、优先支持、完整历史记录"
+    "pro_plan_description": "1,000 AI 积分、优先支持、完整历史记录",
+    "web_application": {
+      "ai_powered_content_generation": "AI驱动的内容生成",
+      "supports_platforms": "支持TikTok、Instagram和YouTube",
+      "free_plan_with_credits": "免费计划，每月50个额度",
+      "available_languages": "9种语言可用",
+      "copy_results_one_click": "一键复制结果",
+      "offer_free_name": "免费",
+      "offer_pro_name": "专业版",
+      "free_offer_description": "每月50个免费AI额度",
+      "pro_offer_description": "每月1,000个AI额度"
+    }
   }
 }

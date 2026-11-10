@@ -29,12 +29,7 @@ export function OrganizationJsonLd() {
         sameAs: [],
     }
 
-    return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-    )
+    return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 }
 
 export function SoftwareApplicationJsonLd() {
@@ -46,7 +41,8 @@ export function SoftwareApplicationJsonLd() {
         url: BASE_URL,
         applicationCategory: 'SocialNetworkingApplication',
         operatingSystem: 'Any (web-based)',
-        description: 'AI-powered content creation platform for social media creators. Generate hooks, scripts, captions, hashtags, video ideas, and bios for TikTok, Instagram, and YouTube — free plan available.',
+        description:
+            'AI-powered content creation platform for social media creators. Generate hooks, scripts, captions, hashtags, video ideas, and bios for TikTok, Instagram, and YouTube — free plan available.',
         inLanguage: LOCALES.map(locale => LOCALE_TAGS[locale]),
         isAccessibleForFree: true,
         featureList: [
@@ -86,15 +82,15 @@ export function SoftwareApplicationJsonLd() {
         },
     }
 
-    return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-    )
+    return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 }
 
-export function WebApplicationJsonLd({ name, description, url, featureList }: {
+export function WebApplicationJsonLd({
+    name,
+    description,
+    url,
+    featureList,
+}: {
     name: string
     description: string
     url: string
@@ -141,12 +137,7 @@ export function WebApplicationJsonLd({ name, description, url, featureList }: {
         },
     }
 
-    return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-    )
+    return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 }
 
 export function FAQPageJsonLd({ faqs }: { faqs: { q: string; a: string }[] }) {
@@ -165,12 +156,7 @@ export function FAQPageJsonLd({ faqs }: { faqs: { q: string; a: string }[] }) {
         })),
     }
 
-    return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-    )
+    return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 }
 
 export function BreadcrumbListJsonLd({ items }: { items: { name: string; url: string }[] }) {
@@ -185,15 +171,14 @@ export function BreadcrumbListJsonLd({ items }: { items: { name: string; url: st
         })),
     }
 
-    return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-    )
+    return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 }
 
-export function HowToJsonLd({ toolName, toolDescription, locale = 'en' }: {
+export function HowToJsonLd({
+    toolName,
+    toolDescription,
+    locale = 'en',
+}: {
     toolName: string
     toolDescription: string
     locale?: string
@@ -219,15 +204,16 @@ export function HowToJsonLd({ toolName, toolDescription, locale = 'en' }: {
         },
     }
 
-    return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-    )
+    return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 }
 
-export function ArticleJsonLd({ title, description, publishedAt, url, locale }: {
+export function ArticleJsonLd({
+    title,
+    description,
+    publishedAt,
+    url,
+    locale,
+}: {
     title: string
     description: string
     publishedAt: string
@@ -276,10 +262,5 @@ export function ArticleJsonLd({ title, description, publishedAt, url, locale }: 
         },
     }
 
-    return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-    )
+    return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 }

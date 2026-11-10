@@ -3754,6 +3754,17 @@
     "free_plan": "फ्री प्लान",
     "pro_plan": "प्रो प्लान",
     "free_plan_description": "शुरू करने के लिए मुफ्त AI क्रेडिट, सभी टूल्स तक पहुंच",
-    "pro_plan_description": "1,000 AI क्रेडिट, प्राथमिकता सपोर्ट, पूरी हिस्ट्री"
+    "pro_plan_description": "1,000 AI क्रेडिट, प्राथमिकता सपोर्ट, पूरी हिस्ट्री",
+    "web_application": {
+      "ai_powered_content_generation": "AI-संचालित सामग्री निर्माण",
+      "supports_platforms": "TikTok, Instagram और YouTube का समर्थन करता है",
+      "free_plan_with_credits": "मासिक 50 क्रेडिट के साथ मुफ्त योजना",
+      "available_languages": "9 भाषाओं में उपलब्ध",
+      "copy_results_one_click": "एक क्लिक में परिणाम कॉपी करें",
+      "offer_free_name": "मुफ्त",
+      "offer_pro_name": "प्रो",
+      "free_offer_description": "प्रति माह 50 मुफ्त AI क्रेडिट",
+      "pro_offer_description": "प्रति माह 1,000 AI क्रेडिट"
+    }
   }
 }

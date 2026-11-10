@@ -3754,6 +3754,17 @@
     "free_plan": "Piano Gratuito",
     "pro_plan": "Piano Pro",
     "free_plan_description": "Crediti IA gratuiti per iniziare, accesso a tutti gli strumenti",
-    "pro_plan_description": "1.000 crediti IA, supporto prioritario, cronologia completa"
+    "pro_plan_description": "1.000 crediti IA, supporto prioritario, cronologia completa",
+    "web_application": {
+      "ai_powered_content_generation": "Generazione di contenuti basata su IA",
+      "supports_platforms": "Supporta TikTok, Instagram e YouTube",
+      "free_plan_with_credits": "Piano gratuito con 50 crediti mensili",
+      "available_languages": "Disponibile in 9 lingue",
+      "copy_results_one_click": "Copia i risultati con un clic",
+      "offer_free_name": "Gratuito",
+      "offer_pro_name": "Pro",
+      "free_offer_description": "50 crediti IA gratis al mese",
+      "pro_offer_description": "1.000 crediti IA al mese"
+    }
   }
 }
