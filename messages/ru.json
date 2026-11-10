@@ -3843,17 +3843,17 @@
     "free_plan": "Бесплатный план",
     "pro_plan": "План Pro",
     "free_plan_description": "Бесплатные ИИ-кредиты для старта, доступ ко всем инструментам",
-    "pro_plan_description": "1000 ИИ-кредитов, приоритетная поддержка, полная история",
-    "web_application": {
-      "ai_powered_content_generation": "Создание контента с помощью ИИ",
-      "supports_platforms": "Поддержка TikTok, Instagram и YouTube",
-      "free_plan_with_credits": "Бесплатный план с 50 ежемесячными кредитами",
-      "available_languages": "Доступно на 9 языках",
-      "copy_results_one_click": "Копировать результаты одним нажатием",
-      "offer_free_name": "Бесплатный",
-      "offer_pro_name": "Про",
-      "free_offer_description": "50 бесплатных кредитов ИИ в месяц",
-      "pro_offer_description": "1 000 кредитов ИИ в месяц"
-    }
+    "pro_plan_description": "1000 ИИ-кредитов, приоритетная поддержка, полная история"
+  },
+  "web_application": {
+    "ai_powered_content_generation": "Создание контента с помощью ИИ",
+    "supports_platforms": "Поддержка TikTok, Instagram и YouTube",
+    "free_plan_with_credits": "Бесплатный план с 50 ежемесячными кредитами",
+    "available_languages": "Доступно на 9 языках",
+    "copy_results_one_click": "Копировать результаты одним нажатием",
+    "offer_free_name": "Бесплатный",
+    "offer_pro_name": "Про",
+    "free_offer_description": "50 бесплатных кредитов ИИ в месяц",
+    "pro_offer_description": "1 000 кредитов ИИ в месяц"
   }
 }

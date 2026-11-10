@@ -4041,17 +4041,17 @@
     "free_plan": "Kostenloser Plan",
     "pro_plan": "Pro-Plan",
     "free_plan_description": "Kostenlose KI-Credits zum Start, Zugriff auf alle Tools",
-    "pro_plan_description": "1.000 KI-Credits, priorisierter Support, vollständiger Verlauf",
-    "web_application": {
-      "ai_powered_content_generation": "KI-gestützte Inhaltserstellung",
-      "supports_platforms": "Unterstützt TikTok, Instagram und YouTube",
-      "free_plan_with_credits": "Kostenlos mit 50 monatlichen Credits",
-      "available_languages": "Verfügbar in 9 Sprachen",
-      "copy_results_one_click": "Ergebnisse mit einem Klick kopieren",
-      "offer_free_name": "Kostenlos",
-      "offer_pro_name": "Pro",
-      "free_offer_description": "50 kostenlose KI-Credits pro Monat",
-      "pro_offer_description": "1.000 KI-Credits pro Monat"
-    }
+    "pro_plan_description": "1.000 KI-Credits, priorisierter Support, vollständiger Verlauf"
+  },
+  "web_application": {
+    "ai_powered_content_generation": "KI-gestützte Inhaltserstellung",
+    "supports_platforms": "Unterstützt TikTok, Instagram und YouTube",
+    "free_plan_with_credits": "Kostenlos mit 50 monatlichen Credits",
+    "available_languages": "Verfügbar in 9 Sprachen",
+    "copy_results_one_click": "Ergebnisse mit einem Klick kopieren",
+    "offer_free_name": "Kostenlos",
+    "offer_pro_name": "Pro",
+    "free_offer_description": "50 kostenlose KI-Credits pro Monat",
+    "pro_offer_description": "1.000 KI-Credits pro Monat"
   }
 }

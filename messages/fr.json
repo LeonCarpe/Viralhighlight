@@ -3951,17 +3951,17 @@
     "free_plan": "Plan gratuit",
     "pro_plan": "Plan Pro",
     "free_plan_description": "Crédits IA gratuits pour démarrer, accès à tous les outils",
-    "pro_plan_description": "1 000 crédits IA, support prioritaire, historique complet",
-    "web_application": {
-      "ai_powered_content_generation": "Génération de contenu alimentée par l'IA",
-      "supports_platforms": "Prend en charge TikTok, Instagram et YouTube",
-      "free_plan_with_credits": "Plan gratuit avec 50 crédits mensuels",
-      "available_languages": "Disponible en 9 langues",
-      "copy_results_one_click": "Copier les résultats en un clic",
-      "offer_free_name": "Gratuit",
-      "offer_pro_name": "Pro",
-      "free_offer_description": "50 crédits IA gratuits par mois",
-      "pro_offer_description": "1 000 crédits IA par mois"
-    }
+    "pro_plan_description": "1 000 crédits IA, support prioritaire, historique complet"
+  },
+  "web_application": {
+    "ai_powered_content_generation": "Génération de contenu alimentée par l'IA",
+    "supports_platforms": "Prend en charge TikTok, Instagram et YouTube",
+    "free_plan_with_credits": "Plan gratuit avec 50 crédits mensuels",
+    "available_languages": "Disponible en 9 langues",
+    "copy_results_one_click": "Copier les résultats en un clic",
+    "offer_free_name": "Gratuit",
+    "offer_pro_name": "Pro",
+    "free_offer_description": "50 crédits IA gratuits par mois",
+    "pro_offer_description": "1 000 crédits IA par mois"
   }
 }

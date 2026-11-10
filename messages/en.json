@@ -3760,17 +3760,17 @@
     "free_plan": "Free Plan",
     "pro_plan": "Pro Plan",
     "free_plan_description": "Free AI credits to start, access to all tools",
-    "pro_plan_description": "1,000 AI credits, priority support, full history",
-    "web_application": {
-      "ai_powered_content_generation": "AI-powered content generation",
-      "supports_platforms": "Supports TikTok, Instagram, and YouTube",
-      "free_plan_with_credits": "Free plan with 50 monthly credits",
-      "available_languages": "Available in 9 languages",
-      "copy_results_one_click": "Copy results with one click",
-      "offer_free_name": "Free",
-      "offer_pro_name": "Pro",
-      "free_offer_description": "50 free AI credits per month",
-      "pro_offer_description": "1,000 AI credits per month"
-    }
+    "pro_plan_description": "1,000 AI credits, priority support, full history"
+  },
+  "web_application": {
+    "ai_powered_content_generation": "AI-powered content generation",
+    "supports_platforms": "Supports TikTok, Instagram, and YouTube",
+    "free_plan_with_credits": "Free plan with 50 monthly credits",
+    "available_languages": "Available in 9 languages",
+    "copy_results_one_click": "Copy results with one click",
+    "offer_free_name": "Free",
+    "offer_pro_name": "Pro",
+    "free_offer_description": "50 free AI credits per month",
+    "pro_offer_description": "1,000 AI credits per month"
   }
 }
