@@ -1,9 +1,19 @@
 import { createTranslator } from 'next-intl'
 import en from '@/messages/en.json'
+import es from '@/messages/es.json'
+import fr from '@/messages/fr.json'
+import it from '@/messages/it.json'
+import pt from '@/messages/pt.json'
+import de from '@/messages/de.json'
+import zh from '@/messages/zh.json'
+import hi from '@/messages/hi.json'
+import ru from '@/messages/ru.json'
 import { DEFAULT_LOCALE, type Locale } from './locales'
 
 export type Messages = typeof en
 type Tree = { [key: string]: unknown }
+
+const messagesByLocale: Record<Locale, Tree> = { en, es, fr, it, pt, de, zh, hi, ru }
 
 function isTree(value: unknown): value is Tree {
     return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -25,13 +35,8 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
     if (locale === DEFAULT_LOCALE) return en
     const cached = cache.get(locale)
     if (cached) return cached
-    let localeMessages: Tree = {}
-    try {
-        localeMessages = (await import(`../../messages/${locale}.json`)).default
-    } catch {
-        console.error(`[i18n] messages/${locale}.json missing, using English`)
-    }
-    const merged = deepMerge(en as Tree, localeMessages) as Messages
+    const localeMessages = messagesByLocale[locale] || {}
+    const merged = deepMerge(en as Tree, localeMessages as Tree) as Messages
     cache.set(locale, merged)
     return merged
 }
