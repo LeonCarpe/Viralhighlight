@@ -6,11 +6,12 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { signIn } from 'next-auth/react'
 import { toast } from 'sonner'
+import { toLocale } from '@/lib/i18n/locales'
 
 export function SignupForm() {
     const t = useTranslations('auth')
     const params = useParams()
-    const locale = (params?.locale as string) ?? 'en'
+    const locale = toLocale(params?.locale as string)
     const [isLoading, setIsLoading] = useState(false)
     const [isGoogleLoading, setIsGoogleLoading] = useState(false)
     const [success, setSuccess] = useState(false)

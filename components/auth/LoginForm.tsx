@@ -6,12 +6,13 @@ import Link from 'next/link'
 import { useParams, useSearchParams } from 'next/navigation'
 import { signIn } from 'next-auth/react'
 import { toast } from 'sonner'
+import { toLocale } from '@/lib/i18n/locales'
 
 export function LoginForm() {
     const t = useTranslations('auth')
     const params = useParams()
     const searchParams = useSearchParams()
-    const locale = (params?.locale as string) ?? 'en'
+    const locale = toLocale(params?.locale as string)
     const callbackUrl = searchParams?.get('callbackUrl') ?? `/${locale}/dashboard`
 
     const [isLoading, setIsLoading] = useState(false)
