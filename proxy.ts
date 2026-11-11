@@ -27,8 +27,8 @@ const VIRAL_RADAR_PATH = /^\/(dashboard\/viral-radar|api\/viral-radar)(\/|$)/
 
 // Rate limiting for bot detection
 const REQUEST_COUNTS = new Map<string, { count: number; resetAt: number }>()
-const RATE_LIMIT_THRESHOLD = 10
-const RATE_LIMIT_THRESHOLD_SUSPICIOUS = 3 // Stricter for suspicious UA
+const RATE_LIMIT_THRESHOLD = 50
+const RATE_LIMIT_THRESHOLD_SUSPICIOUS = 15 // Stricter for suspicious UA
 const RATE_LIMIT_WINDOW_MS = 60_000 // 1 minute
 
 // Legitimate search engine and social media bots
