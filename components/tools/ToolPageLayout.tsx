@@ -348,8 +348,11 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                                     </h2>
                                 </div>
                                 <div className="space-y-4">
-                                    {[1, 2, 3].map((i) => (
-                                        <div key={i} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                                    {[1, 2, 3].map(i => (
+                                        <div
+                                            key={i}
+                                            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                                        >
                                             {/* Badge skeleton */}
                                             <div className="mb-3 flex items-center">
                                                 <div className="h-6 w-24 rounded-md bg-slate-200 animate-pulse" />

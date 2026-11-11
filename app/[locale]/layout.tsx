@@ -64,17 +64,18 @@ export default async function LocaleLayout(props: { children: React.ReactNode; p
 
     const { children } = props
 
-    setRequestLocale(locale)
+    const validLocale = toLocale(locale)
+    setRequestLocale(validLocale)
     const { loadMessages } = await import('@/lib/i18n/messages')
-    const messages = await loadMessages(toLocale(locale))
+    const messages = await loadMessages(validLocale)
 
     return (
-        <html lang={LOCALE_TAGS[toLocale(locale)]} className={fontVariables} suppressHydrationWarning>
+        <html lang={LOCALE_TAGS[validLocale]} className={fontVariables} suppressHydrationWarning>
             <body className={bodyFont.className}>
                 <ThemeProvider>
                     <OrganizationJsonLd />
                     <SessionProvider>
-                        <NextIntlClientProvider locale={locale} messages={messages}>
+                        <NextIntlClientProvider locale={validLocale} messages={messages}>
                             <SurveyModal />
                             <AnalyticsProvider>
                                 {children}
