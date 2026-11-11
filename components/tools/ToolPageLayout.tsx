@@ -339,6 +339,33 @@ export default function ToolPageLayout({ tool, FormComponent, examples, faq, seo
                             </div>
                         )}
 
+                        {/* Loading state — skeleton cards */}
+                        {loading && (
+                            <div className="animate-slide-up space-y-4">
+                                <div className="flex items-center justify-between border-b border-zinc-900/20 pb-3">
+                                    <h2 className="flex items-center gap-3 font-display text-2xl font-bold tracking-[-0.05em] text-zinc-900">
+                                        {t('results_title')}
+                                    </h2>
+                                </div>
+                                <div className="space-y-4">
+                                    {[1, 2, 3].map((i) => (
+                                        <div key={i} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                                            {/* Badge skeleton */}
+                                            <div className="mb-3 flex items-center">
+                                                <div className="h-6 w-24 rounded-md bg-slate-200 animate-pulse" />
+                                            </div>
+                                            {/* Content skeleton */}
+                                            <div className="space-y-3 pr-20">
+                                                <div className="h-4 w-full rounded bg-slate-200 animate-pulse" />
+                                                <div className="h-4 w-5/6 rounded bg-slate-200 animate-pulse" />
+                                                <div className="h-4 w-4/5 rounded bg-slate-200 animate-pulse" />
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
                         {/* Empty state */}
                         {!loading && results.length === 0 && !error && (
                             <div className="border border-dashed border-zinc-900/40 p-12 text-center">
