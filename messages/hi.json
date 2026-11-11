@@ -2747,54 +2747,131 @@
   "tools": {
     "instagram-bio-generator_name": "Instagram जीवनी जनरेटर",
     "instagram-bio-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram बायो स्वचालित रूप से उत्पन्न करें।",
-    "instagram-bio-ideas_name": "Instagram बायो विचार",
-    "instagram-bio-ideas_desc": "सोशल मीडिया निर्माताओं के लिए तैयार जीवनी विचार उत्पन्न करें।",
-    "instagram-caption-generator_name": "Instagram कैप्शन जनरेटर",
-    "instagram-caption-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram कैप्शन स्वचालित रूप से उत्पन्न करें।",
-    "instagram-content-calendar_name": "Instagram सामग्री कैलेंडर",
-    "instagram-content-calendar_desc": "सोशल मीडिया निर्माताओं के लिए तैयार सामग्री कैलेंडर उत्पन्न करें।",
+    "instagram-bio-ideas_name": {
+      "name": "Instagram बायो विचार"
+    },
+    "instagram-bio-ideas_desc": {
+      "description": "सोशल मीडिया निर्माताओं के लिए तैयार जीवनी विचार उत्पन्न करें।"
+    },
+    "instagram-caption-generator_name": {
+      "name": "Instagram कैप्शन जनरेटर"
+    },
+    "instagram-caption-generator_desc": {
+      "name": "Automatically generate captions for Instagram to increase reach.",
+      "description": "अपनी पहुंच बढ़ाने के लिए Instagram कैप्शन स्वचालित रूप से उत्पन्न करें।"
+    },
+    "instagram-content-calendar_name": {
+      "name": "Instagram सामग्री कैलेंडर"
+    },
+    "instagram-content-calendar_desc": {
+      "description": "सोशल मीडिया निर्माताओं के लिए तैयार सामग्री कैलेंडर उत्पन्न करें।"
+    },
     "instagram-content-idea-generator_name": "Instagram सामग्री विचार जनरेटर",
     "instagram-content-idea-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram सामग्री विचार स्वचालित रूप से उत्पन्न करें।",
     "instagram-content-plan-generator_name": "Instagram सामग्री योजना जनरेटर",
     "instagram-content-plan-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram सामग्री योजना स्वचालित रूप से उत्पन्न करें।",
     "instagram-engagement-generator_name": "Instagram संलग्नता जनरेटर",
     "instagram-engagement-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram संलग्नता प्रश्न स्वचालित रूप से उत्पन्न करें।",
-    "instagram-hashtag-generator_name": "Instagram हैशटैग जनरेटर",
-    "instagram-hashtag-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram हैशटैग स्वचालित रूप से उत्पन्न करें।",
-    "instagram-hook-generator_name": "Instagram हुक जनरेटर",
-    "instagram-hook-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram हुक स्वचालित रूप से उत्पन्न करें।",
-    "instagram-questions-for-engagement_name": "Instagram संलग्नता प्रश्न",
-    "instagram-questions-for-engagement_desc": "संलग्नता बढ़ाने के लिए तैयार Instagram प्रश्न उत्पन्न करें।",
+    "instagram-hashtag-generator_name": {
+      "name": "Instagram हैशटैग जनरेटर"
+    },
+    "instagram-hashtag-generator_desc": {
+      "name": "Automatically generate hashtags for Instagram to increase reach.",
+      "description": "अपनी पहुंच बढ़ाने के लिए Instagram हैशटैग स्वचालित रूप से उत्पन्न करें।"
+    },
+    "instagram-hook-generator_name": {
+      "name": "Instagram हुक जनरेटर"
+    },
+    "instagram-hook-generator_desc": {
+      "name": "Automatically generate hooks for Instagram to increase reach.",
+      "description": "अपनी पहुंच बढ़ाने के लिए Instagram हुक स्वचालित रूप से उत्पन्न करें।"
+    },
+    "instagram-questions-for-engagement_name": {
+      "name": "Instagram संलग्नता प्रश्न"
+    },
+    "instagram-questions-for-engagement_desc": {
+      "description": "संलग्नता बढ़ाने के लिए तैयार Instagram प्रश्न उत्पन्न करें।"
+    },
     "instagram-script-generator_name": "Instagram स्क्रिप्ट जनरेटर",
     "instagram-script-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram वीडियो स्क्रिप्ट स्वचालित रूप से उत्पन्न करें।",
-    "instagram-title-generator_name": "Instagram शीर्षक जनरेटर",
-    "instagram-title-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram शीर्षक स्वचालित रूप से उत्पन्न करें।",
-    "instagram-username-generator_name": "Instagram यूजरनेम जनरेटर",
-    "instagram-username-generator_desc": "अपनी पहुंच बढ़ाने के लिए Instagram यूजरनेम स्वचालित रूप से उत्पन्न करें।",
-    "instagram-video-ideas_name": "Instagram वीडियो विचार",
-    "instagram-video-ideas_desc": "निर्माताओं के लिए तैयार Instagram वीडियो विचार उत्पन्न करें।",
-    "instagram-video-script-template_name": "Instagram वीडियो स्क्रिप्ट टेम्पलेट",
-    "instagram-video-script-template_desc": "निर्माताओं के लिए तैयार Instagram वीडियो स्क्रिप्ट टेम्पलेट उत्पन्न करें।",
+    "instagram-title-generator_name": {
+      "name": "Instagram शीर्षक जनरेटर"
+    },
+    "instagram-title-generator_desc": {
+      "name": "Automatically generate titles for Instagram to increase reach.",
+      "description": "अपनी पहुंच बढ़ाने के लिए Instagram शीर्षक स्वचालित रूप से उत्पन्न करें।"
+    },
+    "instagram-username-generator_name": {
+      "name": "Instagram यूजरनेम जनरेटर"
+    },
+    "instagram-username-generator_desc": {
+      "name": "Automatically generate usernames for Instagram to increase reach.",
+      "description": "अपनी पहुंच बढ़ाने के लिए Instagram यूजरनेम स्वचालित रूप से उत्पन्न करें।"
+    },
+    "instagram-video-ideas_name": {
+      "name": "Instagram वीडियो विचार"
+    },
+    "instagram-video-ideas_desc": {
+      "description": "निर्माताओं के लिए तैयार Instagram वीडियो विचार उत्पन्न करें।"
+    },
+    "instagram-video-script-template_name": {
+      "name": "Instagram वीडियो स्क्रिप्ट टेम्पलेट"
+    },
+    "instagram-video-script-template_desc": {
+      "description": "निर्माताओं के लिए तैयार Instagram वीडियो स्क्रिप्ट टेम्पलेट उत्पन्न करें।"
+    },
     "language-learning-ideas_name": "भाषा सीखने के विचार",
     "language-learning-ideas_desc": "किसी भी नई भाषा में महारत हासिल करने के लिए दैनिक तरकीबें और अभ्यास।",
     "lawyer-video-content-generator_name": "वकील वीडियो सामग्री जनरेटर",
     "lawyer-video-content-generator_desc": "कानूनी अवधारणाओं को सरल और आकर्षक तरीके से समझाएं।",
-    "linkedin-article-ideas_name": "LinkedIn लेख विचार",
-    "linkedin-article-ideas_desc": "मुफ्त ऑनलाइन LinkedIn लेख विचार सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
-    "linkedin-bio-ideas_name": "LinkedIn जीवनी विचार",
-    "linkedin-bio-ideas_desc": "मुफ्त ऑनलाइन LinkedIn जीवनी विचार सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
-    "linkedin-caption-generator_name": "LinkedIn कैप्शन जनरेटर",
-    "linkedin-caption-generator_desc": "मुफ्त ऑनलाइन LinkedIn कैप्शन जनरेटर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
-    "linkedin-content-calendar_name": "LinkedIn सामग्री कैलेंडर",
-    "linkedin-content-calendar_desc": "मुफ्त ऑनलाइन LinkedIn सामग्री कैलेंडर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
-    "linkedin-hashtag-generator_name": "LinkedIn हैशटैग जनरेटर",
-    "linkedin-hashtag-generator_desc": "मुफ्त ऑनलाइन LinkedIn हैशटैग जनरेटर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
-    "linkedin-hook-generator_name": "LinkedIn हुक जनरेटर",
-    "linkedin-hook-generator_desc": "मुफ्त ऑनलाइन LinkedIn हुक जनरेटर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
-    "linkedin-questions-for-engagement_name": "LinkedIn सवाल For जुड़ाव",
-    "linkedin-questions-for-engagement_desc": "मुफ्त ऑनलाइन LinkedIn सवाल for जुड़ाव सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
-    "linkedin-username-generator_name": "LinkedIn उपयोगकर्ता नाम जनरेटर",
-    "linkedin-username-generator_desc": "मुफ्त ऑनलाइन LinkedIn उपयोगकर्ता नाम जनरेटर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में.",
+    "linkedin-article-ideas_name": {
+      "name": "LinkedIn लेख विचार"
+    },
+    "linkedin-article-ideas_desc": {
+      "description": "मुफ्त ऑनलाइन LinkedIn लेख विचार सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में."
+    },
+    "linkedin-bio-ideas_name": {
+      "name": "LinkedIn जीवनी विचार"
+    },
+    "linkedin-bio-ideas_desc": {
+      "description": "मुफ्त ऑनलाइन LinkedIn जीवनी विचार सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में."
+    },
+    "linkedin-caption-generator_name": {
+      "name": "LinkedIn कैप्शन जनरेटर"
+    },
+    "linkedin-caption-generator_desc": {
+      "description": "मुफ्त ऑनलाइन LinkedIn कैप्शन जनरेटर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में."
+    },
+    "linkedin-content-calendar_name": {
+      "name": "LinkedIn सामग्री कैलेंडर"
+    },
+    "linkedin-content-calendar_desc": {
+      "description": "मुफ्त ऑनलाइन LinkedIn सामग्री कैलेंडर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में."
+    },
+    "linkedin-hashtag-generator_name": {
+      "name": "LinkedIn हैशटैग जनरेटर"
+    },
+    "linkedin-hashtag-generator_desc": {
+      "description": "मुफ्त ऑनलाइन LinkedIn हैशटैग जनरेटर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में."
+    },
+    "linkedin-hook-generator_name": {
+      "name": "LinkedIn हुक जनरेटर"
+    },
+    "linkedin-hook-generator_desc": {
+      "description": "मुफ्त ऑनलाइन LinkedIn हुक जनरेटर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में."
+    },
+    "linkedin-questions-for-engagement_name": {
+      "name": "LinkedIn सवाल For जुड़ाव"
+    },
+    "linkedin-questions-for-engagement_desc": {
+      "description": "मुफ्त ऑनलाइन LinkedIn सवाल for जुड़ाव सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में."
+    },
+    "linkedin-username-generator_name": {
+      "name": "LinkedIn उपयोगकर्ता नाम जनरेटर"
+    },
+    "linkedin-username-generator_desc": {
+      "description": "मुफ्त ऑनलाइन LinkedIn उपयोगकर्ता नाम जनरेटर सोशल मीडिया निर्माताओं के लिए. तैयार-से-उपयोग करने वाले विचार उत्पन्न करें कुछ सेकंड में."
+    },
     "local-business-hook-generator_name": "स्थानीय व्यवसाय हुक जनरेटर",
     "local-business-hook-generator_desc": "आकर्षित करें local साथ ग्राहकों प्रत्यक्ष और प्रभावी संदेश.",
     "luxury-lifestyle-caption-maker_name": "विलासिता जीवन शैली कैप्शन Maker",
@@ -2849,24 +2926,60 @@
     "e-commerce-video-ideas_desc": "अपने उत्पादों को आकर्षक तरीके से दिखाएं ताकि बिक्री बढ़े।",
     "event-planner-content-plan_name": "इवेंट प्लानर सामग्री योजना",
     "event-planner-content-plan_desc": "उत्सव और विशेष कार्यक्रमों को बढ़ावा देने के लिए दृश्य रणनीतियां।",
-    "facebook-bio-ideas_name": "Facebook बायो विचार",
-    "facebook-bio-ideas_desc": "सोशल मीडिया निर्माताओं के लिए तैयार जीवनी विचार उत्पन्न करें।",
-    "facebook-caption-generator_name": "Facebook कैप्शन जनरेटर",
-    "facebook-caption-generator_desc": "सोशल मीडिया निर्माताओं के लिए तैयार Facebook कैप्शन उत्पन्न करें।",
-    "facebook-content-calendar_name": "Facebook सामग्री कैलेंडर",
-    "facebook-content-calendar_desc": "निर्माताओं के लिए तैयार Facebook सामग्री कैलेंडर उत्पन्न करें।",
-    "facebook-hashtag-generator_name": "Facebook हैशटैग जनरेटर",
-    "facebook-hashtag-generator_desc": "सोशल मीडिया निर्माताओं के लिए तैयार Facebook हैशटैग उत्पन्न करें।",
-    "facebook-hook-generator_name": "Facebook हुक जनरेटर",
-    "facebook-hook-generator_desc": "सोशल मीडिया निर्माताओं के लिए तैयार Facebook हुक उत्पन्न करें।",
-    "facebook-questions-for-engagement_name": "Facebook संलग्नता प्रश्न",
-    "facebook-questions-for-engagement_desc": "संलग्नता बढ़ाने के लिए तैयार Facebook प्रश्न उत्पन्न करें।",
-    "facebook-username-generator_name": "Facebook यूजरनेम जनरेटर",
-    "facebook-username-generator_desc": "सोशल मीडिया निर्माताओं के लिए तैयार Facebook यूजरनेम उत्पन्न करें।",
-    "facebook-video-ideas_name": "Facebook वीडियो विचार",
-    "facebook-video-ideas_desc": "निर्माताओं के लिए तैयार Facebook वीडियो विचार उत्पन्न करें।",
-    "facebook-video-script-template_name": "Facebook वीडियो स्क्रिप्ट टेम्पलेट",
-    "facebook-video-script-template_desc": "निर्माताओं के लिए तैयार Facebook वीडियो स्क्रिप्ट टेम्पलेट उत्पन्न करें।",
+    "facebook-bio-ideas_name": {
+      "name": "Facebook बायो विचार"
+    },
+    "facebook-bio-ideas_desc": {
+      "description": "सोशल मीडिया निर्माताओं के लिए तैयार जीवनी विचार उत्पन्न करें।"
+    },
+    "facebook-caption-generator_name": {
+      "name": "Facebook कैप्शन जनरेटर"
+    },
+    "facebook-caption-generator_desc": {
+      "description": "सोशल मीडिया निर्माताओं के लिए तैयार Facebook कैप्शन उत्पन्न करें।"
+    },
+    "facebook-content-calendar_name": {
+      "name": "Facebook सामग्री कैलेंडर"
+    },
+    "facebook-content-calendar_desc": {
+      "description": "निर्माताओं के लिए तैयार Facebook सामग्री कैलेंडर उत्पन्न करें।"
+    },
+    "facebook-hashtag-generator_name": {
+      "name": "Facebook हैशटैग जनरेटर"
+    },
+    "facebook-hashtag-generator_desc": {
+      "description": "सोशल मीडिया निर्माताओं के लिए तैयार Facebook हैशटैग उत्पन्न करें।"
+    },
+    "facebook-hook-generator_name": {
+      "name": "Facebook हुक जनरेटर"
+    },
+    "facebook-hook-generator_desc": {
+      "description": "सोशल मीडिया निर्माताओं के लिए तैयार Facebook हुक उत्पन्न करें।"
+    },
+    "facebook-questions-for-engagement_name": {
+      "name": "Facebook संलग्नता प्रश्न"
+    },
+    "facebook-questions-for-engagement_desc": {
+      "description": "संलग्नता बढ़ाने के लिए तैयार Facebook प्रश्न उत्पन्न करें।"
+    },
+    "facebook-username-generator_name": {
+      "name": "Facebook यूजरनेम जनरेटर"
+    },
+    "facebook-username-generator_desc": {
+      "description": "सोशल मीडिया निर्माताओं के लिए तैयार Facebook यूजरनेम उत्पन्न करें।"
+    },
+    "facebook-video-ideas_name": {
+      "name": "Facebook वीडियो विचार"
+    },
+    "facebook-video-ideas_desc": {
+      "description": "निर्माताओं के लिए तैयार Facebook वीडियो विचार उत्पन्न करें।"
+    },
+    "facebook-video-script-template_name": {
+      "name": "Facebook वीडियो स्क्रिप्ट टेम्पलेट"
+    },
+    "facebook-video-script-template_desc": {
+      "description": "निर्माताओं के लिए तैयार Facebook वीडियो स्क्रिप्ट टेम्पलेट उत्पन्न करें।"
+    },
     "faceless-video-ideas_name": "फेसलेस वीडियो विचार",
     "faceless-video-ideas_desc": "उन चैनलों के लिए रचनात्मक अवधारणाएं जो चेहरा दिखाए बिना सफल होती हैं।",
     "finance-title-generator_name": "वित्त शीर्षक जनरेटर",
@@ -3413,26 +3526,71 @@
       "meta_title": "Pinterest उपयोगकर्ता नाम जनरेटर — उपकरण | ViralHighlight",
       "meta_description": "सोशल मीडिया निर्माताओं के लिए मुफ्त pinterest उपयोगकर्ता नाम जनरेटर जनरेटर। कुछ ही सेकंड में उपयोग के लिए तैयार विचार उत्पन्न करें।"
     },
-    "youtube-shorts-bio-ideas_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन बायो विचार जनरेटर। सेकंड में तैयार विचार उत्पन्न करें।",
-    "youtube-shorts-bio-ideas_name": "YouTube Shorts बायो विचार",
-    "youtube-shorts-caption-generator_desc": "YouTube Shorts के लिए स्वचालित रूप से कैप्शन उत्पन्न करें रीच बढ़ाने के लिए।",
-    "youtube-shorts-caption-generator_name": "YouTube Shorts कैप्शन जनरेटर",
-    "youtube-shorts-content-calendar_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन सामग्री कैलेंडर जनरेटर। सेकंड में तैयार कैलेंडर उत्पन्न करें।",
-    "youtube-shorts-content-calendar_name": "YouTube Shorts सामग्री कैलेंडर",
-    "youtube-shorts-hashtag-generator_desc": "YouTube Shorts के लिए स्वचालित रूप से हैशटैग उत्पन्न करें रीच बढ़ाने के लिए।",
-    "youtube-shorts-hashtag-generator_name": "YouTube Shorts हैशटैग जनरेटर",
-    "youtube-shorts-hook-generator_desc": "YouTube Shorts के लिए स्वचालित रूप से हुक उत्पन्न करें रीच बढ़ाने के लिए।",
-    "youtube-shorts-hook-generator_name": "YouTube Shorts हुक जनरेटर",
-    "youtube-shorts-questions-for-engagement_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन प्रश्न जनरेटर। सेकंड में तैयार सवाल उत्पन्न करें।",
-    "youtube-shorts-questions-for-engagement_name": "YouTube Shorts एनगेजमेंट के लिए सवाल",
-    "youtube-shorts-title-generator_desc": "YouTube Shorts के लिए स्वचालित रूप से शीर्षक उत्पन्न करें रीच बढ़ाने के लिए।",
-    "youtube-shorts-title-generator_name": "YouTube Shorts शीर्षक जनरेटर",
-    "youtube-shorts-username-generator_desc": "YouTube Shorts के लिए स्वचालित रूप से उपयोगकर्ता नाम उत्पन्न करें रीच बढ़ाने के लिए।",
-    "youtube-shorts-username-generator_name": "YouTube Shorts उपयोगकर्ता नाम जनरेटर",
-    "youtube-shorts-video-ideas_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन वीडियो विचार जनरेटर। सेकंड में तैयार विचार उत्पन्न करें।",
-    "youtube-shorts-video-ideas_name": "YouTube Shorts वीडियो विचार",
-    "youtube-shorts-video-script-template_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन वीडियो स्क्रिप्ट टेम्पलेट। सेकंड में तैयार स्क्रिप्ट उत्पन्न करें।",
-    "youtube-shorts-video-script-template_name": "YouTube Shorts वीडियो स्क्रिप्ट टेम्पलेट",
+    "youtube-shorts-bio-ideas_desc": {
+      "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन बायो विचार जनरेटर। सेकंड में तैयार विचार उत्पन्न करें।"
+    },
+    "youtube-shorts-bio-ideas_name": {
+      "name": "YouTube Shorts बायो विचार"
+    },
+    "youtube-shorts-caption-generator_desc": {
+      "name": "Automatically generate captions for YouTube Shorts to increase reach.",
+      "description": "YouTube Shorts के लिए स्वचालित रूप से कैप्शन उत्पन्न करें रीच बढ़ाने के लिए।"
+    },
+    "youtube-shorts-caption-generator_name": {
+      "name": "YouTube Shorts कैप्शन जनरेटर"
+    },
+    "youtube-shorts-content-calendar_desc": {
+      "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन सामग्री कैलेंडर जनरेटर। सेकंड में तैयार कैलेंडर उत्पन्न करें।"
+    },
+    "youtube-shorts-content-calendar_name": {
+      "name": "YouTube Shorts सामग्री कैलेंडर"
+    },
+    "youtube-shorts-hashtag-generator_desc": {
+      "name": "Automatically generate hashtags for YouTube Shorts to increase reach.",
+      "description": "YouTube Shorts के लिए स्वचालित रूप से हैशटैग उत्पन्न करें रीच बढ़ाने के लिए।"
+    },
+    "youtube-shorts-hashtag-generator_name": {
+      "name": "YouTube Shorts हैशटैग जनरेटर"
+    },
+    "youtube-shorts-hook-generator_desc": {
+      "name": "Automatically generate hooks for YouTube Shorts to increase reach.",
+      "description": "YouTube Shorts के लिए स्वचालित रूप से हुक उत्पन्न करें रीच बढ़ाने के लिए।"
+    },
+    "youtube-shorts-hook-generator_name": {
+      "name": "YouTube Shorts हुक जनरेटर"
+    },
+    "youtube-shorts-questions-for-engagement_desc": {
+      "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन प्रश्न जनरेटर। सेकंड में तैयार सवाल उत्पन्न करें।"
+    },
+    "youtube-shorts-questions-for-engagement_name": {
+      "name": "YouTube Shorts एनगेजमेंट के लिए सवाल"
+    },
+    "youtube-shorts-title-generator_desc": {
+      "name": "Automatically generate titles for YouTube Shorts to increase reach.",
+      "description": "YouTube Shorts के लिए स्वचालित रूप से शीर्षक उत्पन्न करें रीच बढ़ाने के लिए।"
+    },
+    "youtube-shorts-title-generator_name": {
+      "name": "YouTube Shorts शीर्षक जनरेटर"
+    },
+    "youtube-shorts-username-generator_desc": {
+      "name": "Automatically generate usernames for YouTube Shorts to increase reach.",
+      "description": "YouTube Shorts के लिए स्वचालित रूप से उपयोगकर्ता नाम उत्पन्न करें रीच बढ़ाने के लिए।"
+    },
+    "youtube-shorts-username-generator_name": {
+      "name": "YouTube Shorts उपयोगकर्ता नाम जनरेटर"
+    },
+    "youtube-shorts-video-ideas_desc": {
+      "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन वीडियो विचार जनरेटर। सेकंड में तैयार विचार उत्पन्न करें।"
+    },
+    "youtube-shorts-video-ideas_name": {
+      "name": "YouTube Shorts वीडियो विचार"
+    },
+    "youtube-shorts-video-script-template_desc": {
+      "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन वीडियो स्क्रिप्ट टेम्पलेट। सेकंड में तैयार स्क्रिप्ट उत्पन्न करें।"
+    },
+    "youtube-shorts-video-script-template_name": {
+      "name": "YouTube Shorts वीडियो स्क्रिप्ट टेम्पलेट"
+    },
     "30_day_content_challenge": {
       "description": "मुफ़्त ऑनलाइन 30 day content challenge सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें.",
       "name": "30 Day Content Challenge"
@@ -4062,7 +4220,7 @@
       "description": "मुफ़्त ऑनलाइन twitter content calendar सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
     },
     "twitter-content-calendar_name": {
-      "name": "Twitter Content Calendar"
+      "name": "Twitter सामग्री कैलेंडर"
     },
     "twitter-hashtag-generator_desc": {
       "description": "मुफ़्त ऑनलाइन twitter hashtag generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
@@ -4080,7 +4238,7 @@
       "description": "मुफ़्त ऑनलाइन twitter questions for engagement सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
     },
     "twitter-questions-for-engagement_name": {
-      "name": "Twitter Questions For Engagement"
+      "name": "Twitter एनगेजमेंट के लिए सवाल"
     },
     "twitter-username-generator_desc": {
       "description": "मुफ़्त ऑनलाइन twitter username generator सोशल मीडिया क्रिएटर्स के लिए. सेकंड में तैयार-से-उपयोग के विचार उत्पन्न करें."
@@ -4100,23 +4258,23 @@
     "twitter-video-script-template_name": {
       "name": "Twitter Video स्क्रिप्ट Template"
     },
-    "unboxing-video-hooks_desc": "Magnetic hooks to build suspense while opening new products.",
+    "unboxing-video-hooks_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन हुक जनरेटर। सेकंड में अनबॉक्सिंग हुक उत्पन्न करें।",
     "unboxing-video-hooks_name": "Unboxing Video हुकs",
-    "viral-hook-generator_desc": "Create high-impact viral hooks tailored specifically for your niche.",
+    "viral-hook-generator_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन वायरल हुक जनरेटर। वायरल हुक उत्पन्न करें।",
     "viral-hook-generator_name": "Viral हुक जेनरेटर",
-    "vlog-title-generator_desc": "Turn your daily life into exciting content no one wants to miss.",
+    "vlog-title-generator_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन Vlog शीर्षक जनरेटर। वायरल शीर्षक उत्पन्न करें।",
     "vlog-title-generator_name": "Vlog Title जेनरेटर",
-    "wedding-bio-generator_desc": "Elegant and emotional biographies for wedding-focused accounts.",
+    "wedding-bio-generator_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन विवाह बायो जनरेटर। सेकंड में तैयार बायो उत्पन्न करें।",
     "wedding-bio-generator_name": "Wedding बायो जेनरेटर",
-    "youtube-channel-description-generator_desc": "Automatically generate bios for YouTube Shorts to increase reach.",
+    "youtube-channel-description-generator_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन चैनल विवरण जनरेटर। सेकंड में तैयार विवरण उत्पन्न करें।",
     "youtube-channel-description-generator_name": "YouTube Channel Description जेनरेटर",
-    "youtube-shorts-content-idea-generator_desc": "Automatically generate content ideas for YouTube Shorts to increase reach.",
+    "youtube-shorts-content-idea-generator_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन सामग्री विचार जनरेटर। सेकंड में तैयार विचार उत्पन्न करें।",
     "youtube-shorts-content-idea-generator_name": "YouTube Shorts Content Idea जेनरेटर",
-    "youtube-shorts-content-plan-generator_desc": "Automatically generate content plans for YouTube Shorts to increase reach.",
+    "youtube-shorts-content-plan-generator_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन सामग्री योजना जनरेटर। सेकंड में तैयार योजना उत्पन्न करें।",
     "youtube-shorts-content-plan-generator_name": "YouTube Shorts Content Plan जेनरेटर",
-    "youtube-shorts-engagement-generator_desc": "Automatically generate engagement questions for YouTube Shorts to increase reach.",
+    "youtube-shorts-engagement-generator_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन एनगेजमेंट जनरेटर। सेकंड में तैयार एनगेजमेंट विचार उत्पन्न करें।",
     "youtube-shorts-engagement-generator_name": "YouTube Shorts Engagement जेनरेटर",
-    "youtube-shorts-script-generator_desc": "Automatically generate video scripts for YouTube Shorts to increase reach.",
+    "youtube-shorts-script-generator_desc": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन स्क्रिप्ट जनरेटर। सेकंड में तैयार स्क्रिप्ट उत्पन्न करें।",
     "youtube-shorts-script-generator_name": "YouTube Shorts स्क्रिप्ट जेनरेटर",
     "30_day_content_challenge_name": "30 Day Content Challenge",
     "30_day_content_challenge_desc": "Generatore online gratuito 30 day content challenge per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
@@ -4236,42 +4394,24 @@
     "instagram_hashtag_generator_desc": "Generatore online gratuito instagram hashtag generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "instagram_script_generator_name": "Instagram Script Generatore",
     "instagram_script_generator_desc": "Generatore online gratuito instagram script generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
-    "pinterest-bio-ideas_desc_name": "",
     "pinterest-bio-ideas_desc_desc": "Generatore online gratuito pinterest bio ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-bio-ideas_name_name": "Pinterest Bio Ideas",
-    "pinterest-bio-ideas_name_desc": "",
-    "pinterest-caption-generator_desc_name": "",
     "pinterest-caption-generator_desc_desc": "Generatore online gratuito pinterest caption generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-caption-generator_name_name": "Pinterest Caption Generator",
-    "pinterest-caption-generator_name_desc": "",
-    "pinterest-content-calendar_desc_name": "",
     "pinterest-content-calendar_desc_desc": "Generatore online gratuito pinterest content calendar per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-content-calendar_name_name": "Pinterest Content Calendar",
-    "pinterest-content-calendar_name_desc": "",
-    "pinterest-hashtag-generator_desc_name": "",
     "pinterest-hashtag-generator_desc_desc": "Generatore online gratuito pinterest hashtag generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-hashtag-generator_name_name": "Pinterest Hashtag Generator",
-    "pinterest-hashtag-generator_name_desc": "",
-    "pinterest-hook-generator_desc_name": "",
     "pinterest-hook-generator_desc_desc": "Generatore online gratuito pinterest hook generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-hook-generator_name_name": "Pinterest Hook Generator",
-    "pinterest-hook-generator_name_desc": "",
-    "pinterest-questions-for-engagement_desc_name": "",
     "pinterest-questions-for-engagement_desc_desc": "Generatore online gratuito pinterest questions for engagement per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-questions-for-engagement_name_name": "Pinterest Questions For Engagement",
-    "pinterest-questions-for-engagement_name_desc": "",
-    "pinterest-username-generator_desc_name": "",
     "pinterest-username-generator_desc_desc": "Generatore online gratuito pinterest username generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-username-generator_name_name": "Pinterest Username Generator",
-    "pinterest-username-generator_name_desc": "",
-    "pinterest-video-ideas_desc_name": "",
     "pinterest-video-ideas_desc_desc": "Generatore online gratuito pinterest video ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-video-ideas_name_name": "Pinterest Video Ideas",
-    "pinterest-video-ideas_name_desc": "",
-    "pinterest-video-script-template_desc_name": "",
     "pinterest-video-script-template_desc_desc": "Generatore online gratuito pinterest video script template per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-video-script-template_name_name": "Pinterest Video Script Template",
-    "pinterest-video-script-template_name_desc": "",
     "pinterest_video_ideas_name": "Pinterest Video Idee",
     "pinterest_video_ideas_desc": "Generatore online gratuito pinterest video ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest_video_script_template_name": "Pinterest Video Script Template",
@@ -4322,46 +4462,31 @@
     "tech_review_script_template_desc": "Generatore online gratuito tech review script template per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "thrift_haul_idea_generator_name": "Thrift Haul Idea Generatore",
     "thrift_haul_idea_generator_desc": "Generatore online gratuito thrift haul idea generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
-    "tiktok-bio-ideas_desc_name": "",
     "tiktok-bio-ideas_desc_desc": "Generatore online gratuito tiktok bio ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-bio-ideas_name_name": "TikTok Bio Ideas",
-    "tiktok-bio-ideas_name_desc": "",
     "tiktok-caption-generator_desc_name": "Automatically generate captions for TikTok to increase reach.",
     "tiktok-caption-generator_desc_desc": "Generatore online gratuito tiktok caption generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-caption-generator_name_name": "TikTok Caption Generator",
-    "tiktok-caption-generator_name_desc": "",
-    "tiktok-content-calendar_desc_name": "",
     "tiktok-content-calendar_desc_desc": "Generatore online gratuito tiktok content calendar per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-content-calendar_name_name": "TikTok Content Calendar",
-    "tiktok-content-calendar_name_desc": "",
     "tiktok-hashtag-generator_desc_name": "Automatically generate hashtags for TikTok to increase reach.",
     "tiktok-hashtag-generator_desc_desc": "Generatore online gratuito tiktok hashtag generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-hashtag-generator_name_name": "TikTok Hashtag Generator",
-    "tiktok-hashtag-generator_name_desc": "",
     "tiktok-hook-generator_desc_name": "Automatically generate hooks for TikTok to increase reach.",
     "tiktok-hook-generator_desc_desc": "Generatore online gratuito tiktok hook generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-hook-generator_name_name": "TikTok Hook Generator",
-    "tiktok-hook-generator_name_desc": "",
-    "tiktok-questions-for-engagement_desc_name": "",
     "tiktok-questions-for-engagement_desc_desc": "Generatore online gratuito tiktok questions for engagement per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-questions-for-engagement_name_name": "TikTok Questions For Engagement",
-    "tiktok-questions-for-engagement_name_desc": "",
     "tiktok-title-generator_desc_name": "Automatically generate titles for TikTok to increase reach.",
     "tiktok-title-generator_desc_desc": "Generatore online gratuito tiktok title generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-title-generator_name_name": "TikTok Title Generator",
-    "tiktok-title-generator_name_desc": "",
     "tiktok-username-generator_desc_name": "Automatically generate usernames for TikTok to increase reach.",
     "tiktok-username-generator_desc_desc": "Generatore online gratuito tiktok username generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-username-generator_name_name": "TikTok Username Generator",
-    "tiktok-username-generator_name_desc": "",
-    "tiktok-video-ideas_desc_name": "",
     "tiktok-video-ideas_desc_desc": "Generatore online gratuito tiktok video ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-video-ideas_name_name": "TikTok Video Ideas",
-    "tiktok-video-ideas_name_desc": "",
-    "tiktok-video-script-template_desc_name": "",
     "tiktok-video-script-template_desc_desc": "Generatore online gratuito tiktok video script template per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-video-script-template_name_name": "TikTok Video Script Template",
-    "tiktok-video-script-template_name_desc": "",
     "tiktok_30_day_challenge_ideas_name": "TikTok 30 Day Challenge Idee",
     "tiktok_30_day_challenge_ideas_desc": "Generatore online gratuito tiktok 30 day challenge ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok_bio_generator_name": "TikTok Bio Generatore",
@@ -4394,275 +4519,23 @@
     "tiktok_pov_ideas_desc": "Generatore online gratuito tiktok pov ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok_questions_for_engagement_name": "TikTok Domande For Engagement",
     "tiktok_questions_for_engagement_desc": "Generatore online gratuito tiktok questions for engagement per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
-    "twitter-bio-ideas_desc_name": "",
     "twitter-bio-ideas_desc_desc": "Generatore online gratuito twitter bio ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-bio-ideas_name_name": "Twitter Bio Ideas",
-    "twitter-bio-ideas_name_desc": "",
-    "twitter-caption-generator_desc_name": "",
     "twitter-caption-generator_desc_desc": "Generatore online gratuito twitter caption generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-caption-generator_name_name": "Twitter Caption Generator",
-    "twitter-caption-generator_name_desc": "",
-    "twitter-content-calendar_desc_name": "",
     "twitter-content-calendar_desc_desc": "Generatore online gratuito twitter content calendar per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-content-calendar_name_name": "Twitter Content Calendar",
-    "twitter-content-calendar_name_desc": "",
-    "twitter-hashtag-generator_desc_name": "",
     "twitter-hashtag-generator_desc_desc": "Generatore online gratuito twitter hashtag generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-hashtag-generator_name_name": "Twitter Hashtag Generator",
-    "twitter-hashtag-generator_name_desc": "",
-    "twitter-hook-generator_desc_name": "",
     "twitter-hook-generator_desc_desc": "Generatore online gratuito twitter hook generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-hook-generator_name_name": "Twitter Hook Generator",
-    "twitter-hook-generator_name_desc": "",
-    "twitter-questions-for-engagement_desc_name": "",
     "twitter-questions-for-engagement_desc_desc": "Generatore online gratuito twitter questions for engagement per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-questions-for-engagement_name_name": "Twitter Questions For Engagement",
-    "twitter-questions-for-engagement_name_desc": "",
-    "twitter-username-generator_desc_name": "",
     "twitter-username-generator_desc_desc": "Generatore online gratuito twitter username generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-username-generator_name_name": "Twitter Username Generator",
-    "twitter-username-generator_name_desc": "",
-    "twitter-video-ideas_desc_name": "",
     "twitter-video-ideas_desc_desc": "Generatore online gratuito twitter video ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-video-ideas_name_name": "Twitter Video Ideas",
-    "twitter-video-ideas_name_desc": "",
-    "twitter-video-script-template_desc_name": "",
     "twitter-video-script-template_desc_desc": "Generatore online gratuito twitter video script template per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
-    "twitter-video-script-template_name_name": "Twitter Video Script Template",
-    "twitter-video-script-template_name_desc": ""
-  },
-  "twitter-caption-generator_name": {
-    "name": "ट्विटर कैप्शन जनरेटर"
-  },
-  "twitter-caption-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन ट्विटर कैप्शन जनरेटर। सेकंड में तुरंत उपयोग के लिए तैयार विचार बनाएं।"
-  },
-  "twitter-content-calendar_name": {
-    "name": "Twitter सामग्री कैलेंडर"
-  },
-  "twitter-content-calendar_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन सामग्री कैलेंडर। सेकंड में तैयार विचार उत्पन्न करें।"
-  },
-  "twitter-hashtag-generator_name": {
-    "name": "Twitter हैशटैग जनरेटर"
-  },
-  "twitter-hashtag-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन हैशटैग जनरेटर। सेकंड में तैयार विचार उत्पन्न करें।"
-  },
-  "twitter-hook-generator_name": {
-    "name": "Twitter हुक जनरेटर"
-  },
-  "twitter-hook-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन हुक जनरेटर। सेकंड में तैयार हुक उत्पन्न करें।"
-  },
-  "twitter-questions-for-engagement_name": {
-    "name": "Twitter एनगेजमेंट के लिए सवाल"
-  },
-  "twitter-questions-for-engagement_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन प्रश्न जनरेटर। सेकंड में तैयार सवाल उत्पन्न करें।"
-  },
-  "twitter-username-generator_name": {
-    "name": "Twitter उपयोगकर्ता नाम जनरेटर"
-  },
-  "twitter-username-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन उपयोगकर्ता नाम जनरेटर। सेकंड में अनूठे नाम उत्पन्न करें।"
-  },
-  "twitter-video-ideas_name": {
-    "name": "Twitter वीडियो विचार"
-  },
-  "twitter-video-ideas_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन वीडियो विचार जनरेटर। वायरल वीडियो विचार उत्पन्न करें।"
-  },
-  "twitter-video-script-template_name": {
-    "name": "Twitter वीडियो स्क्रिप्ट टेम्पलेट"
-  },
-  "twitter-video-script-template_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन वीडियो स्क्रिप्ट टेम्पलेट। सेकंड में तैयार स्क्रिप्ट उत्पन्न करें।"
-  },
-  "unboxing-video-hooks_name": {
-    "name": "अनबॉक्सिंग वीडियो हुक"
-  },
-  "unboxing-video-hooks_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन हुक जनरेटर। सेकंड में अनबॉक्सिंग हुक उत्पन्न करें।"
-  },
-  "username-generator_name": {
-    "name": "उपयोगकर्ता नाम जनरेटर"
-  },
-  "username-generator_desc": {
-    "description": "एक अनूठा, यादगार उपयोगकर्ता नाम खोजें जो आपके ब्रांड को पूरी तरह प्रतिनिधित्व करता है।"
-  },
-  "video-ideas_name": {
-    "name": "वीडियो विचार जनरेटर"
-  },
-  "video-ideas_desc": {
-    "description": "कभी भी सामग्री के विचारों से बाहर न निकलें। अपने निचे के लिए तैयार वायरल वीडियो अवधारणाएं प्राप्त करें।"
-  },
-  "video-predictor_name": {
-    "name": "वीडियो भविष्यद्वाणी"
-  },
-  "video-predictor_desc": {
-    "description": "प्रकाशित करने से पहले अपनी सामग्री के वायरल होने की संभावना का अनुमान लगाएं।"
-  },
-  "viral-hook-generator_name": {
-    "name": "वायरल हुक जनरेटर"
-  },
-  "viral-hook-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन वायरल हुक जनरेटर। वायरल हुक उत्पन्न करें।"
-  },
-  "viral-trend-detector_name": {
-    "name": "वायरल ट्रेंड डिटेक्टर"
-  },
-  "viral-trend-detector_desc": {
-    "description": "अपने निचे के लिए प्रारूप और हुक विचार प्राप्त करें, हाल के वायरल ट्रेंड के आधार पर।"
-  },
-  "viral-video-analyzer_name": {
-    "name": "वायरल वीडियो विश्लेषक"
-  },
-  "viral-video-analyzer_desc": {
-    "description": "किसी भी वायरल वीडियो का विश्लेषण करें इसके हुक, संरचना और क्यों यह विस्फोट हुआ।"
-  },
-  "vlog-title-generator_name": {
-    "name": "Vlog शीर्षक जनरेटर"
-  },
-  "vlog-title-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन Vlog शीर्षक जनरेटर। वायरल शीर्षक उत्पन्न करें।"
-  },
-  "wedding-bio-generator_name": {
-    "name": "विवाह बायो जनरेटर"
-  },
-  "wedding-bio-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन विवाह बायो जनरेटर। सेकंड में तैयार बायो उत्पन्न करें।"
-  },
-  "wedding-instagram-bio_name": {
-    "name": "Instagram विवाह बायो"
-  },
-  "wedding-instagram-bio_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन Instagram विवाह बायो जनरेटर। सेकंड में तैयार बायो उत्पन्न करें।"
-  },
-  "youtube-channel-description-generator_name": {
-    "name": "YouTube चैनल विवरण जनरेटर"
-  },
-  "youtube-channel-description-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन चैनल विवरण जनरेटर। सेकंड में तैयार विवरण उत्पन्न करें।"
-  },
-  "youtube-finance-video-titles_name": {
-    "name": "YouTube वित्त वीडियो शीर्षक"
-  },
-  "youtube-finance-video-titles_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन वित्त वीडियो शीर्षक जनरेटर। वायरल शीर्षक उत्पन्न करें।"
-  },
-  "youtube-shorts-algorithm-titles_name": {
-    "name": "YouTube Shorts एल्गोरिथम शीर्षक"
-  },
-  "youtube-shorts-algorithm-titles_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन एल्गोरिथम शीर्षक जनरेटर। एल्गोरिथम-अनुकूलित शीर्षक उत्पन्न करें।"
-  },
-  "youtube-shorts-bio-ideas_name": {
-    "name": "YouTube Shorts बायो विचार"
-  },
-  "youtube-shorts-bio-ideas_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन बायो विचार जनरेटर। सेकंड में तैयार विचार उत्पन्न करें।"
-  },
-  "youtube-shorts-caption-generator_name": {
-    "name": "YouTube Shorts कैप्शन जनरेटर"
-  },
-  "youtube-shorts-caption-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन कैप्शन जनरेटर। सेकंड में तैयार कैप्शन उत्पन्न करें।"
-  },
-  "youtube-shorts-clickbait-titles_name": {
-    "name": "YouTube Shorts Clickbait शीर्षक"
-  },
-  "youtube-shorts-clickbait-titles_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन क्लिकबेट शीर्षक जनरेटर। क्लिक आकर्षित करने वाले शीर्षक उत्पन्न करें।"
-  },
-  "youtube-shorts-content-calendar_name": {
-    "name": "YouTube Shorts सामग्री कैलेंडर"
-  },
-  "youtube-shorts-content-calendar_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन सामग्री कैलेंडर जनरेटर। सेकंड में तैयार कैलेंडर उत्पन्न करें।"
-  },
-  "youtube-shorts-content-idea-generator_name": {
-    "name": "YouTube Shorts सामग्री विचार जनरेटर"
-  },
-  "youtube-shorts-content-idea-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन सामग्री विचार जनरेटर। सेकंड में तैयार विचार उत्पन्न करें।"
-  },
-  "youtube-shorts-content-plan-generator_name": {
-    "name": "YouTube Shorts सामग्री योजना जनरेटर"
-  },
-  "youtube-shorts-content-plan-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन सामग्री योजना जनरेटर। सेकंड में तैयार योजना उत्पन्न करें।"
-  },
-  "youtube-shorts-engagement-generator_name": {
-    "name": "YouTube Shorts एनगेजमेंट जनरेटर"
-  },
-  "youtube-shorts-engagement-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन एनगेजमेंट जनरेटर। सेकंड में तैयार एनगेजमेंट विचार उत्पन्न करें।"
-  },
-  "youtube-shorts-gaming-ideas_name": {
-    "name": "YouTube Shorts गेमिंग विचार"
-  },
-  "youtube-shorts-gaming-ideas_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन गेमिंग विचार जनरेटर। सेकंड में तैयार विचार उत्पन्न करें।"
-  },
-  "youtube-shorts-hashtag-generator_name": {
-    "name": "YouTube Shorts हैशटैग जनरेटर"
-  },
-  "youtube-shorts-hashtag-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन हैशटैग जनरेटर। सेकंड में तैयार हैशटैग उत्पन्न करें।"
-  },
-  "youtube-shorts-hook-generator_name": {
-    "name": "YouTube Shorts हुक जनरेटर"
-  },
-  "youtube-shorts-hook-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन हुक जनरेटर। सेकंड में तैयार हुक उत्पन्न करें।"
-  },
-  "youtube-shorts-motivation-ideas_name": {
-    "name": "YouTube Shorts प्रेरणादायक विचार"
-  },
-  "youtube-shorts-motivation-ideas_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन प्रेरणादायक विचार जनरेटर। सेकंड में तैयार विचार उत्पन्न करें।"
-  },
-  "youtube-shorts-questions-for-engagement_name": {
-    "name": "YouTube Shorts एनगेजमेंट के लिए सवाल"
-  },
-  "youtube-shorts-questions-for-engagement_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन प्रश्न जनरेटर। सेकंड में तैयार सवाल उत्पन्न करें।"
-  },
-  "youtube-shorts-script-generator_name": {
-    "name": "YouTube Shorts स्क्रिप्ट जनरेटर"
-  },
-  "youtube-shorts-script-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन स्क्रिप्ट जनरेटर। सेकंड में तैयार स्क्रिप्ट उत्पन्न करें।"
-  },
-  "youtube-shorts-title-generator_name": {
-    "name": "YouTube Shorts शीर्षक जनरेटर"
-  },
-  "youtube-shorts-title-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन शीर्षक जनरेटर। सेकंड में तैयार शीर्षक उत्पन्न करें।"
-  },
-  "youtube-shorts-username-generator_name": {
-    "name": "YouTube Shorts उपयोगकर्ता नाम जनरेटर"
-  },
-  "youtube-shorts-username-generator_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन उपयोगकर्ता नाम जनरेटर। सेकंड में अनूठे नाम उत्पन्न करें।"
-  },
-  "youtube-shorts-video-ideas_name": {
-    "name": "YouTube Shorts वीडियो विचार"
-  },
-  "youtube-shorts-video-ideas_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन YouTube Shorts वीडियो विचार। सेकंड में तुरंत उपयोग के लिए तैयार विचार बनाएं।"
-  },
-  "youtube-shorts-video-script-template_name": {
-    "name": "YouTube Shorts वीडियो स्क्रिप्ट टेम्पलेट"
-  },
-  "youtube-shorts-video-script-template_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन YouTube Shorts वीडियो स्क्रिप्ट टेम्पलेट। सेकंड में तुरंत उपयोग के लिए तैयार विचार बनाएं।"
-  },
-  "youtube-vlog-titles_name": {
-    "name": "YouTube Vlog शीर्षक"
-  },
-  "youtube-vlog-titles_desc": {
-    "description": "सोशल मीडिया क्रिएटर्स के लिए मुफ्त ऑनलाइन YouTube Vlog शीर्षक। सेकंड में तुरंत उपयोग के लिए तैयार विचार बनाएं।"
+    "twitter-video-script-template_name_name": "Twitter Video Script Template"
   }
 }

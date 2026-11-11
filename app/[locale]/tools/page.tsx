@@ -1,3 +1,4 @@
+import { use } from 'react'
 export const revalidate = 0
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
@@ -21,11 +22,9 @@ const ACCENTS: Record<number, string> = { 0: 'bg-brand-300 hover:bg-brand-300', 
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-    const params = await props.params;
+    const params = await props.params
 
-    const {
-        locale
-    } = params;
+    const { locale } = params
 
     const t = await getTranslations({ locale, namespace: 'tools_page' })
 
@@ -39,14 +38,12 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     }
 }
 
-export default async function ToolsPage(props: { params: Promise<{ locale: string }> }) {
-    const params = await props.params;
+export default function ToolsPage(props: { params: Promise<{ locale: string }> }) {
+    const params = use(props.params)
 
-    const {
-        locale
-    } = params;
+    const { locale } = params
 
-    setRequestLocale(locale);
+    setRequestLocale(locale)
     const t = useTranslations('tools')
     const tPage = useTranslations('tools_page')
     const tCommon = useTranslations('common')
@@ -59,10 +56,12 @@ export default async function ToolsPage(props: { params: Promise<{ locale: strin
 
     return (
         <div className="min-h-screen bg-[#f1eee7]">
-            <BreadcrumbListJsonLd items={[
-                { name: tx('home'), url: `${BASE_URL}/${locale}` },
-                { name: tx('tools'), url: `${BASE_URL}/${locale}/tools` },
-            ]} />
+            <BreadcrumbListJsonLd
+                items={[
+                    { name: tx('home'), url: `${BASE_URL}/${locale}` },
+                    { name: tx('tools'), url: `${BASE_URL}/${locale}/tools` },
+                ]}
+            />
             <Navbar />
             <main id="main-content">
                 <PageHero
@@ -82,7 +81,10 @@ export default async function ToolsPage(props: { params: Promise<{ locale: strin
                             const accent = ACCENTS[i % ACCENT_CYCLE] ?? ''
                             return (
                                 <div key={`${tool.slug}-${i}`} className="group relative">
-                                    <Link href={getToolUrl(locale, tool.slug)} className={`ed-cell h-full min-h-[250px] ${accent}`}>
+                                    <Link
+                                        href={getToolUrl(locale, tool.slug)}
+                                        className={`ed-cell h-full min-h-[250px] ${accent}`}
+                                    >
                                         <span className="ed-meta text-zinc-700">{String(i + 1).padStart(2, '0')}</span>
                                         <span className="mt-6 text-zinc-900">
                                             <ToolIcon iconRef={tool.icon} size={24} />
@@ -94,7 +96,9 @@ export default async function ToolsPage(props: { params: Promise<{ locale: strin
                                             {t(`${translationKey}.description` as any)}
                                         </p>
                                         <div className="mt-auto flex items-center justify-between pt-6">
-                                            <span className="ed-tag-dark">{tCommon('credit_count', { count: creditCost })}</span>
+                                            <span className="ed-tag-dark">
+                                                {tCommon('credit_count', { count: creditCost })}
+                                            </span>
                                             <span className="text-xs font-extrabold text-zinc-900">
                                                 {tCommon('use_free')} <span aria-hidden="true">↗</span>
                                             </span>

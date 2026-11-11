@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { LOCALES, LOCALE_TAGS, toLocale } from '@/lib/i18n/locales'
+import { LOCALES, LOCALE_ENGLISH_NAMES, LOCALE_TAGS, toLocale } from '@/lib/i18n/locales'
 const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 const LOGO_URL = `${BASE_URL}/img/Logo.png`
 
@@ -23,7 +23,7 @@ export function OrganizationJsonLd() {
             '@type': 'ContactPoint',
             contactType: 'customer support',
             email: 'hola@viralhighlight.com',
-            availableLanguage: ['English', 'Spanish'],
+            availableLanguage: LOCALES.map(locale => LOCALE_ENGLISH_NAMES[locale]),
         },
         // Add social profile URLs here when available
         sameAs: [],

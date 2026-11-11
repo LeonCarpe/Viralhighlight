@@ -53,6 +53,9 @@ function checkRateLimit(ip: string, isSuspicious: boolean): boolean {
     const threshold = isSuspicious ? RATE_LIMIT_THRESHOLD_SUSPICIOUS : RATE_LIMIT_THRESHOLD
 
     if (!record || now > record.resetAt) {
+        if (REQUEST_COUNTS.size > 5000) {
+            for (const [key, value] of REQUEST_COUNTS) if (now > value.resetAt) REQUEST_COUNTS.delete(key)
+        }
         REQUEST_COUNTS.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
         return true
     }
@@ -75,7 +78,9 @@ export async function proxy(request: NextRequest) {
 
     // Rate limit ALL non-search-engine requests (not just referrer-less)
     // Rate limit by IP + User-Agent combo to prevent X-Forwarded-For spoofing
-    if (!isGoogleBot(userAgent) && !pathname.startsWith('/api/')) {
+    // <Link> prefetches (dozens per page, e.g. /tools) are not user actions: counting them 429s real visitors
+    const isPrefetch = request.headers.has('next-router-prefetch') || request.headers.has('next-router-segment-prefetch')
+    if (!isGoogleBot(userAgent) && !pathname.startsWith('/api/') && !isPrefetch) {
         const ipKey = `${ip}:${userAgent.slice(0, 50)}`
         if (!checkRateLimit(ipKey, false)) {
             return new NextResponse('Too many requests', { status: 429 })

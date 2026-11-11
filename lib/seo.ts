@@ -29,6 +29,9 @@ export async function getToolMetadata(slug: string, locale: string): Promise<Met
         title = `${name} — ViralHighlight`
     }
 
+    // The root layout title template already appends "| ViralHighlight"
+    title = title.replace(/\s*[|—–-]\s*ViralHighlight\s*$/i, '')
+
     if (typeof description !== 'string' || description.includes('.meta_description')) {
         description = flat(`${slug}_desc`, 'description') || flat(i18nKey, 'description')
     }

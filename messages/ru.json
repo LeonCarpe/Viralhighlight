@@ -2747,54 +2747,131 @@
   "tools": {
     "instagram-bio-generator_name": "Генератор биографии Instagram",
     "instagram-bio-generator_desc": "Автоматически генерируйте биографии Instagram для увеличения охвата.",
-    "instagram-bio-ideas_name": "Идеи биографии Instagram",
-    "instagram-bio-ideas_desc": "Генерируйте готовые идеи биографии для создателей социальных сетей.",
-    "instagram-caption-generator_name": "Генератор подписей Instagram",
-    "instagram-caption-generator_desc": "Автоматически генерируйте подписи Instagram для увеличения охвата.",
-    "instagram-content-calendar_name": "Календарь контента Instagram",
-    "instagram-content-calendar_desc": "Генерируйте готовые календари контента для создателей социальных сетей.",
+    "instagram-bio-ideas_name": {
+      "name": "Идеи биографии Instagram"
+    },
+    "instagram-bio-ideas_desc": {
+      "description": "Генерируйте готовые идеи биографии для создателей социальных сетей."
+    },
+    "instagram-caption-generator_name": {
+      "name": "Генератор подписей Instagram"
+    },
+    "instagram-caption-generator_desc": {
+      "name": "Automatically generate captions for Instagram to increase reach.",
+      "description": "Автоматически генерируйте подписи Instagram для увеличения охвата."
+    },
+    "instagram-content-calendar_name": {
+      "name": "Календарь контента Instagram"
+    },
+    "instagram-content-calendar_desc": {
+      "description": "Генерируйте готовые календари контента для создателей социальных сетей."
+    },
     "instagram-content-idea-generator_name": "Генератор идей контента Instagram",
     "instagram-content-idea-generator_desc": "Автоматически генерируйте идеи контента Instagram для увеличения охвата.",
     "instagram-content-plan-generator_name": "Генератор плана контента Instagram",
     "instagram-content-plan-generator_desc": "Автоматически генерируйте планы контента Instagram для увеличения охвата.",
     "instagram-engagement-generator_name": "Генератор вовлечения Instagram",
     "instagram-engagement-generator_desc": "Автоматически генерируйте вопросы вовлечения Instagram для увеличения охвата.",
-    "instagram-hashtag-generator_name": "Генератор хэштегов Instagram",
-    "instagram-hashtag-generator_desc": "Автоматически генерируйте хэштеги Instagram для увеличения охвата.",
-    "instagram-hook-generator_name": "Генератор зацепок Instagram",
-    "instagram-hook-generator_desc": "Автоматически генерируйте зацепки Instagram для увеличения охвата.",
-    "instagram-questions-for-engagement_name": "Вопросы для вовлечения Instagram",
-    "instagram-questions-for-engagement_desc": "Генерируйте готовые вопросы Instagram для повышения вовлечения.",
+    "instagram-hashtag-generator_name": {
+      "name": "Генератор хэштегов Instagram"
+    },
+    "instagram-hashtag-generator_desc": {
+      "name": "Automatically generate hashtags for Instagram to increase reach.",
+      "description": "Автоматически генерируйте хэштеги Instagram для увеличения охвата."
+    },
+    "instagram-hook-generator_name": {
+      "name": "Генератор зацепок Instagram"
+    },
+    "instagram-hook-generator_desc": {
+      "name": "Automatically generate hooks for Instagram to increase reach.",
+      "description": "Автоматически генерируйте зацепки Instagram для увеличения охвата."
+    },
+    "instagram-questions-for-engagement_name": {
+      "name": "Вопросы для вовлечения Instagram"
+    },
+    "instagram-questions-for-engagement_desc": {
+      "description": "Генерируйте готовые вопросы Instagram для повышения вовлечения."
+    },
     "instagram-script-generator_name": "Генератор скриптов Instagram",
     "instagram-script-generator_desc": "Автоматически генерируйте видеоскрипты Instagram для увеличения охвата.",
-    "instagram-title-generator_name": "Генератор заголовков Instagram",
-    "instagram-title-generator_desc": "Автоматически генерируйте заголовки Instagram для увеличения охвата.",
-    "instagram-username-generator_name": "Генератор имен пользователей Instagram",
-    "instagram-username-generator_desc": "Автоматически генерируйте имена пользователей Instagram для увеличения охвата.",
-    "instagram-video-ideas_name": "Идеи видео Instagram",
-    "instagram-video-ideas_desc": "Генерируйте готовые идеи видео Instagram для создателей.",
-    "instagram-video-script-template_name": "Шаблон скрипта видео Instagram",
-    "instagram-video-script-template_desc": "Генерируйте готовые шаблоны скриптов видео Instagram для создателей.",
+    "instagram-title-generator_name": {
+      "name": "Генератор заголовков Instagram"
+    },
+    "instagram-title-generator_desc": {
+      "name": "Automatically generate titles for Instagram to increase reach.",
+      "description": "Автоматически генерируйте заголовки Instagram для увеличения охвата."
+    },
+    "instagram-username-generator_name": {
+      "name": "Генератор имен пользователей Instagram"
+    },
+    "instagram-username-generator_desc": {
+      "name": "Automatically generate usernames for Instagram to increase reach.",
+      "description": "Автоматически генерируйте имена пользователей Instagram для увеличения охвата."
+    },
+    "instagram-video-ideas_name": {
+      "name": "Идеи видео Instagram"
+    },
+    "instagram-video-ideas_desc": {
+      "description": "Генерируйте готовые идеи видео Instagram для создателей."
+    },
+    "instagram-video-script-template_name": {
+      "name": "Шаблон скрипта видео Instagram"
+    },
+    "instagram-video-script-template_desc": {
+      "description": "Генерируйте готовые шаблоны скриптов видео Instagram для создателей."
+    },
     "language-learning-ideas_name": "Идеи для изучения языков",
     "language-learning-ideas_desc": "Ежедневные советы и упражнения для овладения любым новым языком.",
     "lawyer-video-content-generator_name": "Генератор видеоконтента для адвокатов",
     "lawyer-video-content-generator_desc": "Объясняйте юридические концепции простым и увлекательным способом.",
-    "linkedin-article-ideas_name": "LinkedIn Статья Идеи",
-    "linkedin-article-ideas_desc": "Бесплатно онлайн LinkedIn Статья Идеи для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
-    "linkedin-bio-ideas_name": "LinkedIn Биография Идеи",
-    "linkedin-bio-ideas_desc": "Бесплатно онлайн LinkedIn Биография Идеи для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
-    "linkedin-caption-generator_name": "LinkedIn Подпись Генератор",
-    "linkedin-caption-generator_desc": "Бесплатно онлайн LinkedIn Подпись Генератор для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
-    "linkedin-content-calendar_name": "LinkedIn Контент Календарь",
-    "linkedin-content-calendar_desc": "Бесплатно онлайн LinkedIn Контент Календарь для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
-    "linkedin-hashtag-generator_name": "LinkedIn Хештег Генератор",
-    "linkedin-hashtag-generator_desc": "Бесплатно онлайн LinkedIn Хештег Генератор для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
-    "linkedin-hook-generator_name": "LinkedIn Крючок Генератор",
-    "linkedin-hook-generator_desc": "Бесплатно онлайн LinkedIn Крючок Генератор для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
-    "linkedin-questions-for-engagement_name": "LinkedIn Вопросы For Взаимодействие",
-    "linkedin-questions-for-engagement_desc": "Бесплатно онлайн LinkedIn Вопросы for Взаимодействие для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
-    "linkedin-username-generator_name": "LinkedIn Имя пользователя Генератор",
-    "linkedin-username-generator_desc": "Бесплатно онлайн LinkedIn Имя пользователя Генератор для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд.",
+    "linkedin-article-ideas_name": {
+      "name": "LinkedIn Статья Идеи"
+    },
+    "linkedin-article-ideas_desc": {
+      "description": "Бесплатно онлайн LinkedIn Статья Идеи для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд."
+    },
+    "linkedin-bio-ideas_name": {
+      "name": "LinkedIn Биография Идеи"
+    },
+    "linkedin-bio-ideas_desc": {
+      "description": "Бесплатно онлайн LinkedIn Биография Идеи для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд."
+    },
+    "linkedin-caption-generator_name": {
+      "name": "LinkedIn Подпись Генератор"
+    },
+    "linkedin-caption-generator_desc": {
+      "description": "Бесплатно онлайн LinkedIn Подпись Генератор для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд."
+    },
+    "linkedin-content-calendar_name": {
+      "name": "LinkedIn Контент Календарь"
+    },
+    "linkedin-content-calendar_desc": {
+      "description": "Бесплатно онлайн LinkedIn Контент Календарь для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд."
+    },
+    "linkedin-hashtag-generator_name": {
+      "name": "LinkedIn Хештег Генератор"
+    },
+    "linkedin-hashtag-generator_desc": {
+      "description": "Бесплатно онлайн LinkedIn Хештег Генератор для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд."
+    },
+    "linkedin-hook-generator_name": {
+      "name": "LinkedIn Крючок Генератор"
+    },
+    "linkedin-hook-generator_desc": {
+      "description": "Бесплатно онлайн LinkedIn Крючок Генератор для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд."
+    },
+    "linkedin-questions-for-engagement_name": {
+      "name": "LinkedIn Вопросы For Взаимодействие"
+    },
+    "linkedin-questions-for-engagement_desc": {
+      "description": "Бесплатно онлайн LinkedIn Вопросы for Взаимодействие для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд."
+    },
+    "linkedin-username-generator_name": {
+      "name": "LinkedIn Имя пользователя Генератор"
+    },
+    "linkedin-username-generator_desc": {
+      "description": "Бесплатно онлайн LinkedIn Имя пользователя Генератор для создателей в социальных сетях. Генерируйте готовые к использованию идеи в несколько секунд."
+    },
     "local-business-hook-generator_name": "Местный бизнес Крючок Генератор",
     "local-business-hook-generator_desc": "Привлечь local клиентов с прямые и эффективные сообщения.",
     "luxury-lifestyle-caption-maker_name": "Люкс Образ жизни Подпись Maker",
@@ -2849,24 +2926,60 @@
     "e-commerce-video-ideas_desc": "Показывайте свои продукты привлекательно, чтобы увеличить продажи.",
     "event-planner-content-plan_name": "План контента для организатора мероприятий",
     "event-planner-content-plan_desc": "Визуальные стратегии для продвижения праздников и специальных событий.",
-    "facebook-bio-ideas_name": "Идеи биографии Facebook",
-    "facebook-bio-ideas_desc": "Генерируйте готовые идеи биографии для создателей социальных сетей.",
-    "facebook-caption-generator_name": "Генератор подписей Facebook",
-    "facebook-caption-generator_desc": "Генерируйте готовые подписи Facebook для создателей социальных сетей.",
-    "facebook-content-calendar_name": "Календарь контента Facebook",
-    "facebook-content-calendar_desc": "Генерируйте готовые календари контента Facebook для создателей.",
-    "facebook-hashtag-generator_name": "Генератор хэштегов Facebook",
-    "facebook-hashtag-generator_desc": "Генерируйте готовые хэштеги Facebook для создателей социальных сетей.",
-    "facebook-hook-generator_name": "Генератор зацепок Facebook",
-    "facebook-hook-generator_desc": "Генерируйте готовые зацепки Facebook для создателей социальных сетей.",
-    "facebook-questions-for-engagement_name": "Вопросы для вовлечения на Facebook",
-    "facebook-questions-for-engagement_desc": "Генерируйте готовые вопросы Facebook для повышения вовлечения.",
-    "facebook-username-generator_name": "Генератор имен пользователей Facebook",
-    "facebook-username-generator_desc": "Генерируйте готовые имена пользователей Facebook для создателей социальных сетей.",
-    "facebook-video-ideas_name": "Идеи видео Facebook",
-    "facebook-video-ideas_desc": "Генерируйте готовые идеи видео Facebook для создателей.",
-    "facebook-video-script-template_name": "Шаблон скрипта видео Facebook",
-    "facebook-video-script-template_desc": "Генерируйте готовые шаблоны скриптов видео Facebook для создателей.",
+    "facebook-bio-ideas_name": {
+      "name": "Идеи биографии Facebook"
+    },
+    "facebook-bio-ideas_desc": {
+      "description": "Генерируйте готовые идеи биографии для создателей социальных сетей."
+    },
+    "facebook-caption-generator_name": {
+      "name": "Генератор подписей Facebook"
+    },
+    "facebook-caption-generator_desc": {
+      "description": "Генерируйте готовые подписи Facebook для создателей социальных сетей."
+    },
+    "facebook-content-calendar_name": {
+      "name": "Календарь контента Facebook"
+    },
+    "facebook-content-calendar_desc": {
+      "description": "Генерируйте готовые календари контента Facebook для создателей."
+    },
+    "facebook-hashtag-generator_name": {
+      "name": "Генератор хэштегов Facebook"
+    },
+    "facebook-hashtag-generator_desc": {
+      "description": "Генерируйте готовые хэштеги Facebook для создателей социальных сетей."
+    },
+    "facebook-hook-generator_name": {
+      "name": "Генератор зацепок Facebook"
+    },
+    "facebook-hook-generator_desc": {
+      "description": "Генерируйте готовые зацепки Facebook для создателей социальных сетей."
+    },
+    "facebook-questions-for-engagement_name": {
+      "name": "Вопросы для вовлечения на Facebook"
+    },
+    "facebook-questions-for-engagement_desc": {
+      "description": "Генерируйте готовые вопросы Facebook для повышения вовлечения."
+    },
+    "facebook-username-generator_name": {
+      "name": "Генератор имен пользователей Facebook"
+    },
+    "facebook-username-generator_desc": {
+      "description": "Генерируйте готовые имена пользователей Facebook для создателей социальных сетей."
+    },
+    "facebook-video-ideas_name": {
+      "name": "Идеи видео Facebook"
+    },
+    "facebook-video-ideas_desc": {
+      "description": "Генерируйте готовые идеи видео Facebook для создателей."
+    },
+    "facebook-video-script-template_name": {
+      "name": "Шаблон скрипта видео Facebook"
+    },
+    "facebook-video-script-template_desc": {
+      "description": "Генерируйте готовые шаблоны скриптов видео Facebook для создателей."
+    },
     "faceless-video-ideas_name": "Идеи видео без лица",
     "faceless-video-ideas_desc": "Творческие концепции для каналов, которые успешны без показа лица.",
     "finance-title-generator_name": "Генератор заголовков финансов",
@@ -3413,26 +3526,71 @@
       "meta_title": "Генератор имен пользователей Pinterest — Инструмент | ViralHighlight",
       "meta_description": "Бесплатный генератор генератор имен пользователей pinterest для создателей в социальных сетях. Генерируйте готовые идеи за считанные секунды."
     },
-    "youtube-shorts-bio-ideas_desc": "Бесплатный онлайн генератор идей биографии для создателей социальных сетей. Создавайте готовые идеи за секунды.",
-    "youtube-shorts-bio-ideas_name": "YouTube Shorts Идеи биографии",
-    "youtube-shorts-caption-generator_desc": "Автоматически генерируйте подписи для YouTube Shorts, чтобы увеличить охват.",
-    "youtube-shorts-caption-generator_name": "Генератор подписей YouTube Shorts",
-    "youtube-shorts-content-calendar_desc": "Бесплатный онлайн генератор календаря контента для создателей социальных сетей. Создавайте готовые календари за секунды.",
-    "youtube-shorts-content-calendar_name": "Календарь контента YouTube Shorts",
-    "youtube-shorts-hashtag-generator_desc": "Автоматически генерируйте хэштеги для YouTube Shorts, чтобы увеличить охват.",
-    "youtube-shorts-hashtag-generator_name": "Генератор хэштегов YouTube Shorts",
-    "youtube-shorts-hook-generator_desc": "Автоматически генерируйте зацепки для YouTube Shorts, чтобы увеличить охват.",
-    "youtube-shorts-hook-generator_name": "Генератор зацепок YouTube Shorts",
-    "youtube-shorts-questions-for-engagement_desc": "Бесплатный онлайн генератор вопросов для создателей социальных сетей. Создавайте готовые вопросы за секунды.",
-    "youtube-shorts-questions-for-engagement_name": "YouTube Shorts Вопросы для взаимодействия",
-    "youtube-shorts-title-generator_desc": "Автоматически генерируйте названия для YouTube Shorts, чтобы увеличить охват.",
-    "youtube-shorts-title-generator_name": "Генератор названий YouTube Shorts",
-    "youtube-shorts-username-generator_desc": "Автоматически генерируйте имена пользователей для YouTube Shorts, чтобы увеличить охват.",
-    "youtube-shorts-username-generator_name": "Генератор имён пользователей YouTube Shorts",
-    "youtube-shorts-video-ideas_desc": "Бесплатный онлайн генератор идей видео для создателей социальных сетей. Создавайте готовые идеи за секунды.",
-    "youtube-shorts-video-ideas_name": "YouTube Shorts Идеи видео",
-    "youtube-shorts-video-script-template_desc": "Бесплатный онлайн шаблон сценария видео для создателей социальных сетей. Создавайте готовые сценарии за секунды.",
-    "youtube-shorts-video-script-template_name": "Шаблон сценария видео YouTube Shorts",
+    "youtube-shorts-bio-ideas_desc": {
+      "description": "Бесплатный онлайн генератор идей биографии для создателей социальных сетей. Создавайте готовые идеи за секунды."
+    },
+    "youtube-shorts-bio-ideas_name": {
+      "name": "YouTube Shorts Идеи биографии"
+    },
+    "youtube-shorts-caption-generator_desc": {
+      "name": "Automatically generate captions for YouTube Shorts to increase reach.",
+      "description": "Автоматически генерируйте подписи для YouTube Shorts, чтобы увеличить охват."
+    },
+    "youtube-shorts-caption-generator_name": {
+      "name": "Генератор подписей YouTube Shorts"
+    },
+    "youtube-shorts-content-calendar_desc": {
+      "description": "Бесплатный онлайн генератор календаря контента для создателей социальных сетей. Создавайте готовые календари за секунды."
+    },
+    "youtube-shorts-content-calendar_name": {
+      "name": "Календарь контента YouTube Shorts"
+    },
+    "youtube-shorts-hashtag-generator_desc": {
+      "name": "Automatically generate hashtags for YouTube Shorts to increase reach.",
+      "description": "Автоматически генерируйте хэштеги для YouTube Shorts, чтобы увеличить охват."
+    },
+    "youtube-shorts-hashtag-generator_name": {
+      "name": "Генератор хэштегов YouTube Shorts"
+    },
+    "youtube-shorts-hook-generator_desc": {
+      "name": "Automatically generate hooks for YouTube Shorts to increase reach.",
+      "description": "Автоматически генерируйте зацепки для YouTube Shorts, чтобы увеличить охват."
+    },
+    "youtube-shorts-hook-generator_name": {
+      "name": "Генератор зацепок YouTube Shorts"
+    },
+    "youtube-shorts-questions-for-engagement_desc": {
+      "description": "Бесплатный онлайн генератор вопросов для создателей социальных сетей. Создавайте готовые вопросы за секунды."
+    },
+    "youtube-shorts-questions-for-engagement_name": {
+      "name": "YouTube Shorts Вопросы для взаимодействия"
+    },
+    "youtube-shorts-title-generator_desc": {
+      "name": "Automatically generate titles for YouTube Shorts to increase reach.",
+      "description": "Автоматически генерируйте названия для YouTube Shorts, чтобы увеличить охват."
+    },
+    "youtube-shorts-title-generator_name": {
+      "name": "Генератор названий YouTube Shorts"
+    },
+    "youtube-shorts-username-generator_desc": {
+      "name": "Automatically generate usernames for YouTube Shorts to increase reach.",
+      "description": "Автоматически генерируйте имена пользователей для YouTube Shorts, чтобы увеличить охват."
+    },
+    "youtube-shorts-username-generator_name": {
+      "name": "Генератор имён пользователей YouTube Shorts"
+    },
+    "youtube-shorts-video-ideas_desc": {
+      "description": "Бесплатный онлайн генератор идей видео для создателей социальных сетей. Создавайте готовые идеи за секунды."
+    },
+    "youtube-shorts-video-ideas_name": {
+      "name": "YouTube Shorts Идеи видео"
+    },
+    "youtube-shorts-video-script-template_desc": {
+      "description": "Бесплатный онлайн шаблон сценария видео для создателей социальных сетей. Создавайте готовые сценарии за секунды."
+    },
+    "youtube-shorts-video-script-template_name": {
+      "name": "Шаблон сценария видео YouTube Shorts"
+    },
     "30_day_content_challenge": {
       "description": "Бесплатный онлайн-конкурс контента на 30 дней для авторов соцсетей. Генерируйте готовые идеи за считанные секунды.",
       "name": "Челлендж контента на 30 дней"
@@ -4236,42 +4394,24 @@
     "instagram_hashtag_generator_desc": "Generatore online gratuito instagram hashtag generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "instagram_script_generator_name": "Instagram Script Generatore",
     "instagram_script_generator_desc": "Generatore online gratuito instagram script generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
-    "pinterest-bio-ideas_desc_name": "",
     "pinterest-bio-ideas_desc_desc": "Generatore online gratuito pinterest bio ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-bio-ideas_name_name": "Pinterest Bio Ideas",
-    "pinterest-bio-ideas_name_desc": "",
-    "pinterest-caption-generator_desc_name": "",
     "pinterest-caption-generator_desc_desc": "Generatore online gratuito pinterest caption generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-caption-generator_name_name": "Pinterest Caption Generator",
-    "pinterest-caption-generator_name_desc": "",
-    "pinterest-content-calendar_desc_name": "",
     "pinterest-content-calendar_desc_desc": "Generatore online gratuito pinterest content calendar per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-content-calendar_name_name": "Pinterest Content Calendar",
-    "pinterest-content-calendar_name_desc": "",
-    "pinterest-hashtag-generator_desc_name": "",
     "pinterest-hashtag-generator_desc_desc": "Generatore online gratuito pinterest hashtag generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-hashtag-generator_name_name": "Pinterest Hashtag Generator",
-    "pinterest-hashtag-generator_name_desc": "",
-    "pinterest-hook-generator_desc_name": "",
     "pinterest-hook-generator_desc_desc": "Generatore online gratuito pinterest hook generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-hook-generator_name_name": "Pinterest Hook Generator",
-    "pinterest-hook-generator_name_desc": "",
-    "pinterest-questions-for-engagement_desc_name": "",
     "pinterest-questions-for-engagement_desc_desc": "Generatore online gratuito pinterest questions for engagement per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-questions-for-engagement_name_name": "Pinterest Questions For Engagement",
-    "pinterest-questions-for-engagement_name_desc": "",
-    "pinterest-username-generator_desc_name": "",
     "pinterest-username-generator_desc_desc": "Generatore online gratuito pinterest username generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-username-generator_name_name": "Pinterest Username Generator",
-    "pinterest-username-generator_name_desc": "",
-    "pinterest-video-ideas_desc_name": "",
     "pinterest-video-ideas_desc_desc": "Generatore online gratuito pinterest video ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-video-ideas_name_name": "Pinterest Video Ideas",
-    "pinterest-video-ideas_name_desc": "",
-    "pinterest-video-script-template_desc_name": "",
     "pinterest-video-script-template_desc_desc": "Generatore online gratuito pinterest video script template per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest-video-script-template_name_name": "Pinterest Video Script Template",
-    "pinterest-video-script-template_name_desc": "",
     "pinterest_video_ideas_name": "Pinterest Video Idee",
     "pinterest_video_ideas_desc": "Generatore online gratuito pinterest video ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "pinterest_video_script_template_name": "Pinterest Video Script Template",
@@ -4322,46 +4462,31 @@
     "tech_review_script_template_desc": "Generatore online gratuito tech review script template per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "thrift_haul_idea_generator_name": "Thrift Haul Idea Generatore",
     "thrift_haul_idea_generator_desc": "Generatore online gratuito thrift haul idea generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
-    "tiktok-bio-ideas_desc_name": "",
     "tiktok-bio-ideas_desc_desc": "Generatore online gratuito tiktok bio ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-bio-ideas_name_name": "TikTok Bio Ideas",
-    "tiktok-bio-ideas_name_desc": "",
     "tiktok-caption-generator_desc_name": "Automatically generate captions for TikTok to increase reach.",
     "tiktok-caption-generator_desc_desc": "Generatore online gratuito tiktok caption generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-caption-generator_name_name": "TikTok Caption Generator",
-    "tiktok-caption-generator_name_desc": "",
-    "tiktok-content-calendar_desc_name": "",
     "tiktok-content-calendar_desc_desc": "Generatore online gratuito tiktok content calendar per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-content-calendar_name_name": "TikTok Content Calendar",
-    "tiktok-content-calendar_name_desc": "",
     "tiktok-hashtag-generator_desc_name": "Automatically generate hashtags for TikTok to increase reach.",
     "tiktok-hashtag-generator_desc_desc": "Generatore online gratuito tiktok hashtag generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-hashtag-generator_name_name": "TikTok Hashtag Generator",
-    "tiktok-hashtag-generator_name_desc": "",
     "tiktok-hook-generator_desc_name": "Automatically generate hooks for TikTok to increase reach.",
     "tiktok-hook-generator_desc_desc": "Generatore online gratuito tiktok hook generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-hook-generator_name_name": "TikTok Hook Generator",
-    "tiktok-hook-generator_name_desc": "",
-    "tiktok-questions-for-engagement_desc_name": "",
     "tiktok-questions-for-engagement_desc_desc": "Generatore online gratuito tiktok questions for engagement per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-questions-for-engagement_name_name": "TikTok Questions For Engagement",
-    "tiktok-questions-for-engagement_name_desc": "",
     "tiktok-title-generator_desc_name": "Automatically generate titles for TikTok to increase reach.",
     "tiktok-title-generator_desc_desc": "Generatore online gratuito tiktok title generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-title-generator_name_name": "TikTok Title Generator",
-    "tiktok-title-generator_name_desc": "",
     "tiktok-username-generator_desc_name": "Automatically generate usernames for TikTok to increase reach.",
     "tiktok-username-generator_desc_desc": "Generatore online gratuito tiktok username generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-username-generator_name_name": "TikTok Username Generator",
-    "tiktok-username-generator_name_desc": "",
-    "tiktok-video-ideas_desc_name": "",
     "tiktok-video-ideas_desc_desc": "Generatore online gratuito tiktok video ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-video-ideas_name_name": "TikTok Video Ideas",
-    "tiktok-video-ideas_name_desc": "",
-    "tiktok-video-script-template_desc_name": "",
     "tiktok-video-script-template_desc_desc": "Generatore online gratuito tiktok video script template per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok-video-script-template_name_name": "TikTok Video Script Template",
-    "tiktok-video-script-template_name_desc": "",
     "tiktok_30_day_challenge_ideas_name": "TikTok 30 Day Challenge Idee",
     "tiktok_30_day_challenge_ideas_desc": "Generatore online gratuito tiktok 30 day challenge ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok_bio_generator_name": "TikTok Bio Generatore",
@@ -4394,275 +4519,23 @@
     "tiktok_pov_ideas_desc": "Generatore online gratuito tiktok pov ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "tiktok_questions_for_engagement_name": "TikTok Domande For Engagement",
     "tiktok_questions_for_engagement_desc": "Generatore online gratuito tiktok questions for engagement per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
-    "twitter-bio-ideas_desc_name": "",
     "twitter-bio-ideas_desc_desc": "Generatore online gratuito twitter bio ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-bio-ideas_name_name": "Twitter Bio Ideas",
-    "twitter-bio-ideas_name_desc": "",
-    "twitter-caption-generator_desc_name": "",
     "twitter-caption-generator_desc_desc": "Generatore online gratuito twitter caption generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-caption-generator_name_name": "Twitter Caption Generator",
-    "twitter-caption-generator_name_desc": "",
-    "twitter-content-calendar_desc_name": "",
     "twitter-content-calendar_desc_desc": "Generatore online gratuito twitter content calendar per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-content-calendar_name_name": "Twitter Content Calendar",
-    "twitter-content-calendar_name_desc": "",
-    "twitter-hashtag-generator_desc_name": "",
     "twitter-hashtag-generator_desc_desc": "Generatore online gratuito twitter hashtag generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-hashtag-generator_name_name": "Twitter Hashtag Generator",
-    "twitter-hashtag-generator_name_desc": "",
-    "twitter-hook-generator_desc_name": "",
     "twitter-hook-generator_desc_desc": "Generatore online gratuito twitter hook generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-hook-generator_name_name": "Twitter Hook Generator",
-    "twitter-hook-generator_name_desc": "",
-    "twitter-questions-for-engagement_desc_name": "",
     "twitter-questions-for-engagement_desc_desc": "Generatore online gratuito twitter questions for engagement per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-questions-for-engagement_name_name": "Twitter Questions For Engagement",
-    "twitter-questions-for-engagement_name_desc": "",
-    "twitter-username-generator_desc_name": "",
     "twitter-username-generator_desc_desc": "Generatore online gratuito twitter username generator per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-username-generator_name_name": "Twitter Username Generator",
-    "twitter-username-generator_name_desc": "",
-    "twitter-video-ideas_desc_name": "",
     "twitter-video-ideas_desc_desc": "Generatore online gratuito twitter video ideas per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
     "twitter-video-ideas_name_name": "Twitter Video Ideas",
-    "twitter-video-ideas_name_desc": "",
-    "twitter-video-script-template_desc_name": "",
     "twitter-video-script-template_desc_desc": "Generatore online gratuito twitter video script template per creatori di social media. Genera idee pronte all'uso in pochi secondi.",
-    "twitter-video-script-template_name_name": "Twitter Video Script Template",
-    "twitter-video-script-template_name_desc": ""
-  },
-  "twitter-caption-generator_name": {
-    "name": "Генератор подписей Twitter"
-  },
-  "twitter-caption-generator_desc": {
-    "description": "Бесплатный онлайн-генератор подписей Twitter для создателей социальных сетей. Генерируйте готовые идеи за секунды."
-  },
-  "twitter-content-calendar_name": {
-    "name": "Календарь контента Twitter"
-  },
-  "twitter-content-calendar_desc": {
-    "description": "Бесплатный онлайн календарь контента для создателей социальных сетей. Создавайте готовые идеи за секунды."
-  },
-  "twitter-hashtag-generator_name": {
-    "name": "Генератор хэштегов Twitter"
-  },
-  "twitter-hashtag-generator_desc": {
-    "description": "Бесплатный онлайн генератор хэштегов для создателей социальных сетей. Создавайте готовые идеи за секунды."
-  },
-  "twitter-hook-generator_name": {
-    "name": "Генератор зацепок Twitter"
-  },
-  "twitter-hook-generator_desc": {
-    "description": "Бесплатный онлайн генератор зацепок для создателей социальных сетей. Создавайте готовые зацепки за секунды."
-  },
-  "twitter-questions-for-engagement_name": {
-    "name": "Вопросы Twitter для взаимодействия"
-  },
-  "twitter-questions-for-engagement_desc": {
-    "description": "Бесплатный онлайн генератор вопросов для создателей социальных сетей. Создавайте готовые вопросы за секунды."
-  },
-  "twitter-username-generator_name": {
-    "name": "Генератор имён пользователей Twitter"
-  },
-  "twitter-username-generator_desc": {
-    "description": "Бесплатный онлайн генератор имён пользователей для создателей социальных сетей. Создавайте уникальные имена за секунды."
-  },
-  "twitter-video-ideas_name": {
-    "name": "Идеи видео Twitter"
-  },
-  "twitter-video-ideas_desc": {
-    "description": "Бесплатный онлайн генератор идей видео для создателей социальных сетей. Создавайте вирусные идеи видео по требованию."
-  },
-  "twitter-video-script-template_name": {
-    "name": "Шаблон сценария видео Twitter"
-  },
-  "twitter-video-script-template_desc": {
-    "description": "Бесплатный онлайн шаблон сценария видео для создателей социальных сетей. Создавайте готовые сценарии за секунды."
-  },
-  "unboxing-video-hooks_name": {
-    "name": "Зацепки видео распаковки"
-  },
-  "unboxing-video-hooks_desc": {
-    "description": "Бесплатный онлайн генератор зацепок для создателей социальных сетей. Создавайте зацепки для видео распаковки за секунды."
-  },
-  "username-generator_name": {
-    "name": "Генератор имён пользователей"
-  },
-  "username-generator_desc": {
-    "description": "Найдите уникальное и запоминающееся имя пользователя, которое идеально представляет вашу марку."
-  },
-  "video-ideas_name": {
-    "name": "Генератор идей видео"
-  },
-  "video-ideas_desc": {
-    "description": "Никогда не закончишься контентом. Получайте вирусные идеи видео, адаптированные к вашей нише."
-  },
-  "video-predictor_name": {
-    "name": "Предсказатель видео"
-  },
-  "video-predictor_desc": {
-    "description": "Предскажите вероятность того, что ваш контент станет вирусным, прежде чем публиковать его."
-  },
-  "viral-hook-generator_name": {
-    "name": "Генератор вирусных зацепок"
-  },
-  "viral-hook-generator_desc": {
-    "description": "Бесплатный онлайн генератор вирусных зацепок для создателей социальных сетей. Создавайте вирусные зацепки по требованию."
-  },
-  "viral-trend-detector_name": {
-    "name": "Детектор вирусных тренда"
-  },
-  "viral-trend-detector_desc": {
-    "description": "Получайте идеи форматов и зацепок для вашей ниши на основе недавних вирусных тенденций."
-  },
-  "viral-video-analyzer_name": {
-    "name": "Анализатор вирусных видео"
-  },
-  "viral-video-analyzer_desc": {
-    "description": "Анализируйте любое вирусное видео, чтобы раскрыть его зацепку, структуру и причины взрыва популярности."
-  },
-  "vlog-title-generator_name": {
-    "name": "Генератор названий влога"
-  },
-  "vlog-title-generator_desc": {
-    "description": "Бесплатный онлайн генератор названий влога для создателей социальных сетей. Создавайте вирусные названия по требованию."
-  },
-  "wedding-bio-generator_name": {
-    "name": "Генератор биографии свадьбы"
-  },
-  "wedding-bio-generator_desc": {
-    "description": "Бесплатный онлайн генератор биографии свадьбы для создателей социальных сетей. Создавайте готовые биографии за секунды."
-  },
-  "wedding-instagram-bio_name": {
-    "name": "Биография свадьбы Instagram"
-  },
-  "wedding-instagram-bio_desc": {
-    "description": "Бесплатный онлайн генератор биографии свадьбы Instagram для создателей социальных сетей. Создавайте готовые биографии за секунды."
-  },
-  "youtube-channel-description-generator_name": {
-    "name": "Генератор описания канала YouTube"
-  },
-  "youtube-channel-description-generator_desc": {
-    "description": "Бесплатный онлайн генератор описания канала для создателей социальных сетей. Создавайте готовые описания за секунды."
-  },
-  "youtube-finance-video-titles_name": {
-    "name": "Названия финансовых видео YouTube"
-  },
-  "youtube-finance-video-titles_desc": {
-    "description": "Бесплатный онлайн генератор названий финансовых видео для создателей социальных сетей. Создавайте вирусные названия по требованию."
-  },
-  "youtube-shorts-algorithm-titles_name": {
-    "name": "Названия алгоритма YouTube Shorts"
-  },
-  "youtube-shorts-algorithm-titles_desc": {
-    "description": "Бесплатный онлайн генератор названий алгоритма для создателей социальных сетей. Создавайте оптимизированные названия за секунды."
-  },
-  "youtube-shorts-bio-ideas_name": {
-    "name": "Идеи биографии YouTube Shorts"
-  },
-  "youtube-shorts-bio-ideas_desc": {
-    "description": "Бесплатный онлайн генератор идей биографии для создателей социальных сетей. Создавайте готовые идеи за секунды."
-  },
-  "youtube-shorts-caption-generator_name": {
-    "name": "Генератор подписей YouTube Shorts"
-  },
-  "youtube-shorts-caption-generator_desc": {
-    "description": "Бесплатный онлайн генератор подписей для создателей социальных сетей. Создавайте готовые подписи за секунды."
-  },
-  "youtube-shorts-clickbait-titles_name": {
-    "name": "Названия кликбейта YouTube Shorts"
-  },
-  "youtube-shorts-clickbait-titles_desc": {
-    "description": "Бесплатный онлайн генератор названий кликбейта для создателей социальных сетей. Создавайте привлекательные названия за секунды."
-  },
-  "youtube-shorts-content-calendar_name": {
-    "name": "Календарь контента YouTube Shorts"
-  },
-  "youtube-shorts-content-calendar_desc": {
-    "description": "Бесплатный онлайн генератор календаря контента для создателей социальных сетей. Создавайте готовые календари за секунды."
-  },
-  "youtube-shorts-content-idea-generator_name": {
-    "name": "Генератор идей контента YouTube Shorts"
-  },
-  "youtube-shorts-content-idea-generator_desc": {
-    "description": "Бесплатный онлайн генератор идей контента для создателей социальных сетей. Создавайте готовые идеи за секунды."
-  },
-  "youtube-shorts-content-plan-generator_name": {
-    "name": "Генератор плана контента YouTube Shorts"
-  },
-  "youtube-shorts-content-plan-generator_desc": {
-    "description": "Бесплатный онлайн генератор плана контента для создателей социальных сетей. Создавайте готовые планы за секунды."
-  },
-  "youtube-shorts-engagement-generator_name": {
-    "name": "Генератор взаимодействия YouTube Shorts"
-  },
-  "youtube-shorts-engagement-generator_desc": {
-    "description": "Бесплатный онлайн генератор взаимодействия для создателей социальных сетей. Создавайте готовые идеи взаимодействия за секунды."
-  },
-  "youtube-shorts-gaming-ideas_name": {
-    "name": "Идеи игр YouTube Shorts"
-  },
-  "youtube-shorts-gaming-ideas_desc": {
-    "description": "Бесплатный онлайн генератор идей игр для создателей социальных сетей. Создавайте готовые идеи за секунды."
-  },
-  "youtube-shorts-hashtag-generator_name": {
-    "name": "Генератор хэштегов YouTube Shorts"
-  },
-  "youtube-shorts-hashtag-generator_desc": {
-    "description": "Бесплатный онлайн генератор хэштегов для создателей социальных сетей. Создавайте готовые хэштеги за секунды."
-  },
-  "youtube-shorts-hook-generator_name": {
-    "name": "Генератор зацепок YouTube Shorts"
-  },
-  "youtube-shorts-hook-generator_desc": {
-    "description": "Бесплатный онлайн генератор зацепок для создателей социальных сетей. Создавайте готовые зацепки за секунды."
-  },
-  "youtube-shorts-motivation-ideas_name": {
-    "name": "Мотивационные идеи YouTube Shorts"
-  },
-  "youtube-shorts-motivation-ideas_desc": {
-    "description": "Бесплатный онлайн генератор мотивационных идей для создателей социальных сетей. Создавайте готовые идеи за секунды."
-  },
-  "youtube-shorts-questions-for-engagement_name": {
-    "name": "Вопросы YouTube Shorts для взаимодействия"
-  },
-  "youtube-shorts-questions-for-engagement_desc": {
-    "description": "Бесплатный онлайн генератор вопросов для создателей социальных сетей. Создавайте готовые вопросы за секунды."
-  },
-  "youtube-shorts-script-generator_name": {
-    "name": "Генератор сценариев YouTube Shorts"
-  },
-  "youtube-shorts-script-generator_desc": {
-    "description": "Бесплатный онлайн генератор сценариев для создателей социальных сетей. Создавайте готовые сценарии за секунды."
-  },
-  "youtube-shorts-title-generator_name": {
-    "name": "Генератор названий YouTube Shorts"
-  },
-  "youtube-shorts-title-generator_desc": {
-    "description": "Бесплатный онлайн генератор названий для создателей социальных сетей. Создавайте готовые названия за секунды."
-  },
-  "youtube-shorts-username-generator_name": {
-    "name": "Генератор имён пользователей YouTube Shorts"
-  },
-  "youtube-shorts-username-generator_desc": {
-    "description": "Бесплатный онлайн генератор имён пользователей для создателей социальных сетей. Создавайте уникальные имена за секунды."
-  },
-  "youtube-shorts-video-ideas_name": {
-    "name": "Идеи видео YouTube Shorts"
-  },
-  "youtube-shorts-video-ideas_desc": {
-    "description": "Бесплатные онлайн-идеи видео YouTube Shorts для создателей социальных сетей. Генерируйте готовые идеи за секунды."
-  },
-  "youtube-shorts-video-script-template_name": {
-    "name": "Шаблон сценария видео YouTube Shorts"
-  },
-  "youtube-shorts-video-script-template_desc": {
-    "description": "Бесплатный онлайн-шаблон сценария видео YouTube Shorts для создателей социальных сетей. Генерируйте готовые идеи за секунды."
-  },
-  "youtube-vlog-titles_name": {
-    "name": "Названия влогов YouTube"
-  },
-  "youtube-vlog-titles_desc": {
-    "description": "Бесплатные онлайн-названия влогов YouTube для создателей социальных сетей. Генерируйте готовые идеи за секунды."
+    "twitter-video-script-template_name_name": "Twitter Video Script Template"
   }
 }
