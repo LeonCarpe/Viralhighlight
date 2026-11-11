@@ -1,4 +1,3 @@
-import { use } from "react";
 import { useTranslations } from 'next-intl'
 import ToolPageLayout from '@/components/tools/ToolPageLayout'
 import HookForm from '@/components/tools/forms/HookForm'
@@ -19,8 +18,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     return getToolMetadata('hook-generator', locale)
 }
 
-export default function HookGeneratorPage(props: { params: Promise<{ locale: string }> }) {
-    const params = use(props.params);
+export default async function HookGeneratorPage(props: { params: Promise<{ locale: string }> }) {
+    const params = await props.params;
 
     const {
         locale

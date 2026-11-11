@@ -1,4 +1,3 @@
-import { use } from "react";
 export const revalidate = 0
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
@@ -40,8 +39,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     }
 }
 
-export default function ToolsPage(props: { params: Promise<{ locale: string }> }) {
-    const params = use(props.params);
+export default async function ToolsPage(props: { params: Promise<{ locale: string }> }) {
+    const params = await props.params;
 
     const {
         locale

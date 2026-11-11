@@ -1,4 +1,3 @@
-import { use } from "react";
 import { getToolMetadata } from '@/lib/seo'
 import { Metadata } from 'next'
 import { useTranslations } from 'next-intl'
@@ -20,8 +19,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     return getToolMetadata('caption-generator', locale)
 }
 
-export default function CaptionGeneratorPage(props: { params: Promise<{ locale: string }> }) {
-    const params = use(props.params);
+export default async function CaptionGeneratorPage(props: { params: Promise<{ locale: string }> }) {
+    const params = await props.params;
 
     const {
         locale
