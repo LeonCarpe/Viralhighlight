@@ -52,20 +52,32 @@ function isDuplicateRequest(key: string): boolean {
 const GUEST_TOOL_MAX_COST = 4
 
 async function checkGuestLimit(ip: string): Promise<{ allowed: boolean }> {
-    const existing = await sql`
-        SELECT used FROM guest_usage WHERE ip = ${ip} LIMIT 1
-    `.catch(() => [])
+    try {
+        const existing = await sql`
+            SELECT used FROM guest_usage WHERE ip = ${ip} LIMIT 1
+        `
 
-    if (existing.length === 0) {
-        // First time — mark as used
-        await sql`
-            INSERT INTO guest_usage (ip, used) VALUES (${ip}, true)
-        `.catch(() => null)
-        return { allowed: true }
+        if (existing.length === 0) {
+            // First time — mark as used
+            try {
+                await sql`
+                    INSERT INTO guest_usage (ip, used) VALUES (${ip}, true)
+                `
+            } catch (insertError) {
+                console.error(`[Guest] Failed to insert usage for IP ${ip}:`, insertError)
+                // Don't block user on insert failure, but they won't be tracked
+            }
+            return { allowed: true }
+        }
+
+        // IP already used lifetime allowance
+        console.log(`[Guest] IP ${ip} already used lifetime allowance`)
+        return { allowed: false }
+    } catch (selectError) {
+        console.error(`[Guest] DB error checking limit for IP ${ip}:`, selectError)
+        // Deny to be safe: if we can't verify the limit, assume it's been used
+        return { allowed: false }
     }
-
-    // IP already used lifetime allowance
-    return { allowed: false }
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
