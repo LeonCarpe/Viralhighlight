@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { DM_Mono, DM_Sans, Space_Grotesk } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { LOCALES, LOCALE_TAGS, toLocale } from '@/lib/i18n/locales'
 import { OrganizationJsonLd } from '@/components/JsonLd'
 import { AnalyticsProvider } from '@/components/analytics-provider'
@@ -65,7 +65,8 @@ export default async function LocaleLayout(props: { children: React.ReactNode; p
     const { children } = props
 
     setRequestLocale(locale)
-    const messages = await getMessages()
+    const { loadMessages } = await import('@/lib/i18n/messages')
+    const messages = await loadMessages(toLocale(locale))
 
     return (
         <html lang={LOCALE_TAGS[toLocale(locale)]} className={fontVariables} suppressHydrationWarning>
