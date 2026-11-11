@@ -872,7 +872,13 @@
       "n16_changes_to_terms": "16. Changes to Terms",
       "we_may_update_these_terms_periodically": "We may update these Terms periodically. We will notify you of material changes by email at least 30 days before the effective date. Continued use of the Service after that date constitutes acceptance of the new terms. If you do not agree with the changes, you must cancel your subscription and stop using the Service before the effective date.",
       "n19_contact": "19. Contact",
-      "if_you_have_questions_about_these": "If you have questions about these Terms of Service, contact us at:"
+      "if_you_have_questions_about_these": "If you have questions about these Terms of Service, contact us at:",
+      "n17_account_deletion_policy": "17. Account Deletion Policy",
+      "free_plan_accounts_inactive_for_30": "Free plan accounts inactive for 30 days will be automatically deleted along with all associated data, including generation history and saved content. Pro subscriptions are never deleted due to inactivity.",
+      "inactivity_is_defined_as_no_login": "Inactivity is defined as no login activity, tool usage, or account updates.",
+      "n18_free_tool_usage_limit": "18. Free Tool Usage Limit",
+      "guests_without_an_account_may_use": "Guests without an account may use one free tool generation per IP address (lifetime). After this, guests must sign up or log in to continue using tools.",
+      "this_limit_prevents_abuse_and_ensures": "This limit prevents abuse and ensures fair access to the Service."
     },
     "privacy_page": {
       "privacy_policy_viralhighlight": "Privacy Policy | ViralHighlight",
@@ -2910,7 +2916,9 @@
     },
     "title_generator": {
       "name": "Gerador de Títulos",
-      "description": "Gerador online gratuito de gerador de títulos para criadores de mídia social. Gere ideias prontas para usar em segundos."
+      "description": "Gerador online gratuito de gerador de títulos para criadores de mídia social. Gere ideias prontas para usar em segundos.",
+      "meta_title": "Title Generator — Catchy Video Titles | ViralHighlight",
+      "meta_description": "Generate powerful, catchy titles in seconds. Stop the scroll and boost your views."
     },
     "top_10_list_script_writer": {
       "name": "Escritor de Scripts Lista Top 10",
@@ -2926,7 +2934,9 @@
     },
     "trending_hashtag_finder": {
       "name": "Localizador de Hashtags em Tendência",
-      "description": "Gerador online gratuito de localizador de hashtags em tendência para criadores de mídia social. Gere ideias prontas para usar em segundos."
+      "description": "Gerador online gratuito de localizador de hashtags em tendência para criadores de mídia social. Gere ideias prontas para usar em segundos.",
+      "meta_title": "Free Hashtag Finder — Trending Hashtags for Instagram & TikTok | ViralHighlight",
+      "meta_description": "Find trending hashtags for Instagram, TikTok, and YouTube in seconds. Free AI-powered hashtag finder — enter your niche and instantly get tags that drive reach."
     },
     "trending_tiktok_hashtags_today": {
       "name": "Hashtags TikTok em Tendência Hoje",
@@ -2982,15 +2992,21 @@
     },
     "username_generator": {
       "name": "Gerador de Nome de Usuário",
-      "description": "Encontre um nome de usuário único e memorável que represente perfeitamente sua marca."
+      "description": "Encontre um nome de usuário único e memorável que represente perfeitamente sua marca.",
+      "meta_title": "Username Generator — Find Your Perfect Handle | ViralHighlight",
+      "meta_description": "Generate creative and unique usernames for your social media accounts. Find the perfect handle for TikTok, Instagram and YouTube."
     },
     "video_ideas": {
       "name": "Gerador de Ideias de Vídeo",
-      "description": "Nunca fique sem ideias de conteúdo. Obtenha conceitos de vídeo viral personalizados para seu nicho."
+      "description": "Nunca fique sem ideias de conteúdo. Obtenha conceitos de vídeo viral personalizados para seu nicho.",
+      "meta_title": "Video Idea Generator — Get Viral Content Ideas | ViralHighlight",
+      "meta_description": "Generate viral video ideas for TikTok, Instagram Reels and YouTube. AI-powered ideas tailored to your niche and style."
     },
     "video_predictor": {
       "name": "Preditor de Vídeo",
-      "description": "Preveja a probabilidade de seu conteúdo ficar viral antes de publicar analisando seus metadados principais e gancho."
+      "description": "Preveja a probabilidade de seu conteúdo ficar viral antes de publicar analisando seus metadados principais e gancho.",
+      "meta_title": "Video Performance Predictor — Test Virality | ViralHighlight",
+      "meta_description": "Input your video's hook, length, and metadata to get an AI-powered viral score and fix mistakes before posting."
     },
     "viral_hook_generator": {
       "name": "Gerador de Ganchos Virais",
@@ -2998,11 +3014,15 @@
     },
     "viral_trend_detector": {
       "name": "Detector de Tendências Virais",
-      "description": "Obtenha ideias de formato de conteúdo e ganchos para seu nicho, com base em posts virais recentes."
+      "description": "Obtenha ideias de formato de conteúdo e ganchos para seu nicho, com base em posts virais recentes.",
+      "meta_title": "Viral Trend Detector — Find Trending Topics | ViralHighlight",
+      "meta_description": "Find content formats, hooks and hashtags that worked recently in your niche on TikTok, Instagram and YouTube."
     },
     "viral_video_analyzer": {
       "name": "Analisador de Vídeo Viral",
-      "description": "Analise qualquer vídeo viral para revelar seu gancho, estrutura e por que explodiu para que você possa replicá-lo."
+      "description": "Analise qualquer vídeo viral para revelar seu gancho, estrutura e por que explodiu para que você possa replicá-lo.",
+      "meta_title": "Viral Video Analyzer — Breakdown TikToks & Reels | ViralHighlight",
+      "meta_description": "Analyze viral videos on TikTok, Instagram and YouTube. Discover their hook, duration, and structure to replicate their success."
     },
     "vlog_title_generator": {
       "name": "Gerador de Títulos de Vlog",
@@ -3818,7 +3838,9 @@
     },
     "bio_generator": {
       "name": "Gerador de Bio",
-      "description": "Escreva uma bio cativante que converta visitantes em seguidores."
+      "description": "Escreva uma bio cativante que converta visitantes em seguidores.",
+      "meta_title": "Social Media Bio Generator — Write the Perfect Bio | ViralHighlight",
+      "meta_description": "Create a compelling social media bio in seconds. AI-powered bio generator for TikTok, Instagram and YouTube creators."
     },
     "business_bio_generator": {
       "name": "Gerador de Bio Comercial",
@@ -3826,7 +3848,9 @@
     },
     "caption_generator": {
       "name": "Gerador de Legendas",
-      "description": "Gere legendas envolventes prontas para viralizar no Instagram, TikTok e YouTube."
+      "description": "Gere legendas envolventes prontas para viralizar no Instagram, TikTok e YouTube.",
+      "meta_title": "Caption Generator — Viral Social Media Captions | ViralHighlight",
+      "meta_description": "Create amazing captions for your social media posts in seconds with AI. Maximize engagement and grow your audience."
     },
     "car_guy_caption_generator": {
       "name": "Gerador de Legendas para Apaixonados por Carros",
@@ -3834,7 +3858,13 @@
     },
     "character_counter": {
       "name": "Contador de Caracteres e Limites de Mídia Social",
-      "description": "Verifique o comprimento exato de suas legendas e bio. Fique dentro dos limites do Instagram, TikTok e Twitter."
+      "description": "Verifique o comprimento exato de suas legendas e bio. Fique dentro dos limites do Instagram, TikTok e Twitter.",
+      "faq_q1": "Why use a character counter?",
+      "faq_a1": "Each social network has its own limits. If you write a post that is too long it will be cut off, and if it is too short, you might not convey your entire message. This tool helps you verify the exact length before posting.",
+      "faq_q2": "How are characters counted?",
+      "faq_a2": "Characters include letters, numbers, punctuation marks, emojis, and spaces. An emoji can count as one or more characters depending on the platform and device.",
+      "meta_title": "Character Counter Tool — Check Length Limits | ViralHighlight",
+      "meta_description": "Free social media character counter for Instagram, TikTok, Twitter and YouTube. Instantly track your text length and stay within limits."
     },
     "clickbait_title_maker": {
       "name": "Criador de Títulos Clickbait",
@@ -3842,7 +3872,9 @@
     },
     "competitor_analyzer": {
       "name": "Analisador de Concorrentes",
-      "description": "Compare seu perfil com seus concorrentes para descobrir lacunas de conteúdo e vantagens estratégicas."
+      "description": "Compare seu perfil com seus concorrentes para descobrir lacunas de conteúdo e vantagens estratégicas.",
+      "meta_title": "Competitor Analyzer — Social Media Analysis | ViralHighlight",
+      "meta_description": "Analyze your competitors on TikTok, Instagram, and YouTube. Find out what they do better and steal their reach."
     },
     "compilation_video_title_maker": {
       "name": "Criador de Títulos de Vídeos de Compilação",
@@ -3850,7 +3882,9 @@
     },
     "content_gap_analyzer": {
       "name": "Analisador de Lacunas de Conteúdo",
-      "description": "Encontre oportunidades de conteúdo perdidas com alto volume de busca e baixa concorrência em seu nicho."
+      "description": "Encontre oportunidades de conteúdo perdidas com alto volume de busca e baixa concorrência em seu nicho.",
+      "meta_title": "Content Gap Analyzer — Find New Angles | ViralHighlight",
+      "meta_description": "Discover underexplored content ideas your audience is searching for but other creators are ignoring."
     },
     "couple_caption_generator": {
       "name": "Gerador de Legendas para Casais",
@@ -3862,7 +3896,9 @@
     },
     "cta_generator": {
       "name": "Gerador de CTA",
-      "description": "Gere chamadas para ação envolventes que impulsionam cliques e seguidores."
+      "description": "Gere chamadas para ação envolventes que impulsionam cliques e seguidores.",
+      "meta_title": "Call to Action Generator — Get More Engagement | ViralHighlight",
+      "meta_description": "Generate persuasive and high-converting Call to Action phrases for your social media. Perfect for TikTok, Instagram and YouTube."
     },
     "dance_trend_predictor": {
       "name": "Previsor de Tendências de Dança",
@@ -3890,11 +3926,15 @@
     },
     "emoji_generator": {
       "name": "Gerador de Emoji",
-      "description": "Sugere os melhores emojis para aprimorar suas postagens ou bio em segundos."
+      "description": "Sugere os melhores emojis para aprimorar suas postagens ou bio em segundos.",
+      "meta_title": "Emoji Generator — Enhance Posts with Emojis | ViralHighlight",
+      "meta_description": "Find the perfect emoji combinations for your social media content instantly. Generate customized emojis for TikTok, Instagram and YouTube."
     },
     "engagement_calculator": {
       "name": "Calculadora de Engajamento",
-      "description": "Analise instantaneamente se seu perfil é atraente para algoritmos ou se você sofre de seguidores fantasmas."
+      "description": "Analise instantaneamente se seu perfil é atraente para algoritmos ou se você sofre de seguidores fantasmas.",
+      "meta_title": "Engagement Rate Calculator for Creators | ViralHighlight",
+      "meta_description": "Find out your true engagement rate on Instagram, TikTok, or YouTube in seconds for free. Perfect for brand deals."
     },
     "event_planner_content_plan": {
       "name": "Plano de Conteúdo para Planejador de Eventos",
@@ -3982,11 +4022,15 @@
     },
     "hashtag_generator": {
       "name": "Gerador de Hashtags",
-      "description": "Encontre as melhores hashtags para seu conteúdo e maximize o alcance e a descoberta."
+      "description": "Encontre as melhores hashtags para seu conteúdo e maximize o alcance e a descoberta.",
+      "meta_title": "Hashtag Generator — Find Viral Hashtags | ViralHighlight",
+      "meta_description": "Generate the perfect hashtags for TikTok, Instagram and YouTube. Maximize your reach with AI-powered hashtag suggestions."
     },
     "hook_generator": {
       "name": "Gerador de Ganchos",
-      "description": "Gere ganchos poderosos que parem a rolagem e mantenham os espectadores assistindo."
+      "description": "Gere ganchos poderosos que parem a rolagem e mantenham os espectadores assistindo.",
+      "meta_title": "TikTok Hook Generator — Create Viral Hooks | ViralHighlight",
+      "meta_description": "Generate powerful TikTok hooks in seconds with AI. Stop the scroll and grow your audience. Free hook generator for creators."
     },
     "instagram_caption_generator": {
       "name": "Gerador de Legendas do Instagram",
@@ -4022,7 +4066,9 @@
     },
     "profile_analyzer": {
       "name": "Analisador de Perfil",
-      "description": "Obtenha um relatório de crescimento honesto e impulsionado por IA para seu perfil TikTok, Instagram ou YouTube."
+      "description": "Obtenha um relatório de crescimento honesto e impulsionado por IA para seu perfil TikTok, Instagram ou YouTube.",
+      "meta_title": "Social Media Profile Analyzer | ViralHighlight",
+      "meta_description": "Get a free AI analysis of your social media profile. Discover your strengths, weaknesses, and a custom growth plan."
     },
     "qa_sticker_idea_library": {
       "name": "Biblioteca de Ideias de Adesivos de Perguntas e Respostas",
@@ -4050,7 +4096,9 @@
     },
     "script_generator": {
       "name": "Gerador de Scripts",
-      "description": "Gere scripts de vídeo de forma correta e estruturada com alta retenção para TikTok e Reels."
+      "description": "Gere scripts de vídeo de forma correta e estruturada com alta retenção para TikTok e Reels.",
+      "meta_title": "Video Script Generator — Short Form Scripts | ViralHighlight",
+      "meta_description": "Create high-retention, short-form video scripts instantly. Hook your viewers and keep them watching with AI generated scripts."
     },
     "skincare_hashtag_generator": {
       "name": "Gerador de Hashtags para Cuidados com a Pele",

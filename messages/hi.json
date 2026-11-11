@@ -871,7 +871,13 @@
       "n16_changes_to_terms": "16. Changes to Terms",
       "we_may_update_these_terms_periodically": "We may update these Terms periodically. We will notify you of material changes by email at least 30 days before the effective date. Continued use of the Service after that date constitutes acceptance of the new terms. If you do not agree with the changes, you must cancel your subscription and stop using the Service before the effective date.",
       "n19_contact": "19. Contact",
-      "if_you_have_questions_about_these": "If you have questions about these Terms of Service, contact us at:"
+      "if_you_have_questions_about_these": "If you have questions about these Terms of Service, contact us at:",
+      "n17_account_deletion_policy": "17. Account Deletion Policy",
+      "free_plan_accounts_inactive_for_30": "Free plan accounts inactive for 30 days will be automatically deleted along with all associated data, including generation history and saved content. Pro subscriptions are never deleted due to inactivity.",
+      "inactivity_is_defined_as_no_login": "Inactivity is defined as no login activity, tool usage, or account updates.",
+      "n18_free_tool_usage_limit": "18. Free Tool Usage Limit",
+      "guests_without_an_account_may_use": "Guests without an account may use one free tool generation per IP address (lifetime). After this, guests must sign up or log in to continue using tools.",
+      "this_limit_prevents_abuse_and_ensures": "This limit prevents abuse and ensures fair access to the Service."
     },
     "privacy_page": {
       "privacy_policy_viralhighlight": "Privacy Policy | ViralHighlight",
@@ -2909,7 +2915,9 @@
     },
     "title_generator": {
       "name": "शीर्षक जेनरेटर",
-      "description": "सोशल मीडिया निर्माताओं के लिए मुफ्त ऑनलाइन शीर्षक जेनरेटर। कुछ सेकंड में तुरंत उपयोग के लिए तैयार विचार उत्पन्न करें।"
+      "description": "सोशल मीडिया निर्माताओं के लिए मुफ्त ऑनलाइन शीर्षक जेनरेटर। कुछ सेकंड में तुरंत उपयोग के लिए तैयार विचार उत्पन्न करें।",
+      "meta_title": "Title Generator — Catchy Video Titles | ViralHighlight",
+      "meta_description": "Generate powerful, catchy titles in seconds. Stop the scroll and boost your views."
     },
     "top_10_list_script_writer": {
       "name": "शीर्ष 10 सूची स्क्रिप्ट लेखक",
@@ -2925,7 +2933,9 @@
     },
     "trending_hashtag_finder": {
       "name": "ट्रेंडिंग हैशटैग फाइंडर",
-      "description": "सोशल मीडिया निर्माताओं के लिए मुफ्त ऑनलाइन ट्रेंडिंग हैशटैग फाइंडर। कुछ सेकंड में तुरंत उपयोग के लिए तैयार विचार उत्पन्न करें।"
+      "description": "सोशल मीडिया निर्माताओं के लिए मुफ्त ऑनलाइन ट्रेंडिंग हैशटैग फाइंडर। कुछ सेकंड में तुरंत उपयोग के लिए तैयार विचार उत्पन्न करें।",
+      "meta_title": "Free Hashtag Finder — Trending Hashtags for Instagram & TikTok | ViralHighlight",
+      "meta_description": "Find trending hashtags for Instagram, TikTok, and YouTube in seconds. Free AI-powered hashtag finder — enter your niche and instantly get tags that drive reach."
     },
     "trending_tiktok_hashtags_today": {
       "name": "आज की ट्रेंडिंग TikTok हैशटैग",
@@ -2981,15 +2991,21 @@
     },
     "username_generator": {
       "name": "यूजरनेम जनरेटर",
-      "description": "एक अद्वितीय, स्मरणीय यूजरनेम खोजें जो आपके ब्रांड का पूरी तरह से प्रतिनिधित्व करता है।"
+      "description": "एक अद्वितीय, स्मरणीय यूजरनेम खोजें जो आपके ब्रांड का पूरी तरह से प्रतिनिधित्व करता है।",
+      "meta_title": "Username Generator — Find Your Perfect Handle | ViralHighlight",
+      "meta_description": "Generate creative and unique usernames for your social media accounts. Find the perfect handle for TikTok, Instagram and YouTube."
     },
     "video_ideas": {
       "name": "वीडियो विचार जनरेटर",
-      "description": "कभी भी सामग्री विचारों से बाहर न रहें। अपने स्थान के लिए तैयार किए गए वायरल वीडियो अवधारणाएं प्राप्त करें।"
+      "description": "कभी भी सामग्री विचारों से बाहर न रहें। अपने स्थान के लिए तैयार किए गए वायरल वीडियो अवधारणाएं प्राप्त करें।",
+      "meta_title": "Video Idea Generator — Get Viral Content Ideas | ViralHighlight",
+      "meta_description": "Generate viral video ideas for TikTok, Instagram Reels and YouTube. AI-powered ideas tailored to your niche and style."
     },
     "video_predictor": {
       "name": "वीडियो भविष्यवाणीकर्ता",
-      "description": "प्रकाशित करने से पहले अपनी सामग्री के वायरल होने की संभावना को उसके मुख्य मेटाडेटा और हुक का विश्लेषण करके भविष्यवाणी करें।"
+      "description": "प्रकाशित करने से पहले अपनी सामग्री के वायरल होने की संभावना को उसके मुख्य मेटाडेटा और हुक का विश्लेषण करके भविष्यवाणी करें।",
+      "meta_title": "Video Performance Predictor — Test Virality | ViralHighlight",
+      "meta_description": "Input your video's hook, length, and metadata to get an AI-powered viral score and fix mistakes before posting."
     },
     "viral_hook_generator": {
       "name": "वायरल हुक जनरेटर",
@@ -2997,11 +3013,15 @@
     },
     "viral_trend_detector": {
       "name": "वायरल ट्रेंड डिटेक्टर",
-      "description": "हाल की वायरल पोस्ट के आधार पर अपने स्थान के लिए सामग्री प्रारूप और हुक विचार प्राप्त करें।"
+      "description": "हाल की वायरल पोस्ट के आधार पर अपने स्थान के लिए सामग्री प्रारूप और हुक विचार प्राप्त करें।",
+      "meta_title": "Viral Trend Detector — Find Trending Topics | ViralHighlight",
+      "meta_description": "Find content formats, hooks and hashtags that worked recently in your niche on TikTok, Instagram and YouTube."
     },
     "viral_video_analyzer": {
       "name": "वायरल वीडियो विश्लेषक",
-      "description": "किसी भी वायरल वीडियो को तोड़ते हुए इसके हुक, संरचना और यह क्यों विस्फोट हुआ यह बताएं ताकि आप इसे दोहरा सकें।"
+      "description": "किसी भी वायरल वीडियो को तोड़ते हुए इसके हुक, संरचना और यह क्यों विस्फोट हुआ यह बताएं ताकि आप इसे दोहरा सकें।",
+      "meta_title": "Viral Video Analyzer — Breakdown TikToks & Reels | ViralHighlight",
+      "meta_description": "Analyze viral videos on TikTok, Instagram and YouTube. Discover their hook, duration, and structure to replicate their success."
     },
     "vlog_title_generator": {
       "name": "Vlog शीर्षक जनरेटर",

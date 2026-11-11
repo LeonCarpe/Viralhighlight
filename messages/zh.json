@@ -871,7 +871,13 @@
       "n16_changes_to_terms": "16. Changes to Terms",
       "we_may_update_these_terms_periodically": "We may update these Terms periodically. We will notify you of material changes by email at least 30 days before the effective date. Continued use of the Service after that date constitutes acceptance of the new terms. If you do not agree with the changes, you must cancel your subscription and stop using the Service before the effective date.",
       "n19_contact": "19. Contact",
-      "if_you_have_questions_about_these": "If you have questions about these Terms of Service, contact us at:"
+      "if_you_have_questions_about_these": "If you have questions about these Terms of Service, contact us at:",
+      "n17_account_deletion_policy": "17. Account Deletion Policy",
+      "free_plan_accounts_inactive_for_30": "Free plan accounts inactive for 30 days will be automatically deleted along with all associated data, including generation history and saved content. Pro subscriptions are never deleted due to inactivity.",
+      "inactivity_is_defined_as_no_login": "Inactivity is defined as no login activity, tool usage, or account updates.",
+      "n18_free_tool_usage_limit": "18. Free Tool Usage Limit",
+      "guests_without_an_account_may_use": "Guests without an account may use one free tool generation per IP address (lifetime). After this, guests must sign up or log in to continue using tools.",
+      "this_limit_prevents_abuse_and_ensures": "This limit prevents abuse and ensures fair access to the Service."
     },
     "privacy_page": {
       "privacy_policy_viralhighlight": "Privacy Policy | ViralHighlight",
@@ -2909,7 +2915,9 @@
     },
     "title_generator": {
       "name": "标题生成器",
-      "description": "面向社交媒体创作者的免费在线标题生成器生成器。在几秒钟内生成随时可用的想法。"
+      "description": "面向社交媒体创作者的免费在线标题生成器生成器。在几秒钟内生成随时可用的想法。",
+      "meta_title": "Title Generator — Catchy Video Titles | ViralHighlight",
+      "meta_description": "Generate powerful, catchy titles in seconds. Stop the scroll and boost your views."
     },
     "top_10_list_script_writer": {
       "name": "Top 10 列表脚本编写器",
@@ -2925,7 +2933,9 @@
     },
     "trending_hashtag_finder": {
       "name": "热门标签查找器",
-      "description": "面向社交媒体创作者的免费在线热门标签查找器生成器。在几秒钟内生成随时可用的想法。"
+      "description": "面向社交媒体创作者的免费在线热门标签查找器生成器。在几秒钟内生成随时可用的想法。",
+      "meta_title": "Free Hashtag Finder — Trending Hashtags for Instagram & TikTok | ViralHighlight",
+      "meta_description": "Find trending hashtags for Instagram, TikTok, and YouTube in seconds. Free AI-powered hashtag finder — enter your niche and instantly get tags that drive reach."
     },
     "trending_tiktok_hashtags_today": {
       "name": "今日热门 TikTok 标签",
@@ -2981,15 +2991,21 @@
     },
     "username_generator": {
       "name": "用户名生成器",
-      "description": "找到一个独特且令人难忘的用户名，完美代表您的品牌。"
+      "description": "找到一个独特且令人难忘的用户名，完美代表您的品牌。",
+      "meta_title": "Username Generator — Find Your Perfect Handle | ViralHighlight",
+      "meta_description": "Generate creative and unique usernames for your social media accounts. Find the perfect handle for TikTok, Instagram and YouTube."
     },
     "video_ideas": {
       "name": "视频创意生成器",
-      "description": "永远不会没有内容创意。获取为您的细分市场量身定制的病毒式视频概念。"
+      "description": "永远不会没有内容创意。获取为您的细分市场量身定制的病毒式视频概念。",
+      "meta_title": "Video Idea Generator — Get Viral Content Ideas | ViralHighlight",
+      "meta_description": "Generate viral video ideas for TikTok, Instagram Reels and YouTube. AI-powered ideas tailored to your niche and style."
     },
     "video_predictor": {
       "name": "视频预测器",
-      "description": "通过分析内容的核心元数据和钩子，在发布前预测内容走红的可能性。"
+      "description": "通过分析内容的核心元数据和钩子，在发布前预测内容走红的可能性。",
+      "meta_title": "Video Performance Predictor — Test Virality | ViralHighlight",
+      "meta_description": "Input your video's hook, length, and metadata to get an AI-powered viral score and fix mistakes before posting."
     },
     "viral_hook_generator": {
       "name": "病毒钩子生成器",
@@ -2997,11 +3013,15 @@
     },
     "viral_trend_detector": {
       "name": "病毒趋势检测器",
-      "description": "基于最近的病毒帖子，为您的细分市场获取内容格式和钩子创意。"
+      "description": "基于最近的病毒帖子，为您的细分市场获取内容格式和钩子创意。",
+      "meta_title": "Viral Trend Detector — Find Trending Topics | ViralHighlight",
+      "meta_description": "Find content formats, hooks and hashtags that worked recently in your niche on TikTok, Instagram and YouTube."
     },
     "viral_video_analyzer": {
       "name": "病毒视频分析器",
-      "description": "分解任何病毒视频，揭示其钩子、结构以及它爆红的原因，以便您可以复制。"
+      "description": "分解任何病毒视频，揭示其钩子、结构以及它爆红的原因，以便您可以复制。",
+      "meta_title": "Viral Video Analyzer — Breakdown TikToks & Reels | ViralHighlight",
+      "meta_description": "Analyze viral videos on TikTok, Instagram and YouTube. Discover their hook, duration, and structure to replicate their success."
     },
     "vlog_title_generator": {
       "name": "Vlog 标题生成器",
@@ -3463,11 +3483,15 @@
     },
     "best_posting_time": {
       "name": "Best Time to Post",
-      "description": "Never guess again. Find exactly when your niche is active down to the hour so algorithms reward your timing."
+      "description": "Never guess again. Find exactly when your niche is active down to the hour so algorithms reward your timing.",
+      "meta_title": "Best Time to Post on Instagram, TikTok, YouTube | ViralHighlight",
+      "meta_description": "Discover when to upload your content based on your niche and timezone so your viewers see it fast and the algorithm amplifies it."
     },
     "bio_generator": {
       "name": "个人简介生成",
-      "description": "Write a captivating bio that converts profile visitors into followers."
+      "description": "Write a captivating bio that converts profile visitors into followers.",
+      "meta_title": "Social Media Bio Generator — Write the Perfect Bio | ViralHighlight",
+      "meta_description": "Create a compelling social media bio in seconds. AI-powered bio generator for TikTok, Instagram and YouTube creators."
     },
     "business_bio_generator": {
       "name": "商业个人简介 生成",
@@ -3475,7 +3499,9 @@
     },
     "caption_generator": {
       "name": "文案生成",
-      "description": "Generate engaging, viral-ready captions for Instagram, TikTok, and YouTube."
+      "description": "Generate engaging, viral-ready captions for Instagram, TikTok, and YouTube.",
+      "meta_title": "Caption Generator — Viral Social Media Captions | ViralHighlight",
+      "meta_description": "Create amazing captions for your social media posts in seconds with AI. Maximize engagement and grow your audience."
     },
     "car_guy_caption_generator": {
       "name": "Car Guy 文案生成",
@@ -3483,7 +3509,13 @@
     },
     "character_counter": {
       "name": "Character Counter & Social Media Limits",
-      "description": "Check the exact length of your captions and bio. Stay within the limits of Instagram, TikTok, and Twitter."
+      "description": "Check the exact length of your captions and bio. Stay within the limits of Instagram, TikTok, and Twitter.",
+      "faq_q1": "Why use a character counter?",
+      "faq_a1": "Each social network has its own limits. If you write a post that is too long it will be cut off, and if it is too short, you might not convey your entire message. This tool helps you verify the exact length before posting.",
+      "faq_q2": "How are characters counted?",
+      "faq_a2": "Characters include letters, numbers, punctuation marks, emojis, and spaces. An emoji can count as one or more characters depending on the platform and device.",
+      "meta_title": "Character Counter Tool — Check Length Limits | ViralHighlight",
+      "meta_description": "Free social media character counter for Instagram, TikTok, Twitter and YouTube. Instantly track your text length and stay within limits."
     },
     "clickbait_title_maker": {
       "name": "标题党 标题制作",
@@ -3491,7 +3523,9 @@
     },
     "competitor_analyzer": {
       "name": "Competitor Analyzer",
-      "description": "Compare your profile against your competitors to uncover content gaps and strategic advantages."
+      "description": "Compare your profile against your competitors to uncover content gaps and strategic advantages.",
+      "meta_title": "Competitor Analyzer — Social Media Analysis | ViralHighlight",
+      "meta_description": "Analyze your competitors on TikTok, Instagram, and YouTube. Find out what they do better and steal their reach."
     },
     "compilation_video_title_maker": {
       "name": "汇编 视频 标题制作",
@@ -3499,7 +3533,9 @@
     },
     "content_gap_analyzer": {
       "name": "Content Gap Analyzer",
-      "description": "Find missing content opportunities with high search volume and low competition in your niche."
+      "description": "Find missing content opportunities with high search volume and low competition in your niche.",
+      "meta_title": "Content Gap Analyzer — Find New Angles | ViralHighlight",
+      "meta_description": "Discover underexplored content ideas your audience is searching for but other creators are ignoring."
     },
     "couple_caption_generator": {
       "name": "情侣 文案生成",
@@ -3511,7 +3547,9 @@
     },
     "cta_generator": {
       "name": "CTA 生成",
-      "description": "Generate engaging call-to-actions that drive clicks and followers."
+      "description": "Generate engaging call-to-actions that drive clicks and followers.",
+      "meta_title": "Call to Action Generator — Get More Engagement | ViralHighlight",
+      "meta_description": "Generate persuasive and high-converting Call to Action phrases for your social media. Perfect for TikTok, Instagram and YouTube."
     },
     "dance_trend_predictor": {
       "name": "舞蹈趋势 Predictor",
@@ -3539,11 +3577,15 @@
     },
     "emoji_generator": {
       "name": "Emoji 生成",
-      "description": "Suggests the best emojis to enhance your posts or bio in seconds."
+      "description": "Suggests the best emojis to enhance your posts or bio in seconds.",
+      "meta_title": "Emoji Generator — Enhance Posts with Emojis | ViralHighlight",
+      "meta_description": "Find the perfect emoji combinations for your social media content instantly. Generate customized emojis for TikTok, Instagram and YouTube."
     },
     "engagement_calculator": {
       "name": "互动 Calculator",
-      "description": "Analyze instantly if your profile is attractive to algorithms or if you suffer from ghost followers."
+      "description": "Analyze instantly if your profile is attractive to algorithms or if you suffer from ghost followers.",
+      "meta_title": "Engagement Rate Calculator for Creators | ViralHighlight",
+      "meta_description": "Find out your true engagement rate on Instagram, TikTok, or YouTube in seconds for free. Perfect for brand deals."
     },
     "event_planner_content_plan": {
       "name": "活动策划 内容计划",
@@ -3631,11 +3673,15 @@
     },
     "hashtag_generator": {
       "name": "话题标签生成",
-      "description": "Find the best hashtags for your content to maximize reach and discovery."
+      "description": "Find the best hashtags for your content to maximize reach and discovery.",
+      "meta_title": "Hashtag Generator — Find Viral Hashtags | ViralHighlight",
+      "meta_description": "Generate the perfect hashtags for TikTok, Instagram and YouTube. Maximize your reach with AI-powered hashtag suggestions."
     },
     "hook_generator": {
       "name": "开场钩子生成",
-      "description": "Generate powerful opening hooks that stop the scroll and keep viewers watching."
+      "description": "Generate powerful opening hooks that stop the scroll and keep viewers watching.",
+      "meta_title": "TikTok Hook Generator — Create Viral Hooks | ViralHighlight",
+      "meta_description": "Generate powerful TikTok hooks in seconds with AI. Stop the scroll and grow your audience. Free hook generator for creators."
     },
     "instagram_caption_generator": {
       "name": "小红书 文案生成",
@@ -3650,40 +3696,31 @@
       "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
     },
     "pinterest-bio-ideas_name": {
-      "name": "Pinterest 个人简介创意",
-      "description": ""
+      "name": "Pinterest 个人简介创意"
     },
     "pinterest-caption-generator_name": {
-      "name": "Pinterest 文案生成器",
-      "description": ""
+      "name": "Pinterest 文案生成器"
     },
     "pinterest-content-calendar_name": {
-      "name": "Pinterest 内容日历",
-      "description": ""
+      "name": "Pinterest 内容日历"
     },
     "pinterest-hashtag-generator_name": {
-      "name": "Pinterest 话题标签生成器",
-      "description": ""
+      "name": "Pinterest 话题标签生成器"
     },
     "pinterest-hook-generator_name": {
-      "name": "Pinterest 开场钩子生成器",
-      "description": ""
+      "name": "Pinterest 开场钩子生成器"
     },
     "pinterest-questions-for-engagement_name": {
-      "name": "Pinterest Questions For Engagement",
-      "description": ""
+      "name": "Pinterest Questions For Engagement"
     },
     "pinterest-username-generator_name": {
-      "name": "Pinterest Username 生成器",
-      "description": ""
+      "name": "Pinterest Username 生成器"
     },
     "pinterest-video-ideas_name": {
-      "name": "Pinterest Video 创意",
-      "description": ""
+      "name": "Pinterest Video 创意"
     },
     "pinterest-video-script-template_name": {
-      "name": "Pinterest Video 脚本 模板",
-      "description": ""
+      "name": "Pinterest Video 脚本 模板"
     },
     "pinterest_video_ideas": {
       "name": "品趣 视频创意",
@@ -3707,7 +3744,9 @@
     },
     "profile_analyzer": {
       "name": "Profile Analyzer",
-      "description": "Get a brutally honest, AI-powered growth report for your TikTok, Instagram or YouTube profile."
+      "description": "Get a brutally honest, AI-powered growth report for your TikTok, Instagram or YouTube profile.",
+      "meta_title": "Social Media Profile Analyzer | ViralHighlight",
+      "meta_description": "Get a free AI analysis of your social media profile. Discover your strengths, weaknesses, and a custom growth plan."
     },
     "qa_sticker_idea_library": {
       "name": "Qa Sticker Idea Library",
@@ -3735,7 +3774,9 @@
     },
     "script_generator": {
       "name": "脚本生成",
-      "description": "Generate perfectly structured, high-retention video scripts for TikTok and Reels."
+      "description": "Generate perfectly structured, high-retention video scripts for TikTok and Reels.",
+      "meta_title": "Video Script Generator — Short Form Scripts | ViralHighlight",
+      "meta_description": "Create high-retention, short-form video scripts instantly. Hook your viewers and keep them watching with AI generated scripts."
     },
     "skincare_hashtag_generator": {
       "name": "护肤 话题标签生成",
@@ -3786,64 +3827,54 @@
       "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
     },
     "tiktok-bio-ideas_name": {
-      "name": "抖音 个人简介创意",
-      "description": ""
+      "name": "抖音 个人简介创意"
     },
     "tiktok-caption-generator_desc": {
       "name": "Automatically generate captions for 抖音 to increase reach.",
       "description": "为社交媒体创作者提供免费服务。几秒钟生成即用创意。"
     },
     "tiktok-caption-generator_name": {
-      "name": "抖音 文案生成器",
-      "description": ""
+      "name": "抖音 文案生成器"
     },
     "tiktok-content-calendar_name": {
-      "name": "抖音 内容日历",
-      "description": ""
+      "name": "抖音 内容日历"
     },
     "tiktok-hashtag-generator_desc": {
       "name": "Automatically generate hashtags for 抖音 to increase reach.",
       "description": "为社交媒体创作者提供免费服务。几秒钟生成即用创意。"
     },
     "tiktok-hashtag-generator_name": {
-      "name": "抖音 话题标签生成器",
-      "description": ""
+      "name": "抖音 话题标签生成器"
     },
     "tiktok-hook-generator_desc": {
       "name": "Automatically generate hooks for 抖音 to increase reach.",
       "description": "为社交媒体创作者提供免费服务。几秒钟生成即用创意。"
     },
     "tiktok-hook-generator_name": {
-      "name": "抖音 开场钩子生成器",
-      "description": ""
+      "name": "抖音 开场钩子生成器"
     },
     "tiktok-questions-for-engagement_name": {
-      "name": "抖音 Questions For Engagement",
-      "description": ""
+      "name": "抖音 Questions For Engagement"
     },
     "tiktok-title-generator_desc": {
       "name": "Automatically generate titles for 抖音 to increase reach.",
       "description": "为社交媒体创作者提供免费服务。几秒钟生成即用创意。"
     },
     "tiktok-title-generator_name": {
-      "name": "抖音 Title 生成器",
-      "description": ""
+      "name": "抖音 Title 生成器"
     },
     "tiktok-username-generator_desc": {
       "name": "Automatically generate usernames for 抖音 to increase reach.",
       "description": "为社交媒体创作者提供免费服务。几秒钟生成即用创意。"
     },
     "tiktok-username-generator_name": {
-      "name": "抖音 Username 生成器",
-      "description": ""
+      "name": "抖音 Username 生成器"
     },
     "tiktok-video-ideas_name": {
-      "name": "抖音 Video 创意",
-      "description": ""
+      "name": "抖音 Video 创意"
     },
     "tiktok-video-script-template_name": {
-      "name": "抖音 Video 脚本 模板",
-      "description": ""
+      "name": "抖音 Video 脚本 模板"
     },
     "tiktok_30_day_challenge_ideas": {
       "name": "抖音 30 Day Challenge 创意",
@@ -3910,40 +3941,31 @@
       "description": "为社交媒体创作者免费提供。几秒钟生成即用创意。"
     },
     "twitter-bio-ideas_name": {
-      "name": "Twitter 个人简介创意",
-      "description": ""
+      "name": "Twitter 个人简介创意"
     },
     "twitter-caption-generator_name": {
-      "name": "Twitter 文案生成器",
-      "description": ""
+      "name": "Twitter 文案生成器"
     },
     "twitter-content-calendar_name": {
-      "name": "Twitter 内容日历",
-      "description": ""
+      "name": "Twitter 内容日历"
     },
     "twitter-hashtag-generator_name": {
-      "name": "Twitter 话题标签生成器",
-      "description": ""
+      "name": "Twitter 话题标签生成器"
     },
     "twitter-hook-generator_name": {
-      "name": "Twitter 开场钩子生成器",
-      "description": ""
+      "name": "Twitter 开场钩子生成器"
     },
     "twitter-questions-for-engagement_name": {
-      "name": "Twitter Questions For Engagement",
-      "description": ""
+      "name": "Twitter Questions For Engagement"
     },
     "twitter-username-generator_name": {
-      "name": "Twitter Username 生成器",
-      "description": ""
+      "name": "Twitter Username 生成器"
     },
     "twitter-video-ideas_name": {
-      "name": "Twitter Video 创意",
-      "description": ""
+      "name": "Twitter Video 创意"
     },
     "twitter-video-script-template_name": {
-      "name": "Twitter Video 脚本 模板",
-      "description": ""
+      "name": "Twitter Video 脚本 模板"
     },
     "nail-tech-username-maker_desc": "为美甲专家创意和专业的名字。",
     "nail-tech-username-maker_name": "美甲师用户名生成器",
