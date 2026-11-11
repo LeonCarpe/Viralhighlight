@@ -32,10 +32,13 @@ function deepMerge(base: Tree, override: Tree): Tree {
 const cache = new Map<Locale, Messages>()
 
 export async function loadMessages(locale: Locale): Promise<Messages> {
-    if (locale === DEFAULT_LOCALE) return en
-    const cached = cache.get(locale)
-    if (cached) return cached
-    const localeMessages = messagesByLocale[locale] || {}
+    if (locale === DEFAULT_LOCALE) return en as Messages
+    if (cache.has(locale)) return cache.get(locale)!
+    const localeMessages = messagesByLocale[locale]
+    if (!localeMessages) {
+        console.warn(`[i18n] No messages found for locale: ${locale}, using English`)
+        return en as Messages
+    }
     const merged = deepMerge(en as Tree, localeMessages as Tree) as Messages
     cache.set(locale, merged)
     return merged
