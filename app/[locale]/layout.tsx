@@ -73,7 +73,7 @@ export default async function LocaleLayout(props: { children: React.ReactNode; p
                 <ThemeProvider>
                     <OrganizationJsonLd />
                     <SessionProvider>
-                        <NextIntlClientProvider messages={messages}>
+                        <NextIntlClientProvider locale={locale} messages={messages}>
                             <SurveyModal />
                             <AnalyticsProvider>
                                 {children}
