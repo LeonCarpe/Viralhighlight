@@ -127,8 +127,7 @@
     "skip_to_content": "Pular para o conteúdo principal",
     "dashboard": "Painel",
     "language": "Idioma",
-    "change_language": "Idioma: {language}. Mudar idioma",
-    "password_placeholder": "••••••••"
+    "change_language": "Idioma: {language}. Mudar idioma"
   },
   "auth": {
     "login_title": "Bem-vindo de volta",
@@ -1290,144 +1289,7 @@
       "action_1": "Use ganchos de confissão pessoal",
       "action_2": "Adicione restrições de tempo ou números",
       "action_3": "Termine com uma pergunta para comentários"
-    },
-    "subtitle": "Monitore seus concorrentes, rastreie palavras-chave de nicho e receba notificações instantâneas quando um vídeo se torna viral no seu espaço.",
-    "feature5": "Salve posts virais para análise posterior",
-    "feature6": "Rastreie múltiplas contas simultaneamente",
-    "cta_title": "Pronto para descobrir conteúdo viral em primeiro lugar?",
-    "cta_button": "Começar Rastreamento",
-    "empty_state": "Adicione seu primeiro rastreador para começar",
-    "add_tracker": "Adicionar Rastreador",
-    "edit_tracker": "Editar Rastreador",
-    "tracker_settings": "Configurações do Rastreador",
-    "notification_frequency": "Frequência de Notificações",
-    "min_engagement": "Engajamento Mínimo",
-    "alert_types": "Tipos de Alerta",
-    "video_alert": "Alerta de Vídeo",
-    "post_alert": "Alerta de Post",
-    "follower_alert": "Alerta de Seguidores",
-    "last_checked": "Última Verificação",
-    "checking_now": "Verificando agora...",
-    "check_failed": "Verificação Falhou",
-    "no_account": "Conta Não Encontrada",
-    "account_deleted": "Conta Excluída",
-    "rate_limit": "Limite de Requisições Atingido",
-    "try_again": "Tentar Novamente",
-    "delete_confirmation": "Tem certeza? Esta ação não pode ser desfeita.",
-    "confirm_delete": "Sim, Excluir",
-    "cancel": "Cancelar",
-    "success": "Sucesso",
-    "error": "Erro",
-    "loading": "Carregando...",
-    "no_data": "Sem Dados",
-    "viral_threshold": "Limite de Viralidade",
-    "set_threshold": "Definir Limite",
-    "notifications_enabled": "Notificações Habilitadas",
-    "notifications_disabled": "Notificações Desabilitadas",
-    "enable_notifications": "Habilitar Notificações",
-    "disable_notifications": "Desabilitar Notificações",
-    "sound_enabled": "Som Habilitado",
-    "sound_disabled": "Som Desabilitado",
-    "enable_sound": "Habilitar Som",
-    "disable_sound": "Desabilitar Som",
-    "export_data": "Exportar Dados",
-    "import_data": "Importar Dados",
-    "data_exported": "Dados Exportados",
-    "data_imported": "Dados Importados",
-    "help": "Ajuda",
-    "contact_support": "Contatar Suporte",
-    "faq": "Perguntas Frequentes",
-    "documentation": "Documentação",
-    "what_is_viral": "O que é considerado viral?",
-    "how_it_works": "Como funciona?",
-    "supported_platforms": "Plataformas Suportadas",
-    "limitations": "Limitações",
-    "faq_answer_viral": "Conteúdo viral é aquele que recebe um aumento repentino de engajamento e visualizações.",
-    "faq_answer_works": "Monitoramos contas 24/7 e analisamos métricas em tempo real.",
-    "faq_answer_platforms": "Suportamos TikTok, Instagram, YouTube e Twitter.",
-    "faq_answer_limitations": "É necessária uma conta pública e pode haver atraso de alguns minutos.",
-    "premium_feature": "Recurso Premium",
-    "upgrade_required": "Atualização Necessária",
-    "unlock_now": "Desbloquear Agora",
-    "trending_now": "Tendência Agora",
-    "top_performers": "Melhores Desempenhos",
-    "emerging_accounts": "Contas Emergentes",
-    "account_health": "Saúde da Conta",
-    "growth_score": "Pontuação de Crescimento",
-    "engagement_rate": "Taxa de Engajamento",
-    "follower_growth": "Crescimento de Seguidores",
-    "weekly": "Semanal",
-    "monthly": "Mensal",
-    "yearly": "Anual",
-    "analytics": "Análises",
-    "insights": "Insights",
-    "reports": "Relatórios",
-    "schedule_report": "Agendar Relatório",
-    "view_report": "Ver Relatório",
-    "download_report": "Baixar Relatório",
-    "share_report": "Compartilhar Relatório",
-    "report_generated": "Relatório Gerado",
-    "generating_report": "Gerando Relatório...",
-    "no_reports": "Sem Relatórios",
-    "create_report": "Criar Relatório",
-    "recent_reports": "Relatórios Recentes",
-    "saved_reports": "Relatórios Salvos",
-    "my_trackers": "Meus Rastreadores",
-    "trackers": "Rastreadores",
-    "no_trackers": "Sem Rastreadores",
-    "add_first_tracker": "Adicione seu primeiro rastreador",
-    "manage_trackers": "Gerenciar Rastreadores",
-    "tracker_list": "Lista de Rastreadores",
-    "tracker_grid": "Grade de Rastreadores",
-    "sort_by": "Ordenar Por",
-    "filter_by": "Filtrar Por",
-    "search_trackers": "Pesquisar Rastreadores",
-    "all": "Todos",
-    "inactive": "Inativos",
-    "paused": "Pausado",
-    "pause_tracker": "Pausar Rastreador",
-    "resume_tracker": "Retomar Rastreador",
-    "tracker_paused": "Rastreador Pausado",
-    "tracker_resumed": "Rastreador Retomado",
-    "duplicate_tracker": "Duplicar Rastreador",
-    "view_analytics": "Ver Análises",
-    "tracker_created": "Rastreador Criado",
-    "tracker_updated": "Rastreador Atualizado",
-    "tracker_deleted": "Rastreador Excluído",
-    "undo": "Desfazer",
-    "redo": "Refazer",
-    "settings": "Configurações",
-    "account_settings": "Configurações de Conta",
-    "notification_settings": "Configurações de Notificação",
-    "privacy_settings": "Configurações de Privacidade",
-    "security_settings": "Configurações de Segurança",
-    "two_factor_auth": "Autenticação de Dois Fatores",
-    "enable_2fa": "Ativar 2FA",
-    "disable_2fa": "Desativar 2FA",
-    "backup_codes": "Códigos de Backup",
-    "download_backup_codes": "Baixar Códigos de Backup",
-    "sessions": "Sessões",
-    "active_sessions": "Sessões Ativas",
-    "logout_all": "Sair de Todos os Dispositivos",
-    "connected_apps": "Aplicativos Conectados",
-    "revoke_access": "Revogar Acesso",
-    "api_key": "Chave API",
-    "generate_key": "Gerar Chave",
-    "regenerate_key": "Regenerar Chave",
-    "delete_key": "Excluir Chave",
-    "key_copied": "Chave Copiada",
-    "api_keys": "Chaves API",
-    "integrations": "Integrações",
-    "connect_integration": "Conectar Integração",
-    "disconnect_integration": "Desconectar Integração",
-    "integration_connected": "Integração Conectada",
-    "integration_disconnected": "Integração Desconectada",
-    "webhooks": "Webhooks",
-    "create_webhook": "Criar Webhook",
-    "webhook_url": "URL do Webhook",
-    "webhook_events": "Eventos do Webhook",
-    "test_webhook": "Testar Webhook",
-    "webhook_log": "Log do Webhook"
+    }
   },
   "dashboard": {
     "welcome": "Bem-vindo de volta",
@@ -3235,75 +3097,51 @@
     },
     "history_fact_script_maker": {
       "name": "Gerador de Script de Fatos Históricos",
-      "description": "Gerador gratuito de gerador de script de fatos históricos para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Script de Fatos Históricos — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de script de fatos históricos para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de script de fatos históricos para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_bio_for_business": {
       "name": "Bio do Instagram para Negócios",
-      "description": "Gerador gratuito de bio do instagram para negócios para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Bio do Instagram para Negócios — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de bio do instagram para negócios para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de bio do instagram para negócios para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_bio_generator": {
       "name": "Gerador de Bio do Instagram",
-      "description": "Gerador gratuito de gerador de bio do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Bio do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de bio do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de bio do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_bio_ideas": {
       "name": "Ideias de Bio do Instagram",
-      "description": "Gerador gratuito de ideias de bio do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Ideias de Bio do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de ideias de bio do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de ideias de bio do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_content_calendar": {
       "name": "Calendário de Conteúdo do Instagram",
-      "description": "Gerador gratuito de calendário de conteúdo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Calendário de Conteúdo do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de calendário de conteúdo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de calendário de conteúdo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_content_idea_generator": {
       "name": "Gerador de Ideias de Conteúdo do Instagram",
-      "description": "Gerador gratuito de gerador de ideias de conteúdo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Ideias de Conteúdo do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de ideias de conteúdo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de ideias de conteúdo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_content_plan_generator": {
       "name": "Gerador de Plano de Conteúdo do Instagram",
-      "description": "Gerador gratuito de gerador de plano de conteúdo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Plano de Conteúdo do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de plano de conteúdo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de plano de conteúdo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_engagement_generator": {
       "name": "Gerador de Engajamento do Instagram",
-      "description": "Gerador gratuito de gerador de engajamento do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Engajamento do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de engajamento do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de engajamento do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_fitness_hashtags": {
       "name": "Hashtags de Fitness do Instagram",
-      "description": "Gerador gratuito de hashtags de fitness do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Hashtags de Fitness do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de hashtags de fitness do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de hashtags de fitness do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_hook_generator": {
       "name": "Gerador de Hook do Instagram",
-      "description": "Gerador gratuito de gerador de hook do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Hook do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de hook do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de hook do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_qa_ideas": {
       "name": "Ideias de Perguntas e Respostas do Instagram",
-      "description": "Gerador gratuito de ideias de perguntas e respostas do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Ideias de Perguntas e Respostas do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de ideias de perguntas e respostas do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de ideias de perguntas e respostas do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_questions_for_engagement": {
       "name": "Perguntas de Engajamento do Instagram",
-      "description": "Gerador gratuito de perguntas de engajamento do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Perguntas de Engajamento do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de perguntas de engajamento do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de perguntas de engajamento do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_reels_script_template": {
       "name": "Modelo de Script dos Reels do Instagram",
@@ -3313,147 +3151,99 @@
     },
     "instagram_story_poll_ideas": {
       "name": "Ideias de Enquete de Story do Instagram",
-      "description": "Gerador gratuito de ideias de enquete de story do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Ideias de Enquete de Story do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de ideias de enquete de story do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de ideias de enquete de story do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_title_generator": {
       "name": "Gerador de Títulos do Instagram",
-      "description": "Gerador gratuito de gerador de títulos do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Títulos do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de títulos do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de títulos do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_username_generator": {
       "name": "Gerador de Nome de Usuário do Instagram",
-      "description": "Gerador gratuito de gerador de nome de usuário do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Nome de Usuário do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de nome de usuário do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de nome de usuário do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_video_ideas": {
       "name": "Ideias de Vídeo do Instagram",
-      "description": "Gerador gratuito de ideias de vídeo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Ideias de Vídeo do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de ideias de vídeo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de ideias de vídeo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "instagram_video_script_template": {
       "name": "Modelo de Script de Vídeo do Instagram",
-      "description": "Gerador gratuito de modelo de script de vídeo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Modelo de Script de Vídeo do Instagram — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de modelo de script de vídeo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de modelo de script de vídeo do instagram para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "language_learning_ideas": {
       "name": "Ideias de Aprendizado de Idioma",
-      "description": "Gerador gratuito de ideias de aprendizado de idioma para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Ideias de Aprendizado de Idioma — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de ideias de aprendizado de idioma para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de ideias de aprendizado de idioma para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "lawyer_video_content_generator": {
       "name": "Gerador de Conteúdo de Vídeo para Advogado",
-      "description": "Gerador gratuito de gerador de conteúdo de vídeo para advogado para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Conteúdo de Vídeo para Advogado — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de conteúdo de vídeo para advogado para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de conteúdo de vídeo para advogado para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "linkedin_article_ideas": {
       "name": "Ideias de Artigos do LinkedIn",
-      "description": "Gerador gratuito de ideias de artigos do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Ideias de Artigos do LinkedIn — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de ideias de artigos do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de ideias de artigos do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "linkedin_bio_ideas": {
       "name": "Ideias de Bio do LinkedIn",
-      "description": "Gerador gratuito de ideias de bio do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Ideias de Bio do LinkedIn — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de ideias de bio do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de ideias de bio do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "linkedin_caption_generator": {
       "name": "Gerador de Legendas do LinkedIn",
-      "description": "Gerador gratuito de gerador de legendas do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Legendas do LinkedIn — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de legendas do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de legendas do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "linkedin_content_calendar": {
       "name": "Calendário de Conteúdo do LinkedIn",
-      "description": "Gerador gratuito de calendário de conteúdo do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Calendário de Conteúdo do LinkedIn — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de calendário de conteúdo do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de calendário de conteúdo do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "linkedin_hashtag_generator": {
       "name": "Gerador de Hashtags do LinkedIn",
-      "description": "Gerador gratuito de gerador de hashtags do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Hashtags do LinkedIn — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de hashtags do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de hashtags do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "linkedin_hook_generator": {
       "name": "Gerador de Hook do LinkedIn",
-      "description": "Gerador gratuito de gerador de hook do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Hook do LinkedIn — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de hook do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de hook do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "linkedin_questions_for_engagement": {
       "name": "Perguntas de Engajamento do LinkedIn",
-      "description": "Gerador gratuito de perguntas de engajamento do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Perguntas de Engajamento do LinkedIn — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de perguntas de engajamento do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de perguntas de engajamento do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "linkedin_username_generator": {
       "name": "Gerador de Nome de Usuário do LinkedIn",
-      "description": "Gerador gratuito de gerador de nome de usuário do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Nome de Usuário do LinkedIn — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de nome de usuário do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de nome de usuário do linkedin para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "local_business_hook_generator": {
       "name": "Gerador de Hook de Negócio Local",
-      "description": "Gerador gratuito de gerador de hook de negócio local para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Hook de Negócio Local — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de hook de negócio local para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de hook de negócio local para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "luxury_lifestyle_caption_maker": {
       "name": "Criador de Legendas de Estilo de Vida de Luxo",
-      "description": "Gerador gratuito de criador de legendas de estilo de vida de luxo para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Criador de Legendas de Estilo de Vida de Luxo — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de criador de legendas de estilo de vida de luxo para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de criador de legendas de estilo de vida de luxo para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "mechanic_tips_video_ideas": {
       "name": "Ideias de Vídeo de Dicas de Mecânico",
-      "description": "Gerador gratuito de ideias de vídeo de dicas de mecânico para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Ideias de Vídeo de Dicas de Mecânico — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de ideias de vídeo de dicas de mecânico para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de ideias de vídeo de dicas de mecânico para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "meme_sound_idea_generator": {
       "name": "Gerador de Ideias de Sons de Meme",
-      "description": "Gerador gratuito de gerador de ideias de sons de meme para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Ideias de Sons de Meme — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de ideias de sons de meme para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de ideias de sons de meme para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "model_username_generator": {
       "name": "Gerador de Nome de Usuário de Modelo",
-      "description": "Gerador gratuito de gerador de nome de usuário de modelo para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Nome de Usuário de Modelo — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de nome de usuário de modelo para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de nome de usuário de modelo para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "motivational_quotes_generator": {
       "name": "Gerador de Citações Motivacionais",
-      "description": "Gerador gratuito de gerador de citações motivacionais para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Citações Motivacionais — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de citações motivacionais para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de citações motivacionais para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "motivational_shorts_generator": {
       "name": "Gerador de Shorts Motivacionais",
-      "description": "Gerador gratuito de gerador de shorts motivacionais para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Shorts Motivacionais — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de shorts motivacionais para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de shorts motivacionais para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "movie_review_template": {
       "name": "Modelo de Resenha de Filme",
-      "description": "Gerador gratuito de modelo de resenha de filme para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Modelo de Resenha de Filme — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de modelo de resenha de filme para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de modelo de resenha de filme para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "nail_tech_username_maker": {
       "name": "Criador de Nome de Usuário Nail Tech",
-      "description": "Gerador gratuito de criador de nome de usuário nail tech para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Criador de Nome de Usuário Nail Tech — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de criador de nome de usuário nail tech para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de criador de nome de usuário nail tech para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "niche_finder": {
       "name": "Localizador de Nicho",
@@ -3463,69 +3253,47 @@
     },
     "outfit_check_caption_generator": {
       "name": "Gerador de Legendas de Verificação de Outfit",
-      "description": "Gerador gratuito de gerador de legendas de verificação de outfit para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Legendas de Verificação de Outfit — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de legendas de verificação de outfit para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de legendas de verificação de outfit para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "outfit_check_captions": {
       "name": "Legendas de Verificação de Outfit",
-      "description": "Gerador gratuito de legendas de verificação de outfit para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Legendas de Verificação de Outfit — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de legendas de verificação de outfit para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de legendas de verificação de outfit para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "pet_influencer_bio_generator": {
       "name": "Gerador de Bio de Influenciador de Estimação",
-      "description": "Gerador gratuito de gerador de bio de influenciador de estimação para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Bio de Influenciador de Estimação — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de bio de influenciador de estimação para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de bio de influenciador de estimação para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "photography_username_maker": {
       "name": "Criador de Nome de Usuário de Fotografia",
-      "description": "Gerador gratuito de criador de nome de usuário de fotografia para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Criador de Nome de Usuário de Fotografia — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de criador de nome de usuário de fotografia para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de criador de nome de usuário de fotografia para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "pinterest_bio_ideas": {
       "name": "Ideias de Bio do Pinterest",
-      "description": "Gerador gratuito de ideias de bio do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Ideias de Bio do Pinterest — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de ideias de bio do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de ideias de bio do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "pinterest_caption_generator": {
       "name": "Gerador de Legendas do Pinterest",
-      "description": "Gerador gratuito de gerador de legendas do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Legendas do Pinterest — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de legendas do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de legendas do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "pinterest_content_calendar": {
       "name": "Calendário de Conteúdo do Pinterest",
-      "description": "Gerador gratuito de calendário de conteúdo do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Calendário de Conteúdo do Pinterest — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de calendário de conteúdo do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de calendário de conteúdo do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "pinterest_hashtag_generator": {
       "name": "Gerador de Hashtags do Pinterest",
-      "description": "Gerador gratuito de gerador de hashtags do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Hashtags do Pinterest — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de hashtags do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de hashtags do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "pinterest_hook_generator": {
       "name": "Gerador de Hook do Pinterest",
-      "description": "Gerador gratuito de gerador de hook do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Hook do Pinterest — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de hook do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de hook do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "pinterest_questions_for_engagement": {
       "name": "Perguntas de Engajamento do Pinterest",
-      "description": "Gerador gratuito de perguntas de engajamento do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Perguntas de Engajamento do Pinterest — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de perguntas de engajamento do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de perguntas de engajamento do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "pinterest_username_generator": {
       "name": "Gerador de Nome de Usuário do Pinterest",
-      "description": "Gerador gratuito de gerador de nome de usuário do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos.",
-      "meta_title": "Gerador de Nome de Usuário do Pinterest — Ferramenta | ViralHighlight",
-      "meta_description": "Gerador gratuito de gerador de nome de usuário do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
+      "description": "Gerador gratuito de gerador de nome de usuário do pinterest para criadores de mídia social. Gere ideias prontas para uso em segundos."
     },
     "youtube-shorts-bio-ideas_desc": {
       "description": "Gerador de ideias de bio online gratuito para criadores de mídia social. Gere ideias prontas em segundos."

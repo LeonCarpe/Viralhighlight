@@ -1960,8 +1960,6 @@
     }
   },
   "home": {
-    "page_title": "Kostenlose KI-Tools für Creator | ViralHighlight",
-    "meta_description": "Generiere virale Hooks, Hashtags, Video-Ideen und mehr. Kostenlose AI-powered Tools für TikTok, Instagram und YouTube Creator.",
     "announcement": "KI-gestützte Creator-Plattform · 20+ Tools",
     "see_pricing": "Preise ansehen",
     "works_for": "Geeignet für",
@@ -1971,13 +1969,10 @@
     "explore_feature": "Erkunden feature"
   },
   "home_meta": {
-    "title": "Kostenlose KI-Tools für Creator | ViralHighlight",
-    "description": "Generiere virale Hooks, Hashtags, Video-Ideen und mehr. Kostenlose AI-powered Tools für TikTok, Instagram und YouTube Creator.",
     "viralhighlight_ai_tools_for_social_media": "ViralHighlight — KI-Tools für Social-Media-Creator"
   },
   "viral_radar": {
     "title": "Viral Radar",
-    "subtitle": "Überwachen Sie Ihre Konkurrenten, verfolgen Sie Nischenschlüsselwörter und erhalten Sie sofortige Benachrichtigungen, wenn ein Video in Ihrem Bereich viral wird.",
     "alerts_subtitle": "Benachrichtigungen",
     "autonomous_tracking": "Autonomous Nachverfolgung",
     "description": "Überwachen Sie Ihre Konkurrenten, verfolgen Sie Nischenschlüsselwörter und erhalten Sie sofortige Benachrichtigungen, wenn ein Video in Ihrem Bereich viral wird.",
@@ -2205,147 +2200,9 @@
       "action_1": "Nutze persönliche Geständnis-Hooks",
       "action_2": "Füge Zeit- oder Zahlenvorgaben hinzu",
       "action_3": "Mit einer Kommentarfrage enden"
-    },
-    "feature5": "Virale Beiträge zur späteren Analyse speichern",
-    "feature6": "Mehrere Konten gleichzeitig verfolgen",
-    "cta_title": "Bereit, virale Inhalte als Erster zu entdecken?",
-    "cta_button": "Tracking starten",
-    "empty_state": "Fügen Sie Ihren ersten Tracker hinzu, um zu beginnen",
-    "add_tracker": "Tracker hinzufügen",
-    "edit_tracker": "Tracker bearbeiten",
-    "tracker_settings": "Tracker-Einstellungen",
-    "notification_frequency": "Benachrichtigungshäufigkeit",
-    "min_engagement": "Minimales Engagement",
-    "alert_types": "Benachrichtigungstypen",
-    "video_alert": "Video-Benachrichtigung",
-    "post_alert": "Beitrags-Benachrichtigung",
-    "follower_alert": "Follower-Benachrichtigung",
-    "last_checked": "Zuletzt überprüft",
-    "checking_now": "Wird überprüft...",
-    "check_failed": "Überprüfung fehlgeschlagen",
-    "no_account": "Konto nicht gefunden",
-    "account_deleted": "Konto gelöscht",
-    "rate_limit": "Anfragelimit erreicht",
-    "try_again": "Erneut versuchen",
-    "delete_confirmation": "Sind Sie sicher? Diese Aktion kann nicht rückgängig gemacht werden.",
-    "confirm_delete": "Ja, löschen",
-    "cancel": "Abbrechen",
-    "success": "Erfolg",
-    "error": "Fehler",
-    "loading": "Wird geladen...",
-    "no_data": "Keine Daten",
-    "viral_threshold": "Viralitätsschwelle",
-    "set_threshold": "Schwelle einstellen",
-    "notifications_enabled": "Benachrichtigungen aktiviert",
-    "notifications_disabled": "Benachrichtigungen deaktiviert",
-    "enable_notifications": "Benachrichtigungen aktivieren",
-    "disable_notifications": "Benachrichtigungen deaktivieren",
-    "sound_enabled": "Ton aktiviert",
-    "sound_disabled": "Ton deaktiviert",
-    "enable_sound": "Ton aktivieren",
-    "disable_sound": "Ton deaktivieren",
-    "export_data": "Daten exportieren",
-    "import_data": "Daten importieren",
-    "data_exported": "Daten exportiert",
-    "data_imported": "Daten importiert",
-    "help": "Hilfe",
-    "contact_support": "Support kontaktieren",
-    "faq": "Häufig gestellte Fragen",
-    "documentation": "Dokumentation",
-    "what_is_viral": "Was gilt als viral?",
-    "how_it_works": "Wie funktioniert es?",
-    "supported_platforms": "Unterstützte Plattformen",
-    "limitations": "Einschränkungen",
-    "faq_answer_viral": "Virale Inhalte sind solche, die einen plötzlichen Anstieg von Engagement und Aufrufen erhalten.",
-    "faq_answer_works": "Wir überwachen Konten 24/7 und analysieren Metriken in Echtzeit.",
-    "faq_answer_platforms": "Wir unterstützen TikTok, Instagram, YouTube und Twitter.",
-    "faq_answer_limitations": "Ein öffentliches Konto ist erforderlich und es kann eine Verzögerung von einigen Minuten geben.",
-    "premium_feature": "Premium-Funktion",
-    "upgrade_required": "Upgrade erforderlich",
-    "unlock_now": "Jetzt freischalten",
-    "trending_now": "Trendet jetzt",
-    "top_performers": "Top-Performer",
-    "emerging_accounts": "Aufstrebende Konten",
-    "account_health": "Kontogesundheit",
-    "growth_score": "Wachstumsscore",
-    "engagement_rate": "Engagement-Rate",
-    "follower_growth": "Follower-Wachstum",
-    "weekly": "Wöchentlich",
-    "monthly": "Monatlich",
-    "yearly": "Jährlich",
-    "analytics": "Analytik",
-    "insights": "Erkenntnisse",
-    "reports": "Berichte",
-    "schedule_report": "Bericht planen",
-    "view_report": "Bericht anzeigen",
-    "download_report": "Bericht herunterladen",
-    "share_report": "Bericht teilen",
-    "report_generated": "Bericht generiert",
-    "generating_report": "Bericht wird generiert...",
-    "no_reports": "Keine Berichte",
-    "create_report": "Bericht erstellen",
-    "recent_reports": "Aktuelle Berichte",
-    "saved_reports": "Gespeicherte Berichte",
-    "my_trackers": "Meine Tracker",
-    "trackers": "Tracker",
-    "no_trackers": "Keine Tracker",
-    "add_first_tracker": "Fügen Sie Ihren ersten Tracker hinzu",
-    "manage_trackers": "Tracker verwalten",
-    "tracker_list": "Tracker-Liste",
-    "tracker_grid": "Tracker-Raster",
-    "sort_by": "Sortieren nach",
-    "filter_by": "Filtern nach",
-    "search_trackers": "Tracker durchsuchen",
-    "all": "Alle",
-    "inactive": "Inaktiv",
-    "paused": "Pausiert",
-    "pause_tracker": "Tracker pausieren",
-    "resume_tracker": "Tracker fortsetzen",
-    "tracker_paused": "Tracker pausiert",
-    "tracker_resumed": "Tracker fortgesetzt",
-    "duplicate_tracker": "Tracker duplizieren",
-    "view_analytics": "Analytik anzeigen",
-    "tracker_created": "Tracker erstellt",
-    "tracker_updated": "Tracker aktualisiert",
-    "tracker_deleted": "Tracker gelöscht",
-    "undo": "Rückgängig",
-    "redo": "Wiederherstellen",
-    "settings": "Einstellungen",
-    "account_settings": "Kontoeinstellungen",
-    "notification_settings": "Benachrichtigungseinstellungen",
-    "privacy_settings": "Datenschutzeinstellungen",
-    "security_settings": "Sicherheitseinstellungen",
-    "two_factor_auth": "Zwei-Faktor-Authentifizierung",
-    "enable_2fa": "2FA aktivieren",
-    "disable_2fa": "2FA deaktivieren",
-    "backup_codes": "Backup-Codes",
-    "download_backup_codes": "Backup-Codes herunterladen",
-    "sessions": "Sitzungen",
-    "active_sessions": "Aktive Sitzungen",
-    "logout_all": "Auf allen Geräten abmelden",
-    "connected_apps": "Verbundene Apps",
-    "revoke_access": "Zugriff widerrufen",
-    "api_key": "API-Schlüssel",
-    "generate_key": "Schlüssel generieren",
-    "regenerate_key": "Schlüssel neu generieren",
-    "delete_key": "Schlüssel löschen",
-    "key_copied": "Schlüssel kopiert",
-    "api_keys": "API-Schlüssel",
-    "integrations": "Integrationen",
-    "connect_integration": "Integration verbinden",
-    "disconnect_integration": "Integration trennen",
-    "integration_connected": "Integration verbunden",
-    "integration_disconnected": "Integration getrennt",
-    "webhooks": "Webhooks",
-    "create_webhook": "Webhook erstellen",
-    "webhook_url": "Webhook-URL",
-    "webhook_events": "Webhook-Ereignisse",
-    "test_webhook": "Webhook testen",
-    "webhook_log": "Webhook-Protokoll"
+    }
   },
   "viral_radar_page": {
-    "title": "Viral Radar",
-    "description": "Echtzeitüberwachung von Konkurrenten-Accounts und viralen Inhalten",
     "upgrade_to_pro_to_track_accounts": "Upgrade auf Pro, um Konten zu verfolgen und Viral-Benachrichtigungen in Echtzeit zu erhalten.",
     "see_plans": "Pläne ansehen",
     "viral_analysis": "Viral Analyse",
@@ -2374,9 +2231,6 @@
     "alert_title_viral": "📈 Viral – {account}"
   },
   "viral_radar_ui": {
-    "trending_now": "Trendet gerade",
-    "track_account": "Konto verfolgen",
-    "view_analytics": "Analytics anzeigen",
     "post_card": {
       "generate_ai_insight": "Generieren AI Einblick",
       "why_it_went_viral": "Warum es viral ging",
@@ -2447,7 +2301,6 @@
   },
   "trend_discovery": {
     "title": "Trend-Entdeckung",
-    "description": "KI-gestützte Trend-Analyse für deine Nische",
     "badge": "Früherkennung von Signalen",
     "subtitle": "Erkenne aufkommende Hook-Muster, Formate und Themen, bevor sie viral gehen. Handle, solange die Creator noch früh dran sind.",
     "last_analyzed": "Zuletzt analysiert:",
@@ -2483,8 +2336,6 @@
     "why_emerging": "Warum er aufkommt"
   },
   "trend_discovery_home": {
-    "title": "Trend-Entdeckung",
-    "subtitle": "Finde die nächsten großen Trends, bevor sie viral gehen",
     "mockup_title": "Trend Discovery — KI-Engine",
     "trending_now": "Jetzt im Trend",
     "live_status": "Täglich aktualisiert",
@@ -2500,8 +2351,6 @@
     "try_button": "Trend Discovery testen"
   },
   "trend_engine": {
-    "title": "Trend-Engine",
-    "description": "Antriebssystem für Trend-Erkennung",
     "hooks": {
       "i-did-something": {
         "template": "„Ich habe [aufgehört/gespart/verloren/automatisiert] [X], indem ich das gemacht habe“",
@@ -2650,9 +2499,6 @@
     }
   },
   "trend_ui": {
-    "trending": "Trendet gerade",
-    "growth": "Wachstum",
-    "momentum": "Dynamik",
     "detail_modal": {
       "failed_to_generate_ideas_please_try": "Ideen konnten nicht generiert werden. Bitte versuche es erneut.",
       "not_enough_credits_upgrade_to_pro": "Nicht genug Credits. Upgrade auf Pro oder kaufe ein Credit-Paket.",
@@ -2707,16 +2553,12 @@
     }
   },
   "viral_library_page": {
-    "title": "Viral-Bibliothek",
-    "description": "Durchsuche Tausende von viralen Hooks, Ideen und Strategien",
     "viral_library_pro_only": "Viral-Bibliothek – nur für Pro",
     "access_the_database_of_the_best": "Greife auf die Datenbank der besten viralen Inhalte zu. Nur für Pro-Abonnenten verfügbar.",
     "see_pro_plans": "Pro-Pläne ansehen"
   },
   "saved_inspiration": {
     "title": "Gespeicherte Inspiration",
-    "view_saved": "Gespeicherte Inhalte anzeigen",
-    "no_saved": "Du hast noch nichts gespeichert",
     "subtitle": "Beiträge, die du dir aus der Viral-Bibliothek gemerkt hast",
     "empty_title": "Noch keine gespeicherten Beiträge",
     "empty_desc": "Stöbere in der Viral-Bibliothek und speichere Beiträge, die dich inspirieren.",
@@ -2727,7 +2569,6 @@
   },
   "saved_inspiration_home": {
     "title": "Meine gespeicherten Inhalte",
-    "subtitle": "Verwalte deine Lieblingshooks und -ideen",
     "section_title": "Baue dein persönliches Inspirations-Archiv auf",
     "section_description": "Wenn dich ein Beitrag beim Scrollen stoppt, speichere ihn. Ordne deine besten Referenzen nach Plattform, Format oder Nische und lass die KI dir helfen, aus Inspiration eigene Inhalte zu machen.",
     "feature1": "Speichern mit einem Klick in deiner Bibliothek",
@@ -2743,17 +2584,11 @@
     "discover_more_button": "Mehr in der Viral-Bibliothek entdecken"
   },
   "saved_inspiration_page": {
-    "title": "Gespeicherte Inspiration",
-    "description": "Deine persönliche Sammlung von viralen Hooks und Ideen",
     "remove_from_saved": "Aus Gespeichertem entfernen",
     "open_original": "Original öffnen"
   },
   "dashboard": {
-    "title": "Dashboard",
     "welcome": "Willkommen zurück",
-    "credits": "Credits",
-    "tools_used": "Tools verwendet",
-    "total_generated": "Insgesamt generiert",
     "welcome_creator": "Creator",
     "subtitle": "Dein KI-gestützter Content-Hub.",
     "remaining_credits": "Verbleibende Credits",
@@ -2761,17 +2596,12 @@
     "buy_more": "Mehr Credits kaufen"
   },
   "dashboard_page": {
-    "title": "Dashboard | ViralHighlight",
-    "description": "Verwalte deine Account-Einstellungen und verfolge deine Nutzung",
     "use_now": "Verwende Now",
     "meta_title": "Dashboard — ViralHighlight",
     "meta_description": "Dein KI-Generator-Dashboard.",
     "page_eyebrow": "Übersicht"
   },
   "dashboard_ui": {
-    "credits_remaining": "Verbleibende Credits",
-    "usage_stats": "Nutzungsstatistiken",
-    "account_settings": "Account-Einstellungen",
     "my_account_stats": {
       "eng_rate": "Eng.-Rate"
     },
@@ -2780,9 +2610,6 @@
     }
   },
   "navbar": {
-    "create": "Erstellen",
-    "explore": "Erkunden",
-    "account": "Konto",
     "history": "Verlauf",
     "sign_out": "Abmelden",
     "main_navigation": "Hauptnavigation",
@@ -2795,7 +2622,6 @@
     "pro_label": "Pro"
   },
   "footer": {
-    "about": "Über uns",
     "contact": "Kontakt",
     "privacy": "Datenschutz",
     "terms": "Nutzungsbedingungen",
@@ -2815,8 +2641,6 @@
     "languages": "Sprachen"
   },
   "pricing_page": {
-    "title": "Preisgestaltung | ViralHighlight",
-    "description": "Wähle den perfekten Plan für deine Bedürfnisse",
     "failed_to_process_payment": "Zahlung konnte nicht verarbeitet werden",
     "simple_pricing": "Einfache Preise",
     "choose_the_plan_that_best_fits": "Wähle den Plan, der am besten zu deinen Anforderungen als Creator passt.",
@@ -2843,7 +2667,6 @@
   },
   "pricing_home": {
     "title": "Einfache, transparente Preisgestaltung",
-    "subtitle": "Kostenlos beginnen oder upgraden für mehr Credits",
     "label": "Einfache Preise",
     "description": "Kein Abo nötig. Erhalte jeden Monat 50 kostenlose Credits oder lade jederzeit mit einem Credit-Paket auf.",
     "forever": "für immer",
@@ -2880,9 +2703,6 @@
     ]
   },
   "pricing": {
-    "free": "Kostenlos",
-    "pro": "Pro",
-    "enterprise": "Enterprise",
     "per_month": "/Monat",
     "title": "Einfache Preise",
     "subtitle": "Wähle den Plan, der zu deinem Wachstum passt.",
@@ -2932,9 +2752,6 @@
     ]
   },
   "legal": {
-    "privacy": "Datenschutz",
-    "terms": "Nutzungsbedingungen",
-    "cookies": "Cookie-Richtlinie",
     "privacy_title": "Datenschutz Policy",
     "terms_title": "Nutzungsbedingungen",
     "last_updated": "Zuletzt aktualisiert: 7. März 2026",
@@ -3152,16 +2969,10 @@
     }
   },
   "not_found": {
-    "title": "404 - Seite nicht gefunden",
-    "description": "Diese Seite existiert nicht",
-    "back_home": "Zur Startseite zurück",
     "this_page_does_not_exist": "Diese Seite existiert nicht.",
     "back_to_home": "Zurück zur Startseite"
   },
   "blog": {
-    "title": "Blog",
-    "subtitle": "Creator-Ressourcen und Tipps",
-    "read_more": "Mehr lesen",
     "meta_title": "Blog — Strategien und Tipps für Social-Media-Wachstum | ViralHighlight",
     "meta_description": "Anleitungen, Strategien und Tipps, um auf TikTok, Instagram und YouTube zu wachsen. Hook-Texte, Hashtag-Strategie, Content-Planung und mehr.",
     "post_meta_title": "{title} | ViralHighlight Blog",
@@ -3179,9 +2990,6 @@
     "hero_eyebrow": "Blog"
   },
   "errors": {
-    "required_field": "Dieses Feld ist erforderlich",
-    "invalid_email": "Ungültige E-Mail",
-    "something_wrong": "Es ist etwas schief gelaufen",
     "title": "Etwas ist schiefgelaufen",
     "unexpected": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut.",
     "try_again": "Erneut versuchen",
@@ -3191,49 +2999,17 @@
   },
   "credits_badge": {
     "credits": "Credits",
-    "limited": "Begrenzt",
     "upgrade": "Upgraden",
     "no_credits_left_upgrade_to_keep": "Keine Credits mehr. Upgrade, um weiter zu generieren.",
     "running_low_on_credits": "Deine Credits werden knapp!",
     "plan_pro": "Pro",
     "plan_free": "Kostenlos"
   },
-  "upgrade": {
-    "title": "Upgrade",
-    "description": "Aktualisiere dein Konto für mehr Credits und Features",
-    "button": "Jetzt upgraden"
-  },
-  "free": {
-    "title": "Kostenlos",
-    "description": "Kostenlose Version mit begrenzten Credits",
-    "features": [
-      "50 Credits/Monat",
-      "Basis-Tools"
-    ]
-  },
-  "pro": {
-    "title": "Pro",
-    "description": "Unbegrenzte Credits und alle Tools",
-    "features": [
-      "Unbegrenzte Credits",
-      "Alle Tools",
-      "Prioritäts-Support"
-    ]
-  },
-  "welcome": {
-    "title": "Willkommen",
-    "subtitle": "Bereit, virale Inhalte zu erstellen?",
-    "cta": "Kostenlos beginnen"
-  },
   "theme_toggle": {
-    "light": "Hell",
-    "dark": "Dunkel",
     "switch_to_dark_mode": "Zum Dunkelmodus wechseln",
     "switch_to_light_mode": "Zum Hellmodus wechseln"
   },
   "favorite_button": {
-    "add": "Zu Favoriten hinzufügen",
-    "remove": "Aus Favoriten entfernen",
     "add_to_favorites": "Zu Favoriten hinzufügen",
     "remove_from_favorites": "Aus Favoriten entfernen"
   },
@@ -3795,8 +3571,7 @@
       "description": "Der Beitrag erreichte {score}/100 mit {views} Aufrufen ({multiplier}x über dem Durchschnitt).",
       "cta": "Im Viral Radar ansehen →",
       "footer": "Du erhältst diese Nachricht, weil du dieses Konto im Viral Radar verfolgst."
-    },
-    "password_reset_subject": "Passwort zurücksetzen"
+    }
   },
   "api_errors": {
     "auth_required": "Bitte melde dich an, um dieses Tool zu nutzen.",
@@ -4088,8 +3863,7 @@
       "playful_fun": "Verspielt und lustig",
       "short_punchy": "Kurz & punchy",
       "any_style": "Beliebiger Stil"
-    },
-    "delete": "Löschen"
+    }
   },
   "tool_results": {
     "bio_generator": {

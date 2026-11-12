@@ -1289,144 +1289,7 @@
       "action_1": "使用个人坦白式钩子",
       "action_2": "加入时间或数量限制",
       "action_3": "以评论区提问结尾"
-    },
-    "subtitle": "监控您的竞争对手,追踪细分市场关键词,当视频在您的领域疯传时获得即时通知。",
-    "feature5": "保存病毒式帖子供以后分析",
-    "feature6": "同时跟踪多个账户",
-    "cta_title": "准备好首先发现病毒式内容了吗?",
-    "cta_button": "开始跟踪",
-    "empty_state": "添加您的第一个追踪器开始",
-    "add_tracker": "添加追踪器",
-    "edit_tracker": "编辑追踪器",
-    "tracker_settings": "追踪器设置",
-    "notification_frequency": "通知频率",
-    "min_engagement": "最小参与度",
-    "alert_types": "警报类型",
-    "video_alert": "视频警报",
-    "post_alert": "帖子警报",
-    "follower_alert": "粉丝警报",
-    "last_checked": "最后检查",
-    "checking_now": "检查中...",
-    "check_failed": "检查失败",
-    "no_account": "账户不存在",
-    "account_deleted": "账户已删除",
-    "rate_limit": "已达请求限制",
-    "try_again": "重试",
-    "delete_confirmation": "您确定吗?此操作无法撤消。",
-    "confirm_delete": "是的,删除",
-    "cancel": "取消",
-    "success": "成功",
-    "error": "错误",
-    "loading": "加载中...",
-    "no_data": "无数据",
-    "viral_threshold": "病毒阈值",
-    "set_threshold": "设置阈值",
-    "notifications_enabled": "通知已启用",
-    "notifications_disabled": "通知已禁用",
-    "enable_notifications": "启用通知",
-    "disable_notifications": "禁用通知",
-    "sound_enabled": "声音已启用",
-    "sound_disabled": "声音已禁用",
-    "enable_sound": "启用声音",
-    "disable_sound": "禁用声音",
-    "export_data": "导出数据",
-    "import_data": "导入数据",
-    "data_exported": "数据已导出",
-    "data_imported": "数据已导入",
-    "help": "帮助",
-    "contact_support": "联系支持",
-    "faq": "常见问题",
-    "documentation": "文档",
-    "what_is_viral": "什么被认为是病毒式?",
-    "how_it_works": "它如何工作?",
-    "supported_platforms": "支持的平台",
-    "limitations": "限制",
-    "faq_answer_viral": "病毒式内容是指获得突然激增的参与度和浏览量的内容。",
-    "faq_answer_works": "我们24/7监控账户并实时分析指标。",
-    "faq_answer_platforms": "我们支持TikTok、Instagram、YouTube和Twitter。",
-    "faq_answer_limitations": "需要公开账户,可能会有几分钟的延迟。",
-    "premium_feature": "高级功能",
-    "upgrade_required": "需要升级",
-    "unlock_now": "立即解锁",
-    "trending_now": "现在趋势",
-    "top_performers": "顶级表现者",
-    "emerging_accounts": "新兴账户",
-    "account_health": "账户健康",
-    "growth_score": "增长评分",
-    "engagement_rate": "参与率",
-    "follower_growth": "粉丝增长",
-    "weekly": "每周",
-    "monthly": "每月",
-    "yearly": "每年",
-    "analytics": "分析",
-    "insights": "洞察",
-    "reports": "报告",
-    "schedule_report": "计划报告",
-    "view_report": "查看报告",
-    "download_report": "下载报告",
-    "share_report": "分享报告",
-    "report_generated": "报告已生成",
-    "generating_report": "正在生成报告...",
-    "no_reports": "无报告",
-    "create_report": "创建报告",
-    "recent_reports": "最近报告",
-    "saved_reports": "保存的报告",
-    "my_trackers": "我的追踪器",
-    "trackers": "追踪器",
-    "no_trackers": "无追踪器",
-    "add_first_tracker": "添加您的第一个追踪器",
-    "manage_trackers": "管理追踪器",
-    "tracker_list": "追踪器列表",
-    "tracker_grid": "追踪器网格",
-    "sort_by": "排序方式",
-    "filter_by": "筛选方式",
-    "search_trackers": "搜索追踪器",
-    "all": "所有",
-    "inactive": "不活跃",
-    "paused": "暂停",
-    "pause_tracker": "暂停追踪器",
-    "resume_tracker": "恢复追踪器",
-    "tracker_paused": "追踪器已暂停",
-    "tracker_resumed": "追踪器已恢复",
-    "duplicate_tracker": "复制追踪器",
-    "view_analytics": "查看分析",
-    "tracker_created": "追踪器已创建",
-    "tracker_updated": "追踪器已更新",
-    "tracker_deleted": "追踪器已删除",
-    "undo": "撤销",
-    "redo": "重做",
-    "settings": "设置",
-    "account_settings": "账户设置",
-    "notification_settings": "通知设置",
-    "privacy_settings": "隐私设置",
-    "security_settings": "安全设置",
-    "two_factor_auth": "双因素认证",
-    "enable_2fa": "启用2FA",
-    "disable_2fa": "禁用2FA",
-    "backup_codes": "备份代码",
-    "download_backup_codes": "下载备份代码",
-    "sessions": "会话",
-    "active_sessions": "活跃会话",
-    "logout_all": "从所有设备登出",
-    "connected_apps": "连接的应用",
-    "revoke_access": "撤销访问权限",
-    "api_key": "API密钥",
-    "generate_key": "生成密钥",
-    "regenerate_key": "重新生成密钥",
-    "delete_key": "删除密钥",
-    "key_copied": "密钥已复制",
-    "api_keys": "API密钥",
-    "integrations": "集成",
-    "connect_integration": "连接集成",
-    "disconnect_integration": "断开集成",
-    "integration_connected": "集成已连接",
-    "integration_disconnected": "集成已断开",
-    "webhooks": "网络钩子",
-    "create_webhook": "创建网络钩子",
-    "webhook_url": "网络钩子URL",
-    "webhook_events": "网络钩子事件",
-    "test_webhook": "测试网络钩子",
-    "webhook_log": "网络钩子日志"
+    }
   },
   "dashboard": {
     "welcome": "欢迎回来",
@@ -3234,75 +3097,51 @@
     },
     "history_fact_script_maker": {
       "name": "历史事实脚本生成器",
-      "description": "为社交媒体创作者提供的免费历史事实脚本生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "历史事实脚本生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费历史事实脚本生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费历史事实脚本生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_bio_for_business": {
       "name": "Instagram商业简介",
-      "description": "为社交媒体创作者提供的免费instagram商业简介生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram商业简介 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram商业简介生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram商业简介生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_bio_generator": {
       "name": "Instagram简介生成器",
-      "description": "为社交媒体创作者提供的免费instagram简介生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram简介生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram简介生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram简介生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_bio_ideas": {
       "name": "Instagram简介创意",
-      "description": "为社交媒体创作者提供的免费instagram简介创意生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram简介创意 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram简介创意生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram简介创意生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_content_calendar": {
       "name": "Instagram内容日历",
-      "description": "为社交媒体创作者提供的免费instagram内容日历生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram内容日历 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram内容日历生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram内容日历生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_content_idea_generator": {
       "name": "Instagram内容创意生成器",
-      "description": "为社交媒体创作者提供的免费instagram内容创意生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram内容创意生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram内容创意生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram内容创意生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_content_plan_generator": {
       "name": "Instagram内容计划生成器",
-      "description": "为社交媒体创作者提供的免费instagram内容计划生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram内容计划生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram内容计划生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram内容计划生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_engagement_generator": {
       "name": "Instagram互动生成器",
-      "description": "为社交媒体创作者提供的免费instagram互动生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram互动生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram互动生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram互动生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_fitness_hashtags": {
       "name": "Instagram健身标签",
-      "description": "为社交媒体创作者提供的免费instagram健身标签生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram健身标签 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram健身标签生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram健身标签生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_hook_generator": {
       "name": "Instagram钩子生成器",
-      "description": "为社交媒体创作者提供的免费instagram钩子生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram钩子生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram钩子生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram钩子生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_qa_ideas": {
       "name": "Instagram问答创意",
-      "description": "为社交媒体创作者提供的免费instagram问答创意生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram问答创意 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram问答创意生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram问答创意生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_questions_for_engagement": {
       "name": "Instagram互动问题",
-      "description": "为社交媒体创作者提供的免费instagram互动问题生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram互动问题 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram互动问题生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram互动问题生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_reels_script_template": {
       "name": "Instagram卷轴脚本模板",
@@ -3312,147 +3151,99 @@
     },
     "instagram_story_poll_ideas": {
       "name": "Instagram故事投票创意",
-      "description": "为社交媒体创作者提供的免费instagram故事投票创意生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram故事投票创意 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram故事投票创意生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram故事投票创意生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_title_generator": {
       "name": "Instagram标题生成器",
-      "description": "为社交媒体创作者提供的免费instagram标题生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram标题生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram标题生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram标题生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_username_generator": {
       "name": "Instagram用户名生成器",
-      "description": "为社交媒体创作者提供的免费instagram用户名生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram用户名生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram用户名生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram用户名生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_video_ideas": {
       "name": "Instagram视频创意",
-      "description": "为社交媒体创作者提供的免费instagram视频创意生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram视频创意 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram视频创意生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram视频创意生成器。在几秒内生成可立即使用的创意。"
     },
     "instagram_video_script_template": {
       "name": "Instagram视频脚本模板",
-      "description": "为社交媒体创作者提供的免费instagram视频脚本模板生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Instagram视频脚本模板 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费instagram视频脚本模板生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费instagram视频脚本模板生成器。在几秒内生成可立即使用的创意。"
     },
     "language_learning_ideas": {
       "name": "语言学习创意",
-      "description": "为社交媒体创作者提供的免费语言学习创意生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "语言学习创意 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费语言学习创意生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费语言学习创意生成器。在几秒内生成可立即使用的创意。"
     },
     "lawyer_video_content_generator": {
       "name": "律师视频内容生成器",
-      "description": "为社交媒体创作者提供的免费律师视频内容生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "律师视频内容生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费律师视频内容生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费律师视频内容生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "linkedin_article_ideas": {
       "name": "LinkedIn文章创意",
-      "description": "为社交媒体创作者提供的免费linkedin文章创意生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "LinkedIn文章创意 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费linkedin文章创意生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费linkedin文章创意生成器。在几秒内生成可立即使用的创意。"
     },
     "linkedin_bio_ideas": {
       "name": "LinkedIn简介创意",
-      "description": "为社交媒体创作者提供的免费linkedin简介创意生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "LinkedIn简介创意 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费linkedin简介创意生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费linkedin简介创意生成器。在几秒内生成可立即使用的创意。"
     },
     "linkedin_caption_generator": {
       "name": "LinkedIn标题生成器",
-      "description": "为社交媒体创作者提供的免费linkedin标题生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "LinkedIn标题生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费linkedin标题生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费linkedin标题生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "linkedin_content_calendar": {
       "name": "LinkedIn内容日历",
-      "description": "为社交媒体创作者提供的免费linkedin内容日历生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "LinkedIn内容日历 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费linkedin内容日历生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费linkedin内容日历生成器。在几秒内生成可立即使用的创意。"
     },
     "linkedin_hashtag_generator": {
       "name": "LinkedIn标签生成器",
-      "description": "为社交媒体创作者提供的免费linkedin标签生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "LinkedIn标签生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费linkedin标签生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费linkedin标签生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "linkedin_hook_generator": {
       "name": "LinkedIn钩子生成器",
-      "description": "为社交媒体创作者提供的免费linkedin钩子生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "LinkedIn钩子生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费linkedin钩子生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费linkedin钩子生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "linkedin_questions_for_engagement": {
       "name": "LinkedIn互动问题",
-      "description": "为社交媒体创作者提供的免费linkedin互动问题生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "LinkedIn互动问题 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费linkedin互动问题生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费linkedin互动问题生成器。在几秒内生成可立即使用的创意。"
     },
     "linkedin_username_generator": {
       "name": "LinkedIn用户名生成器",
-      "description": "为社交媒体创作者提供的免费linkedin用户名生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "LinkedIn用户名生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费linkedin用户名生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费linkedin用户名生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "local_business_hook_generator": {
       "name": "本地商业钩子生成器",
-      "description": "为社交媒体创作者提供的免费本地商业钩子生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "本地商业钩子生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费本地商业钩子生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费本地商业钩子生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "luxury_lifestyle_caption_maker": {
       "name": "奢侈生活方式标题制作工具",
-      "description": "为社交媒体创作者提供的免费奢侈生活方式标题制作工具生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "奢侈生活方式标题制作工具 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费奢侈生活方式标题制作工具生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费奢侈生活方式标题制作工具生成器。在几秒内生成可立即使用的创意。"
     },
     "mechanic_tips_video_ideas": {
       "name": "机械师提示视频创意",
-      "description": "为社交媒体创作者提供的免费机械师提示视频创意生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "机械师提示视频创意 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费机械师提示视频创意生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费机械师提示视频创意生成器。在几秒内生成可立即使用的创意。"
     },
     "meme_sound_idea_generator": {
       "name": "表情包声音创意生成器",
-      "description": "为社交媒体创作者提供的免费表情包声音创意生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "表情包声音创意生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费表情包声音创意生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费表情包声音创意生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "model_username_generator": {
       "name": "模特用户名生成器",
-      "description": "为社交媒体创作者提供的免费模特用户名生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "模特用户名生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费模特用户名生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费模特用户名生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "motivational_quotes_generator": {
       "name": "励志名言生成器",
-      "description": "为社交媒体创作者提供的免费励志名言生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "励志名言生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费励志名言生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费励志名言生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "motivational_shorts_generator": {
       "name": "励志短视频生成器",
-      "description": "为社交媒体创作者提供的免费励志短视频生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "励志短视频生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费励志短视频生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费励志短视频生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "movie_review_template": {
       "name": "电影评论模板",
-      "description": "为社交媒体创作者提供的免费电影评论模板生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "电影评论模板 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费电影评论模板生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费电影评论模板生成器。在几秒内生成可立即使用的创意。"
     },
     "nail_tech_username_maker": {
       "name": "美甲技术用户名制作工具",
-      "description": "为社交媒体创作者提供的免费美甲技术用户名制作工具生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "美甲技术用户名制作工具 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费美甲技术用户名制作工具生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费美甲技术用户名制作工具生成器。在几秒内生成可立即使用的创意。"
     },
     "niche_finder": {
       "name": "利基查找工具",
@@ -3462,69 +3253,47 @@
     },
     "outfit_check_caption_generator": {
       "name": "穿搭检查标题生成器",
-      "description": "为社交媒体创作者提供的免费穿搭检查标题生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "穿搭检查标题生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费穿搭检查标题生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费穿搭检查标题生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "outfit_check_captions": {
       "name": "穿搭检查标题",
-      "description": "为社交媒体创作者提供的免费穿搭检查标题生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "穿搭检查标题 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费穿搭检查标题生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费穿搭检查标题生成器。在几秒内生成可立即使用的创意。"
     },
     "pet_influencer_bio_generator": {
       "name": "宠物网红简介生成器",
-      "description": "为社交媒体创作者提供的免费宠物网红简介生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "宠物网红简介生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费宠物网红简介生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费宠物网红简介生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "photography_username_maker": {
       "name": "摄影用户名制作工具",
-      "description": "为社交媒体创作者提供的免费摄影用户名制作工具生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "摄影用户名制作工具 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费摄影用户名制作工具生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费摄影用户名制作工具生成器。在几秒内生成可立即使用的创意。"
     },
     "pinterest_bio_ideas": {
       "name": "Pinterest简介创意",
-      "description": "为社交媒体创作者提供的免费pinterest简介创意生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Pinterest简介创意 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费pinterest简介创意生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费pinterest简介创意生成器。在几秒内生成可立即使用的创意。"
     },
     "pinterest_caption_generator": {
       "name": "Pinterest标题生成器",
-      "description": "为社交媒体创作者提供的免费pinterest标题生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Pinterest标题生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费pinterest标题生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费pinterest标题生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "pinterest_content_calendar": {
       "name": "Pinterest内容日历",
-      "description": "为社交媒体创作者提供的免费pinterest内容日历生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Pinterest内容日历 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费pinterest内容日历生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费pinterest内容日历生成器。在几秒内生成可立即使用的创意。"
     },
     "pinterest_hashtag_generator": {
       "name": "Pinterest标签生成器",
-      "description": "为社交媒体创作者提供的免费pinterest标签生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Pinterest标签生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费pinterest标签生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费pinterest标签生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "pinterest_hook_generator": {
       "name": "Pinterest钩子生成器",
-      "description": "为社交媒体创作者提供的免费pinterest钩子生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Pinterest钩子生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费pinterest钩子生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费pinterest钩子生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "pinterest_questions_for_engagement": {
       "name": "Pinterest互动问题",
-      "description": "为社交媒体创作者提供的免费pinterest互动问题生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Pinterest互动问题 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费pinterest互动问题生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费pinterest互动问题生成器。在几秒内生成可立即使用的创意。"
     },
     "pinterest_username_generator": {
       "name": "Pinterest用户名生成器",
-      "description": "为社交媒体创作者提供的免费pinterest用户名生成器生成器。在几秒内生成可立即使用的创意。",
-      "meta_title": "Pinterest用户名生成器 — 工具 | ViralHighlight",
-      "meta_description": "为社交媒体创作者提供的免费pinterest用户名生成器生成器。在几秒内生成可立即使用的创意。"
+      "description": "为社交媒体创作者提供的免费pinterest用户名生成器生成器。在几秒内生成可立即使用的创意。"
     },
     "youtube-shorts-bio-ideas_desc": {
       "description": "面向社交媒体创作者的免费在线简介创意生成器。快速生成完整的想法。"

@@ -1,0 +1,331 @@
+{
+  "viral_radar": {
+    "subtitle": "Monitora i tuoi concorrenti, traccia le parole chiave di nicchia e ricevi notifiche istantanee quando un video diventa virale nel tuo settore.",
+    "feature5": "Salva i post virali per analizzare in seguito",
+    "feature6": "Traccia più account contemporaneamente",
+    "cta_title": "Pronto a scoprire i contenuti virali per primo?",
+    "cta_button": "Inizia a tracciare",
+    "empty_state": "Aggiungi il tuo primo tracker per iniziare",
+    "add_tracker": "Aggiungi tracker",
+    "edit_tracker": "Modifica tracker",
+    "tracker_settings": "Impostazioni tracker",
+    "notification_frequency": "Frequenza notifiche",
+    "min_engagement": "Engagement minimo",
+    "alert_types": "Tipi di avviso",
+    "video_alert": "Avviso video",
+    "post_alert": "Avviso post",
+    "follower_alert": "Avviso follower",
+    "last_checked": "Ultimo controllo",
+    "checking_now": "Controllo in corso...",
+    "check_failed": "Controllo fallito",
+    "no_account": "Account non trovato",
+    "account_deleted": "Account eliminato",
+    "rate_limit": "Limite di richieste raggiunto",
+    "try_again": "Riprova",
+    "delete_confirmation": "Sei sicuro? Questa azione non può essere annullata.",
+    "confirm_delete": "Sì, elimina",
+    "cancel": "Annulla",
+    "success": "Successo",
+    "error": "Errore",
+    "loading": "Caricamento...",
+    "no_data": "Nessun dato",
+    "viral_threshold": "Soglia virale",
+    "set_threshold": "Imposta soglia",
+    "notifications_enabled": "Notifiche abilitate",
+    "notifications_disabled": "Notifiche disabilitate",
+    "enable_notifications": "Abilita notifiche",
+    "disable_notifications": "Disabilita notifiche",
+    "sound_enabled": "Suono abilitato",
+    "sound_disabled": "Suono disabilitato",
+    "enable_sound": "Abilita suono",
+    "disable_sound": "Disabilita suono",
+    "export_data": "Esporta dati",
+    "import_data": "Importa dati",
+    "data_exported": "Dati esportati",
+    "data_imported": "Dati importati",
+    "help": "Aiuto",
+    "contact_support": "Contatta il supporto",
+    "faq": "Domande frequenti",
+    "documentation": "Documentazione",
+    "what_is_viral": "Cosa è considerato virale?",
+    "how_it_works": "Come funziona?",
+    "supported_platforms": "Piattaforme supportate",
+    "limitations": "Limitazioni",
+    "faq_answer_viral": "Il contenuto virale è quello che riceve un improvviso aumento di engagement e visualizzazioni.",
+    "faq_answer_works": "Monitoriamo gli account 24/7 e analizziamo le metriche in tempo reale.",
+    "faq_answer_platforms": "Supportiamo TikTok, Instagram, YouTube e Twitter.",
+    "faq_answer_limitations": "È richiesto un account pubblico e potrebbe esserci un ritardo di pochi minuti.",
+    "premium_feature": "Funzione Premium",
+    "upgrade_required": "Upgrade richiesto",
+    "unlock_now": "Sblocca ora",
+    "trending_now": "In tendenza ora",
+    "top_performers": "Migliori prestazioni",
+    "emerging_accounts": "Account emergenti",
+    "account_health": "Salute dell'account",
+    "growth_score": "Punteggio di crescita",
+    "engagement_rate": "Tasso di engagement",
+    "follower_growth": "Crescita follower",
+    "weekly": "Settimanale",
+    "monthly": "Mensile",
+    "yearly": "Annuale",
+    "analytics": "Analitiche",
+    "insights": "Intuizioni",
+    "reports": "Rapporti",
+    "schedule_report": "Pianifica rapporto",
+    "view_report": "Visualizza rapporto",
+    "download_report": "Scarica rapporto",
+    "share_report": "Condividi rapporto",
+    "report_generated": "Rapporto generato",
+    "generating_report": "Generazione rapporto in corso...",
+    "no_reports": "Nessun rapporto",
+    "create_report": "Crea rapporto",
+    "recent_reports": "Rapporti recenti",
+    "saved_reports": "Rapporti salvati",
+    "my_trackers": "I miei tracker",
+    "trackers": "Tracker",
+    "no_trackers": "Nessun tracker",
+    "add_first_tracker": "Aggiungi il tuo primo tracker",
+    "manage_trackers": "Gestisci tracker",
+    "tracker_list": "Elenco tracker",
+    "tracker_grid": "Griglia tracker",
+    "sort_by": "Ordina per",
+    "filter_by": "Filtra per",
+    "search_trackers": "Cerca tracker",
+    "all": "Tutti",
+    "inactive": "Inattivi",
+    "paused": "In pausa",
+    "pause_tracker": "Pausa tracker",
+    "resume_tracker": "Riprendi tracker",
+    "tracker_paused": "Tracker in pausa",
+    "tracker_resumed": "Tracker ripreso",
+    "duplicate_tracker": "Duplica tracker",
+    "view_analytics": "Visualizza analitiche",
+    "tracker_created": "Tracker creato",
+    "tracker_updated": "Tracker aggiornato",
+    "tracker_deleted": "Tracker eliminato",
+    "undo": "Annulla",
+    "redo": "Ripeti",
+    "settings": "Impostazioni",
+    "account_settings": "Impostazioni account",
+    "notification_settings": "Impostazioni notifiche",
+    "privacy_settings": "Impostazioni privacy",
+    "security_settings": "Impostazioni di sicurezza",
+    "two_factor_auth": "Autenticazione a due fattori",
+    "enable_2fa": "Abilita 2FA",
+    "disable_2fa": "Disabilita 2FA",
+    "backup_codes": "Codici di backup",
+    "download_backup_codes": "Scarica codici di backup",
+    "sessions": "Sessioni",
+    "active_sessions": "Sessioni attive",
+    "logout_all": "Esci da tutti i dispositivi",
+    "connected_apps": "App connesse",
+    "revoke_access": "Revoca accesso",
+    "api_key": "Chiave API",
+    "generate_key": "Genera chiave",
+    "regenerate_key": "Rigenera chiave",
+    "delete_key": "Elimina chiave",
+    "key_copied": "Chiave copiata",
+    "api_keys": "Chiavi API",
+    "integrations": "Integrazioni",
+    "connect_integration": "Connetti integrazione",
+    "disconnect_integration": "Disconnetti integrazione",
+    "integration_connected": "Integrazione connessa",
+    "integration_disconnected": "Integrazione disconnessa",
+    "webhooks": "Webhook",
+    "create_webhook": "Crea webhook",
+    "webhook_url": "URL webhook",
+    "webhook_events": "Eventi webhook",
+    "test_webhook": "Testa webhook",
+    "webhook_log": "Log webhook"
+  },
+  "tools": {
+    "history_fact_script_maker": {
+      "meta_title": "Creatore Script Fatti Storici — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di creatore script fatti storici per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_bio_for_business": {
+      "meta_title": "Bio Instagram per Affari — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di bio instagram per affari per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_bio_generator": {
+      "meta_title": "Generatore Bio Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore bio instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_bio_ideas": {
+      "meta_title": "Idee Bio Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di idee bio instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_content_calendar": {
+      "meta_title": "Calendario Contenuti Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di calendario contenuti instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_content_idea_generator": {
+      "meta_title": "Generatore Idee Contenuti Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore idee contenuti instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_content_plan_generator": {
+      "meta_title": "Generatore Piano Contenuti Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore piano contenuti instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_engagement_generator": {
+      "meta_title": "Generatore Coinvolgimento Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore coinvolgimento instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_fitness_hashtags": {
+      "meta_title": "Hashtag Fitness Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di hashtag fitness instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_hook_generator": {
+      "meta_title": "Generatore Hook Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore hook instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_qa_ideas": {
+      "meta_title": "Idee Domande e Risposte Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di idee domande e risposte instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_questions_for_engagement": {
+      "meta_title": "Domande Coinvolgimento Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di domande coinvolgimento instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_story_poll_ideas": {
+      "meta_title": "Idee Sondaggi Story Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di idee sondaggi story instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_title_generator": {
+      "meta_title": "Generatore Titoli Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore titoli instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_username_generator": {
+      "meta_title": "Generatore Nomi Utente Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore nomi utente instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_video_ideas": {
+      "meta_title": "Idee Video Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di idee video instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "instagram_video_script_template": {
+      "meta_title": "Modello Script Video Instagram — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di modello script video instagram per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "language_learning_ideas": {
+      "meta_title": "Idee Apprendimento Lingue — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di idee apprendimento lingue per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "lawyer_video_content_generator": {
+      "meta_title": "Generatore Contenuti Video Avvocato — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore contenuti video avvocato per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "linkedin_article_ideas": {
+      "meta_title": "Idee Articoli LinkedIn — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di idee articoli linkedin per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "linkedin_bio_ideas": {
+      "meta_title": "Idee Bio LinkedIn — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di idee bio linkedin per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "linkedin_caption_generator": {
+      "meta_title": "Generatore Didascalie LinkedIn — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore didascalie linkedin per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "linkedin_content_calendar": {
+      "meta_title": "Calendario Contenuti LinkedIn — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di calendario contenuti linkedin per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "linkedin_hashtag_generator": {
+      "meta_title": "Generatore Hashtag LinkedIn — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore hashtag linkedin per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "linkedin_hook_generator": {
+      "meta_title": "Generatore Hook LinkedIn — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore hook linkedin per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "linkedin_questions_for_engagement": {
+      "meta_title": "Domande Coinvolgimento LinkedIn — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di domande coinvolgimento linkedin per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "linkedin_username_generator": {
+      "meta_title": "Generatore Nome Utente LinkedIn — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore nome utente linkedin per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "local_business_hook_generator": {
+      "meta_title": "Generatore Hook Attività Locale — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore hook attività locale per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "luxury_lifestyle_caption_maker": {
+      "meta_title": "Creatore Didascalie Stile Vita Lusso — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di creatore didascalie stile vita lusso per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "mechanic_tips_video_ideas": {
+      "meta_title": "Idee Video Suggerimenti Meccanico — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di idee video suggerimenti meccanico per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "meme_sound_idea_generator": {
+      "meta_title": "Generatore Idee Suoni Meme — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore idee suoni meme per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "model_username_generator": {
+      "meta_title": "Generatore Nome Utente Modello — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore nome utente modello per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "motivational_quotes_generator": {
+      "meta_title": "Generatore Citazioni Motivazionali — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore citazioni motivazionali per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "motivational_shorts_generator": {
+      "meta_title": "Generatore Cortometraggi Motivazionali — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore cortometraggi motivazionali per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "movie_review_template": {
+      "meta_title": "Modello Recensione Film — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di modello recensione film per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "nail_tech_username_maker": {
+      "meta_title": "Creatore Nome Utente Nail Tech — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di creatore nome utente nail tech per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "outfit_check_caption_generator": {
+      "meta_title": "Generatore Didascalie Outfit Check — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore didascalie outfit check per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "outfit_check_captions": {
+      "meta_title": "Didascalie Outfit Check — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di didascalie outfit check per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "pet_influencer_bio_generator": {
+      "meta_title": "Generatore Bio Influencer Animale — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore bio influencer animale per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "photography_username_maker": {
+      "meta_title": "Creatore Nome Utente Fotografia — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di creatore nome utente fotografia per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "pinterest_bio_ideas": {
+      "meta_title": "Idee Bio Pinterest — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di idee bio pinterest per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "pinterest_caption_generator": {
+      "meta_title": "Generatore Didascalie Pinterest — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore didascalie pinterest per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "pinterest_content_calendar": {
+      "meta_title": "Calendario Contenuti Pinterest — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di calendario contenuti pinterest per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "pinterest_hashtag_generator": {
+      "meta_title": "Generatore Hashtag Pinterest — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore hashtag pinterest per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "pinterest_hook_generator": {
+      "meta_title": "Generatore Hook Pinterest — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore hook pinterest per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "pinterest_questions_for_engagement": {
+      "meta_title": "Domande Coinvolgimento Pinterest — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di domande coinvolgimento pinterest per creator di social media. Genera idee pronte all'uso in secondi."
+    },
+    "pinterest_username_generator": {
+      "meta_title": "Generatore Nome Utente Pinterest — Strumento | ViralHighlight",
+      "meta_description": "Generatore gratuito di generatore nome utente pinterest per creator di social media. Genera idee pronte all'uso in secondi."
+    }
+  }
+}
