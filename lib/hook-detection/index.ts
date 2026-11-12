@@ -1,5 +1,5 @@
-import OpenAI from 'openai'
 import { getModelForPlan } from '@/lib/ai/generate'
+import { chatWithFallback } from '@/lib/ai/chat'
 import { LOCALE_ENGLISH_NAMES, toLocale } from '@/lib/i18n/locales'
 import { getServerTranslator } from '@/lib/i18n/messages'
 
@@ -42,22 +42,16 @@ export async function detectHook(
     const prompt = `You are a viral content analyst. Analyze this video opening:\n\n"${opening}"\n\nIdentify:\n1. The hook text (first 1-2 sentences that grab attention)\n2. Hook type: one of [curiosity, question, bold_statement, list, story, emotional, contrarian, transformation]\n3. Hook strength score: 0-10 (10 = extremely compelling)\n4. Brief explanation (1 sentence)\n\nReturn ONLY valid JSON, no other text:\n{"hook_text":"...","hook_type":"...","hook_strength_score":8,"hook_explanation":"..."}`
 
     try {
-        const groq = new OpenAI({
-            apiKey: process.env.GROQ_API_KEY,
-            baseURL: 'https://api.groq.com/openai/v1',
-        })
-        const model = getModelForPlan(plan)
-        const completion = await groq.chat.completions.create({
-            model,
+        const ai = await chatWithFallback({
             messages: [
                 { role: 'system', content: `You are an expert viral content analyst. Return only valid JSON.${langNote}` },
                 { role: 'user', content: prompt },
             ],
             temperature: 0.3,
-            max_tokens: 300,
+            maxTokens: 300,
+            preferredModel: getModelForPlan(plan),
         })
-
-        const raw = completion.choices[0]?.message?.content ?? ''
+        const raw = ai?.content ?? ''
         const match = raw.match(/\{[\s\S]*?\}/)
         if (!match) return buildFallback(caption, locale)
 

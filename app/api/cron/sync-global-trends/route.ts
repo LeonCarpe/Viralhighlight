@@ -96,6 +96,12 @@ export async function GET(req: NextRequest) {
             }
         }
 
+        if (demoSkipped > 0) {
+            sendTelegramNotification(
+                `⚠️ <b>sync-global-trends</b>\n${demoSkipped} account(s) returned demo data and were skipped (Apify quota or provider keys?). Processed ${accountsProcessed}.`
+            ).catch(err => console.error('[Cron/GlobalSync] Telegram failed:', err))
+        }
+
         const duration = Date.now() - startTime
         console.log(
             `[Cron/GlobalSync] Sync complete. Processed ${accountsProcessed} accounts, ingested ${totalVideosIngested} trends. Duration: ${duration}ms`

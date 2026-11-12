@@ -1,5 +1,5 @@
-import OpenAI from 'openai'
 import { getModelForPlan } from '@/lib/ai/generate'
+import { chatWithFallback } from '@/lib/ai/chat'
 import { LOCALE_ENGLISH_NAMES, toLocale } from '@/lib/i18n/locales'
 import { getServerTranslator } from '@/lib/i18n/messages'
 
@@ -33,22 +33,16 @@ export async function analyzeScript(
     const prompt = `You are an expert content strategist. Analyze this viral video:\n\nCaption/Script:\n"${caption.slice(0, 600)}"\n\nPerformance: ${perf}\n\nBreak down the ACTUAL structure of this specific video and return ONLY valid JSON:\n{\n  "hook": "the actual opening line or action that grabs attention (from the real text)",\n  "structure": ["segment 1", "segment 2", "segment 3"],\n  "viral_elements": ["specific technique from this video 1", "specific technique 2", "specific technique 3"],\n  "viral_reasoning": "Why THIS specific video got high engagement in 2-3 sentences, based on its actual content.",\n  "replication_steps": [\n    "1. Open with [specific opening type from this video]",\n    "2. [step based on actual structure]",\n    "3. [specific step]",\n    "4. [specific step]",\n    "5. [closing based on the real video]"\n  ]\n}\n\nUse the ACTUAL content from the video. No generic phrases. Return JSON only.`
 
     try {
-        const groq = new OpenAI({
-            apiKey: process.env.GROQ_API_KEY,
-            baseURL: 'https://api.groq.com/openai/v1',
-        })
-        const model = getModelForPlan(plan)
-        const completion = await groq.chat.completions.create({
-            model,
+        const ai = await chatWithFallback({
             messages: [
                 { role: 'system', content: `You are an expert content strategist. Return only valid JSON.${langNote}` },
                 { role: 'user', content: prompt },
             ],
             temperature: 0.4,
-            max_tokens: 700,
+            maxTokens: 700,
+            preferredModel: getModelForPlan(plan),
         })
-
-        const raw = completion.choices[0]?.message?.content ?? ''
+        const raw = ai?.content ?? ''
         const match = raw.match(/\{[\s\S]*\}/)
         if (!match) return buildFallback(caption, locale)
 

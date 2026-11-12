@@ -1,5 +1,5 @@
-import OpenAI from 'openai'
 import { getModelForPlan } from '@/lib/ai/generate'
+import { chatWithFallback, GROQ_VISION_MODEL } from '@/lib/ai/chat'
 import { fetchYouTubeDescription } from '@/lib/social/youtube'
 import { DEFAULT_LOCALE, LOCALE_ENGLISH_NAMES, isLocale, toLocale } from '@/lib/i18n/locales'
 
@@ -316,14 +316,13 @@ async function aiExpandScript(spokenWords: string, platform: string, plan?: stri
     const prompt = `This is the spoken script of a reel:\n\n"${spokenWords.slice(0, 800)}"\n\nConvert it into a clean acting script. Write it as plain text (no headers, no Markdown, no asterisks). Keep the original words in their original language and add tone cues in brackets (written in ${cueLanguage}) where helpful, e.g. [pause], [emphasis], [direct tone]. Do not add phrases not in the original. Script only.`
 
     try {
-        const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
-        const completion = await groq.chat.completions.create({
-            model: getModelForPlan(plan),
+        const ai = await chatWithFallback({
             messages: [{ role: 'user', content: prompt }],
             temperature: 0.3,
-            max_tokens: 600,
+            maxTokens: 600,
+            preferredModel: getModelForPlan(plan),
         })
-        return completion.choices[0]?.message?.content?.trim() ?? spokenWords
+        return ai?.content ?? spokenWords
     } catch {
         return spokenWords
     }
@@ -336,14 +335,13 @@ async function aiEstimateScript(caption: string, platform: string, plan?: string
     const prompt = `Write in ${LOCALE_ENGLISH_NAMES[toLocale(locale)]}. Instagram reel with this caption: "${caption.slice(0, 400)}"\n\nWrite the estimated verbal script (120-180 words):\n- First person, conversational tone\n- Open with a hook specific to the caption topic\n- Use the exact concepts, products, or ideas from the caption\n- Do NOT use "Hey everyone" or generic openers\n- Script only, no explanations`
 
     try {
-        const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
-        const completion = await groq.chat.completions.create({
-            model: getModelForPlan(plan),
+        const ai = await chatWithFallback({
             messages: [{ role: 'user', content: prompt }],
             temperature: 0.7,
-            max_tokens: 400,
+            maxTokens: 400,
+            preferredModel: getModelForPlan(plan),
         })
-        return completion.choices[0]?.message?.content?.trim() ?? null
+        return ai?.content ?? null
     } catch {
         return null
     }
@@ -393,21 +391,14 @@ export async function describeVideoVisually(
             : ''
         const prompt = `${frameInfo}You are a viral content coach. Analyze these frames and write 2-4 plain text sentences in ${LOCALE_ENGLISH_NAMES[toLocale(locale)]} (no Markdown, no asterisks, no headers, no bullet points or dashes) to guide someone to recreate this video: what happens and why it hooks, what energy it conveys, what key visual elements or on-screen text to include.`
 
-        const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
-        const completion = await groq.chat.completions.create({
-            model: 'meta-llama/llama-4-scout-17b-16e-instruct',
-            messages: [{
-                role: 'user',
-                content: [
-                    ...imageContents,
-                    { type: 'text', text: prompt },
-                ],
-            }],
+        // llama-4-scout no longer exists on Groq; Qwen is multimodal. No Hugging Face fallback for images.
+        const ai = await chatWithFallback({
+            messages: [{ role: 'user', content: [...imageContents, { type: 'text', text: prompt }] }],
             temperature: 0.3,
-            max_tokens: 250,
+            maxTokens: 250,
+            models: [GROQ_VISION_MODEL],
         })
-
-        return completion.choices[0]?.message?.content?.trim() ?? null
+        return ai?.content ?? null
     } catch (e) {
         console.warn('[vision] describeVideoVisually failed:', (e as Error).message)
         return null

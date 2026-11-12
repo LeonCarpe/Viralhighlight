@@ -1,4 +1,4 @@
-import OpenAI from 'openai'
+import { chatWithFallback, GROQ_MODELS, type ChatMessage } from '@/lib/ai/chat'
 import { getAllTools, getToolProcessor } from '@/lib/tools/registry'
 import { readFile } from 'fs/promises'
 import path from 'path'
@@ -115,29 +115,6 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
     }
 }
 
-// Ordered list of fallback models — first available wins on each call
-// Groq limits tokens per model per day, so each extra model is extra capacity when one runs out
-const GROQ_MODELS = ['openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'qwen/qwen3.8-27b']
-
-// Last resort when every Groq model fails. Needs HUGGINGFACE_API_KEY with Inference Providers credits;
-// without them the call fails fast and we return the same error as before.
-type ChatMessage = { role: 'system' | 'user'; content: string }
-
-async function generateWithHuggingFace(messages: ChatMessage[], temperature: number, maxTokens: number): Promise<string> {
-    if (!process.env.HUGGINGFACE_API_KEY) return ''
-    const model = process.env.HF_FALLBACK_MODEL || 'openai/gpt-oss-120b'
-    try {
-        const { InferenceClient } = await import('@huggingface/inference')
-        const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
-        console.log(`[AI] Groq unavailable, trying Hugging Face: ${model}`)
-        const completion = await hf.chatCompletion({ model, messages, temperature, max_tokens: maxTokens })
-        return (completion.choices[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim()
-    } catch (err) {
-        console.warn(`[AI] Hugging Face fallback failed: ${err instanceof Error ? err.message : String(err)}`)
-        return ''
-    }
-}
-
 export function getModelForPlan(plan?: string): string {
     void plan
     return GROQ_MODELS[0]
@@ -168,10 +145,6 @@ async function generateContentOnce(options: GenerateOptions): Promise<GenerateRe
             return { items: [], error: t('generation_failed') }
         }
 
-        const groq = new OpenAI({
-            apiKey: process.env.GROQ_API_KEY,
-            baseURL: 'https://api.groq.com/openai/v1',
-        })
         const modelToUse = getModelForPlan(userPlan)
         console.log(`[AI] Plan: ${userPlan}, Model: ${modelToUse}`)
 
@@ -247,35 +220,9 @@ Return only the requested content. No conversational filler.`,
             { role: 'user', content: prompt },
         ]
 
-        // Try each model in the fallback list
-        let rawOutput = ''
-        let modelUsed = modelToUse
-        for (const model of [modelToUse, ...GROQ_MODELS.filter(m => m !== modelToUse)]) {
-            try {
-                console.log(`[AI] Trying model: ${model}`)
-                const completion = await groq.chat.completions.create({
-                    model,
-                    messages,
-                    temperature,
-                    max_tokens: maxTokens,
-                    // Only the gpt-oss reasoning models accept this parameter
-                    ...(model.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' as const } : {}),
-                })
-                // Reasoning models can return empty content; treat as failure so the next model runs
-                rawOutput = (completion.choices[0]?.message?.content || '')
-                    .replace(/<think>[\s\S]*?<\/think>/g, '')
-                    .trim()
-                if (!rawOutput) {
-                    throw new Error(`empty content (finish_reason=${completion.choices[0]?.finish_reason})`)
-                }
-                modelUsed = model
-                break
-            } catch (modelErr: any) {
-                console.warn(`[AI] Model ${model} failed: ${modelErr?.message ?? modelErr}. Trying next...`)
-            }
-        }
-
-        if (!rawOutput) rawOutput = await generateWithHuggingFace(messages, temperature, maxTokens)
+        // Groq models in order, then Hugging Face as a last resort (see lib/ai/chat.ts)
+        const ai = await chatWithFallback({ messages, temperature, maxTokens, preferredModel: modelToUse })
+        const rawOutput = ai?.content ?? ''
 
         if (!rawOutput) {
             return {
@@ -298,7 +245,7 @@ Return only the requested content. No conversational filler.`,
             return { items: [], error: t('generation_failed') }
         }
 
-        return { items, modelUsed: modelToUse }
+        return { items, modelUsed: ai?.model ?? modelToUse }
     } catch (error: any) {
         console.error('[AI] Exception in generateContent:', error)
         // Return a generic error to the client so we don't expose model names or internal provider errors
