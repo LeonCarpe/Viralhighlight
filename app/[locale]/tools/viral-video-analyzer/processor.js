@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { closeTags } from '../../../../lib/tools/tagged-output';
 // The route checks video_url is a public TikTok/YouTube video and passes its title and author.
 // The model sees only that metadata, so the analysis is built from it and niche patterns.
 // Output uses the tags ViralVideoAnalyzerResultsView parses (HOOK, STRUCTURE, DURATION, TIP).
@@ -42,9 +43,10 @@ Rules:
 }
 
 export const parseOutput = output => {
-    const hasSection = tag => new RegExp(`\\[${tag}\\][\\s\\S]*?\\S[\\s\\S]*?\\[\\/${tag}\\]`, 'i').test(output)
+    const normalized = closeTags(output, ['HOOK', 'STRUCTURE', 'DURATION', 'TIP'])
+    const hasSection = tag => new RegExp(`\\[${tag}\\]\\S[\\s\\S]*?\\[\\/${tag}\\]`, 'i').test(normalized)
     if (!hasSection('HOOK') || !hasSection('STRUCTURE')) return []
-    return [output.trim()]
+    return [normalized]
 }
 
 export default { buildPrompt, parseOutput }

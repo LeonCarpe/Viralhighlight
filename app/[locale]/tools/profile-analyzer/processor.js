@@ -1,3 +1,4 @@
+import { closeTags } from '../../../../lib/tools/tagged-output';
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
 export const buildPrompt = (input, locale, context) => {
     const { topic, niche, platform = 'instagram', profile_data } = input;
@@ -49,7 +50,8 @@ Rules:
 };
 
 export const parseOutput = (output) => {
-    return [output.trim()];
+    const normalized = closeTags(output, ['SCORE', 'VERDICT', 'STRENGTH', 'WEAKNESS', 'TIP']);
+    return normalized ? [normalized] : [output.trim()].filter(Boolean);
 };
 
 export default { buildPrompt, parseOutput };

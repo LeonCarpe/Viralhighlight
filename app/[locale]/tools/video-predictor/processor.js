@@ -1,4 +1,5 @@
 import { LOCALE_ENGLISH_NAMES } from '../../../../lib/i18n/locales';
+import { closeTags } from '../../../../lib/tools/tagged-output';
 export const buildPrompt = (input, locale, context) => {
     const { title, description, hashtags, topic, niche, platform = 'tiktok' } = input
     const concept = [title || topic || niche, description, hashtags && `Hashtags: ${hashtags}`]
@@ -7,14 +8,14 @@ export const buildPrompt = (input, locale, context) => {
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformBenchmarks = {
-        tiktok: 'TikTok: Viral threshold = 10x-100x follower count views. Hook drives first 3 seconds. Retention >70% triggers FYP push. Share rate >0.1% = algorithm boost.',
+        tiktok: 'TikTok: reach is driven by watch time, completion and re-watches, then shares and comments. The first 3 seconds decide whether a viewer stays. Judge relative to the account\'s own recent average, never as an absolute view count.',
         instagram:
-            'Instagram Reels: Viral threshold = 5x-10x normal reach. Saves >2% of views = Explore push. Algorithm rewards >80% watch completion.',
+            'Instagram Reels: reach is driven by watch time and completion, replays, and shares sent by DM; saves signal lasting value. Judge relative to the account\'s normal reach.',
         youtube:
-            'YouTube: Viral threshold = significantly above channel average. CTR >4-5% = strong. Average view duration >50% = strong signal.',
+            'YouTube: Shorts views register on start, so judge by engaged views and retention. Long-form depends on click-through and average view duration. Since October 2026 original content is favoured over re-uploads. Judge relative to the channel\'s average.',
     }
 
-    return `${lang} You are a viral content prediction analyst who uses pattern recognition across 100,000+ data points to forecast whether content will succeed before it is posted.
+    return `${lang} You are a viral content prediction analyst who uses pattern recognition to forecast whether content will succeed before it is posted.
 
 PREDICTION REQUEST:
 Content Topic/Concept: "${concept}"
@@ -53,9 +54,10 @@ Rules:
 // Without the SCORE, ANALYSIS and SUGGESTION tags the results view shows placeholder values.
 // Returning [] makes generate.ts fail, so the credits are refunded instead.
 export const parseOutput = output => {
-    const hasSection = tag => new RegExp(`\\[${tag}\\][\\s\\S]*?\\S[\\s\\S]*?\\[\\/${tag}\\]`, 'i').test(output)
+    const normalized = closeTags(output, ['SCORE', 'ANALYSIS', 'SUGGESTION'])
+    const hasSection = tag => new RegExp(`\\[${tag}\\]\\S[\\s\\S]*?\\[\\/${tag}\\]`, 'i').test(normalized)
     if (!hasSection('SCORE') || !hasSection('ANALYSIS') || !hasSection('SUGGESTION')) return []
-    return [output.trim()]
+    return [normalized]
 }
 
 export default { buildPrompt, parseOutput }
