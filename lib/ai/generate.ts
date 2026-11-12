@@ -116,7 +116,27 @@ async function loadDatasetContext(slug: string, niche?: string, topic?: string):
 }
 
 // Ordered list of fallback models — first available wins on each call
-const GROQ_MODELS = ['openai/gpt-oss-20b', 'openai/gpt-oss-120b']
+// Groq limits tokens per model per day, so each extra model is extra capacity when one runs out
+const GROQ_MODELS = ['openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'qwen/qwen3.8-27b']
+
+// Last resort when every Groq model fails. Needs HUGGINGFACE_API_KEY with Inference Providers credits;
+// without them the call fails fast and we return the same error as before.
+type ChatMessage = { role: 'system' | 'user'; content: string }
+
+async function generateWithHuggingFace(messages: ChatMessage[], temperature: number, maxTokens: number): Promise<string> {
+    if (!process.env.HUGGINGFACE_API_KEY) return ''
+    const model = process.env.HF_FALLBACK_MODEL || 'openai/gpt-oss-120b'
+    try {
+        const { InferenceClient } = await import('@huggingface/inference')
+        const hf = new InferenceClient(process.env.HUGGINGFACE_API_KEY)
+        console.log(`[AI] Groq unavailable, trying Hugging Face: ${model}`)
+        const completion = await hf.chatCompletion({ model, messages, temperature, max_tokens: maxTokens })
+        return (completion.choices[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim()
+    } catch (err) {
+        console.warn(`[AI] Hugging Face fallback failed: ${err instanceof Error ? err.message : String(err)}`)
+        return ''
+    }
+}
 
 export function getModelForPlan(plan?: string): string {
     void plan
@@ -208,18 +228,10 @@ async function generateContentOnce(options: GenerateOptions): Promise<GenerateRe
         if (toolCategory === 'ideation' || toolCategory === 'writing') temperature = 0.8
         if (toolCategory === 'analytics') temperature = 0.4
 
-        // Try each model in the fallback list
-        let rawOutput = ''
-        let modelUsed = modelToUse
-        for (const model of [modelToUse, ...GROQ_MODELS.filter(m => m !== modelToUse)]) {
-            try {
-                console.log(`[AI] Trying model: ${model}`)
-                const completion = await groq.chat.completions.create({
-                    model,
-                    messages: [
-                        {
-                            role: 'system',
-                            content: `You are the world's most elite Social Media Growth Strategist and Viral Content Systems Architect.
+        const messages: ChatMessage[] = [
+            {
+                role: 'system',
+                content: `You are the world's most elite Social Media Growth Strategist and Viral Content Systems Architect.
 Your expertise lies in combining deep psychology, algorithmic data analysis, and creative pattern-interrupts to generate content that forces engagement.
 
 CRITICAL DIRECTIVES:
@@ -231,15 +243,23 @@ CRITICAL DIRECTIVES:
 6. NO FABRICATED DATA: Never invent statistics, percentages, follower counts, or claims about real accounts. If a number is needed and not provided, use a placeholder like [X] and label it as an estimate.
 
 Return only the requested content. No conversational filler.`,
-                        },
-                        {
-                            role: 'user',
-                            content: prompt,
-                        },
-                    ],
+            },
+            { role: 'user', content: prompt },
+        ]
+
+        // Try each model in the fallback list
+        let rawOutput = ''
+        let modelUsed = modelToUse
+        for (const model of [modelToUse, ...GROQ_MODELS.filter(m => m !== modelToUse)]) {
+            try {
+                console.log(`[AI] Trying model: ${model}`)
+                const completion = await groq.chat.completions.create({
+                    model,
+                    messages,
                     temperature,
                     max_tokens: maxTokens,
-                    reasoning_effort: 'low',
+                    // Only the gpt-oss reasoning models accept this parameter
+                    ...(model.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' as const } : {}),
                 })
                 // Reasoning models can return empty content; treat as failure so the next model runs
                 rawOutput = (completion.choices[0]?.message?.content || '')
@@ -254,6 +274,8 @@ Return only the requested content. No conversational filler.`,
                 console.warn(`[AI] Model ${model} failed: ${modelErr?.message ?? modelErr}. Trying next...`)
             }
         }
+
+        if (!rawOutput) rawOutput = await generateWithHuggingFace(messages, temperature, maxTokens)
 
         if (!rawOutput) {
             return {
