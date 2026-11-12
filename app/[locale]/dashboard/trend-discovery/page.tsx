@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PageHero from '@/components/editorial/PageHero'
 import TrendDiscoveryClient from '@/components/trend-engine/TrendDiscoveryClient'
+import TrendingNowPanel from '@/components/trend-engine/TrendingNowPanel'
 import { getLocalizedTrendReport } from '@/lib/trend-engine/demo-data'
 import { LOCALE_TAGS, toLocale } from '@/lib/i18n/locales'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -35,6 +36,8 @@ export default async function TrendDiscoveryPage(props: { params: Promise<{ loca
                 stripLeft={<>{t('last_analyzed')} {new Date(report.analyzedAt).toLocaleDateString(LOCALE_TAGS[toLocale(locale)], { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</>}
                 stripRight="TikTok · Instagram · YouTube"
             />
+
+            <TrendingNowPanel locale={locale} />
 
             {/* Main Client Component */}
             <TrendDiscoveryClient report={report} />

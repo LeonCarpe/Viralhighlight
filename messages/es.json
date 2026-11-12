@@ -2674,7 +2674,15 @@
     "generate_ideas": "Generar Ideas",
     "why_emerging": "Por Qué Está Emergiendo",
     "meta_title": "Motor de Descubrimiento de Tendencias — ViralHighlight",
-    "meta_description": "Detecta tendencias emergentes en redes sociales antes de que se hagan virales. Analiza patrones de hooks, formatos de contenido y temas en tendencia en todas las plataformas."
+    "meta_description": "Detecta tendencias emergentes en redes sociales antes de que se hagan virales. Analiza patrones de hooks, formatos de contenido y temas en tendencia en todas las plataformas.",
+    "now_title": "Tendencias de ahora mismo",
+    "now_subtitle": "Seleccionadas el {date} a partir de rastreadores públicos de tendencias. Las cifras son aproximadas: compruébalo en la app antes de decidir.",
+    "now_stage_peaking": "En su pico",
+    "now_stage_rising": "En ascenso",
+    "now_stage_early": "Incipiente",
+    "now_stage_fading": "En declive",
+    "now_audio": "Audio",
+    "now_sources": "Fuentes"
   },
   "saved_inspiration": {
     "title": "Inspiración Guardada",

@@ -2333,7 +2333,15 @@
     "status_emerging": "Aufkommend",
     "status_strong": "Starker Trend",
     "generate_ideas": "Generieren Ideen",
-    "why_emerging": "Warum er aufkommt"
+    "why_emerging": "Warum er aufkommt",
+    "now_title": "Aktuell im Trend",
+    "now_subtitle": "Zusammengestellt am {date} aus öffentlichen Trend-Trackern. Die Zahlen sind ungefähre Werte: Prüfe es in der App, bevor du dich festlegst.",
+    "now_stage_peaking": "Auf dem Höhepunkt",
+    "now_stage_rising": "Steigend",
+    "now_stage_early": "Am Anfang",
+    "now_stage_fading": "Abklingend",
+    "now_audio": "Audio",
+    "now_sources": "Quellen"
   },
   "trend_discovery_home": {
     "mockup_title": "Trend Discovery — KI-Engine",

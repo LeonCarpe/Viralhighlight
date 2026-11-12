@@ -2972,7 +2972,15 @@
     "status_emerging": "Émergente",
     "status_strong": "Tendance forte",
     "generate_ideas": "Générer des idées",
-    "why_emerging": "Pourquoi elle émerge"
+    "why_emerging": "Pourquoi elle émerge",
+    "now_title": "Tendances du moment",
+    "now_subtitle": "Sélection du {date} à partir de trackers de tendances publics. Les chiffres sont approximatifs : vérifiez dans l'application avant de vous engager.",
+    "now_stage_peaking": "Au sommet",
+    "now_stage_rising": "En hausse",
+    "now_stage_early": "Émergente",
+    "now_stage_fading": "En déclin",
+    "now_audio": "Audio",
+    "now_sources": "Sources"
   },
   "home": {
     "announcement": "Plateforme pour créateurs propulsée par l'IA · plus de 20 outils",

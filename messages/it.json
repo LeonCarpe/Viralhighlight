@@ -1333,7 +1333,15 @@
     "status_emerging": "Emergente",
     "status_strong": "Tendenza forte",
     "generate_ideas": "Genera idee",
-    "why_emerging": "Perché è emergente"
+    "why_emerging": "Perché è emergente",
+    "now_title": "Di tendenza adesso",
+    "now_subtitle": "Selezionate il {date} da tracker di tendenze pubblici. I numeri sono approssimativi: verifica nell'app prima di decidere.",
+    "now_stage_peaking": "Al picco",
+    "now_stage_rising": "In crescita",
+    "now_stage_early": "Agli inizi",
+    "now_stage_fading": "In calo",
+    "now_audio": "Audio",
+    "now_sources": "Fonti"
   },
   "home": {
     "announcement": "Piattaforma creator con AI · 20+ strumenti",

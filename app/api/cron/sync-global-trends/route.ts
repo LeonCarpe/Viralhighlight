@@ -6,6 +6,7 @@ import { analyzeAccountVideos } from '@/lib/viral-analysis'
 import { GLOBAL_SEED_ACCOUNTS } from '@/lib/ai/seeds'
 
 import { sendTelegramNotification } from '@/lib/telegram'
+import { getTrendsAgeDays, TRENDS_STALE_AFTER_DAYS } from '@/lib/data/current-trends'
 
 const MAX_POST_AGE_DAYS = 45
 
@@ -99,6 +100,14 @@ export async function GET(req: NextRequest) {
         if (demoSkipped > 0) {
             sendTelegramNotification(
                 `⚠️ <b>sync-global-trends</b>\n${demoSkipped} account(s) returned demo data and were skipped (Apify quota or provider keys?). Processed ${accountsProcessed}.`
+            ).catch(err => console.error('[Cron/GlobalSync] Telegram failed:', err))
+        }
+
+        // The curated trends file feeds every tool prompt; it is ignored after TRENDS_STALE_AFTER_DAYS, so warn before that
+        const trendsAge = getTrendsAgeDays()
+        if (trendsAge >= 21 && trendsAge % 3 === 0) {
+            sendTelegramNotification(
+                `🗓 <b>current_trends.json</b> is ${trendsAge} days old; tools stop using it after ${TRENDS_STALE_AFTER_DAYS} days. Refresh the TikTok/Instagram trend research.`
             ).catch(err => console.error('[Cron/GlobalSync] Telegram failed:', err))
         }
 

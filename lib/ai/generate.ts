@@ -3,6 +3,7 @@ import { getAllTools, getToolProcessor } from '@/lib/tools/registry'
 import { readFile } from 'fs/promises'
 import path from 'path'
 import { viralLibraryDB } from '@/lib/data/viral-library-db'
+import { detectTrendPlatform, getCurrentTrendsContext } from '@/lib/data/current-trends'
 import { LOCALE_ENGLISH_NAMES, toLocale } from '@/lib/i18n/locales'
 import { getServerTranslator } from '@/lib/i18n/messages'
 
@@ -172,9 +173,16 @@ async function generateContentOnce(options: GenerateOptions): Promise<GenerateRe
             return { items: [], error: t('generation_failed') }
         }
 
-        const contextBase = input.niche || input.topic || ''
-        const context = await loadDatasetContext(toolSlug, input.niche, input.topic)
-        console.log(`[AI] Dataset context loaded (${context.length} chars)`)
+        const datasetContext = await loadDatasetContext(toolSlug, input.niche, input.topic)
+        // Dated trends only apply to timely tools; the trend detector gets a bigger block
+        const trendsContext = getCurrentTrendsContext({
+            platform: detectTrendPlatform(input.platform, toolSlug),
+            niche: input.niche || input.topic,
+            limit: toolSlug === 'viral-trend-detector' ? 12 : 6,
+        })
+        // Order: real viral posts from our DB (liveContext), dated trends, then the static datasets
+        const context = [options.liveContext, trendsContext, datasetContext].filter(Boolean).join('\n\n')
+        console.log(`[AI] Context loaded (${context.length} chars: live=${options.liveContext?.length ?? 0}, trends=${trendsContext.length}, dataset=${datasetContext.length})`)
 
         const basePrompt = processor.buildPrompt(input, locale, context)
         if (!basePrompt) {

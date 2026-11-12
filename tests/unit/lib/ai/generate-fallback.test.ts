@@ -17,9 +17,9 @@ vi.mock('@huggingface/inference', () => ({
 const HOOKS = Array.from({ length: 12 }, (_, i) => `${i + 1}. I tracked every morning habit for 30 days and habit ${i + 1} surprised me most`).join('\n')
 const reply = (content: string) => ({ choices: [{ message: { content }, finish_reason: 'stop' }] })
 
-async function run() {
+async function run(extra: { liveContext?: string } = {}) {
     const { generateContent } = await import('@/lib/ai/generate')
-    return generateContent({ toolSlug: 'hook-generator', input: { topic: 'morning routines', niche: 'fitness', platform: 'tiktok' }, locale: 'en' })
+    return generateContent({ toolSlug: 'hook-generator', input: { topic: 'morning routines', niche: 'fitness', platform: 'tiktok' }, locale: 'en', ...extra })
 }
 
 beforeEach(() => {
@@ -28,10 +28,21 @@ beforeEach(() => {
     hfChat.mockReset()
     vi.stubEnv('GROQ_API_KEY', 'test-groq')
     vi.useFakeTimers({ shouldAdvanceTime: true })
+    vi.setSystemTime(new Date('2026-11-13T10:00:00Z')) // inside the curated trends window
 })
 afterEach(() => {
     vi.unstubAllEnvs()
     vi.useRealTimers()
+})
+
+describe('generateContent context', () => {
+    it('passes the live viral posts and the dated trends into the prompt', async () => {
+        groqCreate.mockResolvedValue(reply(HOOKS))
+        await run({ liveContext: 'REAL VIRAL POST: score 91 "I tracked every dollar"' })
+        const userPrompt = groqCreate.mock.calls[0][0].messages.find((m: { role: string }) => m.role === 'user').content as string
+        expect(userPrompt).toContain('REAL VIRAL POST: score 91')
+        expect(userPrompt).toContain('CURRENT TRENDS')
+    })
 })
 
 describe('generateContent provider fallback', () => {

@@ -1333,7 +1333,15 @@
     "status_emerging": "उभरता हुआ",
     "status_strong": "मज़बूत ट्रेंड",
     "generate_ideas": "आइडिया बनाएं",
-    "why_emerging": "यह क्यों उभर रहा है"
+    "why_emerging": "यह क्यों उभर रहा है",
+    "now_title": "अभी ट्रेंड में",
+    "now_subtitle": "{date} को सार्वजनिक ट्रेंड ट्रैकर्स से चुना गया। आंकड़े अनुमानित हैं: तय करने से पहले ऐप में जाँच लें।",
+    "now_stage_peaking": "चरम पर",
+    "now_stage_rising": "बढ़ रहा है",
+    "now_stage_early": "शुरुआती दौर",
+    "now_stage_fading": "घट रहा है",
+    "now_audio": "ऑडियो",
+    "now_sources": "स्रोत"
   },
   "home": {
     "announcement": "AI-संचालित क्रिएटर प्लेटफ़ॉर्म · 20+ टूल",

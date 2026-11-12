@@ -1333,7 +1333,15 @@
     "status_emerging": "新兴",
     "status_strong": "强势趋势",
     "generate_ideas": "生成创意",
-    "why_emerging": "为何正在兴起"
+    "why_emerging": "为何正在兴起",
+    "now_title": "当下热门",
+    "now_subtitle": "于 {date} 根据公开的趋势追踪网站整理。数据为大致数值：决定之前请先在应用中核实。",
+    "now_stage_peaking": "高峰期",
+    "now_stage_rising": "上升中",
+    "now_stage_early": "萌芽期",
+    "now_stage_fading": "走下坡路",
+    "now_audio": "音频",
+    "now_sources": "来源"
   },
   "home": {
     "announcement": "AI 驱动的创作者平台 · 20+ 款工具",

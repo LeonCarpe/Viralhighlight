@@ -2972,7 +2972,15 @@
     "status_emerging": "Emerging",
     "status_strong": "Strong Trend",
     "generate_ideas": "Generate Ideas",
-    "why_emerging": "Why It's Emerging"
+    "why_emerging": "Why It's Emerging",
+    "now_title": "Trending right now",
+    "now_subtitle": "Curated on {date} from public trend trackers. Counts are approximate: check the app before you commit.",
+    "now_stage_peaking": "Peaking",
+    "now_stage_rising": "Rising",
+    "now_stage_early": "Early",
+    "now_stage_fading": "Fading",
+    "now_audio": "Audio",
+    "now_sources": "Sources"
   },
   "home": {
     "announcement": "AI-powered creator platform · 20+ tools",
