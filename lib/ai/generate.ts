@@ -182,7 +182,9 @@ async function generateContentOnce(options: GenerateOptions): Promise<GenerateRe
         })
         // Order: real viral posts from our DB (liveContext), dated trends, then the static datasets
         const context = [options.liveContext, trendsContext, datasetContext].filter(Boolean).join('\n\n')
-        console.log(`[AI] Context loaded (${context.length} chars: live=${options.liveContext?.length ?? 0}, trends=${trendsContext.length}, dataset=${datasetContext.length})`)
+        console.log(
+            `[AI] Context loaded (${context.length} chars: live=${options.liveContext?.length ?? 0}, trends=${trendsContext.length}, dataset=${datasetContext.length})`
+        )
 
         const basePrompt = processor.buildPrompt(input, locale, context)
         if (!basePrompt) {

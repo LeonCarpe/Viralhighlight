@@ -7,7 +7,8 @@ export const GROQ_MODELS = ['openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'qwen/q
 /** Multimodal model used for frame/thumbnail descriptions */
 export const GROQ_VISION_MODEL = 'qwen/qwen3.8-27b'
 
-export type ChatContent = string | Array<{ type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } }>
+export type ChatContent =
+    string | Array<{ type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } }>
 export type ChatMessage = { role: 'system' | 'user'; content: ChatContent }
 
 export interface ChatOptions {
@@ -56,9 +57,10 @@ export async function chatWithFallback(options: ChatOptions): Promise<ChatResult
 
     const groq = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
     const pool = options.models ?? GROQ_MODELS
-    const order = options.preferredModel && pool.includes(options.preferredModel)
-        ? [options.preferredModel, ...pool.filter(m => m !== options.preferredModel)]
-        : pool
+    const order =
+        options.preferredModel && pool.includes(options.preferredModel)
+            ? [options.preferredModel, ...pool.filter(m => m !== options.preferredModel)]
+            : pool
 
     for (const model of order) {
         try {
@@ -76,7 +78,9 @@ export async function chatWithFallback(options: ChatOptions): Promise<ChatResult
             if (!content) throw new Error(`empty content (finish_reason=${completion.choices[0]?.finish_reason})`)
             return { content, model }
         } catch (err) {
-            console.warn(`[AI] Model ${model} failed: ${err instanceof Error ? err.message : String(err)}. Trying next...`)
+            console.warn(
+                `[AI] Model ${model} failed: ${err instanceof Error ? err.message : String(err)}. Trying next...`
+            )
         }
     }
 

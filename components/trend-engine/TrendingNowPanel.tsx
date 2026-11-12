@@ -27,7 +27,9 @@ export default async function TrendingNowPanel({ locale }: { locale: string }) {
 
     return (
         <section className="ed-wrap py-12" aria-labelledby="trending-now-title">
-            <h2 id="trending-now-title" className="ed-h2">{t('now_title')}</h2>
+            <h2 id="trending-now-title" className="ed-h2">
+                {t('now_title')}
+            </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600">{t('now_subtitle', { date })}</p>
 
             <div className="mt-8 grid gap-10 md:grid-cols-2">
@@ -38,7 +40,9 @@ export default async function TrendingNowPanel({ locale }: { locale: string }) {
                             {column.trends.map(trend => (
                                 <li key={trend.id} className="border-b border-zinc-900/20 py-4">
                                     <div className="flex flex-wrap items-center gap-2">
-                                        {isStage(trend.stage) && <span className="ed-tag">{t(`now_stage_${trend.stage}`)}</span>}
+                                        {isStage(trend.stage) && (
+                                            <span className="ed-tag">{t(`now_stage_${trend.stage}`)}</span>
+                                        )}
                                         <span className="font-display text-lg font-bold leading-tight tracking-[-0.03em] text-zinc-900">
                                             {trend.name}
                                         </span>
@@ -49,7 +53,9 @@ export default async function TrendingNowPanel({ locale }: { locale: string }) {
                                         </p>
                                     )}
                                     {trend.hashtags && trend.hashtags.length > 0 && (
-                                        <p className="mt-1 font-mono text-xs text-zinc-500">{trend.hashtags.join(' ')}</p>
+                                        <p className="mt-1 font-mono text-xs text-zinc-500">
+                                            {trend.hashtags.join(' ')}
+                                        </p>
                                     )}
                                 </li>
                             ))}
@@ -63,7 +69,12 @@ export default async function TrendingNowPanel({ locale }: { locale: string }) {
                 {getTrendSources(shown).map((source, index) => (
                     <span key={source.id}>
                         {index > 0 && ' · '}
-                        <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-zinc-900">
+                        <a
+                            href={source.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline hover:text-zinc-900"
+                        >
                             {new URL(source.url).hostname.replace(/^www\./, '')}
                         </a>
                     </span>
