@@ -79,7 +79,8 @@ export async function proxy(request: NextRequest) {
     // Rate limit ALL non-search-engine requests (not just referrer-less)
     // Rate limit by IP + User-Agent combo to prevent X-Forwarded-For spoofing
     // <Link> prefetches (dozens per page, e.g. /tools) are not user actions: counting them 429s real visitors
-    const isPrefetch = request.headers.has('next-router-prefetch') || request.headers.has('next-router-segment-prefetch')
+    const isPrefetch =
+        request.headers.has('next-router-prefetch') || request.headers.has('next-router-segment-prefetch')
     if (!isGoogleBot(userAgent) && !pathname.startsWith('/api/') && !isPrefetch) {
         const ipKey = `${ip}:${userAgent.slice(0, 50)}`
         if (!checkRateLimit(ipKey, false)) {

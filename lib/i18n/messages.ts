@@ -36,7 +36,7 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
     if (cache.has(locale)) return cache.get(locale)!
     const localeMessages = messagesByLocale[locale]
     if (!localeMessages) {
-        console.warn(`[i18n] No messages found for locale: ${locale}, using English`)
+        console.error(`[i18n] messages/${locale}.json missing, using English`)
         return en as Messages
     }
     const merged = deepMerge(en as Tree, localeMessages as Tree) as Messages

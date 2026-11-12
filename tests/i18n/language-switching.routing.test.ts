@@ -77,7 +77,14 @@ describe('locale persists across page loads', () => {
 })
 
 describe('switching language', () => {
-    const PAIRS: [Locale, Locale][] = [['en', 'es'], ['es', 'fr'], ['fr', 'zh'], ['zh', 'hi'], ['hi', 'ru'], ['ru', 'en']]
+    const PAIRS: [Locale, Locale][] = [
+        ['en', 'es'],
+        ['es', 'fr'],
+        ['fr', 'zh'],
+        ['zh', 'hi'],
+        ['hi', 'ru'],
+        ['ru', 'en'],
+    ]
 
     it.each(PAIRS)('explicit URL %s -> %s overrides the stored cookie', async (from, to) => {
         const response = await proxy(request(`/${to}/tools`, { cookie: `NEXT_LOCALE=${from}` }))
@@ -88,7 +95,7 @@ describe('switching language', () => {
     it('a full A -> B -> A round trip ends on A', async () => {
         let cookie = 'NEXT_LOCALE=de'
         for (const next of ['it', 'de'] as const) {
-            const response = await proxy(request(`/${next}`, { cookie }))
+            const response = await proxy(request(`/${next}`, { cookie, 'x-forwarded-for': '203.0.113.7' }))
             cookie = `NEXT_LOCALE=${localeCookie(response)}`
         }
         expect(cookie).toBe('NEXT_LOCALE=de')

@@ -20,13 +20,23 @@ const processors = Object.entries(modules).map(([file, mod]) => ({
     parseOutput: mod.parseOutput ?? mod.default?.parseOutput,
 }))
 
-const INPUT = Object.freeze({ topic: 'fitness', niche: 'fitness', platform: 'instagram', tone: 'casual', target: 'beginners',
-    video_url: 'https://www.tiktok.com/@a/video/1', video_title: 'Leg day', video_author: 'a' })
+const INPUT = Object.freeze({
+    topic: 'fitness',
+    niche: 'fitness',
+    platform: 'instagram',
+    tone: 'casual',
+    target: 'beginners',
+    video_url: 'https://www.tiktok.com/@a/video/1',
+    video_title: 'Leg day',
+    video_author: 'a',
+})
 const build = (p: (typeof processors)[number], locale: string): unknown => p.buildPrompt?.({ ...INPUT }, locale, '')
 
 // Every other language's English name, to catch a prompt that asks for the wrong one
 const otherLanguages = (locale: Locale): string[] =>
-    LOCALES.filter(l => l !== locale).map(l => LOCALE_ENGLISH_NAMES[l]).filter(name => !LOCALE_ENGLISH_NAMES[locale].includes(name))
+    LOCALES.filter(l => l !== locale)
+        .map(l => LOCALE_ENGLISH_NAMES[l])
+        .filter(name => !LOCALE_ENGLISH_NAMES[locale].includes(name))
 
 describe('processor inventory', () => {
     it('discovers the tool processors', () => {
@@ -34,7 +44,9 @@ describe('processor inventory', () => {
     })
 
     it('every processor exports buildPrompt and parseOutput', () => {
-        const broken = processors.filter(p => typeof p.buildPrompt !== 'function' || typeof p.parseOutput !== 'function')
+        const broken = processors.filter(
+            p => typeof p.buildPrompt !== 'function' || typeof p.parseOutput !== 'function'
+        )
         expect(summarize(broken.map(p => p.slug))).toEqual({ count: 0, sample: [] })
     })
 
@@ -44,7 +56,12 @@ describe('processor inventory', () => {
             const prompt = build(p, 'en')
             return typeof prompt !== 'string' || prompt.trim().length === 0
         })
-        expect(summarize(empty.map(p => p.slug), 12)).toEqual({ count: 0, sample: [] })
+        expect(
+            summarize(
+                empty.map(p => p.slug),
+                12
+            )
+        ).toEqual({ count: 0, sample: [] })
     })
 })
 
@@ -59,7 +76,9 @@ describe('buildPrompt language', () => {
     it.each(LOCALES)('does not ask for another language when locale is %s', locale => {
         const wrong = working.filter(p => {
             const prompt = String(build(p, locale))
-            return otherLanguages(locale).some(name => new RegExp(`(?<!always )(?:in|into|language:?)\\s+${name}\\b`, 'i').test(prompt))
+            return otherLanguages(locale).some(name =>
+                new RegExp(`(?<!always )(?:in|into|language:?)\\s+${name}\\b`, 'i').test(prompt)
+            )
         })
         expect(summarize(wrong.map(p => p.slug))).toEqual({ count: 0, sample: [] })
     })
@@ -70,7 +89,9 @@ describe('buildPrompt language', () => {
     })
 
     it('falls back to English for an unknown or missing locale rather than "undefined"', () => {
-        const bad = working.filter(p => [undefined, 'xx', ''].some(l => /undefined|null/.test(String(build(p, l as string)))))
+        const bad = working.filter(p =>
+            [undefined, 'xx', ''].some(l => /undefined|null/.test(String(build(p, l as string))))
+        )
         expect(summarize(bad.map(p => p.slug))).toEqual({ count: 0, sample: [] })
     })
 
@@ -94,19 +115,45 @@ describe('buildPrompt language', () => {
 
 describe('parseOutput for every locale', () => {
     const SAMPLES: Record<Locale, { raw: string; needles: string[] }> = {
-        en: { raw: '1. You will not believe this\n2. Stop scrolling now', needles: ['You will not believe this', 'Stop scrolling now'] },
-        es: { raw: '1. No vas a creer esto: ¿qué pasó?\n2. Deja de hacer scroll ya', needles: ['¿qué pasó?', 'Deja de hacer scroll'] },
-        it: { raw: '1. Non crederai a questo: è già così\n2. Smetti di scorrere', needles: ['è già così', 'Smetti di scorrere'] },
+        en: {
+            raw: '1. You will not believe this\n2. Stop scrolling now',
+            needles: ['You will not believe this', 'Stop scrolling now'],
+        },
+        es: {
+            raw: '1. No vas a creer esto: ¿qué pasó?\n2. Deja de hacer scroll ya',
+            needles: ['¿qué pasó?', 'Deja de hacer scroll'],
+        },
+        it: {
+            raw: '1. Non crederai a questo: è già così\n2. Smetti di scorrere',
+            needles: ['è già così', 'Smetti di scorrere'],
+        },
         pt: { raw: '1. Você não vai acreditar: ação!\n2. Pare de rolar agora', needles: ['ação!', 'Pare de rolar'] },
-        fr: { raw: '1. Tu ne vas pas y croire : été\n2. Arrête de défiler maintenant', needles: ['été', 'Arrête de défiler'] },
-        de: { raw: '1. Das glaubst du nicht: Größe\n2. Hör auf zu scrollen', needles: ['Größe', 'Hör auf zu scrollen'] },
-        zh: { raw: '1. 你绝对不会相信这个\n2. 别再滑动了，看这里', needles: ['你绝对不会相信这个', '别再滑动了，看这里'] },
-        hi: { raw: '1. आप इस पर विश्वास नहीं करेंगे\n2. स्क्रॉल करना बंद करें', needles: ['आप इस पर विश्वास नहीं करेंगे', 'स्क्रॉल करना बंद करें'] },
-        ru: { raw: '1. Вы не поверите в это\n2. Хватит листать ленту', needles: ['Вы не поверите в это', 'Хватит листать ленту'] },
+        fr: {
+            raw: '1. Tu ne vas pas y croire : été\n2. Arrête de défiler maintenant',
+            needles: ['été', 'Arrête de défiler'],
+        },
+        de: {
+            raw: '1. Das glaubst du nicht: Größe\n2. Hör auf zu scrollen',
+            needles: ['Größe', 'Hör auf zu scrollen'],
+        },
+        zh: {
+            raw: '1. 你绝对不会相信这个\n2. 别再滑动了，看这里',
+            needles: ['你绝对不会相信这个', '别再滑动了，看这里'],
+        },
+        hi: {
+            raw: '1. आप इस पर विश्वास नहीं करेंगे\n2. स्क्रॉल करना बंद करें',
+            needles: ['आप इस पर विश्वास नहीं करेंगे', 'स्क्रॉल करना बंद करें'],
+        },
+        ru: {
+            raw: '1. Вы не поверите в это\n2. Хватит листать ленту',
+            needles: ['Вы не поверите в это', 'Хватит листать ленту'],
+        },
     }
     // Only processors that parse a plain numbered list; JSON/tag-based ones (analyzers, predictors) need their own fixtures
     const isEmpty = (v: unknown): boolean => v == null || v === '' || (Array.isArray(v) && v.length === 0)
-    const working = processors.filter(p => typeof p.parseOutput === 'function' && !isEmpty(p.parseOutput(SAMPLES.en.raw)))
+    const working = processors.filter(
+        p => typeof p.parseOutput === 'function' && !isEmpty(p.parseOutput(SAMPLES.en.raw))
+    )
 
     it.each(LOCALES)('keeps %s text intact', locale => {
         const { raw, needles } = SAMPLES[locale]
@@ -131,8 +178,11 @@ describe('parseOutput for every locale', () => {
     })
 
     it('does not number, bullet or emoji-strip away real content in any script', () => {
-        const emojiLine = '🔥 Mantén la constancia 💪'
-        const lossy = working.filter(p => !JSON.stringify(p.parseOutput!(`1. ${emojiLine}`)).includes('Mantén la constancia'))
+        // Longer than the 30-char minimum several processors apply to a block
+        const emojiLine = '🔥 Mantén la constancia en cada publicación diaria 💪'
+        const lossy = working.filter(
+            p => !JSON.stringify(p.parseOutput!(`1. ${emojiLine}`)).includes('Mantén la constancia')
+        )
         expect(summarize(lossy.map(p => p.slug))).toEqual({ count: 0, sample: [] })
     })
 })
