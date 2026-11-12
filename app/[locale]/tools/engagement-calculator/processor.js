@@ -38,12 +38,12 @@ Current Grade: ${grade} | Like/Comment Ratio: ${c > 0 ? (l / c).toFixed(0) : 'N/
 ACCOUNT METRICS:
 ${ratioInfo}
 
-2026 ALGORITHM INTELLIGENCE (apply all of this to your analysis):
-- TikTok: View ER >3% in first hour triggers FYP distribution. Comment rate >0.5% = strong signal. Re-watches are the strongest quality signal — content that gets watched twice gets 5x distribution.
-- Instagram: Reels with >80% watch completion reach non-followers. Saves are the highest-weighted signal (1 save ≈ 10 likes algorithmically). Shares to Stories amplify reach to the sharer's full audience. Comments with replies (not one-word responses) signal community health.
-- YouTube: Average View Duration >60% unlocks suggested placement. Like rate >3% signals quality. Comments in first 24h determine algorithmic ranking for weeks.
-- Universal: Comments are weighted 5–10x more than likes across every platform. Like/Comment ratio 10:1–20:1 = healthy engaged community. >50:1 = passive audience problem = algorithm suppression.
-- Monetization gates: Brand deals start at 2%+ ER. Premium rates unlock at 4%+. Viral consistency metric (8%+) opens premium brand partnerships and platform creator funds.
+PLATFORM SIGNALS (Nov 2026; qualitative, no exact thresholds are published, so never present the numbers below as official rules):
+- TikTok: watch time, completion and re-watches are the strongest quality signals, followed by shares and comments. Content is tested on a small audience first, then expanded if it holds attention.
+- Instagram: Reels reach is driven by watch time and completion, replays, and shares sent by DM. Saves and meaningful comments (not one-word replies) show lasting value. Hashtags only categorise; captions and keywords help search.
+- YouTube: views register on start, so judge a video by engaged views, average view duration and returning viewers, not by the public view count. Since October 2026 Shorts favour original content over re-uploads.
+- Universal: comments, shares and saves signal more than likes. A very high like-to-comment ratio suggests a passive audience. Engagement-rate benchmarks vary by platform, niche and follower size, so treat ER bands as rough rules of thumb and say so.
+- Brand deals: pricing and thresholds vary by brand and niche; do not state a fixed ER cut-off.
 
 Write this analysis report using EXACTLY these section headers:
 
@@ -58,8 +58,8 @@ ALGORITHM IMPACT RIGHT NOW:
 
 3 PRECISION FIXES (implement this week):
 1. [The highest-leverage fix for the biggest ER weakness — name the exact tactic, not the category. Estimate the expected ER improvement.]
-2. [The specific method to drive 3x more comments — exact question type, format, or prompt style that works for this platform right now]
-3. [The specific content type or video ending format that triggers saves and shares on ${(platform || 'instagram').toUpperCase()} in 2026]
+2. [The specific method to drive more comments — exact question type, format, or prompt style that works for this platform right now]
+3. [The specific content type or video ending format that triggers saves and shares on ${(platform || 'instagram').toUpperCase()}]
 
 30-DAY GROWTH PLAN:
 [A sequenced week-by-week plan to reach the next ER benchmark tier. Include: specific content types for week 1, engagement-driving tactics for week 2, format experiments for week 3, and what metrics to measure to confirm the plan is working. Calibrate to ${(platform || 'instagram').toUpperCase()} algorithm behavior.]`;

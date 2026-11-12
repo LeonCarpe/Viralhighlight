@@ -5,9 +5,9 @@ export const buildPrompt = (input, locale, context) => {
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformCapRules = {
-        instagram: 'Instagram: Max 2,200 chars but only first 125 show before "more" tap. The hook MUST earn the tap. Use strategic line breaks — single-sentence lines are 3x more readable on mobile. End with a save or share CTA (saves trigger Explore push). 2-4 targeted hashtags at the end.',
+        instagram: 'Instagram: Max 2,200 chars but only first 125 show before "more" tap. The hook MUST earn the tap. Use strategic line breaks — single-sentence lines are easier to read on mobile. End with a save or share CTA (saves trigger Explore push). 2-4 targeted hashtags at the end.',
         tiktok: 'TikTok: Keep under 150 chars visible before cut. The caption appears DURING the video on many devices — make it reinforce the hook, not repeat it. 1-2 emojis max. End with a comment prompt (comments are the highest algorithm signal on TikTok). 3-4 hashtags.',
-        twitter: 'Twitter/X: 280 char limit. Write like you\'re texting a smart friend — punchy, direct, no fluff. No hashtags unless trending. A controversial opinion or strong take gets 10x more retweets than tips. Leave space for quote tweets.',
+        twitter: 'Twitter/X: 280 char limit. Write like you\'re texting a smart friend — punchy, direct, no fluff. No hashtags unless trending. A clear, defensible opinion or strong take tends to earn more replies and reposts.',
         youtube: 'YouTube: Description first 100 chars show in search previews. Use keyword-rich opening sentence. Include timestamps, links, and a clear subscription CTA. The description helps YouTube understand and rank the video — make it content-dense.',
         linkedin: 'LinkedIn: Professional but human. First 200 chars show before "see more". Start with a bold claim or counterintuitive insight. Use line breaks generously. End with a specific question to drive comments (comment velocity = distribution on LinkedIn).',
     };

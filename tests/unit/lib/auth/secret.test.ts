@@ -49,12 +49,12 @@ describe('bearerToken', () => {
         expect(isValidSecret(token, 'real-secret')).toBe(false)
     })
 
-    test('returns raw value when scheme is not Bearer (caller must still validate)', () => {
-        expect(bearerToken(req({ authorization: 'Basic abc' }))).toBe('Basic abc')
+    test('returns null when the scheme is not Bearer', () => {
+        expect(bearerToken(req({ authorization: 'Basic abc' }))).toBeNull()
     })
 
-    test('only strips the leading prefix', () => {
-        expect(bearerToken(req({ authorization: 'Bearer a Bearer b' }))).toBe('a Bearer b')
+    test('rejects a value with extra whitespace-separated parts', () => {
+        expect(bearerToken(req({ authorization: 'Bearer a Bearer b' }))).toBeNull()
     })
 
     test('composes with isValidSecret', () => {

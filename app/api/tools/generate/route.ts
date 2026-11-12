@@ -256,7 +256,7 @@ export async function POST(request: NextRequest) {
                     SELECT caption, viral_score, platform, views, hashtags
                     FROM viral_videos
                     WHERE viral_score >= 60
-                      AND analyzed_at > NOW() - INTERVAL '7 days'
+                      AND posted_at > NOW() - INTERVAL '30 days'
                       AND (niche = ${niche} OR caption ILIKE ${'%' + niche + '%'} OR hashtags::text ILIKE ${'%' + niche + '%'})
                     ORDER BY viral_score DESC
                     LIMIT 20
@@ -265,7 +265,7 @@ export async function POST(request: NextRequest) {
                     SELECT caption, viral_score, platform, views, hashtags
                     FROM viral_videos
                     WHERE viral_score >= 60
-                      AND analyzed_at > NOW() - INTERVAL '7 days'
+                      AND posted_at > NOW() - INTERVAL '30 days'
                     ORDER BY viral_score DESC
                     LIMIT 20
                 `.catch(() => [])
@@ -273,7 +273,7 @@ export async function POST(request: NextRequest) {
             const recentViral = rows as any[]
             if (recentViral.length >= 5) {
                 liveContext =
-                    `REAL VIRAL DATA FROM LAST 7 DAYS (${recentViral.length} posts):\n` +
+                    `REAL VIRAL DATA FROM THE LAST 30 DAYS (${recentViral.length} posts):\n` +
                     recentViral
                         .map(
                             v =>
@@ -287,7 +287,7 @@ export async function POST(request: NextRequest) {
                 ? await sql`
                     SELECT vv.caption, vv.viral_score, vv.platform, vv.hashtags
                     FROM viral_videos vv
-                    INNER JOIN tracked_accounts ta ON ta.platform = vv.platform AND ta.username = vv.username
+                    INNER JOIN tracked_accounts ta ON ta.platform = vv.platform AND ta.handle = vv.username
                     WHERE ta.user_id = ${userId}
                       AND vv.viral_score >= 50
                       AND (vv.caption ILIKE ${'%' + niche + '%'} OR vv.hashtags::text ILIKE ${'%' + niche + '%'})
@@ -297,7 +297,7 @@ export async function POST(request: NextRequest) {
                 : await sql`
                     SELECT vv.caption, vv.viral_score, vv.platform, vv.hashtags
                     FROM viral_videos vv
-                    INNER JOIN tracked_accounts ta ON ta.platform = vv.platform AND ta.username = vv.username
+                    INNER JOIN tracked_accounts ta ON ta.platform = vv.platform AND ta.handle = vv.username
                     WHERE ta.user_id = ${userId}
                       AND vv.viral_score >= 50
                     ORDER BY vv.viral_score DESC

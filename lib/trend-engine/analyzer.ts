@@ -4,6 +4,42 @@ import type {
     TrendReport, TrendStatus,
 } from './types'
 
+// Whole-word match (optional plural): "ai" must not match "said", "fire" must not match "fired"
+function hasTerm(text: string, term: string): boolean {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    return new RegExp(`(?:^|[^a-z0-9])${escaped}s?(?:[^a-z0-9]|$)`).test(text)
+}
+
+const finiteOr = (value: unknown, fallback: number): number =>
+    typeof value === 'number' && Number.isFinite(value) ? value : fallback
+
+// Scraped data can be partial: drop non-objects and coerce every field the analysis reads
+function sanitizePosts(posts: ScrapedVideo[] | null | undefined): ScrapedVideo[] {
+    if (!Array.isArray(posts)) return []
+    const nowIso = new Date().toISOString()
+    return posts
+        .filter((p): p is ScrapedVideo => typeof p === 'object' && p !== null)
+        .map(p => {
+            const validDate = (value: unknown): string | null =>
+                typeof value === 'string' && !Number.isNaN(new Date(value).getTime()) ? value : null
+            return {
+                ...p,
+                caption: typeof p.caption === 'string' ? p.caption : '',
+                hookText: typeof p.hookText === 'string' ? p.hookText : '',
+                format: typeof p.format === 'string' ? p.format : '',
+                niche: typeof p.niche === 'string' ? p.niche : '',
+                hashtags: Array.isArray(p.hashtags) ? p.hashtags.filter((h): h is string => typeof h === 'string') : [],
+                views: Math.max(0, finiteOr(p.views, 0)),
+                likes: Math.max(0, finiteOr(p.likes, 0)),
+                comments: Math.max(0, finiteOr(p.comments, 0)),
+                shares: Math.max(0, finiteOr(p.shares, 0)),
+                engagementRate: Math.max(0, finiteOr(p.engagementRate, 0)),
+                viralityScore: Math.min(100, Math.max(0, finiteOr(p.viralityScore, 0))),
+                detectedAt: validDate(p.detectedAt) ?? validDate(p.postedAt) ?? nowIso,
+            }
+        })
+}
+
 // ─────────────────────────────────────────────────────────────
 // HOOK ARCHETYPES
 // Each archetype has a human-readable template + matchers
@@ -213,7 +249,7 @@ function detectHookTrends(posts: ScrapedVideo[]): HookTrend[] {
     return HOOK_ARCHETYPES.map(archetype => {
         const matched = posts.filter(p => {
             const text = `${p.hookText} ${p.caption}`.toLowerCase()
-            return archetype.matchers.some(m => text.includes(m))
+            return archetype.matchers.some(m => hasTerm(text, m))
         })
 
         if (matched.length === 0) return null
@@ -266,7 +302,7 @@ function detectHookTrends(posts: ScrapedVideo[]): HookTrend[] {
 function detectFormatTrends(posts: ScrapedVideo[]): FormatTrend[] {
     return FORMAT_GROUPS.map(group => {
         const matched = posts.filter(p =>
-            group.matchers.some(m => p.format.toLowerCase().includes(m))
+            group.matchers.some(m => hasTerm(p.format.toLowerCase(), m))
         )
 
         if (matched.length === 0) return null
@@ -312,7 +348,11 @@ function detectTopicTrends(posts: ScrapedVideo[]): TopicTrend[] {
     return TOPIC_CLUSTERS.map(cluster => {
         const matched = posts.filter(p => {
             const text = `${p.caption} ${p.hashtags.join(' ')} ${p.niche}`.toLowerCase().replace(/#/g, '')
-            return cluster.keywords.some(kw => text.includes(kw))
+            const tags = p.hashtags.map(h => h.toLowerCase().replace(/#/g, ''))
+            // Compound hashtags (#fitnessmotivation) match by substring; short keywords need an exact tag (optionally numbered, #ai2)
+            return cluster.keywords.some(
+                kw => hasTerm(text, kw) || tags.some(tag => (kw.length > 4 ? tag.includes(kw) : tag === kw || new RegExp(`^${kw}\\d+$`).test(tag)))
+            )
         })
 
         if (matched.length === 0) return null
@@ -495,7 +535,8 @@ function buildOverallTrends(
 // ─────────────────────────────────────────────────────────────
 // PUBLIC API
 // ─────────────────────────────────────────────────────────────
-export function analyzeContent(posts: ScrapedVideo[]): TrendReport {
+export function analyzeContent(rawPosts: ScrapedVideo[]): TrendReport {
+    const posts = sanitizePosts(rawPosts)
     const hookTrends = detectHookTrends(posts)
     const formatTrends = detectFormatTrends(posts)
     const topicTrends = detectTopicTrends(posts)

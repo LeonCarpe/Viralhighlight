@@ -6,6 +6,9 @@ import { analyzeAccountVideos } from '@/lib/viral-analysis'
 import { GLOBAL_SEED_ACCOUNTS } from '@/lib/ai/seeds'
 
 import { sendTelegramNotification } from '@/lib/telegram'
+
+const MAX_POST_AGE_DAYS = 45
+
 /**
  * GET /api/cron/sync-global-trends
  * Scheduled job to Refresh global trend context for the AI.
@@ -23,6 +26,7 @@ export async function GET(req: NextRequest) {
     const startTime = Date.now()
     let accountsProcessed = 0
     let totalVideosIngested = 0
+    let demoSkipped = 0
 
     try {
         // Process a subset of seeds to avoid timeout if there are many (rotating cycle could be added later)
@@ -35,12 +39,25 @@ export async function GET(req: NextRequest) {
                 const posts = await fetchAccountVideos(seed.platform, seed.username, 15)
                 if (!posts.length) continue
 
+                // Demo/fallback posts are fabricated placeholders: never store them as real trends
+                if (posts.some(p => p.is_demo)) {
+                    demoSkipped++
+                    console.warn(
+                        `[Cron/GlobalSync] ${seed.platform}/${seed.username}: provider returned demo data, skipped`
+                    )
+                    continue
+                }
+
                 // 2. Score them to find the true virals
                 const analysis = analyzeAccountVideos(seed.username, posts)
 
                 // 3. Upsert high-performers into viral_videos
-                // We prioritize videos with score >= 50 for global context
-                const topPerformers = analysis.viral_candidates.filter(p => p.viral_score >= 50)
+                // We prioritize videos with score >= 50 for global context, and only fresh posts:
+                // old hits are not "what is trending now"
+                const cutoff = Date.now() - MAX_POST_AGE_DAYS * 86_400_000
+                const topPerformers = analysis.viral_candidates.filter(
+                    p => p.viral_score >= 50 && new Date(p.timestamp).getTime() >= cutoff
+                )
 
                 if (topPerformers.length > 0) {
                     await Promise.all(
@@ -88,6 +105,7 @@ export async function GET(req: NextRequest) {
             success: true,
             accountsProcessed,
             totalVideosIngested,
+            demoSkipped,
             durationMs: duration,
         })
     } catch (err: any) {

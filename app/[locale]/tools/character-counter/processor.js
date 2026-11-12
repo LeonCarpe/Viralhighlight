@@ -44,7 +44,7 @@ Twitter/X: [Fits in 280 chars? If not, what to cut? Is it punchy enough to get r
 YouTube: [Is the title under 60 chars for full search visibility? Does it trigger clicks?]
 
 OPTIMIZED REWRITES:
-HOOK REWRITE: [Rewrite just the first line to maximize scroll-stopping power — same message, 10x more compelling]
+HOOK REWRITE: [Rewrite just the first line to maximize scroll-stopping power — same message, far more compelling]
 TWITTER VERSION: [Compressed version under 240 chars — punchy, shareable]
 TIKTOK CAPTION: [Under 150 chars with 1-2 strategic emojis and a clear micro-CTA]
 

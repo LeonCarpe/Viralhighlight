@@ -9,6 +9,8 @@ export function isValidSecret(provided: string | null | undefined, expected: str
     return timingSafeEqual(digest(provided), digest(expected))
 }
 
+// Strict RFC 7235 parsing: only "Bearer <token>" counts, so a bare secret or another scheme is never taken as a token
 export function bearerToken(request: Request): string | null {
-    return request.headers.get('authorization')?.replace(/^Bearer /, '') ?? null
+    const match = /^Bearer\s+(\S+)\s*$/i.exec(request.headers.get('authorization') ?? '')
+    return match ? match[1] : null
 }

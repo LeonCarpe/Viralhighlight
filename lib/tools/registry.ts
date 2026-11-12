@@ -240,6 +240,6 @@ export async function getAllTools(): Promise<Record<string, ToolConfig>> {
         return { ...coreToolRegistry, ...seoToolRegistry };
     } catch (e) {
         console.error('Failed to load SEO registry, falling back to core tools', e);
-        return coreToolRegistry;
+        return { ...coreToolRegistry };
     }
 }

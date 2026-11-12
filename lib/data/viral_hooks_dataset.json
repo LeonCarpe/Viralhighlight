@@ -2,1538 +2,2101 @@
   {
     "category": "Tech",
     "hooks": [
-      "Wait! The 1 rule for land a FAANG job that nobody talks about",
-      "Why I will never listen to university professors about coding",
-      "Wait! The harsh truth about coding in 2025",
-      "Wait! Most developers will never achieve land a FAANG job. Here is why.",
-      "I stopped watching tutorials without building and this is what happened",
-      "Why watching tutorials without building is actually ruining your progress",
-      "Stop scrolling if you are one of these developers (must see)",
-      "Wait! 3 things I do every single day to land a FAANG job",
-      "Here is a closely guarded secret about coding (must see)",
-      "This is your sign to stop watching tutorials without building (must see)",
-      "This is why you cannot land a FAANG job (and how to fix it)",
-      "My 5 non-negotiable rules for coding (must see)",
-      "Wait! Stop watching tutorials without building. Do this instead to land a FAANG job",
-      "I wish I knew this before I started learning to code",
-      "Wait! Everything you know about coding is wrong",
-      "Wait! I found a cheat code for coding",
-      "Wait! My 5 non-negotiable rules for coding",
-      "Wait! Unlock the secret behind coding",
-      "This is your sign to stop watching tutorials without building",
-      "The top 4 resources to help you land a FAANG job (must see)",
-      "Why watching tutorials without building is actually ruining your progress (must see)",
-      "Are you making this deadly mistake with coding? (must see)",
-      "Wait! How to land a FAANG job in 30 days (step by step)",
-      "Wait! The real reason why most developers fail at learning to code",
-      "The biggest mistake developers make when trying to land a FAANG job (must see)",
-      "The harsh truth about coding in 2025",
-      "Everything you know about coding is wrong",
-      "4 warning signs you are failing at coding (must see)",
-      "This single shift changed my life: how I built a 6-figure app",
-      "I found a cheat code for coding (must see)",
-      "Here is a closely guarded secret about coding",
-      "The exact framework I used to land a FAANG job",
-      "My entire strategy for learning to code revealed in 60 seconds (must see)",
-      "If you want to land a FAANG job, listen to this carefully",
-      "The top 4 resources to help you land a FAANG job",
-      "Wait! I went from struggling to landed a 50k job. Here is how.",
-      "Do not start learning to code until you fix this mistake",
-      "The 1 rule for land a FAANG job that nobody talks about",
-      "If you want to land a FAANG job, you need to hear this reality check (must see)",
-      "The secret to land a FAANG job that university professors do not want you to know",
-      "They are lying to you about coding. Here is the truth.",
-      "Wait! They are lying to you about coding. Here is the truth.",
-      "Wait! Nobody tells you this about coding",
-      "This hidden trick will help you land a FAANG job instantly (must see)",
-      "If you want to land a FAANG job, you need to hear this reality check",
-      "The secret to land a FAANG job that university professors do not want you to know (must see)",
-      "Unlock the secret behind coding (must see)",
-      "Wait! This hidden trick will help you land a FAANG job instantly",
-      "I found a cheat code for coding",
-      "I went from struggling to landed a 50k job. Here is how.",
-      "This hidden trick will help you land a FAANG job instantly",
-      "3 mistakes developers always make when coding",
-      "My entire strategy for learning to code revealed in 60 seconds",
-      "Stop watching tutorials without building. Do this instead to land a FAANG job",
-      "Wait! This is your sign to stop watching tutorials without building",
-      "Do not start learning to code until you fix this mistake (must see)",
-      "What the top 1% of developers do differently (must see)",
-      "Wait! If you want to land a FAANG job, you need to hear this reality check",
-      "Why I will never listen to university professors about coding (must see)",
-      "Most developers will never achieve land a FAANG job. Here is why. (must see)",
-      "Stop making this 1 massive mistake when learning to code (must see)",
-      "Wait! I stopped watching tutorials without building and this is what happened",
-      "Wait! The exact framework I used to land a FAANG job",
-      "The exact framework I used to land a FAANG job (must see)",
-      "Wait! Stop making this 1 massive mistake when learning to code",
-      "I wish I knew this before I started learning to code (must see)",
-      "This single shift changed my life: how I built a 6-figure app (must see)",
-      "Unpopular opinion: coding is terrible advice",
-      "Wait! This single shift changed my life: how I built a 6-figure app",
-      "Nobody tells you this about coding (must see)",
-      "Wait! 4 warning signs you are failing at coding",
-      "Wait! 5 tools for learning to code you need to try today",
-      "Wait! 3 mistakes developers always make when coding",
-      "Everything you know about coding is wrong (must see)",
-      "Wait! If you want to land a FAANG job, listen to this carefully",
-      "5 tools for learning to code you need to try today (must see)",
-      "Wait! Are you making this deadly mistake with coding?",
-      "Wait! Why watching tutorials without building is actually ruining your progress",
-      "4 warning signs you are failing at coding"
+      {
+        "topic": "Prompt engineering",
+        "hook": "The prompt with the most detail gave me the worst code I've ever shipped."
+      },
+      {
+        "topic": "Python basics",
+        "hook": "I rewrote my first Python script in 40 minutes after three weeks of tutorials."
+      },
+      {
+        "topic": "Laptop buying",
+        "hook": "Mistake I made buying a gaming laptop: I checked the GPU and skipped the cooling."
+      },
+      {
+        "topic": "Career switch",
+        "hook": "I was a bartender for six years, then I landed my first dev job at 31."
+      },
+      {
+        "topic": "Phone upgrade",
+        "hook": "POV: you swapped your iPhone for an Android for one week and came back crying."
+      },
+      {
+        "topic": "Smart home",
+        "hook": "Challenge: can I make my whole apartment smart for under $100 this weekend?"
+      },
+      {
+        "topic": "Coding myths",
+        "hook": "Myth: you need a computer science degree to get hired as a software engineer."
+      },
+      {
+        "topic": "AI tools",
+        "hook": "Comparison: Claude versus ChatGPT for debugging a React bug, and the winner surprised me."
+      },
+      {
+        "topic": "Wireless earbuds",
+        "hook": "These forty-dollar earbuds beat my two-hundred-dollar pair on one thing: the mic."
+      },
+      {
+        "topic": "Learning to code",
+        "hook": "I'd give myself 90 days to get a junior developer job, so here's the plan."
+      },
+      {
+        "topic": "Battery life",
+        "hook": "Your phone battery dies fast because of one setting most people never check."
+      },
+      {
+        "topic": "Git mistakes",
+        "hook": "Stop running git push --force on main, I learned that the hard way at 2 a.m."
+      },
+      {
+        "topic": "Tech careers",
+        "hook": "Nobody tells new grads that the best engineers I know spend half their day reading."
+      },
+      {
+        "topic": "Holiday gadgets",
+        "hook": "Black Friday gadget I'd actually buy again: a $29 USB-C hub with three ports."
+      },
+      {
+        "topic": "Year-end review",
+        "hook": "I tracked every app I opened for 90 days and deleted 31 of them."
+      },
+      {
+        "topic": "Python tips",
+        "hook": "Story time: my Python script crashed production, and the fix was one missing comma."
+      },
+      {
+        "topic": "Local AI",
+        "hook": "Running an AI model on my old gaming PC cost me zero dollars a month."
+      },
+      {
+        "topic": "Desk setup",
+        "hook": "Your desk setup doesn't need a $2,000 monitor arm, it needs better lighting."
+      },
+      {
+        "topic": "Web dev",
+        "hook": "Challenge: build a working landing page in one hour using only AI and no copy-pasting."
+      },
+      {
+        "topic": "Tech interviews",
+        "hook": "Interview tip from a hiring manager: they care more about how you debug than what you know."
+      },
+      {
+        "topic": "New Year goals",
+        "hook": "My 2027 resolution is to ship one tiny app a month, and here's why it works."
+      },
+      {
+        "topic": "Phone photography",
+        "hook": "Turn off this one camera setting and your phone photos look twice as sharp."
+      },
+      {
+        "topic": "Developer tools",
+        "hook": "The VS Code extension I trusted for two years quietly slowed my laptop to a crawl."
+      },
+      {
+        "topic": "Smartwatch buying",
+        "hook": "Would you pay $400 for a smartwatch that does one thing well? I did, and I regret it."
+      },
+      {
+        "topic": "Holiday tech",
+        "hook": "Gift a Raspberry Pi this holiday season and watch your nephew build a robot by February."
+      }
     ]
   },
   {
     "category": "Finance",
     "hooks": [
-      "Wait! If you want to retire early, listen to this carefully",
-      "I stopped keeping money in a savings account and this is what happened",
-      "Nobody tells you this about investing",
-      "They are lying to you about investing. Here is the truth. (must see)",
-      "The 1 rule for retire early that nobody talks about",
-      "Why keeping money in a savings account is actually ruining your progress (must see)",
-      "I wish I knew this before I started stock market investing",
-      "Wait! Do not start stock market investing until you fix this mistake",
-      "Do not start stock market investing until you fix this mistake",
-      "Wait! If you want to retire early, you need to hear this reality check",
-      "I found a cheat code for investing (must see)",
-      "The real reason why most investors fail at stock market investing",
-      "Wait! Stop making this 1 massive mistake when stock market investing",
-      "Wait! Most investors will never achieve retire early. Here is why.",
-      "5 tools for stock market investing you need to try today (must see)",
-      "Wait! The real reason why most investors fail at stock market investing",
-      "Wait! I found a cheat code for investing",
-      "Stop scrolling if you are one of these investors",
-      "Wait! Why I will never listen to traditional banks about investing",
-      "How to retire early in 30 days (step by step) (must see)",
-      "Wait! I wish I knew this before I started stock market investing",
-      "The secret to retire early that traditional banks do not want you to know",
-      "I went from struggling to became debt-free. Here is how. (must see)",
-      "Wait! Stop scrolling if you are one of these investors",
-      "Wait! The secret to retire early that traditional banks do not want you to know",
-      "The real reason why most investors fail at stock market investing (must see)",
-      "If you want to retire early, listen to this carefully (must see)",
-      "If you want to retire early, listen to this carefully",
-      "The top 4 resources to help you retire early",
-      "Wait! I went from struggling to became debt-free. Here is how.",
-      "This hidden trick will help you retire early instantly",
-      "Are you making this deadly mistake with investing? (must see)",
-      "Wait! Unpopular opinion: investing is terrible advice",
-      "Wait! I stopped keeping money in a savings account and this is what happened",
-      "This single shift changed my life: how I hit 1M net worth",
-      "This is why you cannot retire early (and how to fix it) (must see)",
-      "My entire strategy for stock market investing revealed in 60 seconds",
-      "Wait! Everything you know about investing is wrong",
-      "Unpopular opinion: investing is terrible advice",
-      "Wait! Are you making this deadly mistake with investing?",
-      "Stop keeping money in a savings account. Do this instead to retire early (must see)",
-      "5 tools for stock market investing you need to try today",
-      "The top 4 resources to help you retire early (must see)",
-      "Wait! The top 4 resources to help you retire early",
-      "The biggest mistake investors make when trying to retire early (must see)",
-      "Everything you know about investing is wrong",
-      "Are you making this deadly mistake with investing?",
-      "3 mistakes investors always make when investing (must see)",
-      "The harsh truth about investing in 2025 (must see)",
-      "Unlock the secret behind investing (must see)",
-      "Unlock the secret behind investing",
-      "The biggest mistake investors make when trying to retire early",
-      "Wait! The exact framework I used to retire early",
-      "If you want to retire early, you need to hear this reality check (must see)",
-      "This hidden trick will help you retire early instantly (must see)",
-      "My entire strategy for stock market investing revealed in 60 seconds (must see)",
-      "I went from struggling to became debt-free. Here is how.",
-      "Wait! If you are stock market investing, you are probably doing this wrong",
-      "The exact framework I used to retire early",
-      "If you are stock market investing, you are probably doing this wrong (must see)",
-      "Stop making this 1 massive mistake when stock market investing",
-      "This is your sign to stop keeping money in a savings account (must see)",
-      "Wait! This single shift changed my life: how I hit 1M net worth",
-      "Wait! My 5 non-negotiable rules for investing",
-      "3 things I do every single day to retire early",
-      "Nobody tells you this about investing (must see)",
-      "Wait! 4 warning signs you are failing at investing",
-      "Stop scrolling if you are one of these investors (must see)",
-      "Here is a closely guarded secret about investing",
-      "If you want to retire early, you need to hear this reality check"
+      {
+        "topic": "Tracking spending",
+        "hook": "I tracked every dollar for 90 days and the number that shocked me was not my rent."
+      },
+      {
+        "topic": "Emergency fund",
+        "hook": "Most people think a 3-month emergency fund is enough, but my car repair proved otherwise."
+      },
+      {
+        "topic": "Credit card payoff",
+        "hook": "Paying only the minimum on a card at 24 percent APR cost me four years of my life."
+      },
+      {
+        "topic": "Index fund investing",
+        "hook": "I put 400 dollars a month into an index fund and forgot about it for two years."
+      },
+      {
+        "topic": "Budget building",
+        "hook": "Stop making a budget with a number you hope to hit, build it from last month's receipts."
+      },
+      {
+        "topic": "Debt snowball vs avalanche",
+        "hook": "Comparing my debt snowball to my friend's avalanche method, and the results were not close."
+      },
+      {
+        "topic": "Side hustle income",
+        "hook": "My side hustle paid 1,240 dollars last month and I saved every single cent of it."
+      },
+      {
+        "topic": "Black Friday spending",
+        "hook": "Black Friday is coming, so here is the one rule that keeps my spending under control."
+      },
+      {
+        "topic": "Roth IRA basics",
+        "hook": "POV: you are 22 and just learned a Roth IRA lets your money grow tax free forever."
+      },
+      {
+        "topic": "Grocery budgeting",
+        "hook": "Our family of four eats for 380 dollars a month, and yes, I will show you the list."
+      },
+      {
+        "topic": "Money mindset",
+        "hook": "Nobody told me that feeling broke and being broke are two different problems."
+      },
+      {
+        "topic": "No-spend challenge",
+        "hook": "Day one of the 30-day no-spend challenge, and my coffee budget is already in trouble."
+      },
+      {
+        "topic": "Credit score repair",
+        "hook": "Lenders stopped asking about my income after I fixed this one number on my report."
+      },
+      {
+        "topic": "Starting to invest",
+        "hook": "Stop waiting until you have 5,000 dollars to start investing, because 50 dollars works too."
+      },
+      {
+        "topic": "Holiday gift savings",
+        "hook": "Holiday gifts never surprise me anymore since I started saving for them in March."
+      },
+      {
+        "topic": "Debt payoff story",
+        "hook": "I was 38 thousand dollars in credit card debt at 26 and I paid it all off in 31 months."
+      },
+      {
+        "topic": "Year-end subscription audit",
+        "hook": "Before the year ends, I'm checking every subscription I forgot I was paying for."
+      },
+      {
+        "topic": "Cash envelope method",
+        "hook": "Cash envelopes sound old school, but they stopped my weekend takeout habit cold."
+      },
+      {
+        "topic": "Zero-based budgeting",
+        "hook": "Zero-based budgeting beat the 50/30/20 rule for me, and here is the math."
+      },
+      {
+        "topic": "Streaming subscription cuts",
+        "hook": "Canceling three streaming services saved me 47 dollars a month without missing a single show."
+      },
+      {
+        "topic": "Paycheck to paycheck",
+        "hook": "POV: the bank app says negative and payday is still three days away."
+      },
+      {
+        "topic": "Dollar cost averaging",
+        "hook": "Dollar cost averaging sounds boring until you see what 25 dollars every Friday becomes."
+      },
+      {
+        "topic": "Money talk couples",
+        "hook": "My partner and I argued about money for six years until we did this one exercise."
+      },
+      {
+        "topic": "Grocery spending limit",
+        "hook": "Challenge: live on 30 dollars of groceries this week and I will report what went wrong."
+      },
+      {
+        "topic": "New Year resolutions",
+        "hook": "New Year money resolutions fail by February, so I built mine around a single weekly check-in."
+      }
     ]
   },
   {
     "category": "Fitness",
     "hooks": [
-      "This is why you cannot get abs (and how to fix it) (must see)",
-      "Nobody tells you this about weight loss",
-      "The 1 rule for get abs that nobody talks about (must see)",
-      "I wish I knew this before I started bodybuilding",
-      "If you want to get abs, listen to this carefully (must see)",
-      "Stop making this 1 massive mistake when bodybuilding (must see)",
-      "Wait! Here is a closely guarded secret about weight loss",
-      "The top 4 resources to help you get abs",
-      "3 things I do every single day to get abs",
-      "This is your sign to stop doing hours of cardio (must see)",
-      "Wait! 4 warning signs you are failing at weight loss",
-      "3 mistakes beginners always make when weight loss",
-      "Wait! Nobody tells you this about weight loss",
-      "4 warning signs you are failing at weight loss (must see)",
-      "The exact framework I used to get abs",
-      "4 warning signs you are failing at weight loss",
-      "Most beginners will never achieve get abs. Here is why. (must see)",
-      "My entire strategy for bodybuilding revealed in 60 seconds",
-      "If you are bodybuilding, you are probably doing this wrong (must see)",
-      "Wait! The harsh truth about weight loss in 2025",
-      "The harsh truth about weight loss in 2025",
-      "The secret to get abs that expensive trainers do not want you to know (must see)",
-      "If you want to get abs, you need to hear this reality check",
-      "This is why you cannot get abs (and how to fix it)",
-      "Stop scrolling if you are one of these beginners (must see)",
-      "3 mistakes beginners always make when weight loss (must see)",
-      "The biggest mistake beginners make when trying to get abs (must see)",
-      "The real reason why most beginners fail at bodybuilding (must see)",
-      "This hidden trick will help you get abs instantly",
-      "Wait! 3 mistakes beginners always make when weight loss",
-      "Wait! The top 4 resources to help you get abs",
-      "Everything you know about weight loss is wrong (must see)",
-      "The exact framework I used to get abs (must see)",
-      "Wait! This is your sign to stop doing hours of cardio",
-      "Everything you know about weight loss is wrong",
-      "Stop doing hours of cardio. Do this instead to get abs (must see)",
-      "I found a cheat code for weight loss",
-      "Wait! The exact framework I used to get abs",
-      "Wait! If you are bodybuilding, you are probably doing this wrong",
-      "Nobody tells you this about weight loss (must see)",
-      "Wait! This hidden trick will help you get abs instantly",
-      "Wait! 3 things I do every single day to get abs",
-      "The 1 rule for get abs that nobody talks about",
-      "If you want to get abs, you need to hear this reality check (must see)",
-      "Wait! I went from struggling to transformed my physique. Here is how.",
-      "The secret to get abs that expensive trainers do not want you to know",
-      "Stop making this 1 massive mistake when bodybuilding",
-      "Wait! Everything you know about weight loss is wrong",
-      "Do not start bodybuilding until you fix this mistake (must see)",
-      "Wait! The biggest mistake beginners make when trying to get abs",
-      "Wait! This single shift changed my life: how I lost 50 lbs",
-      "Stop doing hours of cardio. Do this instead to get abs",
-      "Unlock the secret behind weight loss (must see)",
-      "What the top 1% of beginners do differently",
-      "Wait! Stop doing hours of cardio. Do this instead to get abs",
-      "Why I will never listen to expensive trainers about weight loss (must see)",
-      "Wait! I found a cheat code for weight loss",
-      "Unpopular opinion: weight loss is terrible advice (must see)",
-      "Wait! Unpopular opinion: weight loss is terrible advice",
-      "If you want to get abs, listen to this carefully",
-      "5 tools for bodybuilding you need to try today (must see)",
-      "Wait! I wish I knew this before I started bodybuilding",
-      "My 5 non-negotiable rules for weight loss (must see)",
-      "Wait! Unlock the secret behind weight loss",
-      "Wait! How to get abs in 30 days (step by step)",
-      "Stop scrolling if you are one of these beginners",
-      "I found a cheat code for weight loss (must see)",
-      "5 tools for bodybuilding you need to try today",
-      "Unpopular opinion: weight loss is terrible advice",
-      "Wait! Why I will never listen to expensive trainers about weight loss",
-      "They are lying to you about weight loss. Here is the truth. (must see)",
-      "This is your sign to stop doing hours of cardio"
+      {
+        "topic": "Protein myth",
+        "hook": "You do not need a protein shake within 30 minutes of lifting, and my gym logs prove it."
+      },
+      {
+        "topic": "Squat depth",
+        "hook": "I squatted to parallel for 6 months and my knees stopped hurting."
+      },
+      {
+        "topic": "Pull-up progress",
+        "hook": "Three years ago I could not do one pull-up, so I started with the stupidest possible exercise."
+      },
+      {
+        "topic": "Cardio timing",
+        "hook": "Running slower on your easy days will get you faster than any speed workout you try."
+      },
+      {
+        "topic": "Home workout",
+        "hook": "Stop doing burpees for cardio in your apartment, your neighbor hears every single jump."
+      },
+      {
+        "topic": "Gym beginners",
+        "hook": "Machines feel safer than free weights, but a goblet squat teaches you more than the leg press."
+      },
+      {
+        "topic": "Rest days",
+        "hook": "Rest day does not mean couch day, and I walk 10,000 steps on every single one."
+      },
+      {
+        "topic": "Meal prep",
+        "hook": "I will eat the same chicken rice bowl for five days straight, and I want you to try it."
+      },
+      {
+        "topic": "Deadlift form",
+        "hook": "POV: your lower back finally stops yelling at you after you learn to brace properly."
+      },
+      {
+        "topic": "Running shoes",
+        "hook": "I cut my 5K time by ninety seconds in eight weeks without buying a single new pair of shoes."
+      },
+      {
+        "topic": "Protein timing",
+        "hook": "Your body does not need a 60 gram protein bomb at dinner, spread it across the day instead."
+      },
+      {
+        "topic": "Gym anxiety",
+        "hook": "The first time I walked into a gym, I sat in my car for forty minutes."
+      },
+      {
+        "topic": "Sleep recovery",
+        "hook": "Going from six to eight hours of sleep added more to my bench press than any program change."
+      },
+      {
+        "topic": "Hypertrophy reps",
+        "hook": "Lifting heavy is not the only way to build muscle, and light weights work if you push close to failure."
+      },
+      {
+        "topic": "Nutrition labels",
+        "hook": "Most people grab a granola bar thinking it is healthy, then find out it has more sugar than a donut."
+      },
+      {
+        "topic": "Running injuries",
+        "hook": "Try running three days a week for four weeks without increasing distance once, then tell me your knees feel different."
+      },
+      {
+        "topic": "Home gym budget",
+        "hook": "A 40 dollar resistance band beats a 400 dollar treadmill for building your glutes at home."
+      },
+      {
+        "topic": "Winter training",
+        "hook": "Winter is when most people quit the gym, so this is when my lifts go up the most."
+      },
+      {
+        "topic": "Black Friday gear",
+        "hook": "Black Friday gym deals are everywhere, but only buy gear that fixes a problem you already have."
+      },
+      {
+        "topic": "New Year resolution",
+        "hook": "Every January my gym fills up, so I plan my first six weeks around the people who quit."
+      },
+      {
+        "topic": "Year-end review",
+        "hook": "Before the year ends, I wrote down every workout I logged, and the numbers surprised me."
+      },
+      {
+        "topic": "Squat form",
+        "hook": "Stop letting your knees cave in on squats, because that mistake is quietly wrecking your hips."
+      },
+      {
+        "topic": "Plateau fix",
+        "hook": "Doing more cardio is usually the wrong fix when your bench press stalls for six weeks."
+      },
+      {
+        "topic": "Meal macros",
+        "hook": "Grilled chicken and rice versus a fast food chicken wrap, here is the honest macro breakdown."
+      },
+      {
+        "topic": "Burpee challenge",
+        "hook": "I did a 30 day burpee challenge and my coach told me to stop after week two."
+      }
     ]
   },
   {
     "category": "Business",
     "hooks": [
-      "I went from struggling to automated my income. Here is how.",
-      "The top 4 resources to help you hit 0k months",
-      "My entire strategy for business growth revealed in 60 seconds",
-      "The top 4 resources to help you hit 0k months (must see)",
-      "This hidden trick will help you hit 0k months instantly (must see)",
-      "Wait! I found a cheat code for sales",
-      "Wait! My entire strategy for business growth revealed in 60 seconds",
-      "Stop working 80 hours a week. Do this instead to hit 0k months (must see)",
-      "Wait! This is your sign to stop working 80 hours a week",
-      "My 5 non-negotiable rules for sales (must see)",
-      "Wait! 5 tools for business growth you need to try today",
-      "Wait! If you want to hit 0k months, you need to hear this reality check",
-      "Wait! Unpopular opinion: sales is terrible advice",
-      "If you are business growth, you are probably doing this wrong (must see)",
-      "I wish I knew this before I started business growth",
-      "Wait! Stop scrolling if you are one of these entrepreneurs",
-      "I stopped working 80 hours a week and this is what happened",
-      "Wait! How to hit 0k months in 30 days (step by step)",
-      "If you are business growth, you are probably doing this wrong",
-      "What the top 1% of entrepreneurs do differently (must see)",
-      "Wait! My 5 non-negotiable rules for sales",
-      "Wait! This hidden trick will help you hit 0k months instantly",
-      "Stop scrolling if you are one of these entrepreneurs (must see)",
-      "They are lying to you about sales. Here is the truth.",
-      "How to hit 0k months in 30 days (step by step) (must see)",
-      "5 tools for business growth you need to try today (must see)",
-      "Do not start business growth until you fix this mistake (must see)",
-      "Everything you know about sales is wrong",
-      "Wait! Stop making this 1 massive mistake when business growth",
-      "Unpopular opinion: sales is terrible advice",
-      "This single shift changed my life: how I scaled my agency",
-      "This is why you cannot hit 0k months (and how to fix it) (must see)",
-      "Stop scrolling if you are one of these entrepreneurs",
-      "Why I will never listen to business gurus about sales (must see)",
-      "Nobody tells you this about sales (must see)",
-      "Wait! 3 mistakes entrepreneurs always make when sales",
-      "Are you making this deadly mistake with sales? (must see)",
-      "My 5 non-negotiable rules for sales",
-      "This single shift changed my life: how I scaled my agency (must see)",
-      "Wait! If you want to hit 0k months, listen to this carefully",
-      "Wait! The top 4 resources to help you hit 0k months",
-      "Wait! What the top 1% of entrepreneurs do differently",
-      "4 warning signs you are failing at sales",
-      "The harsh truth about sales in 2025 (must see)",
-      "Most entrepreneurs will never achieve hit 0k months. Here is why. (must see)",
-      "Do not start business growth until you fix this mistake",
-      "Wait! If you are business growth, you are probably doing this wrong",
-      "Stop making this 1 massive mistake when business growth",
-      "Nobody tells you this about sales",
-      "3 mistakes entrepreneurs always make when sales (must see)",
-      "Wait! I wish I knew this before I started business growth",
-      "Wait! Here is a closely guarded secret about sales",
-      "Why working 80 hours a week is actually ruining your progress",
-      "The secret to hit 0k months that business gurus do not want you to know",
-      "The biggest mistake entrepreneurs make when trying to hit 0k months (must see)",
-      "Wait! Stop working 80 hours a week. Do this instead to hit 0k months",
-      "Wait! Everything you know about sales is wrong",
-      "I wish I knew this before I started business growth (must see)",
-      "I stopped working 80 hours a week and this is what happened (must see)",
-      "Wait! Why working 80 hours a week is actually ruining your progress",
-      "I found a cheat code for sales",
-      "Wait! I stopped working 80 hours a week and this is what happened",
-      "Stop working 80 hours a week. Do this instead to hit 0k months",
-      "If you want to hit 0k months, you need to hear this reality check",
-      "3 things I do every single day to hit 0k months (must see)",
-      "Here is a closely guarded secret about sales (must see)",
-      "Wait! I went from struggling to automated my income. Here is how.",
-      "Wait! The real reason why most entrepreneurs fail at business growth",
-      "Wait! Most entrepreneurs will never achieve hit 0k months. Here is why."
+      {
+        "topic": "Cold outreach",
+        "hook": "I sent 200 cold emails last month and only one person replied, so here's what I changed."
+      },
+      {
+        "topic": "Freelance pricing",
+        "hook": "Most freelancers underprice by 40 percent, and I learned that the hard way."
+      },
+      {
+        "topic": "Side hustle income",
+        "hook": "I made my first 1,000 dollars from a side hustle in 23 days."
+      },
+      {
+        "topic": "Small business budget",
+        "hook": "Stop calling it a budget if you never look at it after the first week."
+      },
+      {
+        "topic": "Bakery turnaround",
+        "hook": "Two years ago my bakery was quietly losing money every single Tuesday."
+      },
+      {
+        "topic": "Sales first call",
+        "hook": "Everyone says pitch on the first call, and that advice is costing you deals."
+      },
+      {
+        "topic": "Startup validation",
+        "hook": "Before I wrote a single line of code, I got 37 people to pay me."
+      },
+      {
+        "topic": "Job versus business",
+        "hook": "Keeping my 9-to-5 felt safe, until I did the math on what it actually paid per hour."
+      },
+      {
+        "topic": "Client retention",
+        "hook": "POV: you just lost your best client because you forgot to send one invoice reminder."
+      },
+      {
+        "topic": "Inventory mistakes",
+        "hook": "The mistake that cost my online shop 3,000 dollars was ordering stock by gut feeling."
+      },
+      {
+        "topic": "Black Friday prep",
+        "hook": "Black Friday starts in two weeks, and most small shops are still guessing their inventory."
+      },
+      {
+        "topic": "Year-end expenses",
+        "hook": "I reviewed my business numbers for 2026 and found one expense that was quietly killing margins."
+      },
+      {
+        "topic": "Cash flow habit",
+        "hook": "Challenge: go one month without checking your bank balance and see what happens to your spending."
+      },
+      {
+        "topic": "Sales objections",
+        "hook": "Nobody tells you that the word no usually means not yet, so ask this instead."
+      },
+      {
+        "topic": "First hire",
+        "hook": "My first hire lasted nine days, and the mistake was mine, not his."
+      },
+      {
+        "topic": "Pricing page",
+        "hook": "Here is the exact pricing page layout that turned 2 percent of visitors into paying customers."
+      },
+      {
+        "topic": "Founder routine",
+        "hook": "Forget the 5 a.m. founder routine, the 20-minute planning block I do at night changed everything."
+      },
+      {
+        "topic": "Local service reviews",
+        "hook": "I'm a plumber, and one review reply got me three new jobs in one week."
+      },
+      {
+        "topic": "Client red flags",
+        "hook": "Three phrases in a client's first email tell you the project will never get paid."
+      },
+      {
+        "topic": "Team meetings",
+        "hook": "Cancel your Monday all-hands and replace it with a five-line written update instead."
+      },
+      {
+        "topic": "Product photos",
+        "hook": "A boring product photo on a plain table outsold my styled shots by three to one."
+      },
+      {
+        "topic": "Business credit",
+        "hook": "Myth: you need a perfect credit score before a small business loan will say yes."
+      },
+      {
+        "topic": "Holiday sourcing",
+        "hook": "I asked the candle shop owner next door how she sells out every December."
+      },
+      {
+        "topic": "Restaurant food cost",
+        "hook": "Your food cost is quietly eating your profit, and one menu item is the culprit."
+      },
+      {
+        "topic": "Email newsletter",
+        "hook": "Stop sending weekly newsletters nobody opens, and send one useful email per month."
+      }
     ]
   },
   {
     "category": "Marketing",
     "hooks": [
-      "Most Marketing enthusiasts will never achieve succeed in Marketing. Here is why. (must see)",
-      "3 things I do every single day to succeed in Marketing (must see)",
-      "The real reason why most Marketing enthusiasts fail at practicing Marketing (must see)",
-      "This single shift changed my life: how I mastered Marketing",
-      "How to succeed in Marketing in 30 days (step by step) (must see)",
-      "This is why you cannot succeed in Marketing (and how to fix it)",
-      "The biggest mistake Marketing enthusiasts make when trying to succeed in Marketing",
-      "The top 4 resources to help you succeed in Marketing",
-      "Wait! This is why you cannot succeed in Marketing (and how to fix it)",
-      "Stop making this 1 massive mistake when practicing Marketing (must see)",
-      "Wait! Here is a closely guarded secret about Marketing",
-      "Wait! If you want to succeed in Marketing, you need to hear this reality check",
-      "Wait! Most Marketing enthusiasts will never achieve succeed in Marketing. Here is why.",
-      "4 warning signs you are failing at Marketing",
-      "The biggest mistake Marketing enthusiasts make when trying to succeed in Marketing (must see)",
-      "Wait! Unlock the secret behind Marketing",
-      "Wait! Nobody tells you this about Marketing",
-      "I found a cheat code for Marketing",
-      "Wait! I wish I knew this before I started practicing Marketing",
-      "My entire strategy for practicing Marketing revealed in 60 seconds (must see)",
-      "Everything you know about Marketing is wrong",
-      "Wait! The real reason why most Marketing enthusiasts fail at practicing Marketing",
-      "The 1 rule for succeed in Marketing that nobody talks about",
-      "Are you making this deadly mistake with Marketing?",
-      "Unlock the secret behind Marketing",
-      "Wait! This single shift changed my life: how I mastered Marketing",
-      "If you want to succeed in Marketing, listen to this carefully (must see)",
-      "They are lying to you about Marketing. Here is the truth.",
-      "The exact framework I used to succeed in Marketing",
-      "4 warning signs you are failing at Marketing (must see)",
-      "Wait! If you are practicing Marketing, you are probably doing this wrong",
-      "Here is a closely guarded secret about Marketing (must see)",
-      "I found a cheat code for Marketing (must see)",
-      "Why following Marketing trends is actually ruining your progress (must see)",
-      "Wait! Stop following Marketing trends. Do this instead to succeed in Marketing",
-      "Wait! Why I will never listen to mainstream media about Marketing",
-      "I stopped following Marketing trends and this is what happened",
-      "Everything you know about Marketing is wrong (must see)",
-      "3 mistakes Marketing enthusiasts always make when Marketing",
-      "The secret to succeed in Marketing that mainstream media do not want you to know (must see)",
-      "Stop following Marketing trends. Do this instead to succeed in Marketing",
-      "Wait! My entire strategy for practicing Marketing revealed in 60 seconds",
-      "This single shift changed my life: how I mastered Marketing (must see)",
-      "Wait! 4 warning signs you are failing at Marketing",
-      "The 1 rule for succeed in Marketing that nobody talks about (must see)",
-      "This hidden trick will help you succeed in Marketing instantly",
-      "Stop scrolling if you are one of these Marketing enthusiasts (must see)",
-      "The harsh truth about Marketing in 2025 (must see)",
-      "Wait! My 5 non-negotiable rules for Marketing",
-      "The exact framework I used to succeed in Marketing (must see)",
-      "Wait! Everything you know about Marketing is wrong",
-      "Wait! They are lying to you about Marketing. Here is the truth.",
-      "This hidden trick will help you succeed in Marketing instantly (must see)",
-      "I stopped following Marketing trends and this is what happened (must see)",
-      "My entire strategy for practicing Marketing revealed in 60 seconds",
-      "My 5 non-negotiable rules for Marketing",
-      "I went from struggling to conquered Marketing. Here is how. (must see)",
-      "Wait! Unpopular opinion: Marketing is terrible advice",
-      "Stop making this 1 massive mistake when practicing Marketing",
-      "If you want to succeed in Marketing, you need to hear this reality check",
-      "Stop following Marketing trends. Do this instead to succeed in Marketing (must see)",
-      "The real reason why most Marketing enthusiasts fail at practicing Marketing",
-      "Wait! This is your sign to stop following Marketing trends",
-      "Wait! 3 mistakes Marketing enthusiasts always make when Marketing",
-      "Wait! The secret to succeed in Marketing that mainstream media do not want you to know",
-      "This is why you cannot succeed in Marketing (and how to fix it) (must see)",
-      "Wait! I stopped following Marketing trends and this is what happened",
-      "Stop scrolling if you are one of these Marketing enthusiasts",
-      "5 tools for practicing Marketing you need to try today",
-      "This is your sign to stop following Marketing trends (must see)"
+      {
+        "topic": "Posting consistency",
+        "hook": "I posted every day for 90 days and my views dropped by half, here is why."
+      },
+      {
+        "topic": "Brand voice",
+        "hook": "Your brand sounds like a robot because you wrote it in a meeting, not a DM."
+      },
+      {
+        "topic": "Ad budget",
+        "hook": "Stop boosting posts with five dollars a day, here is what I'd do with that money."
+      },
+      {
+        "topic": "Hook testing",
+        "hook": "I tested three opening lines on the same video and the boring one won by 4x."
+      },
+      {
+        "topic": "Email list growth",
+        "hook": "My first 500 email subscribers came from one free checklist, not a giveaway."
+      },
+      {
+        "topic": "Behind the scenes",
+        "hook": "I filmed my 5am bake for 14 days and the follower count doubled."
+      },
+      {
+        "topic": "Carousel posts",
+        "hook": "Carousels are dead, said everyone, right before my last one hit 80,000 saves."
+      },
+      {
+        "topic": "Personal branding",
+        "hook": "Nobody follows a logo, they follow the person who keeps showing up with a point of view."
+      },
+      {
+        "topic": "Headline writing",
+        "hook": "Your headline is doing 80 percent of the work, so write ten before you touch the body."
+      },
+      {
+        "topic": "Google Business profile",
+        "hook": "Fill in every field on your Google Business profile or Maps will rank your competitor first."
+      },
+      {
+        "topic": "Comment engagement",
+        "hook": "Reply to every comment in the first hour and watch the algorithm treat your post differently."
+      },
+      {
+        "topic": "Cafe ad copy",
+        "hook": "Last March my cafe ad got zero clicks, so I rewrote it as a letter from the owner."
+      },
+      {
+        "topic": "Meta ad creative",
+        "hook": "Three Meta ad hooks I'd kill in the first 48 hours if they weren't converting."
+      },
+      {
+        "topic": "Brand partnerships",
+        "hook": "Stop sending cold DMs to brands with a media kit that has no audience data."
+      },
+      {
+        "topic": "Keyword research",
+        "hook": "Search your target keyword on TikTok and copy the autocomplete suggestions into your captions."
+      },
+      {
+        "topic": "Content batching",
+        "hook": "Batching twelve videos in one Sunday session beat my daily posting schedule every single month."
+      },
+      {
+        "topic": "Email open rates",
+        "hook": "Your open rate is not a subject line problem, it is a sender name problem."
+      },
+      {
+        "topic": "Growth challenge",
+        "hook": "I'm giving myself 30 days to grow a brand page from zero, and I'm filming every failure."
+      },
+      {
+        "topic": "UGC creators",
+        "hook": "POV: a brand offers you 300 dollars for a video and they want full usage rights forever."
+      },
+      {
+        "topic": "Trend myths",
+        "hook": "Myth: jumping on every trend is the fastest way to lose your audience."
+      },
+      {
+        "topic": "Analytics review",
+        "hook": "Open your analytics every Friday and ask one question: which post made someone click?"
+      },
+      {
+        "topic": "Client pitching",
+        "hook": "The pitch deck that won me a 4,000 dollar retainer had only three slides and no logo."
+      },
+      {
+        "topic": "Community building",
+        "hook": "Build a Discord with 40 members before you ever post a single reel, I promise."
+      },
+      {
+        "topic": "Holiday campaigns",
+        "hook": "Black Friday emails made me 2,100 dollars in one afternoon, but only after I cut the discount."
+      },
+      {
+        "topic": "Year-end audit",
+        "hook": "Before New Year resolutions kick in, audit your last 12 months of posts in one spreadsheet."
+      }
     ]
   },
   {
     "category": "Productivity",
     "hooks": [
-      "The biggest mistake Productivity enthusiasts make when trying to succeed in Productivity (must see)",
-      "Do not start practicing Productivity until you fix this mistake (must see)",
-      "The real reason why most Productivity enthusiasts fail at practicing Productivity",
-      "5 tools for practicing Productivity you need to try today (must see)",
-      "Stop following Productivity trends. Do this instead to succeed in Productivity (must see)",
-      "Wait! The top 4 resources to help you succeed in Productivity",
-      "Wait! Why I will never listen to mainstream media about Productivity",
-      "This hidden trick will help you succeed in Productivity instantly (must see)",
-      "Wait! The harsh truth about Productivity in 2025",
-      "How to succeed in Productivity in 30 days (step by step)",
-      "This is why you cannot succeed in Productivity (and how to fix it) (must see)",
-      "Unpopular opinion: Productivity is terrible advice",
-      "3 mistakes Productivity enthusiasts always make when Productivity",
-      "Everything you know about Productivity is wrong",
-      "Wait! This single shift changed my life: how I mastered Productivity",
-      "Wait! Do not start practicing Productivity until you fix this mistake",
-      "Wait! I wish I knew this before I started practicing Productivity",
-      "Wait! Most Productivity enthusiasts will never achieve succeed in Productivity. Here is why.",
-      "If you want to succeed in Productivity, you need to hear this reality check (must see)",
-      "Do not start practicing Productivity until you fix this mistake",
-      "Wait! The exact framework I used to succeed in Productivity",
-      "Wait! Are you making this deadly mistake with Productivity?",
-      "Wait! Unlock the secret behind Productivity",
-      "3 mistakes Productivity enthusiasts always make when Productivity (must see)",
-      "I stopped following Productivity trends and this is what happened",
-      "Nobody tells you this about Productivity (must see)",
-      "Unlock the secret behind Productivity",
-      "How to succeed in Productivity in 30 days (step by step) (must see)",
-      "Are you making this deadly mistake with Productivity? (must see)",
-      "This is your sign to stop following Productivity trends",
-      "This single shift changed my life: how I mastered Productivity (must see)",
-      "3 things I do every single day to succeed in Productivity",
-      "Wait! Unpopular opinion: Productivity is terrible advice",
-      "If you are practicing Productivity, you are probably doing this wrong",
-      "If you want to succeed in Productivity, listen to this carefully (must see)",
-      "This is why you cannot succeed in Productivity (and how to fix it)",
-      "Wait! This is why you cannot succeed in Productivity (and how to fix it)",
-      "4 warning signs you are failing at Productivity (must see)",
-      "Everything you know about Productivity is wrong (must see)",
-      "Wait! 5 tools for practicing Productivity you need to try today",
-      "Stop scrolling if you are one of these Productivity enthusiasts (must see)",
-      "If you want to succeed in Productivity, you need to hear this reality check",
-      "Wait! Why following Productivity trends is actually ruining your progress",
-      "Stop making this 1 massive mistake when practicing Productivity (must see)",
-      "What the top 1% of Productivity enthusiasts do differently (must see)",
-      "The real reason why most Productivity enthusiasts fail at practicing Productivity (must see)",
-      "This single shift changed my life: how I mastered Productivity",
-      "Unpopular opinion: Productivity is terrible advice (must see)",
-      "Wait! How to succeed in Productivity in 30 days (step by step)",
-      "Wait! My entire strategy for practicing Productivity revealed in 60 seconds",
-      "Wait! Stop scrolling if you are one of these Productivity enthusiasts",
-      "I went from struggling to conquered Productivity. Here is how. (must see)",
-      "Wait! My 5 non-negotiable rules for Productivity",
-      "Wait! Everything you know about Productivity is wrong",
-      "Most Productivity enthusiasts will never achieve succeed in Productivity. Here is why.",
-      "Why I will never listen to mainstream media about Productivity",
-      "I went from struggling to conquered Productivity. Here is how.",
-      "The top 4 resources to help you succeed in Productivity",
-      "Wait! I stopped following Productivity trends and this is what happened",
-      "The 1 rule for succeed in Productivity that nobody talks about (must see)",
-      "They are lying to you about Productivity. Here is the truth.",
-      "Stop scrolling if you are one of these Productivity enthusiasts",
-      "My 5 non-negotiable rules for Productivity (must see)",
-      "Wait! 3 things I do every single day to succeed in Productivity"
+      {
+        "topic": "Morning routine",
+        "hook": "I cut my morning routine from ninety minutes to twelve, and nobody noticed a difference."
+      },
+      {
+        "topic": "Planner apps",
+        "hook": "Everyone says you need a fancy planner, but my free calendar app beat three paper ones."
+      },
+      {
+        "topic": "To-do lists",
+        "hook": "Your to-do list is making you less productive, and the fix takes two minutes."
+      },
+      {
+        "topic": "Phone distraction",
+        "hook": "Mistake I made for two years: I kept my phone on the desk during every single study session."
+      },
+      {
+        "topic": "Note-taking apps",
+        "hook": "Notion versus Obsidian: I used both for 60 days and only one stuck around."
+      },
+      {
+        "topic": "Weekly review",
+        "hook": "Sunday night, twenty-minute review, and my whole week stopped feeling like a mess."
+      },
+      {
+        "topic": "Pomodoro sessions",
+        "hook": "I set a timer for 25 minutes and wrote 1,400 words before my coffee got cold."
+      },
+      {
+        "topic": "Procrastination",
+        "hook": "Challenge: work on the thing you're dreading for just five minutes, then you can quit."
+      },
+      {
+        "topic": "Habit tracking",
+        "hook": "POV: you missed one day of your habit tracker and suddenly you're the problem."
+      },
+      {
+        "topic": "Study routine",
+        "hook": "Four hours of studying versus forty-five focused minutes: guess which one got me the A."
+      },
+      {
+        "topic": "Journaling habit",
+        "hook": "I wrote three sentences in a notebook every night for 100 days, and here's what changed."
+      },
+      {
+        "topic": "Calendar blocking",
+        "hook": "Your calendar is a lie until you block lunch, gym, and dinner like meetings."
+      },
+      {
+        "topic": "Tab overload",
+        "hook": "The mistake that killed my focus was keeping forty tabs open labeled to-do."
+      },
+      {
+        "topic": "Digital planners",
+        "hook": "Forget the aesthetic planner. The one I actually finish is a plain notes app."
+      },
+      {
+        "topic": "Exam study focus",
+        "hook": "Lock your phone in the kitchen for two hours and watch your exam score climb."
+      },
+      {
+        "topic": "Working from home",
+        "hook": "Nobody warned me that working from my couch would cost me two hours a day."
+      },
+      {
+        "topic": "Energy management",
+        "hook": "Do your hardest task first thing, because your brain is worst after lunch."
+      },
+      {
+        "topic": "Email habits",
+        "hook": "I check email twice a day now, and my inbox has never been emptier."
+      },
+      {
+        "topic": "Year-end review",
+        "hook": "Year-end review is where I found the three habits quietly eating my December."
+      },
+      {
+        "topic": "New Year systems",
+        "hook": "Skip the New Year resolutions in January and try this three-step system instead."
+      },
+      {
+        "topic": "Sleep and focus",
+        "hook": "Going to bed at eleven cost me more focus than any app ever helped."
+      },
+      {
+        "topic": "Single-tasking",
+        "hook": "Multitasking is a myth, and every time you switch tabs you lose minutes."
+      },
+      {
+        "topic": "Study groups",
+        "hook": "Three friends and one shared doc got me through finals, and we never met in person."
+      },
+      {
+        "topic": "Reading habit",
+        "hook": "I read twelve books in a year by reading only while my coffee brews."
+      },
+      {
+        "topic": "Time audit",
+        "hook": "Seven days of hourly tracking showed me where my afternoons actually disappear."
+      }
     ]
   },
   {
     "category": "Beauty",
     "hooks": [
-      "Wait! Everything you know about Beauty is wrong",
-      "This hidden trick will help you succeed in Beauty instantly",
-      "Most Beauty enthusiasts will never achieve succeed in Beauty. Here is why.",
-      "3 things I do every single day to succeed in Beauty",
-      "Wait! They are lying to you about Beauty. Here is the truth.",
-      "Wait! The real reason why most Beauty enthusiasts fail at practicing Beauty",
-      "Wait! Are you making this deadly mistake with Beauty?",
-      "Wait! If you are practicing Beauty, you are probably doing this wrong",
-      "I stopped following Beauty trends and this is what happened (must see)",
-      "Wait! This single shift changed my life: how I mastered Beauty",
-      "The biggest mistake Beauty enthusiasts make when trying to succeed in Beauty (must see)",
-      "The real reason why most Beauty enthusiasts fail at practicing Beauty",
-      "Stop scrolling if you are one of these Beauty enthusiasts",
-      "Wait! This hidden trick will help you succeed in Beauty instantly",
-      "My entire strategy for practicing Beauty revealed in 60 seconds",
-      "Why I will never listen to mainstream media about Beauty (must see)",
-      "I found a cheat code for Beauty",
-      "Nobody tells you this about Beauty (must see)",
-      "Wait! If you want to succeed in Beauty, you need to hear this reality check",
-      "This is your sign to stop following Beauty trends",
-      "I wish I knew this before I started practicing Beauty",
-      "Wait! Stop following Beauty trends. Do this instead to succeed in Beauty",
-      "The real reason why most Beauty enthusiasts fail at practicing Beauty (must see)",
-      "Here is a closely guarded secret about Beauty (must see)",
-      "Wait! My entire strategy for practicing Beauty revealed in 60 seconds",
-      "3 mistakes Beauty enthusiasts always make when Beauty (must see)",
-      "Stop following Beauty trends. Do this instead to succeed in Beauty",
-      "Why following Beauty trends is actually ruining your progress (must see)",
-      "Here is a closely guarded secret about Beauty",
-      "Unpopular opinion: Beauty is terrible advice (must see)",
-      "If you want to succeed in Beauty, you need to hear this reality check (must see)",
-      "Unpopular opinion: Beauty is terrible advice",
-      "Wait! I went from struggling to conquered Beauty. Here is how.",
-      "4 warning signs you are failing at Beauty (must see)",
-      "The secret to succeed in Beauty that mainstream media do not want you to know (must see)",
-      "They are lying to you about Beauty. Here is the truth.",
-      "Are you making this deadly mistake with Beauty? (must see)",
-      "Wait! This is why you cannot succeed in Beauty (and how to fix it)",
-      "The secret to succeed in Beauty that mainstream media do not want you to know",
-      "Wait! Most Beauty enthusiasts will never achieve succeed in Beauty. Here is why.",
-      "Wait! Stop scrolling if you are one of these Beauty enthusiasts",
-      "Wait! 3 things I do every single day to succeed in Beauty",
-      "Stop following Beauty trends. Do this instead to succeed in Beauty (must see)",
-      "I wish I knew this before I started practicing Beauty (must see)",
-      "Wait! This is your sign to stop following Beauty trends",
-      "Wait! Why I will never listen to mainstream media about Beauty",
-      "The exact framework I used to succeed in Beauty",
-      "The harsh truth about Beauty in 2025",
-      "This is why you cannot succeed in Beauty (and how to fix it) (must see)",
-      "Wait! Do not start practicing Beauty until you fix this mistake",
-      "If you want to succeed in Beauty, listen to this carefully",
-      "This single shift changed my life: how I mastered Beauty",
-      "Wait! Here is a closely guarded secret about Beauty",
-      "How to succeed in Beauty in 30 days (step by step) (must see)",
-      "What the top 1% of Beauty enthusiasts do differently",
-      "The biggest mistake Beauty enthusiasts make when trying to succeed in Beauty",
-      "Wait! Nobody tells you this about Beauty",
-      "Wait! 5 tools for practicing Beauty you need to try today",
-      "The top 4 resources to help you succeed in Beauty (must see)",
-      "The 1 rule for succeed in Beauty that nobody talks about (must see)",
-      "My entire strategy for practicing Beauty revealed in 60 seconds (must see)",
-      "Wait! The exact framework I used to succeed in Beauty",
-      "Everything you know about Beauty is wrong (must see)",
-      "The exact framework I used to succeed in Beauty (must see)",
-      "This single shift changed my life: how I mastered Beauty (must see)",
-      "This hidden trick will help you succeed in Beauty instantly (must see)",
-      "My 5 non-negotiable rules for Beauty (must see)",
-      "Stop making this 1 massive mistake when practicing Beauty (must see)",
-      "Unlock the secret behind Beauty (must see)",
-      "Wait! I wish I knew this before I started practicing Beauty"
+      {
+        "topic": "Cloudy day SPF",
+        "hook": "Stop skipping sunscreen on cloudy days, because UV rays still punch through the clouds."
+      },
+      {
+        "topic": "Retinol timeline",
+        "hook": "I used retinol every night for 90 days and my breakouts got worse before they got better."
+      },
+      {
+        "topic": "Drugstore dupe",
+        "hook": "This forty dollar serum has a drugstore twin for six dollars, and I did a side by side test."
+      },
+      {
+        "topic": "Gel manicure",
+        "hook": "Your gel manicure is not peeling because of the polish, it is peeling because of your cuticles."
+      },
+      {
+        "topic": "Beard oil myth",
+        "hook": "Beard oil does not make your beard grow faster, and I'm going to prove it with a ruler."
+      },
+      {
+        "topic": "Perfume layering",
+        "hook": "Spraying perfume on your wrists and rubbing them together will kill the top notes, so don't do it."
+      },
+      {
+        "topic": "Curl routine",
+        "hook": "My curl routine went from frizz to defined in one week after I changed one product."
+      },
+      {
+        "topic": "Acne patch test",
+        "hook": "I put a hydrocolloid patch on a single zit at 10 PM and woke up to this."
+      },
+      {
+        "topic": "Lip liner trick",
+        "hook": "Pick a lip liner one shade darker than your lipstick, and watch your color last three times longer."
+      },
+      {
+        "topic": "Razor burn",
+        "hook": "If you shave against the grain every morning, this is probably why your neck looks like a rash."
+      },
+      {
+        "topic": "Purple hair fade",
+        "hook": "Your purple hair fades in two weeks because you wash it with hot water, and that is fixable."
+      },
+      {
+        "topic": "Nail growth",
+        "hook": "Nobody told me that biting my nails was the reason my natural nails never grew past my fingertips."
+      },
+      {
+        "topic": "Eyeshadow speed challenge",
+        "hook": "Challenge: I'll do my full eye look in under five minutes with only drugstore brushes."
+      },
+      {
+        "topic": "Fragrance sampling",
+        "hook": "Sampling fragrances from a decant shop saved me around 400 dollars last year, and here is how."
+      },
+      {
+        "topic": "Beard shape",
+        "hook": "Three months of beard growth taught me that the shape matters more than the length."
+      },
+      {
+        "topic": "Dry skin fix",
+        "hook": "Dry skin is not a moisturizer problem for most people, it is a shower temperature problem."
+      },
+      {
+        "topic": "Black Friday skincare",
+        "hook": "Black Friday skincare deals are only worth it if you check the price history first."
+      },
+      {
+        "topic": "Foundation blind test",
+        "hook": "Drugstore foundation versus department store foundation, and the cheaper one won my blind test."
+      },
+      {
+        "topic": "POV skin reality",
+        "hook": "POV: you are 30 and finally realize your skin needs sunscreen more than serums."
+      },
+      {
+        "topic": "Holiday party makeup",
+        "hook": "Holiday party makeup that lasts from 6 PM until the last toast, using only three products."
+      },
+      {
+        "topic": "Bathroom product audit",
+        "hook": "I audited every product in my bathroom this December and threw out eleven that expired."
+      },
+      {
+        "topic": "New Year resolution",
+        "hook": "My New Year skincare resolution is one routine change per month, and I'll film every result."
+      },
+      {
+        "topic": "Hair oil scalp",
+        "hook": "Putting hair oil on your scalp when you have oily roots is why you feel greasy by lunch."
+      },
+      {
+        "topic": "Sunscreen split test",
+        "hook": "I wore sunscreen on only one side of my face for 30 days and filmed the difference."
+      },
+      {
+        "topic": "Hyaluronic acid layering",
+        "hook": "Hyaluronic acid will not hydrate your skin if you skip the moisturizer on top, and here is why."
+      }
     ]
   },
   {
     "category": "Travel",
     "hooks": [
-      "Unlock the secret behind Travel (must see)",
-      "What the top 1% of Travel enthusiasts do differently",
-      "3 things I do every single day to succeed in Travel (must see)",
-      "Wait! Most Travel enthusiasts will never achieve succeed in Travel. Here is why.",
-      "Wait! What the top 1% of Travel enthusiasts do differently",
-      "The harsh truth about Travel in 2025",
-      "Stop making this 1 massive mistake when practicing Travel (must see)",
-      "Wait! The real reason why most Travel enthusiasts fail at practicing Travel",
-      "Stop scrolling if you are one of these Travel enthusiasts",
-      "4 warning signs you are failing at Travel (must see)",
-      "I went from struggling to conquered Travel. Here is how. (must see)",
-      "My entire strategy for practicing Travel revealed in 60 seconds",
-      "Nobody tells you this about Travel",
-      "3 mistakes Travel enthusiasts always make when Travel",
-      "Are you making this deadly mistake with Travel?",
-      "Wait! The biggest mistake Travel enthusiasts make when trying to succeed in Travel",
-      "How to succeed in Travel in 30 days (step by step) (must see)",
-      "Do not start practicing Travel until you fix this mistake",
-      "Wait! Nobody tells you this about Travel",
-      "Wait! Why I will never listen to mainstream media about Travel",
-      "The 1 rule for succeed in Travel that nobody talks about",
-      "If you want to succeed in Travel, listen to this carefully (must see)",
-      "This single shift changed my life: how I mastered Travel (must see)",
-      "Wait! How to succeed in Travel in 30 days (step by step)",
-      "Wait! This is why you cannot succeed in Travel (and how to fix it)",
-      "Wait! Unpopular opinion: Travel is terrible advice",
-      "Why I will never listen to mainstream media about Travel",
-      "Wait! The exact framework I used to succeed in Travel",
-      "Here is a closely guarded secret about Travel (must see)",
-      "Wait! This hidden trick will help you succeed in Travel instantly",
-      "What the top 1% of Travel enthusiasts do differently (must see)",
-      "The exact framework I used to succeed in Travel (must see)",
-      "Wait! Do not start practicing Travel until you fix this mistake",
-      "Wait! The secret to succeed in Travel that mainstream media do not want you to know",
-      "Wait! I stopped following Travel trends and this is what happened",
-      "If you are practicing Travel, you are probably doing this wrong",
-      "The biggest mistake Travel enthusiasts make when trying to succeed in Travel",
-      "Wait! This is your sign to stop following Travel trends",
-      "Most Travel enthusiasts will never achieve succeed in Travel. Here is why.",
-      "Wait! I wish I knew this before I started practicing Travel",
-      "Why following Travel trends is actually ruining your progress (must see)",
-      "3 things I do every single day to succeed in Travel",
-      "Wait! Stop making this 1 massive mistake when practicing Travel",
-      "My entire strategy for practicing Travel revealed in 60 seconds (must see)",
-      "This hidden trick will help you succeed in Travel instantly",
-      "This is why you cannot succeed in Travel (and how to fix it)",
-      "They are lying to you about Travel. Here is the truth. (must see)",
-      "Wait! Are you making this deadly mistake with Travel?",
-      "This hidden trick will help you succeed in Travel instantly (must see)",
-      "Wait! The harsh truth about Travel in 2025",
-      "The real reason why most Travel enthusiasts fail at practicing Travel",
-      "Wait! This single shift changed my life: how I mastered Travel",
-      "Wait! 3 mistakes Travel enthusiasts always make when Travel",
-      "Everything you know about Travel is wrong",
-      "Wait! Unlock the secret behind Travel",
-      "Wait! They are lying to you about Travel. Here is the truth.",
-      "They are lying to you about Travel. Here is the truth.",
-      "Everything you know about Travel is wrong (must see)",
-      "The exact framework I used to succeed in Travel",
-      "If you want to succeed in Travel, listen to this carefully",
-      "I went from struggling to conquered Travel. Here is how.",
-      "Wait! I went from struggling to conquered Travel. Here is how.",
-      "This is your sign to stop following Travel trends (must see)",
-      "Stop following Travel trends. Do this instead to succeed in Travel (must see)",
-      "Wait! Here is a closely guarded secret about Travel",
-      "Stop scrolling if you are one of these Travel enthusiasts (must see)",
-      "Wait! Why following Travel trends is actually ruining your progress",
-      "The secret to succeed in Travel that mainstream media do not want you to know",
-      "If you want to succeed in Travel, you need to hear this reality check",
-      "Are you making this deadly mistake with Travel? (must see)",
-      "This is your sign to stop following Travel trends",
-      "Do not start practicing Travel until you fix this mistake (must see)",
-      "5 tools for practicing Travel you need to try today (must see)",
-      "Wait! I found a cheat code for Travel"
+      {
+        "topic": "Cheap flight timing",
+        "hook": "The cheapest day to book a flight is not the day you think, and I tested it for six months."
+      },
+      {
+        "topic": "Hostel booking mistake",
+        "hook": "Stop booking the top-rated hostel first, I learned that the hard way at 2 a.m. in Lisbon."
+      },
+      {
+        "topic": "Points for a year",
+        "hook": "I flew business class to Tokyo for 38,000 points, and my total cash spent was 47 dollars."
+      },
+      {
+        "topic": "Solo travel safety",
+        "hook": "Solo female travel is safer than your group chat thinks, here is the three-step check I run in every new city."
+      },
+      {
+        "topic": "Nomad visa myth",
+        "hook": "Myth: you need a special visa everywhere, but most of my 14 countries let me stay on a tourist stamp."
+      },
+      {
+        "topic": "Packing one bag",
+        "hook": "I packed for six weeks in Southeast Asia with one 30-liter backpack, and I wore the same three shirts every day."
+      },
+      {
+        "topic": "Airport lounge hack",
+        "hook": "Your credit card might already include airport lounge access, and most people never check the fine print."
+      },
+      {
+        "topic": "Hotel rate trick",
+        "hook": "Book the hotel refundable, then check the price again three days before you fly, because prices drop."
+      },
+      {
+        "topic": "Digital nomad income",
+        "hook": "Denver 9-to-5 versus Medellin remote job, and the one number that finally made me switch."
+      },
+      {
+        "topic": "Cheap flight alerts",
+        "hook": "Set one Google Flights alert for a flexible week, not a fixed date, and cheap weeks start popping up."
+      },
+      {
+        "topic": "Lisbon budget breakdown",
+        "hook": "I spent 62 euros a day in Lisbon for three weeks, and the biggest cost was not what you expect."
+      },
+      {
+        "topic": "Shoulder season trips",
+        "hook": "Going to Europe in late October saves more money than any coupon code I have ever used, I promise."
+      },
+      {
+        "topic": "Holiday travel timing",
+        "hook": "Flying on Christmas Day can drop your fare by a third, so skip the family debate and check the dates."
+      },
+      {
+        "topic": "Solo dinner strategy",
+        "hook": "Eating alone at a restaurant felt awful until I realized the bar seats are where locals actually talk."
+      },
+      {
+        "topic": "Pack list mistake",
+        "hook": "Stop packing full toiletry bottles, because you can buy shampoo in almost every country for less."
+      },
+      {
+        "topic": "Overnight bus challenge",
+        "hook": "I took only overnight buses for a week across Vietnam, and I'll show you exactly how I slept."
+      },
+      {
+        "topic": "Digital nomad POV",
+        "hook": "POV: your laptop dies in a Bali cafe, and the coworking space down the street becomes your office."
+      },
+      {
+        "topic": "Travel insurance warning",
+        "hook": "The travel insurance I skipped on a 12-day trip to Peru cost me 2,400 dollars in one ER visit."
+      },
+      {
+        "topic": "Hidden city ticket",
+        "hook": "Booking a flight that ends in a city you never plan to visit can save you money, and airlines hate it."
+      },
+      {
+        "topic": "New Year travel goal",
+        "hook": "My 2027 travel budget is 3,000 dollars, and here is how I plan to see three continents with it."
+      },
+      {
+        "topic": "Year-end travel review",
+        "hook": "Looking back at my 2026 trips, I spent less than 1,800 dollars and still saw nine countries."
+      },
+      {
+        "topic": "Storytime hostel theft",
+        "hook": "Storytime: a stranger in a Krakow hostel helped me recover my stolen passport in under an hour."
+      },
+      {
+        "topic": "Carry-on only rule",
+        "hook": "Carry-on only sounds impossible until you learn the one packing rule that saves me forty dollars every flight."
+      },
+      {
+        "topic": "Remote work wifi",
+        "hook": "Challenge: work remotely from a Chiang Mai cafe for seven days and see if the wifi holds up."
+      },
+      {
+        "topic": "Train vs flight",
+        "hook": "Bus or train from Berlin to Prague, I priced both for a month, and the cheapest option was not the fastest."
+      }
     ]
   },
   {
     "category": "Gaming",
     "hooks": [
-      "The biggest mistake Gaming enthusiasts make when trying to succeed in Gaming",
-      "Wait! The secret to succeed in Gaming that mainstream media do not want you to know",
-      "This is your sign to stop following Gaming trends",
-      "Wait! Here is a closely guarded secret about Gaming",
-      "Wait! I wish I knew this before I started practicing Gaming",
-      "Wait! This is why you cannot succeed in Gaming (and how to fix it)",
-      "Wait! Stop making this 1 massive mistake when practicing Gaming",
-      "Everything you know about Gaming is wrong (must see)",
-      "Stop scrolling if you are one of these Gaming enthusiasts",
-      "Wait! I stopped following Gaming trends and this is what happened",
-      "Unpopular opinion: Gaming is terrible advice (must see)",
-      "Why I will never listen to mainstream media about Gaming",
-      "Unlock the secret behind Gaming (must see)",
-      "Nobody tells you this about Gaming",
-      "Stop making this 1 massive mistake when practicing Gaming (must see)",
-      "Wait! 4 warning signs you are failing at Gaming",
-      "Wait! Nobody tells you this about Gaming",
-      "Wait! Unpopular opinion: Gaming is terrible advice",
-      "They are lying to you about Gaming. Here is the truth. (must see)",
-      "I found a cheat code for Gaming",
-      "4 warning signs you are failing at Gaming (must see)",
-      "My 5 non-negotiable rules for Gaming (must see)",
-      "The real reason why most Gaming enthusiasts fail at practicing Gaming",
-      "Wait! My entire strategy for practicing Gaming revealed in 60 seconds",
-      "This hidden trick will help you succeed in Gaming instantly (must see)",
-      "If you want to succeed in Gaming, you need to hear this reality check",
-      "Are you making this deadly mistake with Gaming? (must see)",
-      "Wait! Stop following Gaming trends. Do this instead to succeed in Gaming",
-      "I found a cheat code for Gaming (must see)",
-      "Wait! Everything you know about Gaming is wrong",
-      "The biggest mistake Gaming enthusiasts make when trying to succeed in Gaming (must see)",
-      "This is why you cannot succeed in Gaming (and how to fix it) (must see)",
-      "Wait! This is your sign to stop following Gaming trends",
-      "Wait! Stop scrolling if you are one of these Gaming enthusiasts",
-      "This hidden trick will help you succeed in Gaming instantly",
-      "3 things I do every single day to succeed in Gaming",
-      "5 tools for practicing Gaming you need to try today",
-      "The harsh truth about Gaming in 2025",
-      "How to succeed in Gaming in 30 days (step by step) (must see)",
-      "If you want to succeed in Gaming, listen to this carefully (must see)",
-      "Wait! 5 tools for practicing Gaming you need to try today",
-      "Why I will never listen to mainstream media about Gaming (must see)",
-      "The exact framework I used to succeed in Gaming",
-      "The 1 rule for succeed in Gaming that nobody talks about (must see)",
-      "Wait! The harsh truth about Gaming in 2025",
-      "I went from struggling to conquered Gaming. Here is how.",
-      "Wait! Why I will never listen to mainstream media about Gaming",
-      "I stopped following Gaming trends and this is what happened",
-      "If you want to succeed in Gaming, listen to this carefully",
-      "Wait! Are you making this deadly mistake with Gaming?",
-      "Wait! What the top 1% of Gaming enthusiasts do differently",
-      "I wish I knew this before I started practicing Gaming",
-      "This is your sign to stop following Gaming trends (must see)",
-      "Unpopular opinion: Gaming is terrible advice",
-      "Unlock the secret behind Gaming",
-      "Wait! If you want to succeed in Gaming, you need to hear this reality check",
-      "Here is a closely guarded secret about Gaming (must see)",
-      "Most Gaming enthusiasts will never achieve succeed in Gaming. Here is why. (must see)",
-      "The top 4 resources to help you succeed in Gaming (must see)",
-      "Wait! The real reason why most Gaming enthusiasts fail at practicing Gaming",
-      "The top 4 resources to help you succeed in Gaming",
-      "What the top 1% of Gaming enthusiasts do differently (must see)",
-      "If you are practicing Gaming, you are probably doing this wrong",
-      "Here is a closely guarded secret about Gaming",
-      "Why following Gaming trends is actually ruining your progress (must see)",
-      "5 tools for practicing Gaming you need to try today (must see)",
-      "Wait! If you want to succeed in Gaming, listen to this carefully",
-      "Do not start practicing Gaming until you fix this mistake",
-      "Most Gaming enthusiasts will never achieve succeed in Gaming. Here is why.",
-      "Wait! I went from struggling to conquered Gaming. Here is how."
+      {
+        "topic": "Controller deadzone",
+        "hook": "Your controller drift is probably the deadzone setting, not the stick, and it takes thirty seconds to check."
+      },
+      {
+        "topic": "Aim assist myths",
+        "hook": "People keep calling aim assist cheating, but I turned it off for a week and lost forty ranked games."
+      },
+      {
+        "topic": "Speedrun route optimization",
+        "hook": "Ran the same route forty times and cut eleven seconds by changing one jump."
+      },
+      {
+        "topic": "Mobile battery health",
+        "hook": "I played mobile games on the charger for six months and my battery health dropped to seventy-one percent."
+      },
+      {
+        "topic": "Save file loss",
+        "hook": "So my entire save file got wiped the night before my final boss, and I had to tell my brother."
+      },
+      {
+        "topic": "Indie game devlog",
+        "hook": "I spent 412 hours on a pixel platformer and the first playtest lasted nine minutes."
+      },
+      {
+        "topic": "Budget PC tweaks",
+        "hook": "Two hundred dollars of tweaks did more for my frame rate than a two hundred dollar GPU upgrade."
+      },
+      {
+        "topic": "Late night ranked",
+        "hook": "POV: it's 2 a.m., you're one more match from rank five, and your mic is still muted."
+      },
+      {
+        "topic": "Starter weapon challenge",
+        "hook": "I'm only using the starting pistol for an entire playthrough, no swaps, no shops, no excuses."
+      },
+      {
+        "topic": "Battle pass value",
+        "hook": "Stop buying battle passes before you check the price per hour of play, it's worse than you think."
+      },
+      {
+        "topic": "Input lag settings",
+        "hook": "Five settings changes cut my input lag in half, and none of them touched my graphics card."
+      },
+      {
+        "topic": "Retro cartridge finds",
+        "hook": "Everyone says skip scratched cartridges, but my worst-looking find at a yard sale turned out to be the rare one."
+      },
+      {
+        "topic": "Sensitivity and aim",
+        "hook": "Why does your aim feel worse at high sensitivity, and the answer is in your wrist, not your monitor."
+      },
+      {
+        "topic": "Impossible speedrun routes",
+        "hook": "I'm reacting to the route everyone said was impossible without a glitch."
+      },
+      {
+        "topic": "Indie game stitch",
+        "hook": "Stitching this because you said every indie game on Steam looks the same, and this one proves you wrong."
+      },
+      {
+        "topic": "Wishlist growth milestone",
+        "hook": "Forty-five days after posting my first trailer, the wishlist count finally passed one thousand."
+      },
+      {
+        "topic": "Desk setup lighting",
+        "hook": "Eighty dollars of LED strips made my room look better than the four-hundred-dollar monitor upgrade."
+      },
+      {
+        "topic": "Black Friday deals",
+        "hook": "Black Friday is the only week I buy games, and I've got a spreadsheet that proves it's a trap."
+      },
+      {
+        "topic": "Holiday console gifts",
+        "hook": "Buying your nephew a game console for the holidays? Read this before you spend a single dollar."
+      },
+      {
+        "topic": "Year-end gaming review",
+        "hook": "My 2026 gaming year in numbers: 312 hours, 9 finished games, and one spectacular rage quit."
+      },
+      {
+        "topic": "New Year gaming goals",
+        "hook": "My New Year resolution is one backlog game a month, and I've already got three sitting untouched in my library."
+      },
+      {
+        "topic": "Winter free weekends",
+        "hook": "POV: the snow outside is perfect and a free Steam weekend just dropped for a game you skipped."
+      },
+      {
+        "topic": "Desk cable management",
+        "hook": "Here's how I hid every cable behind my desk in under twenty minutes, no drilling required."
+      },
+      {
+        "topic": "Speedrun practice habits",
+        "hook": "If you restart the whole run after every death, you are practicing the wrong thing."
+      },
+      {
+        "topic": "First indie game",
+        "hook": "My first game made a grand total of eleven dollars, and my mom bought four of them."
+      }
     ]
   },
   {
     "category": "Food",
     "hooks": [
-      "Stop scrolling if you are one of these Food enthusiasts",
-      "I wish I knew this before I started practicing Food (must see)",
-      "4 warning signs you are failing at Food",
-      "Wait! They are lying to you about Food. Here is the truth.",
-      "Wait! I went from struggling to conquered Food. Here is how.",
-      "Wait! Are you making this deadly mistake with Food?",
-      "Wait! Why I will never listen to mainstream media about Food",
-      "Wait! Stop scrolling if you are one of these Food enthusiasts",
-      "Wait! This is why you cannot succeed in Food (and how to fix it)",
-      "Are you making this deadly mistake with Food?",
-      "I found a cheat code for Food",
-      "Stop making this 1 massive mistake when practicing Food",
-      "Stop following Food trends. Do this instead to succeed in Food (must see)",
-      "The top 4 resources to help you succeed in Food (must see)",
-      "If you are practicing Food, you are probably doing this wrong",
-      "The top 4 resources to help you succeed in Food",
-      "I found a cheat code for Food (must see)",
-      "Nobody tells you this about Food (must see)",
-      "Wait! Nobody tells you this about Food",
-      "The harsh truth about Food in 2025",
-      "If you want to succeed in Food, listen to this carefully (must see)",
-      "5 tools for practicing Food you need to try today",
-      "Everything you know about Food is wrong (must see)",
-      "Unpopular opinion: Food is terrible advice",
-      "This is your sign to stop following Food trends",
-      "Unlock the secret behind Food",
-      "Wait! Here is a closely guarded secret about Food",
-      "Stop following Food trends. Do this instead to succeed in Food",
-      "This single shift changed my life: how I mastered Food",
-      "Wait! Most Food enthusiasts will never achieve succeed in Food. Here is why.",
-      "The secret to succeed in Food that mainstream media do not want you to know (must see)",
-      "Nobody tells you this about Food",
-      "Wait! The top 4 resources to help you succeed in Food",
-      "How to succeed in Food in 30 days (step by step) (must see)",
-      "My 5 non-negotiable rules for Food",
-      "Wait! 3 mistakes Food enthusiasts always make when Food",
-      "If you want to succeed in Food, listen to this carefully",
-      "Stop scrolling if you are one of these Food enthusiasts (must see)",
-      "3 things I do every single day to succeed in Food",
-      "The real reason why most Food enthusiasts fail at practicing Food (must see)",
-      "This single shift changed my life: how I mastered Food (must see)",
-      "Wait! My entire strategy for practicing Food revealed in 60 seconds",
-      "3 mistakes Food enthusiasts always make when Food (must see)",
-      "Wait! The exact framework I used to succeed in Food",
-      "Wait! If you want to succeed in Food, you need to hear this reality check",
-      "Wait! The 1 rule for succeed in Food that nobody talks about",
-      "They are lying to you about Food. Here is the truth. (must see)",
-      "Here is a closely guarded secret about Food (must see)",
-      "Everything you know about Food is wrong",
-      "The exact framework I used to succeed in Food (must see)",
-      "The exact framework I used to succeed in Food",
-      "Wait! Unlock the secret behind Food",
-      "What the top 1% of Food enthusiasts do differently",
-      "Wait! Stop following Food trends. Do this instead to succeed in Food",
-      "Wait! 5 tools for practicing Food you need to try today",
-      "Wait! What the top 1% of Food enthusiasts do differently",
-      "Stop making this 1 massive mistake when practicing Food (must see)",
-      "Wait! The real reason why most Food enthusiasts fail at practicing Food",
-      "This hidden trick will help you succeed in Food instantly (must see)",
-      "Wait! I stopped following Food trends and this is what happened",
-      "The biggest mistake Food enthusiasts make when trying to succeed in Food (must see)",
-      "I went from struggling to conquered Food. Here is how. (must see)",
-      "Wait! 4 warning signs you are failing at Food",
-      "Wait! Why following Food trends is actually ruining your progress",
-      "I went from struggling to conquered Food. Here is how.",
-      "Wait! Unpopular opinion: Food is terrible advice",
-      "Wait! I wish I knew this before I started practicing Food",
-      "The secret to succeed in Food that mainstream media do not want you to know",
-      "My entire strategy for practicing Food revealed in 60 seconds",
-      "The biggest mistake Food enthusiasts make when trying to succeed in Food",
-      "Why I will never listen to mainstream media about Food (must see)",
-      "The 1 rule for succeed in Food that nobody talks about"
+      {
+        "topic": "Rice storage",
+        "hook": "Stop storing cooked rice on the counter overnight, here is why it can make you sick."
+      },
+      {
+        "topic": "Air fryer chicken",
+        "hook": "Chicken thighs took 18 minutes in my air fryer and the skin came out crispier than the oven."
+      },
+      {
+        "topic": "Meal prep",
+        "hook": "I meal prepped five lunches in under ninety minutes last Sunday, and I have not skipped one."
+      },
+      {
+        "topic": "Sourdough baking",
+        "hook": "Your sourdough is not dense because of your starter, it is almost always underproofed dough."
+      },
+      {
+        "topic": "Knife skills",
+        "hook": "Give me one week of dicing onions every night and I will show you the difference."
+      },
+      {
+        "topic": "Restaurant tasting menus",
+        "hook": "This forty dollar tasting menu lost to the twelve dollar noodle stall next door."
+      },
+      {
+        "topic": "Grocery budget",
+        "hook": "My grocery bill dropped from 340 to 210 dollars the week I stopped buying pre-cut produce."
+      },
+      {
+        "topic": "Weeknight dinners",
+        "hook": "POV: it is 6pm, you have three ingredients, and dinner must happen in twenty minutes."
+      },
+      {
+        "topic": "Cookie baking",
+        "hook": "If your cookies spread into flat puddles, you are probably creaming butter that is too warm."
+      },
+      {
+        "topic": "Leftover reheating",
+        "hook": "Reheating leftover pasta in a pan beats the microwave every single time, and it takes two minutes."
+      },
+      {
+        "topic": "Cake decorating",
+        "hook": "I will frost a cake in under five minutes with a spoon and a bowl of buttercream."
+      },
+      {
+        "topic": "Batch cooking",
+        "hook": "Batch cooking four dinners on Sunday cut my weekday cooking time from an hour to fifteen minutes."
+      },
+      {
+        "topic": "Holiday gravy",
+        "hook": "Your holiday gravy is probably too thin, and this one step fixes it in five minutes."
+      },
+      {
+        "topic": "Herb storage",
+        "hook": "Keep your basil in a glass of water on the counter and it lasts three weeks."
+      },
+      {
+        "topic": "Sheet pan dinners",
+        "hook": "My roommate came home at midnight, so I threw chicken and potatoes on one tray."
+      },
+      {
+        "topic": "Microwave reheating",
+        "hook": "Forget the inside-out myth, your microwave leftovers only heat evenly if you stir them halfway."
+      },
+      {
+        "topic": "Restaurant ordering",
+        "hook": "Three questions I ask the server before I order anything at a new restaurant."
+      },
+      {
+        "topic": "Sourdough starter",
+        "hook": "Feed your starter every twelve hours for seven days and I bet it doubles by Friday."
+      },
+      {
+        "topic": "Grocery shopping",
+        "hook": "I bought groceries for two weeks with forty dollars and nobody at home went hungry."
+      },
+      {
+        "topic": "Pantry cooking",
+        "hook": "Cook dinner using only what is already in your pantry, then tell me it was not worth it."
+      },
+      {
+        "topic": "Smoothie hacks",
+        "hook": "Freeze ripe bananas whole and your smoothies get thick without a single ice cube."
+      },
+      {
+        "topic": "Pasta water",
+        "hook": "Most people add oil to pasta water, and it does nothing except make your sauce slide off."
+      },
+      {
+        "topic": "Taco trucks",
+        "hook": "I ate at every taco truck in my city for a month and ranked the top five."
+      },
+      {
+        "topic": "Year-end food budget",
+        "hook": "My year-end food budget review showed I spent 1,900 dollars on takeout, so I made a plan."
+      },
+      {
+        "topic": "New Year cooking",
+        "hook": "Make January the month you cook five nights a week and track every dollar saved."
+      }
     ]
   },
   {
     "category": "Real Estate",
     "hooks": [
-      "I went from struggling to conquered Real Estate. Here is how.",
-      "3 mistakes Real Estate enthusiasts always make when Real Estate (must see)",
-      "4 warning signs you are failing at Real Estate (must see)",
-      "This is your sign to stop following Real Estate trends",
-      "The top 4 resources to help you succeed in Real Estate (must see)",
-      "How to succeed in Real Estate in 30 days (step by step) (must see)",
-      "I found a cheat code for Real Estate",
-      "Wait! They are lying to you about Real Estate. Here is the truth.",
-      "Wait! If you want to succeed in Real Estate, you need to hear this reality check",
-      "Wait! The top 4 resources to help you succeed in Real Estate",
-      "Wait! Why following Real Estate trends is actually ruining your progress",
-      "Wait! If you want to succeed in Real Estate, listen to this carefully",
-      "3 things I do every single day to succeed in Real Estate (must see)",
-      "The real reason why most Real Estate enthusiasts fail at practicing Real Estate (must see)",
-      "They are lying to you about Real Estate. Here is the truth. (must see)",
-      "This is why you cannot succeed in Real Estate (and how to fix it)",
-      "Unlock the secret behind Real Estate",
-      "What the top 1% of Real Estate enthusiasts do differently (must see)",
-      "Wait! 3 things I do every single day to succeed in Real Estate",
-      "Unpopular opinion: Real Estate is terrible advice",
-      "Nobody tells you this about Real Estate (must see)",
-      "Stop scrolling if you are one of these Real Estate enthusiasts",
-      "Wait! Do not start practicing Real Estate until you fix this mistake",
-      "Wait! 3 mistakes Real Estate enthusiasts always make when Real Estate",
-      "Everything you know about Real Estate is wrong (must see)",
-      "Wait! This is your sign to stop following Real Estate trends",
-      "The harsh truth about Real Estate in 2025",
-      "Wait! I wish I knew this before I started practicing Real Estate",
-      "Wait! Unpopular opinion: Real Estate is terrible advice",
-      "Wait! This single shift changed my life: how I mastered Real Estate",
-      "Wait! This is why you cannot succeed in Real Estate (and how to fix it)",
-      "This hidden trick will help you succeed in Real Estate instantly",
-      "Wait! My 5 non-negotiable rules for Real Estate",
-      "I wish I knew this before I started practicing Real Estate (must see)",
-      "Are you making this deadly mistake with Real Estate?",
-      "They are lying to you about Real Estate. Here is the truth.",
-      "Wait! Unlock the secret behind Real Estate",
-      "Here is a closely guarded secret about Real Estate",
-      "Stop following Real Estate trends. Do this instead to succeed in Real Estate (must see)",
-      "Unpopular opinion: Real Estate is terrible advice (must see)",
-      "Most Real Estate enthusiasts will never achieve succeed in Real Estate. Here is why. (must see)",
-      "The top 4 resources to help you succeed in Real Estate",
-      "If you want to succeed in Real Estate, listen to this carefully (must see)",
-      "Wait! The exact framework I used to succeed in Real Estate",
-      "Wait! Nobody tells you this about Real Estate",
-      "Wait! My entire strategy for practicing Real Estate revealed in 60 seconds",
-      "Why I will never listen to mainstream media about Real Estate",
-      "The 1 rule for succeed in Real Estate that nobody talks about (must see)",
-      "The 1 rule for succeed in Real Estate that nobody talks about",
-      "Wait! Here is a closely guarded secret about Real Estate",
-      "The biggest mistake Real Estate enthusiasts make when trying to succeed in Real Estate",
-      "Stop scrolling if you are one of these Real Estate enthusiasts (must see)",
-      "Wait! 5 tools for practicing Real Estate you need to try today",
-      "Wait! I went from struggling to conquered Real Estate. Here is how.",
-      "3 things I do every single day to succeed in Real Estate",
-      "This single shift changed my life: how I mastered Real Estate",
-      "5 tools for practicing Real Estate you need to try today",
-      "The real reason why most Real Estate enthusiasts fail at practicing Real Estate",
-      "Are you making this deadly mistake with Real Estate? (must see)",
-      "Everything you know about Real Estate is wrong",
-      "Most Real Estate enthusiasts will never achieve succeed in Real Estate. Here is why.",
-      "Wait! I found a cheat code for Real Estate",
-      "Here is a closely guarded secret about Real Estate (must see)",
-      "Wait! If you are practicing Real Estate, you are probably doing this wrong",
-      "Wait! This hidden trick will help you succeed in Real Estate instantly",
-      "How to succeed in Real Estate in 30 days (step by step)",
-      "Do not start practicing Real Estate until you fix this mistake (must see)",
-      "Wait! The biggest mistake Real Estate enthusiasts make when trying to succeed in Real Estate",
-      "4 warning signs you are failing at Real Estate",
-      "Wait! Stop following Real Estate trends. Do this instead to succeed in Real Estate",
-      "If you are practicing Real Estate, you are probably doing this wrong",
-      "Wait! Stop scrolling if you are one of these Real Estate enthusiasts",
-      "I stopped following Real Estate trends and this is what happened (must see)",
-      "Wait! The 1 rule for succeed in Real Estate that nobody talks about"
+      {
+        "topic": "Offer strategy",
+        "hook": "The offer that wins in a bidding war is usually not the highest one."
+      },
+      {
+        "topic": "First-time buying",
+        "hook": "I bought my first condo at 29 with 3.5 percent down, and here's the math."
+      },
+      {
+        "topic": "Lease mistakes",
+        "hook": "Mistake: signing a 12-month lease without reading the early termination clause."
+      },
+      {
+        "topic": "Open house tours",
+        "hook": "I toured 60 open houses last spring and only one of them was worth my time."
+      },
+      {
+        "topic": "Agent commissions",
+        "hook": "Myth: the seller always pays the buyer's agent. Not anymore, and here's why."
+      },
+      {
+        "topic": "Rental cash flow",
+        "hook": "I challenged myself to find a rental that covers its own mortgage in 14 days."
+      },
+      {
+        "topic": "Home staging",
+        "hook": "Two identical condos, one staged with $400 of decor, sold for $18,000 more."
+      },
+      {
+        "topic": "Mortgage pre-approval",
+        "hook": "Get pre-approved before your first showing or your offer will get ignored."
+      },
+      {
+        "topic": "Renting vs owning",
+        "hook": "POV: you're 26, you pay rent every month, and nothing you've paid builds equity."
+      },
+      {
+        "topic": "Closing costs",
+        "hook": "Your closing costs are negotiable, and most buyers never ask the seller for a credit."
+      },
+      {
+        "topic": "Inspection reports",
+        "hook": "The home inspection report is not a to-do list, it's a negotiation tool."
+      },
+      {
+        "topic": "Seller disclosures",
+        "hook": "Storytime: the buyer who waived inspection and lost $12,000 on a cracked foundation."
+      },
+      {
+        "topic": "Neighborhood research",
+        "hook": "Spend one Saturday morning on the block before you ever touch a listing."
+      },
+      {
+        "topic": "Listing photos",
+        "hook": "Your listing photos are the first showing, so shoot them at 9am with every light on."
+      },
+      {
+        "topic": "Rental applications",
+        "hook": "Landlords rejected me four times until I changed one line on my rental application."
+      },
+      {
+        "topic": "Tenant screening",
+        "hook": "Question for landlords: would you rent to someone with a 580 credit score?"
+      },
+      {
+        "topic": "Price reductions",
+        "hook": "Cutting your price on day 10 looks desperate, but cutting it on day 31 works."
+      },
+      {
+        "topic": "Choosing an agent",
+        "hook": "I interviewed five agents before signing and asked each one the same uncomfortable question."
+      },
+      {
+        "topic": "Winter listings",
+        "hook": "Listing in December feels risky, but the buyers who show up are serious."
+      },
+      {
+        "topic": "Year-end budget",
+        "hook": "Before the new year I added up every dollar my rental property cost me in 2026."
+      },
+      {
+        "topic": "New Year goals",
+        "hook": "New Year resolution: stop paying rent for another year, and here is my 12-month plan."
+      },
+      {
+        "topic": "Winter moving",
+        "hook": "Moving in January is cheaper, and the movers will quote you lower too."
+      },
+      {
+        "topic": "Tour checklist",
+        "hook": "Bring a flashlight, a phone charger, and a tape measure to every single showing."
+      },
+      {
+        "topic": "Vacancy costs",
+        "hook": "Every empty week costs my rental about $150, so I priced it to rent in three days."
+      },
+      {
+        "topic": "Escrow timelines",
+        "hook": "Nobody warns first-time sellers that the escrow timeline can quietly add 3 weeks."
+      }
     ]
   },
   {
     "category": "Parenting",
     "hooks": [
-      "I stopped following Parenting trends and this is what happened",
-      "My entire strategy for practicing Parenting revealed in 60 seconds (must see)",
-      "If you want to succeed in Parenting, you need to hear this reality check (must see)",
-      "The top 4 resources to help you succeed in Parenting",
-      "They are lying to you about Parenting. Here is the truth. (must see)",
-      "Wait! Why I will never listen to mainstream media about Parenting",
-      "What the top 1% of Parenting enthusiasts do differently",
-      "Unpopular opinion: Parenting is terrible advice",
-      "Wait! This single shift changed my life: how I mastered Parenting",
-      "Here is a closely guarded secret about Parenting",
-      "This is why you cannot succeed in Parenting (and how to fix it) (must see)",
-      "Stop making this 1 massive mistake when practicing Parenting (must see)",
-      "How to succeed in Parenting in 30 days (step by step)",
-      "3 things I do every single day to succeed in Parenting",
-      "3 mistakes Parenting enthusiasts always make when Parenting (must see)",
-      "I found a cheat code for Parenting (must see)",
-      "This is why you cannot succeed in Parenting (and how to fix it)",
-      "Wait! The real reason why most Parenting enthusiasts fail at practicing Parenting",
-      "If you are practicing Parenting, you are probably doing this wrong (must see)",
-      "This is your sign to stop following Parenting trends",
-      "Wait! My entire strategy for practicing Parenting revealed in 60 seconds",
-      "Most Parenting enthusiasts will never achieve succeed in Parenting. Here is why. (must see)",
-      "Wait! I stopped following Parenting trends and this is what happened",
-      "Are you making this deadly mistake with Parenting?",
-      "This is your sign to stop following Parenting trends (must see)",
-      "Wait! Stop making this 1 massive mistake when practicing Parenting",
-      "Wait! They are lying to you about Parenting. Here is the truth.",
-      "Do not start practicing Parenting until you fix this mistake",
-      "I wish I knew this before I started practicing Parenting",
-      "Everything you know about Parenting is wrong (must see)",
-      "Wait! The top 4 resources to help you succeed in Parenting",
-      "Wait! 4 warning signs you are failing at Parenting",
-      "Wait! 3 mistakes Parenting enthusiasts always make when Parenting",
-      "Wait! I found a cheat code for Parenting",
-      "Unlock the secret behind Parenting",
-      "My 5 non-negotiable rules for Parenting",
-      "If you are practicing Parenting, you are probably doing this wrong",
-      "Wait! Stop following Parenting trends. Do this instead to succeed in Parenting",
-      "Stop scrolling if you are one of these Parenting enthusiasts (must see)",
-      "Wait! 5 tools for practicing Parenting you need to try today",
-      "The secret to succeed in Parenting that mainstream media do not want you to know (must see)",
-      "Wait! How to succeed in Parenting in 30 days (step by step)",
-      "Wait! My 5 non-negotiable rules for Parenting",
-      "Wait! Here is a closely guarded secret about Parenting",
-      "Wait! The harsh truth about Parenting in 2025",
-      "3 things I do every single day to succeed in Parenting (must see)",
-      "I wish I knew this before I started practicing Parenting (must see)",
-      "This hidden trick will help you succeed in Parenting instantly (must see)",
-      "If you want to succeed in Parenting, you need to hear this reality check",
-      "Wait! Unlock the secret behind Parenting",
-      "Wait! Nobody tells you this about Parenting",
-      "Stop making this 1 massive mistake when practicing Parenting",
-      "Wait! Everything you know about Parenting is wrong",
-      "Are you making this deadly mistake with Parenting? (must see)",
-      "The real reason why most Parenting enthusiasts fail at practicing Parenting",
-      "The 1 rule for succeed in Parenting that nobody talks about (must see)",
-      "The harsh truth about Parenting in 2025 (must see)",
-      "Unlock the secret behind Parenting (must see)",
-      "They are lying to you about Parenting. Here is the truth.",
-      "The harsh truth about Parenting in 2025",
-      "The biggest mistake Parenting enthusiasts make when trying to succeed in Parenting (must see)",
-      "I found a cheat code for Parenting",
-      "Wait! The 1 rule for succeed in Parenting that nobody talks about",
-      "I went from struggling to conquered Parenting. Here is how. (must see)",
-      "The real reason why most Parenting enthusiasts fail at practicing Parenting (must see)",
-      "Wait! Stop scrolling if you are one of these Parenting enthusiasts",
-      "If you want to succeed in Parenting, listen to this carefully (must see)",
-      "The 1 rule for succeed in Parenting that nobody talks about",
-      "Wait! If you want to succeed in Parenting, you need to hear this reality check",
-      "Wait! This is your sign to stop following Parenting trends"
+      {
+        "topic": "bedtime routine",
+        "hook": "My toddler's bedtime went from ninety minutes of chaos to twenty, and I changed exactly one thing."
+      },
+      {
+        "topic": "potty training",
+        "hook": "Counterintuitive move: I stopped asking my son to use the potty and he went in two days."
+      },
+      {
+        "topic": "picky eating",
+        "hook": "Mistake warning: pushing your kid to finish one bite of broccoli is backfiring, here's what to do."
+      },
+      {
+        "topic": "newborn sleep",
+        "hook": "My newborn went from waking every two hours to five-hour stretches by week eight."
+      },
+      {
+        "topic": "school mornings",
+        "hook": "Storytime: it was 7:42 a.m. and my daughter was still in her pajamas with one shoe."
+      },
+      {
+        "topic": "sibling fights",
+        "hook": "Challenge: try this for one week and count how many fights you break up."
+      },
+      {
+        "topic": "toddler focus",
+        "hook": "Comparison: a screen timer versus a basket of books, and only one kept my toddler busy."
+      },
+      {
+        "topic": "dad life",
+        "hook": "POV: you're the dad who got the diaper bag ready the night before for once."
+      },
+      {
+        "topic": "mom guilt",
+        "hook": "Myth-busting: you do not need to be the one who makes every birthday party happen."
+      },
+      {
+        "topic": "family dinner",
+        "hook": "I made the same family dinner three nights in a row, and nobody complained once."
+      },
+      {
+        "topic": "toddler tantrums",
+        "hook": "Stop trying to reason with a toddler mid-meltdown, do this instead for ninety seconds."
+      },
+      {
+        "topic": "lunchbox ideas",
+        "hook": "Before/after: our school lunchbox went from sad soggy sandwiches to something she actually eats."
+      },
+      {
+        "topic": "newborn feeding",
+        "hook": "The feeding schedule that finally worked for us was not the one the hospital gave us."
+      },
+      {
+        "topic": "gift giving",
+        "hook": "Black Friday is the only time I buy toddler gifts, and this is my exact list."
+      },
+      {
+        "topic": "holiday gatherings",
+        "hook": "Holiday hosting with three kids under six: the one rule that saved my sanity in 2026."
+      },
+      {
+        "topic": "parenting time",
+        "hook": "I tracked every single hour I spent parenting for 90 days, and the number shocked me."
+      },
+      {
+        "topic": "new year resolutions",
+        "hook": "New Year resolution for parents: stop comparing your Tuesday to someone else's highlight reel."
+      },
+      {
+        "topic": "winter indoor days",
+        "hook": "Winter means indoor days, so here's the bin of activities my kids ask for every single week."
+      },
+      {
+        "topic": "toddler speech",
+        "hook": "Story: my two year old said a full sentence today and I cried in the grocery store parking lot."
+      },
+      {
+        "topic": "dad bedtime",
+        "hook": "Dads, the bath time job nobody warned you about is the one that actually bonds you."
+      },
+      {
+        "topic": "parenting advice",
+        "hook": "Reacting to the worst parenting advice I got at my baby shower, and it was so confident."
+      },
+      {
+        "topic": "daycare drop-off",
+        "hook": "Three weeks of the one-minute goodbye ritual cut our daycare drop-off tears in half."
+      },
+      {
+        "topic": "school conversations",
+        "hook": "Asking my eight year old one question at dinner changed how she talks about school."
+      },
+      {
+        "topic": "lonely moms",
+        "hook": "Lonely mom? Start with the playground at 4 p.m. on a Tuesday, not the group chat."
+      },
+      {
+        "topic": "chores and screen time",
+        "hook": "Real talk: my six year old earns screen time by unloading the dishwasher first."
+      }
     ]
   },
   {
     "category": "Education",
     "hooks": [
-      "Stop scrolling if you are one of these Education enthusiasts",
-      "Wait! Why I will never listen to mainstream media about Education",
-      "Nobody tells you this about Education",
-      "This is your sign to stop following Education trends",
-      "Wait! Do not start practicing Education until you fix this mistake",
-      "I found a cheat code for Education",
-      "Wait! 5 tools for practicing Education you need to try today",
-      "What the top 1% of Education enthusiasts do differently (must see)",
-      "Wait! I went from struggling to conquered Education. Here is how.",
-      "The secret to succeed in Education that mainstream media do not want you to know (must see)",
-      "Stop making this 1 massive mistake when practicing Education (must see)",
-      "If you are practicing Education, you are probably doing this wrong (must see)",
-      "Wait! Stop following Education trends. Do this instead to succeed in Education",
-      "My 5 non-negotiable rules for Education",
-      "Wait! My entire strategy for practicing Education revealed in 60 seconds",
-      "Here is a closely guarded secret about Education (must see)",
-      "Wait! Most Education enthusiasts will never achieve succeed in Education. Here is why.",
-      "Wait! The 1 rule for succeed in Education that nobody talks about",
-      "My entire strategy for practicing Education revealed in 60 seconds (must see)",
-      "This is why you cannot succeed in Education (and how to fix it)",
-      "Unpopular opinion: Education is terrible advice (must see)",
-      "Wait! The harsh truth about Education in 2025",
-      "Why I will never listen to mainstream media about Education",
-      "Unlock the secret behind Education",
-      "This is your sign to stop following Education trends (must see)",
-      "Wait! This is why you cannot succeed in Education (and how to fix it)",
-      "Why I will never listen to mainstream media about Education (must see)",
-      "This is why you cannot succeed in Education (and how to fix it) (must see)",
-      "Wait! If you are practicing Education, you are probably doing this wrong",
-      "This hidden trick will help you succeed in Education instantly",
-      "Wait! This hidden trick will help you succeed in Education instantly",
-      "Wait! Are you making this deadly mistake with Education?",
-      "Wait! The secret to succeed in Education that mainstream media do not want you to know",
-      "My 5 non-negotiable rules for Education (must see)",
-      "Wait! 4 warning signs you are failing at Education",
-      "This single shift changed my life: how I mastered Education",
-      "Nobody tells you this about Education (must see)",
-      "Wait! Why following Education trends is actually ruining your progress",
-      "Wait! What the top 1% of Education enthusiasts do differently",
-      "Are you making this deadly mistake with Education?",
-      "5 tools for practicing Education you need to try today",
-      "I stopped following Education trends and this is what happened (must see)",
-      "They are lying to you about Education. Here is the truth.",
-      "Do not start practicing Education until you fix this mistake (must see)",
-      "Most Education enthusiasts will never achieve succeed in Education. Here is why.",
-      "The harsh truth about Education in 2025",
-      "Stop following Education trends. Do this instead to succeed in Education (must see)",
-      "What the top 1% of Education enthusiasts do differently",
-      "The biggest mistake Education enthusiasts make when trying to succeed in Education (must see)",
-      "Wait! My 5 non-negotiable rules for Education",
-      "3 things I do every single day to succeed in Education (must see)",
-      "I found a cheat code for Education (must see)",
-      "Everything you know about Education is wrong (must see)",
-      "Unlock the secret behind Education (must see)",
-      "Wait! The top 4 resources to help you succeed in Education",
-      "The harsh truth about Education in 2025 (must see)",
-      "Wait! The biggest mistake Education enthusiasts make when trying to succeed in Education",
-      "If you want to succeed in Education, you need to hear this reality check",
-      "Why following Education trends is actually ruining your progress",
-      "Stop scrolling if you are one of these Education enthusiasts (must see)",
-      "I went from struggling to conquered Education. Here is how. (must see)",
-      "3 mistakes Education enthusiasts always make when Education (must see)",
-      "This single shift changed my life: how I mastered Education (must see)",
-      "Wait! They are lying to you about Education. Here is the truth.",
-      "Wait! Unlock the secret behind Education",
-      "Most Education enthusiasts will never achieve succeed in Education. Here is why. (must see)",
-      "3 things I do every single day to succeed in Education",
-      "I wish I knew this before I started practicing Education",
-      "Wait! The exact framework I used to succeed in Education",
-      "Wait! 3 things I do every single day to succeed in Education"
+      {
+        "topic": "exam prep scores",
+        "hook": "I stopped rereading my notes and my exam scores jumped 22 points in one month."
+      },
+      {
+        "topic": "textbook rereading",
+        "hook": "Rereading your textbook is the least effective way to study, and here's why."
+      },
+      {
+        "topic": "highlighting notes",
+        "hook": "Stop highlighting in yellow, it feels productive and teaches you almost nothing."
+      },
+      {
+        "topic": "chemistry test turnaround",
+        "hook": "Story time: I failed my first chemistry test, then got an A by changing one thing."
+      },
+      {
+        "topic": "first semester",
+        "hook": "Nobody warned me that my first semester would mostly be learning how to learn."
+      },
+      {
+        "topic": "Spanish speaking challenge",
+        "hook": "I'm trying to speak only Spanish for 30 days, and I already messed up day one."
+      },
+      {
+        "topic": "flashcards versus cramming",
+        "hook": "Comparison: flashcards for 20 minutes beat a three-hour cram session, and I can prove it."
+      },
+      {
+        "topic": "library study POV",
+        "hook": "POV: you're the one person in the library who actually understands the exam."
+      },
+      {
+        "topic": "study hour myths",
+        "hook": "Myth: you need to study for six hours a day to get good grades."
+      },
+      {
+        "topic": "pomodoro study blocks",
+        "hook": "Studying in 50-minute blocks with a 10-minute break cut my procrastination in half."
+      },
+      {
+        "topic": "copying notes",
+        "hook": "The biggest mistake I see in study videos is copying notes word for word."
+      },
+      {
+        "topic": "textbook summarizing",
+        "hook": "Let me show you how I turned a 400-page biology textbook into one sheet of paper."
+      },
+      {
+        "topic": "Japanese vocabulary",
+        "hook": "Four words I learned in Japanese this week that my textbook never taught me."
+      },
+      {
+        "topic": "calculus grades",
+        "hook": "My teacher said I'd never pass calculus, so I made a 90-second video proving her wrong."
+      },
+      {
+        "topic": "reading strategy",
+        "hook": "Reading the first and last sentence of every paragraph sounds lazy, but it works."
+      },
+      {
+        "topic": "flashcard system",
+        "hook": "Before and after my flashcard system: a 2-hour mess turned into 25 focused minutes."
+      },
+      {
+        "topic": "simple explanation skills",
+        "hook": "Can you explain photosynthesis to a seven-year-old in under 30 seconds? Let's try."
+      },
+      {
+        "topic": "practice questions first",
+        "hook": "Doing practice questions first, then reading the chapter, changed how I remember everything."
+      },
+      {
+        "topic": "nursing exam routine",
+        "hook": "I'm a nursing student working night shifts, and this is how I still pass my exams."
+      },
+      {
+        "topic": "backward exam planning",
+        "hook": "Pick one exam date, then count backward, and your whole semester gets clearer."
+      },
+      {
+        "topic": "finals past papers",
+        "hook": "Seven days before finals, I quit making pretty notes and started doing past papers."
+      },
+      {
+        "topic": "AI flashcard review",
+        "hook": "Honest review: a free AI flashcard app saved me three hours a week on my law reading."
+      },
+      {
+        "topic": "memory versus method",
+        "hook": "The reason you forget everything after an exam is not your memory, it's your method."
+      },
+      {
+        "topic": "teaching fractions",
+        "hook": "Teaching my little brother fractions taught me more about fractions than school ever did."
+      },
+      {
+        "topic": "language immersion",
+        "hook": "Two years ago I could not order coffee in Italian, and now I teach my class in it."
+      }
     ]
   },
   {
     "category": "DIY",
     "hooks": [
-      "If you are practicing DIY, you are probably doing this wrong",
-      "The real reason why most DIY enthusiasts fail at practicing DIY (must see)",
-      "Wait! 3 things I do every single day to succeed in DIY",
-      "My 5 non-negotiable rules for DIY (must see)",
-      "Wait! Stop making this 1 massive mistake when practicing DIY",
-      "Why following DIY trends is actually ruining your progress",
-      "Wait! Everything you know about DIY is wrong",
-      "Wait! This is your sign to stop following DIY trends",
-      "Wait! If you want to succeed in DIY, listen to this carefully",
-      "This hidden trick will help you succeed in DIY instantly",
-      "Wait! The real reason why most DIY enthusiasts fail at practicing DIY",
-      "I wish I knew this before I started practicing DIY",
-      "They are lying to you about DIY. Here is the truth.",
-      "The real reason why most DIY enthusiasts fail at practicing DIY",
-      "Are you making this deadly mistake with DIY? (must see)",
-      "Wait! Stop following DIY trends. Do this instead to succeed in DIY",
-      "This is your sign to stop following DIY trends (must see)",
-      "Wait! Here is a closely guarded secret about DIY",
-      "Why following DIY trends is actually ruining your progress (must see)",
-      "The exact framework I used to succeed in DIY",
-      "Wait! This is why you cannot succeed in DIY (and how to fix it)",
-      "Wait! Unlock the secret behind DIY",
-      "This is your sign to stop following DIY trends",
-      "This single shift changed my life: how I mastered DIY",
-      "Wait! 5 tools for practicing DIY you need to try today",
-      "Wait! Why following DIY trends is actually ruining your progress",
-      "Wait! 3 mistakes DIY enthusiasts always make when DIY",
-      "Wait! If you want to succeed in DIY, you need to hear this reality check",
-      "4 warning signs you are failing at DIY",
-      "The harsh truth about DIY in 2025 (must see)",
-      "Wait! If you are practicing DIY, you are probably doing this wrong",
-      "Wait! Stop scrolling if you are one of these DIY enthusiasts",
-      "Stop following DIY trends. Do this instead to succeed in DIY",
-      "Wait! The exact framework I used to succeed in DIY",
-      "The harsh truth about DIY in 2025",
-      "This is why you cannot succeed in DIY (and how to fix it) (must see)",
-      "Wait! Do not start practicing DIY until you fix this mistake",
-      "If you want to succeed in DIY, listen to this carefully",
-      "I wish I knew this before I started practicing DIY (must see)",
-      "Are you making this deadly mistake with DIY?",
-      "My entire strategy for practicing DIY revealed in 60 seconds (must see)",
-      "3 things I do every single day to succeed in DIY",
-      "I found a cheat code for DIY (must see)",
-      "This hidden trick will help you succeed in DIY instantly (must see)",
-      "Nobody tells you this about DIY",
-      "The exact framework I used to succeed in DIY (must see)",
-      "I went from struggling to conquered DIY. Here is how. (must see)",
-      "Wait! This hidden trick will help you succeed in DIY instantly",
-      "4 warning signs you are failing at DIY (must see)",
-      "Do not start practicing DIY until you fix this mistake (must see)",
-      "Wait! The harsh truth about DIY in 2025",
-      "Wait! What the top 1% of DIY enthusiasts do differently",
-      "I stopped following DIY trends and this is what happened (must see)",
-      "Stop making this 1 massive mistake when practicing DIY",
-      "The secret to succeed in DIY that mainstream media do not want you to know",
-      "Wait! My 5 non-negotiable rules for DIY",
-      "Wait! Most DIY enthusiasts will never achieve succeed in DIY. Here is why.",
-      "This single shift changed my life: how I mastered DIY (must see)",
-      "The top 4 resources to help you succeed in DIY (must see)",
-      "I stopped following DIY trends and this is what happened",
-      "Everything you know about DIY is wrong",
-      "Most DIY enthusiasts will never achieve succeed in DIY. Here is why. (must see)",
-      "3 things I do every single day to succeed in DIY (must see)",
-      "Why I will never listen to mainstream media about DIY (must see)",
-      "Wait! The 1 rule for succeed in DIY that nobody talks about",
-      "Wait! The top 4 resources to help you succeed in DIY",
-      "Stop scrolling if you are one of these DIY enthusiasts (must see)",
-      "What the top 1% of DIY enthusiasts do differently (must see)",
-      "Wait! I stopped following DIY trends and this is what happened",
-      "Stop following DIY trends. Do this instead to succeed in DIY (must see)",
-      "What the top 1% of DIY enthusiasts do differently",
-      "Wait! I wish I knew this before I started practicing DIY",
-      "Wait! 4 warning signs you are failing at DIY",
-      "I went from struggling to conquered DIY. Here is how.",
-      "Wait! How to succeed in DIY in 30 days (step by step)",
-      "My 5 non-negotiable rules for DIY",
-      "The 1 rule for succeed in DIY that nobody talks about (must see)",
-      "The 1 rule for succeed in DIY that nobody talks about",
-      "This is why you cannot succeed in DIY (and how to fix it)"
+      {
+        "topic": "Thrift store dresser",
+        "hook": "I bought this dresser for eleven dollars and flipped it for three hundred in one weekend."
+      },
+      {
+        "topic": "Plywood grain mistake",
+        "hook": "Most beginners waste a full sheet of plywood because they never mark the grain first."
+      },
+      {
+        "topic": "Pine shelf sagging",
+        "hook": "Your pine shelf sagged in six weeks, and the reason has nothing to do with the screws."
+      },
+      {
+        "topic": "Pocket hole joinery",
+        "hook": "Pocket holes are the cheapest strong joint you will ever learn, and most people never try them."
+      },
+      {
+        "topic": "Garage workbench build",
+        "hook": "My garage workbench cost me ninety dollars and it outlasted the store one I was going to buy."
+      },
+      {
+        "topic": "Caulk bathroom seams",
+        "hook": "Nobody tells you the caulk line fails in one year because you skipped this one step."
+      },
+      {
+        "topic": "Chalk paint finish",
+        "hook": "Everyone says you need expensive chalk paint for a matte finish, and I'm going to prove them wrong."
+      },
+      {
+        "topic": "Renter friendly patching",
+        "hook": "Challenge: I'll patch a rental wall with three things from the dollar store and nobody will notice."
+      },
+      {
+        "topic": "Budget bathroom renovation",
+        "hook": "I redid my whole bathroom for nine hundred dollars, and the tile cost me under two dollars a square foot."
+      },
+      {
+        "topic": "Salvaged door centerpiece",
+        "hook": "The door I pulled out of a dumpster on Tuesday ended up being the centerpiece of my living room."
+      },
+      {
+        "topic": "First pallet project",
+        "hook": "My first pallet project fell apart in a week, so here is what I changed before the second try."
+      },
+      {
+        "topic": "Sanding before finish",
+        "hook": "POV: you sanded a whole tabletop with eighty grit and now every scratch shows under the finish."
+      },
+      {
+        "topic": "Drywall anchor weight",
+        "hook": "Drywall anchors hold about ten pounds, and the shelf you hung last night is hanging on one."
+      },
+      {
+        "topic": "Sander comparison",
+        "hook": "A cheap palm sander versus a random orbital sander, and the difference shocked me on oak."
+      },
+      {
+        "topic": "Neighbor fence removal",
+        "hook": "My neighbor asked why I was tearing out a perfectly good fence, and this is what I told him."
+      },
+      {
+        "topic": "Thirty repairs challenge",
+        "hook": "Thirty days, thirty repairs, and I'm starting with the leaky faucet that's been dripping since spring."
+      },
+      {
+        "topic": "Black Friday tools",
+        "hook": "Black Friday tool deals are coming, and I'm only buying the three tools that pay for themselves."
+      },
+      {
+        "topic": "Handmade walnut cutting board",
+        "hook": "Handmade gifts beat store-bought every time, and this walnut cutting board took me one Sunday."
+      },
+      {
+        "topic": "Home project spending",
+        "hook": "I added up every dollar I spent on home projects this year, and the number made me pause."
+      },
+      {
+        "topic": "New Year garage projects",
+        "hook": "New Year resolution: finish the five unfinished projects in my garage before I buy anything else."
+      },
+      {
+        "topic": "Winter door repair",
+        "hook": "Winter is when I fix everything that broke in the summer, starting with the sticky back door."
+      },
+      {
+        "topic": "Chemical-free paint removal",
+        "hook": "Scrape paint off old trim without a chemical stripper, using just a cheap heat gun and a putty knife."
+      },
+      {
+        "topic": "Glue joint clamping",
+        "hook": "The reason your wood glue joint keeps failing is that you never clamped it for an hour."
+      },
+      {
+        "topic": "Stain color testing",
+        "hook": "Stain looks darker when wet, so the first coat I tested on a scrap board saved my oak table."
+      },
+      {
+        "topic": "Garage sale lamp",
+        "hook": "I turned a fifteen dollar garage sale lamp into the most-asked-about piece in my apartment."
+      }
     ]
   },
   {
     "category": "Career",
     "hooks": [
-      "The secret to succeed in Career that mainstream media do not want you to know",
-      "This is your sign to stop following Career trends (must see)",
-      "Here is a closely guarded secret about Career (must see)",
-      "Unpopular opinion: Career is terrible advice (must see)",
-      "Wait! This single shift changed my life: how I mastered Career",
-      "The biggest mistake Career enthusiasts make when trying to succeed in Career (must see)",
-      "How to succeed in Career in 30 days (step by step) (must see)",
-      "If you are practicing Career, you are probably doing this wrong (must see)",
-      "4 warning signs you are failing at Career",
-      "Most Career enthusiasts will never achieve succeed in Career. Here is why.",
-      "Stop scrolling if you are one of these Career enthusiasts (must see)",
-      "The 1 rule for succeed in Career that nobody talks about",
-      "Wait! 5 tools for practicing Career you need to try today",
-      "5 tools for practicing Career you need to try today (must see)",
-      "I found a cheat code for Career",
-      "This hidden trick will help you succeed in Career instantly",
-      "The 1 rule for succeed in Career that nobody talks about (must see)",
-      "The top 4 resources to help you succeed in Career",
-      "Wait! The exact framework I used to succeed in Career",
-      "The top 4 resources to help you succeed in Career (must see)",
-      "I went from struggling to conquered Career. Here is how.",
-      "Stop scrolling if you are one of these Career enthusiasts",
-      "Wait! Do not start practicing Career until you fix this mistake",
-      "The exact framework I used to succeed in Career",
-      "Unpopular opinion: Career is terrible advice",
-      "What the top 1% of Career enthusiasts do differently",
-      "This hidden trick will help you succeed in Career instantly (must see)",
-      "The exact framework I used to succeed in Career (must see)",
-      "Everything you know about Career is wrong",
-      "This single shift changed my life: how I mastered Career (must see)",
-      "Wait! I went from struggling to conquered Career. Here is how.",
-      "Wait! Unpopular opinion: Career is terrible advice",
-      "Why I will never listen to mainstream media about Career",
-      "Nobody tells you this about Career (must see)",
-      "Wait! If you want to succeed in Career, listen to this carefully",
-      "Do not start practicing Career until you fix this mistake",
-      "What the top 1% of Career enthusiasts do differently (must see)",
-      "Wait! Are you making this deadly mistake with Career?",
-      "Wait! The top 4 resources to help you succeed in Career",
-      "They are lying to you about Career. Here is the truth.",
-      "The real reason why most Career enthusiasts fail at practicing Career (must see)",
-      "How to succeed in Career in 30 days (step by step)",
-      "Unlock the secret behind Career",
-      "Wait! Why following Career trends is actually ruining your progress",
-      "Wait! The harsh truth about Career in 2025",
-      "Wait! 3 mistakes Career enthusiasts always make when Career",
-      "Wait! Stop making this 1 massive mistake when practicing Career",
-      "Wait! This is your sign to stop following Career trends",
-      "Here is a closely guarded secret about Career",
-      "This is why you cannot succeed in Career (and how to fix it)",
-      "Wait! Everything you know about Career is wrong",
-      "Wait! Nobody tells you this about Career",
-      "Stop making this 1 massive mistake when practicing Career (must see)",
-      "Stop making this 1 massive mistake when practicing Career",
-      "Stop following Career trends. Do this instead to succeed in Career",
-      "Wait! The real reason why most Career enthusiasts fail at practicing Career",
-      "Why following Career trends is actually ruining your progress",
-      "Why following Career trends is actually ruining your progress (must see)",
-      "3 mistakes Career enthusiasts always make when Career (must see)",
-      "Wait! 3 things I do every single day to succeed in Career",
-      "If you want to succeed in Career, listen to this carefully (must see)",
-      "My entire strategy for practicing Career revealed in 60 seconds (must see)",
-      "My 5 non-negotiable rules for Career (must see)",
-      "3 things I do every single day to succeed in Career",
-      "Most Career enthusiasts will never achieve succeed in Career. Here is why. (must see)",
-      "Wait! Unlock the secret behind Career",
-      "Wait! I wish I knew this before I started practicing Career",
-      "They are lying to you about Career. Here is the truth. (must see)",
-      "Are you making this deadly mistake with Career?",
-      "Wait! I found a cheat code for Career",
-      "Do not start practicing Career until you fix this mistake (must see)",
-      "Wait! The biggest mistake Career enthusiasts make when trying to succeed in Career",
-      "If you want to succeed in Career, listen to this carefully",
-      "Wait! My 5 non-negotiable rules for Career",
-      "4 warning signs you are failing at Career (must see)"
+      {
+        "topic": "Salary negotiation",
+        "hook": "I asked for 18 percent more after a single email and they said yes."
+      },
+      {
+        "topic": "Resume gaps",
+        "hook": "Stop hiding your six month gap, recruiters notice it faster than you think."
+      },
+      {
+        "topic": "Cover letters",
+        "hook": "Nobody reads cover letters, so I cut mine down to three sentences."
+      },
+      {
+        "topic": "Interview opener",
+        "hook": "This is the answer to tell me about yourself that got me four offers."
+      },
+      {
+        "topic": "Resume keywords",
+        "hook": "Your resume is probably getting filtered out by one missing keyword."
+      },
+      {
+        "topic": "Job application volume",
+        "hook": "I am applying to 50 jobs this week and I will track every single reply."
+      },
+      {
+        "topic": "Remote job offers",
+        "hook": "I compared 40 remote and onsite offers, and the remote ones paid less."
+      },
+      {
+        "topic": "Getting laid off",
+        "hook": "POV: you just got laid off on a Tuesday and it is 9 AM."
+      },
+      {
+        "topic": "Thank you emails",
+        "hook": "Everyone says thank you emails do not matter, but mine got me the job."
+      },
+      {
+        "topic": "Layoff story",
+        "hook": "Two years ago my manager fired me over a text during lunch."
+      },
+      {
+        "topic": "Job search results",
+        "hook": "I applied to 100 jobs in 30 days and got three interviews."
+      },
+      {
+        "topic": "Interview filler words",
+        "hook": "Three words I stopped using in interviews that instantly made me sound unsure."
+      },
+      {
+        "topic": "Job posting requirements",
+        "hook": "Reacting to a posting that wants five years of experience in a two year old tool."
+      },
+      {
+        "topic": "Recruiter salary questions",
+        "hook": "Recruiter asked my salary expectations on a call, here is exactly what I said."
+      },
+      {
+        "topic": "Manager communication",
+        "hook": "Your manager is not ignoring you, your message just has no clear ask."
+      },
+      {
+        "topic": "Career switching",
+        "hook": "Switching from teaching to UX design took me exactly nine months and zero bootcamps."
+      },
+      {
+        "topic": "Application timing",
+        "hook": "Applying late on a job posting can actually get you a faster reply."
+      },
+      {
+        "topic": "Weakness question",
+        "hook": "What is your biggest weakness? Here is the answer I give in 30 seconds."
+      },
+      {
+        "topic": "Follow up notes",
+        "hook": "Stop sending the same generic thank you note after every single interview."
+      },
+      {
+        "topic": "Recruiter LinkedIn myths",
+        "hook": "Replying to a recruiter who says nobody gets hired from LinkedIn anymore."
+      },
+      {
+        "topic": "Job offer negotiation",
+        "hook": "The offer was 8,000 dollars under my number, so I did this instead."
+      },
+      {
+        "topic": "Year-end career review",
+        "hook": "Doing my 2026 year end career review with a spreadsheet and a glass of wine."
+      },
+      {
+        "topic": "New Year resolutions",
+        "hook": "New Year resolutions fail for job seekers because nobody tracks applications."
+      },
+      {
+        "topic": "Raise timing",
+        "hook": "Asked for a raise at 3 pm on a Thursday and got 6 percent."
+      },
+      {
+        "topic": "Cover letter time",
+        "hook": "A cover letter I wrote in 10 minutes beat one I spent 3 hours on."
+      }
     ]
   },
   {
     "category": "Photography",
     "hooks": [
-      "I stopped following Photography trends and this is what happened (must see)",
-      "I went from struggling to conquered Photography. Here is how. (must see)",
-      "The biggest mistake Photography enthusiasts make when trying to succeed in Photography (must see)",
-      "Wait! The real reason why most Photography enthusiasts fail at practicing Photography",
-      "3 things I do every single day to succeed in Photography (must see)",
-      "3 things I do every single day to succeed in Photography",
-      "Are you making this deadly mistake with Photography? (must see)",
-      "Unpopular opinion: Photography is terrible advice (must see)",
-      "Wait! How to succeed in Photography in 30 days (step by step)",
-      "Stop scrolling if you are one of these Photography enthusiasts",
-      "Are you making this deadly mistake with Photography?",
-      "The real reason why most Photography enthusiasts fail at practicing Photography (must see)",
-      "Wait! I found a cheat code for Photography",
-      "If you want to succeed in Photography, listen to this carefully",
-      "If you want to succeed in Photography, listen to this carefully (must see)",
-      "Wait! Nobody tells you this about Photography",
-      "Everything you know about Photography is wrong (must see)",
-      "The harsh truth about Photography in 2025 (must see)",
-      "Wait! Stop scrolling if you are one of these Photography enthusiasts",
-      "Nobody tells you this about Photography",
-      "Wait! Do not start practicing Photography until you fix this mistake",
-      "Wait! Unlock the secret behind Photography",
-      "Wait! 3 mistakes Photography enthusiasts always make when Photography",
-      "This is your sign to stop following Photography trends",
-      "Wait! If you are practicing Photography, you are probably doing this wrong",
-      "Wait! The exact framework I used to succeed in Photography",
-      "This hidden trick will help you succeed in Photography instantly",
-      "5 tools for practicing Photography you need to try today (must see)",
-      "Everything you know about Photography is wrong",
-      "I went from struggling to conquered Photography. Here is how.",
-      "Wait! I went from struggling to conquered Photography. Here is how.",
-      "Unlock the secret behind Photography (must see)",
-      "Wait! This is your sign to stop following Photography trends",
-      "This hidden trick will help you succeed in Photography instantly (must see)",
-      "I found a cheat code for Photography (must see)",
-      "I wish I knew this before I started practicing Photography",
-      "Stop making this 1 massive mistake when practicing Photography (must see)",
-      "5 tools for practicing Photography you need to try today",
-      "Wait! Most Photography enthusiasts will never achieve succeed in Photography. Here is why.",
-      "I stopped following Photography trends and this is what happened",
-      "Wait! The 1 rule for succeed in Photography that nobody talks about",
-      "Wait! The biggest mistake Photography enthusiasts make when trying to succeed in Photography",
-      "Wait! 4 warning signs you are failing at Photography",
-      "How to succeed in Photography in 30 days (step by step)",
-      "Most Photography enthusiasts will never achieve succeed in Photography. Here is why.",
-      "Stop making this 1 massive mistake when practicing Photography",
-      "Do not start practicing Photography until you fix this mistake",
-      "Most Photography enthusiasts will never achieve succeed in Photography. Here is why. (must see)",
-      "Here is a closely guarded secret about Photography",
-      "They are lying to you about Photography. Here is the truth. (must see)",
-      "Stop following Photography trends. Do this instead to succeed in Photography",
-      "4 warning signs you are failing at Photography (must see)",
-      "Wait! Stop following Photography trends. Do this instead to succeed in Photography",
-      "Stop scrolling if you are one of these Photography enthusiasts (must see)",
-      "What the top 1% of Photography enthusiasts do differently (must see)",
-      "Wait! Why I will never listen to mainstream media about Photography",
-      "My entire strategy for practicing Photography revealed in 60 seconds (must see)",
-      "Wait! Everything you know about Photography is wrong",
-      "Why following Photography trends is actually ruining your progress",
-      "3 mistakes Photography enthusiasts always make when Photography (must see)",
-      "I wish I knew this before I started practicing Photography (must see)"
+      {
+        "topic": "Phone portrait light",
+        "hook": "Stop shooting portraits facing the sun, turn your back to the window instead."
+      },
+      {
+        "topic": "Golden hour timing",
+        "hook": "I stopped chasing golden hour and started shooting at 4 PM, my keepers doubled."
+      },
+      {
+        "topic": "Rule of thirds",
+        "hook": "Your subject is dead center in every photo, and that is why they look flat."
+      },
+      {
+        "topic": "Quick editing fixes",
+        "hook": "Three edits fix 90 percent of the phone photos you think are ruined."
+      },
+      {
+        "topic": "Lens cleanliness",
+        "hook": "Your phone lens has a thumbprint on it right now, and it is why your night shots look hazy."
+      },
+      {
+        "topic": "Gear myths",
+        "hook": "Nobody needs a 2,000 dollar camera for magazine portraits, I shot this one on a used phone."
+      },
+      {
+        "topic": "Starting out",
+        "hook": "My first viral photo was taken in a parking lot with a cracked screen phone."
+      },
+      {
+        "topic": "Handheld stability",
+        "hook": "Hold your phone like this for one week and your handheld footage stops looking shaky."
+      },
+      {
+        "topic": "RAW versus JPEG",
+        "hook": "Shooting in RAW versus JPEG is the difference between a photo you fix and one you love."
+      },
+      {
+        "topic": "Portrait challenge",
+        "hook": "I'm giving myself 30 days to shoot one portrait a day with only a 35mm lens."
+      },
+      {
+        "topic": "Blurry food photos",
+        "hook": "POV: you finally figure out why your food photos look blurry, and it is your thumb."
+      },
+      {
+        "topic": "Before and after edit",
+        "hook": "This before and after took four minutes in a free app, and I'll show every slider."
+      },
+      {
+        "topic": "Burst mode frames",
+        "hook": "Don't delete your burst photos yet, the sharpest frame is often hiding in the middle."
+      },
+      {
+        "topic": "Leading lines",
+        "hook": "Stand where the road disappears into the horizon and let the lines do the work."
+      },
+      {
+        "topic": "Cheap phone mounts",
+        "hook": "Forget buying a gimbal first, a 20 dollar phone clamp changed my workflow."
+      },
+      {
+        "topic": "Talking head framing",
+        "hook": "Film your talking head at arm's length with the phone slightly above eye level."
+      },
+      {
+        "topic": "Night mode alternative",
+        "hook": "Night mode makes your city look fake, so I shoot one step under and fix it in editing."
+      },
+      {
+        "topic": "Black Friday gear",
+        "hook": "Black Friday gear deals are coming, here is the only lens I'd still buy at full price."
+      },
+      {
+        "topic": "Holiday camera gifts",
+        "hook": "Your uncle wants a camera for the holidays, and you have 60 seconds to stop him from buying a bad one."
+      },
+      {
+        "topic": "Year-end photo review",
+        "hook": "I reviewed every photo I took this year and 80 percent were never posted."
+      },
+      {
+        "topic": "Winter light",
+        "hook": "Winter light is harsh at noon, so I shoot my best portraits in the snow at 3 PM."
+      },
+      {
+        "topic": "Aperture misconception",
+        "hook": "Shooting at f/1.8 is the reason your portraits look worse, not better."
+      },
+      {
+        "topic": "Account growth story",
+        "hook": "I went from 300 views to 40,000 by posting one photo tutorial every Tuesday for 12 weeks."
+      },
+      {
+        "topic": "Pro feedback",
+        "hook": "A pro photographer told me my vacation shots lacked one thing, and it was not better gear."
+      },
+      {
+        "topic": "Audio before lighting",
+        "hook": "Bad audio ruins a better video than bad lighting, so grab a 25 dollar lav mic first."
+      }
     ]
   },
   {
     "category": "E-commerce",
     "hooks": [
-      "Stop scrolling if you are one of these E-commerce enthusiasts (must see)",
-      "I stopped following E-commerce trends and this is what happened",
-      "The exact framework I used to succeed in E-commerce",
-      "Here is a closely guarded secret about E-commerce",
-      "Wait! The harsh truth about E-commerce in 2025",
-      "Wait! Stop scrolling if you are one of these E-commerce enthusiasts",
-      "This hidden trick will help you succeed in E-commerce instantly (must see)",
-      "Wait! I found a cheat code for E-commerce",
-      "Stop making this 1 massive mistake when practicing E-commerce",
-      "Wait! Why following E-commerce trends is actually ruining your progress",
-      "The secret to succeed in E-commerce that mainstream media do not want you to know",
-      "The biggest mistake E-commerce enthusiasts make when trying to succeed in E-commerce",
-      "Wait! I wish I knew this before I started practicing E-commerce",
-      "Wait! How to succeed in E-commerce in 30 days (step by step)",
-      "Wait! Are you making this deadly mistake with E-commerce?",
-      "Why following E-commerce trends is actually ruining your progress (must see)",
-      "This is why you cannot succeed in E-commerce (and how to fix it) (must see)",
-      "The real reason why most E-commerce enthusiasts fail at practicing E-commerce (must see)",
-      "Unpopular opinion: E-commerce is terrible advice",
-      "Do not start practicing E-commerce until you fix this mistake (must see)",
-      "Wait! The secret to succeed in E-commerce that mainstream media do not want you to know",
-      "Why I will never listen to mainstream media about E-commerce (must see)",
-      "Stop following E-commerce trends. Do this instead to succeed in E-commerce",
-      "Wait! The exact framework I used to succeed in E-commerce",
-      "I stopped following E-commerce trends and this is what happened (must see)",
-      "Wait! They are lying to you about E-commerce. Here is the truth.",
-      "Wait! 3 things I do every single day to succeed in E-commerce",
-      "I wish I knew this before I started practicing E-commerce (must see)",
-      "Wait! 4 warning signs you are failing at E-commerce",
-      "This is your sign to stop following E-commerce trends (must see)",
-      "I found a cheat code for E-commerce",
-      "Stop following E-commerce trends. Do this instead to succeed in E-commerce (must see)",
-      "This is your sign to stop following E-commerce trends",
-      "Wait! If you are practicing E-commerce, you are probably doing this wrong",
-      "The secret to succeed in E-commerce that mainstream media do not want you to know (must see)",
-      "Wait! Stop making this 1 massive mistake when practicing E-commerce",
-      "Wait! Unpopular opinion: E-commerce is terrible advice",
-      "If you want to succeed in E-commerce, you need to hear this reality check (must see)",
-      "5 tools for practicing E-commerce you need to try today (must see)",
-      "If you want to succeed in E-commerce, listen to this carefully",
-      "3 things I do every single day to succeed in E-commerce",
-      "I found a cheat code for E-commerce (must see)",
-      "This hidden trick will help you succeed in E-commerce instantly",
-      "What the top 1% of E-commerce enthusiasts do differently",
-      "This is why you cannot succeed in E-commerce (and how to fix it)",
-      "My entire strategy for practicing E-commerce revealed in 60 seconds (must see)",
-      "Wait! Why I will never listen to mainstream media about E-commerce",
-      "4 warning signs you are failing at E-commerce (must see)",
-      "Everything you know about E-commerce is wrong",
-      "This single shift changed my life: how I mastered E-commerce (must see)",
-      "Wait! If you want to succeed in E-commerce, you need to hear this reality check",
-      "Wait! 3 mistakes E-commerce enthusiasts always make when E-commerce",
-      "Unlock the secret behind E-commerce (must see)",
-      "The biggest mistake E-commerce enthusiasts make when trying to succeed in E-commerce (must see)",
-      "Are you making this deadly mistake with E-commerce?",
-      "Wait! This is why you cannot succeed in E-commerce (and how to fix it)",
-      "Wait! The biggest mistake E-commerce enthusiasts make when trying to succeed in E-commerce",
-      "Are you making this deadly mistake with E-commerce? (must see)",
-      "Wait! This is your sign to stop following E-commerce trends",
-      "Unlock the secret behind E-commerce",
-      "The harsh truth about E-commerce in 2025 (must see)",
-      "Wait! The top 4 resources to help you succeed in E-commerce",
-      "3 mistakes E-commerce enthusiasts always make when E-commerce (must see)",
-      "Wait! Do not start practicing E-commerce until you fix this mistake",
-      "I wish I knew this before I started practicing E-commerce",
-      "4 warning signs you are failing at E-commerce",
-      "If you are practicing E-commerce, you are probably doing this wrong (must see)",
-      "5 tools for practicing E-commerce you need to try today",
-      "Wait! Most E-commerce enthusiasts will never achieve succeed in E-commerce. Here is why.",
-      "This single shift changed my life: how I mastered E-commerce",
-      "Wait! This single shift changed my life: how I mastered E-commerce",
-      "The real reason why most E-commerce enthusiasts fail at practicing E-commerce",
-      "Wait! This hidden trick will help you succeed in E-commerce instantly",
-      "Wait! 5 tools for practicing E-commerce you need to try today",
-      "Everything you know about E-commerce is wrong (must see)",
-      "Why following E-commerce trends is actually ruining your progress",
-      "Wait! Nobody tells you this about E-commerce",
-      "Wait! My entire strategy for practicing E-commerce revealed in 60 seconds"
+      {
+        "topic": "Dropshipping margins",
+        "hook": "Nobody tells you dropshipping margins die the moment your supplier raises prices by two dollars."
+      },
+      {
+        "topic": "Shopify first sale",
+        "hook": "I made my first Shopify sale at 2am and still cannot explain why."
+      },
+      {
+        "topic": "Packing mistakes",
+        "hook": "Stop packing orders with bubble wrap if your returns rate is already climbing."
+      },
+      {
+        "topic": "Print on demand",
+        "hook": "My print on demand shirt sold 340 units in 30 days with zero inventory."
+      },
+      {
+        "topic": "Product research",
+        "hook": "Spend three hours on product research before you spend a single dollar on ads."
+      },
+      {
+        "topic": "Etsy listing photos",
+        "hook": "Your Etsy listing photos are costing you sales before anyone reads the title."
+      },
+      {
+        "topic": "Amazon FBA fees",
+        "hook": "Amazon FBA fees ate my profit until I rebuilt the spreadsheet line by line."
+      },
+      {
+        "topic": "Abandoned cart recovery",
+        "hook": "Forty percent of my abandoned carts came back when I changed one button."
+      },
+      {
+        "topic": "Supplier samples",
+        "hook": "Order every supplier sample yourself before you list a product, because photos lie."
+      },
+      {
+        "topic": "Black Friday ads",
+        "hook": "Black Friday ad spend looked like a win until I checked refunds two weeks later."
+      },
+      {
+        "topic": "Holiday shipping cutoff",
+        "hook": "Set your holiday shipping cutoff a week earlier than you think you need."
+      },
+      {
+        "topic": "Shopify app cleanup",
+        "hook": "I deleted seven Shopify apps and my store load time dropped by almost half."
+      },
+      {
+        "topic": "Dropshipping returns",
+        "hook": "Dropshipping returns are a nightmare, so I wrote a policy that cuts refund requests in half."
+      },
+      {
+        "topic": "Etsy vs Shopify",
+        "hook": "Selling on Etsy versus Shopify: one fee made me move my whole store."
+      },
+      {
+        "topic": "Buyer perspective",
+        "hook": "POV: you are a buyer scrolling past your own product and you still hesitate."
+      },
+      {
+        "topic": "Store launch challenge",
+        "hook": "I have 48 hours and a $200 budget to launch a store, so watch me fail or win."
+      },
+      {
+        "topic": "Packing efficiency",
+        "hook": "Packing one hundred orders a day taught me that your box size matters more than your tape."
+      },
+      {
+        "topic": "Dropshipping income myth",
+        "hook": "Dropshipping is not passive income, and the first ninety days prove it."
+      },
+      {
+        "topic": "Amazon listing basics",
+        "hook": "Your Amazon listing has one job, and it is not looking pretty."
+      },
+      {
+        "topic": "Customer reviews",
+        "hook": "Ask for reviews on day five, not day one, and your rating will climb."
+      },
+      {
+        "topic": "Inventory sellout",
+        "hook": "I sold out of my best seller in nine days because I trusted a spreadsheet."
+      },
+      {
+        "topic": "Cyber Monday profit",
+        "hook": "Cyber Monday sales look huge, but your profit is what gets counted after returns."
+      },
+      {
+        "topic": "Abandoned cart emails",
+        "hook": "Send one abandoned cart email at one hour, two hours, and then stop."
+      },
+      {
+        "topic": "Brand naming",
+        "hook": "Three of my first brands died because I named them after trends."
+      },
+      {
+        "topic": "Customer service replies",
+        "hook": "Reply to angry customer messages within an hour and watch chargebacks shrink."
+      }
     ]
   },
   {
     "category": "Mental Health",
     "hooks": [
-      "The secret to succeed in Mental Health that mainstream media do not want you to know (must see)",
-      "Wait! This hidden trick will help you succeed in Mental Health instantly",
-      "I stopped following Mental Health trends and this is what happened",
-      "Are you making this deadly mistake with Mental Health? (must see)",
-      "If you are practicing Mental Health, you are probably doing this wrong",
-      "This is your sign to stop following Mental Health trends",
-      "The real reason why most Mental Health enthusiasts fail at practicing Mental Health",
-      "The harsh truth about Mental Health in 2025",
-      "The exact framework I used to succeed in Mental Health",
-      "Unpopular opinion: Mental Health is terrible advice",
-      "Wait! What the top 1% of Mental Health enthusiasts do differently",
-      "5 tools for practicing Mental Health you need to try today (must see)",
-      "Wait! Stop making this 1 massive mistake when practicing Mental Health",
-      "My entire strategy for practicing Mental Health revealed in 60 seconds",
-      "Nobody tells you this about Mental Health",
-      "Wait! Why I will never listen to mainstream media about Mental Health",
-      "What the top 1% of Mental Health enthusiasts do differently (must see)",
-      "The real reason why most Mental Health enthusiasts fail at practicing Mental Health (must see)",
-      "Wait! How to succeed in Mental Health in 30 days (step by step)",
-      "Why following Mental Health trends is actually ruining your progress (must see)",
-      "Wait! Stop scrolling if you are one of these Mental Health enthusiasts",
-      "Everything you know about Mental Health is wrong",
-      "Wait! Here is a closely guarded secret about Mental Health",
-      "Wait! The top 4 resources to help you succeed in Mental Health",
-      "Wait! Everything you know about Mental Health is wrong",
-      "Wait! My 5 non-negotiable rules for Mental Health",
-      "My 5 non-negotiable rules for Mental Health",
-      "Wait! If you want to succeed in Mental Health, listen to this carefully",
-      "If you want to succeed in Mental Health, you need to hear this reality check (must see)",
-      "Stop making this 1 massive mistake when practicing Mental Health",
-      "The top 4 resources to help you succeed in Mental Health",
-      "I found a cheat code for Mental Health (must see)",
-      "Wait! Stop following Mental Health trends. Do this instead to succeed in Mental Health",
-      "Wait! 5 tools for practicing Mental Health you need to try today",
-      "This is why you cannot succeed in Mental Health (and how to fix it)",
-      "4 warning signs you are failing at Mental Health (must see)",
-      "I found a cheat code for Mental Health",
-      "This hidden trick will help you succeed in Mental Health instantly",
-      "Wait! I stopped following Mental Health trends and this is what happened",
-      "Wait! The harsh truth about Mental Health in 2025",
-      "Wait! They are lying to you about Mental Health. Here is the truth.",
-      "Unlock the secret behind Mental Health",
-      "If you are practicing Mental Health, you are probably doing this wrong (must see)",
-      "3 mistakes Mental Health enthusiasts always make when Mental Health",
-      "Why I will never listen to mainstream media about Mental Health (must see)",
-      "The 1 rule for succeed in Mental Health that nobody talks about",
-      "3 mistakes Mental Health enthusiasts always make when Mental Health (must see)",
-      "Wait! Nobody tells you this about Mental Health",
-      "I wish I knew this before I started practicing Mental Health (must see)",
-      "Wait! The exact framework I used to succeed in Mental Health",
-      "If you want to succeed in Mental Health, you need to hear this reality check",
-      "This single shift changed my life: how I mastered Mental Health",
-      "The harsh truth about Mental Health in 2025 (must see)",
-      "Nobody tells you this about Mental Health (must see)",
-      "Do not start practicing Mental Health until you fix this mistake",
-      "Wait! The real reason why most Mental Health enthusiasts fail at practicing Mental Health",
-      "This hidden trick will help you succeed in Mental Health instantly (must see)",
-      "Stop making this 1 massive mistake when practicing Mental Health (must see)",
-      "Here is a closely guarded secret about Mental Health (must see)",
-      "My entire strategy for practicing Mental Health revealed in 60 seconds (must see)",
-      "Wait! I found a cheat code for Mental Health",
-      "Why following Mental Health trends is actually ruining your progress",
-      "The biggest mistake Mental Health enthusiasts make when trying to succeed in Mental Health",
-      "If you want to succeed in Mental Health, listen to this carefully",
-      "Wait! I went from struggling to conquered Mental Health. Here is how.",
-      "This is why you cannot succeed in Mental Health (and how to fix it) (must see)",
-      "Here is a closely guarded secret about Mental Health",
-      "Wait! This single shift changed my life: how I mastered Mental Health",
-      "Wait! This is why you cannot succeed in Mental Health (and how to fix it)",
-      "Most Mental Health enthusiasts will never achieve succeed in Mental Health. Here is why.",
-      "Most Mental Health enthusiasts will never achieve succeed in Mental Health. Here is why. (must see)",
-      "My 5 non-negotiable rules for Mental Health (must see)",
-      "Wait! Unlock the secret behind Mental Health",
-      "They are lying to you about Mental Health. Here is the truth.",
-      "Wait! If you are practicing Mental Health, you are probably doing this wrong",
-      "3 things I do every single day to succeed in Mental Health (must see)"
+      {
+        "topic": "morning phone habit",
+        "hook": "I stopped checking my phone for the first hour after waking up, and my anxiety dropped within a week."
+      },
+      {
+        "topic": "stress and self-worth",
+        "hook": "Your stress isn't a character flaw, and the fact that you're still functioning is proof of that."
+      },
+      {
+        "topic": "task avoidance",
+        "hook": "Mistake I made for years: waiting until I felt calm before I started any task, which meant I never started."
+      },
+      {
+        "topic": "bedtime screen use",
+        "hook": "Stop scrolling in bed, because that bright screen might be costing you an hour of sleep."
+      },
+      {
+        "topic": "gratitude journaling",
+        "hook": "I tried a 90-day gratitude journal with one rule: three lines, no more, no excuses."
+      },
+      {
+        "topic": "burnout warning signs",
+        "hook": "Burnout doesn't arrive in one day, so here are the four quiet signs I ignored for months."
+      },
+      {
+        "topic": "sleep myths",
+        "hook": "Myth: you need eight hours straight to feel rested, but my broken sleep taught me otherwise."
+      },
+      {
+        "topic": "therapy and overthinking",
+        "hook": "My therapist asked me one question in March that changed how I deal with overthinking."
+      },
+      {
+        "topic": "social media comparison",
+        "hook": "Comparing your week to someone else's highlight reel is the fastest way to feel behind, so I unfollowed 200 accounts."
+      },
+      {
+        "topic": "journaling structure",
+        "hook": "Journaling for ten minutes beats a two-hour vent session, and here is exactly how I structure mine."
+      },
+      {
+        "topic": "late night anxiety",
+        "hook": "POV: it's 2 a.m., your brain is replaying a conversation from high school, and you're googling how to fall asleep."
+      },
+      {
+        "topic": "box breathing",
+        "hook": "Box breathing for four minutes did more for my racing heart than three weeks of doom scrolling."
+      },
+      {
+        "topic": "self-worth challenge",
+        "hook": "Challenge: go one whole day without saying sorry for taking up space, then tell me how it felt."
+      },
+      {
+        "topic": "Sunday anxiety",
+        "hook": "Sunday scaries hit different when you plan the week in ten minutes instead of dreading it all night."
+      },
+      {
+        "topic": "evening check-in",
+        "hook": "Before you buy another planner, try this three-question check-in I ask myself every night."
+      },
+      {
+        "topic": "mood tracking",
+        "hook": "Rating my mood from one to ten every morning for 30 days showed me my worst day is always Tuesday."
+      },
+      {
+        "topic": "irritability and burnout",
+        "hook": "Nobody warned me that burnout could show up as irritability, not exhaustion, until my partner pointed it out."
+      },
+      {
+        "topic": "winter slump",
+        "hook": "Here's what a winter slump looks like when you stop calling it laziness and start calling it a signal."
+      },
+      {
+        "topic": "year-end reflection",
+        "hook": "Year-end review tip: write down three things your nervous system handled this year, not just what you finished."
+      },
+      {
+        "topic": "New Year resolutions",
+        "hook": "Skip the New Year resolution about sleep and try moving your phone charger across the room instead."
+      },
+      {
+        "topic": "pushing through fatigue",
+        "hook": "Stop saying I'm fine when your body is clearly asking for a slower Tuesday, a walk, or a nap."
+      },
+      {
+        "topic": "holiday social stress",
+        "hook": "Holiday gatherings got overwhelming for me, so I built an exit plan that actually kept my peace."
+      },
+      {
+        "topic": "avoiding overwhelm",
+        "hook": "Two weeks ago I couldn't face my inbox before noon, and this 5-step reset changed my mornings."
+      },
+      {
+        "topic": "asking for help",
+        "hook": "Quick reminder that asking for help is a skill, and you can practice it with one text today."
+      },
+      {
+        "topic": "anxious thoughts",
+        "hook": "Your anxiety might be loud, but it isn't a reliable narrator, so here's how I fact-check my thoughts."
+      }
     ]
   },
   {
     "category": "Sports",
     "hooks": [
-      "Wait! My entire strategy for practicing Sports revealed in 60 seconds",
-      "Wait! Why I will never listen to mainstream media about Sports",
-      "Wait! Stop making this 1 massive mistake when practicing Sports",
-      "Unlock the secret behind Sports",
-      "4 warning signs you are failing at Sports (must see)",
-      "I wish I knew this before I started practicing Sports",
-      "Do not start practicing Sports until you fix this mistake (must see)",
-      "If you want to succeed in Sports, you need to hear this reality check (must see)",
-      "Wait! The top 4 resources to help you succeed in Sports",
-      "The top 4 resources to help you succeed in Sports (must see)",
-      "What the top 1% of Sports enthusiasts do differently",
-      "Why following Sports trends is actually ruining your progress",
-      "The exact framework I used to succeed in Sports (must see)",
-      "Wait! The exact framework I used to succeed in Sports",
-      "This is your sign to stop following Sports trends (must see)",
-      "My entire strategy for practicing Sports revealed in 60 seconds",
-      "3 things I do every single day to succeed in Sports",
-      "Wait! I wish I knew this before I started practicing Sports",
-      "3 mistakes Sports enthusiasts always make when Sports (must see)",
-      "Here is a closely guarded secret about Sports",
-      "The 1 rule for succeed in Sports that nobody talks about (must see)",
-      "They are lying to you about Sports. Here is the truth.",
-      "Stop making this 1 massive mistake when practicing Sports",
-      "Nobody tells you this about Sports",
-      "This single shift changed my life: how I mastered Sports",
-      "The secret to succeed in Sports that mainstream media do not want you to know",
-      "This hidden trick will help you succeed in Sports instantly (must see)",
-      "Wait! This single shift changed my life: how I mastered Sports",
-      "Stop following Sports trends. Do this instead to succeed in Sports",
-      "Stop making this 1 massive mistake when practicing Sports (must see)",
-      "Wait! Do not start practicing Sports until you fix this mistake",
-      "Wait! Stop following Sports trends. Do this instead to succeed in Sports",
-      "Wait! Unpopular opinion: Sports is terrible advice",
-      "Wait! This hidden trick will help you succeed in Sports instantly",
-      "3 mistakes Sports enthusiasts always make when Sports",
-      "The 1 rule for succeed in Sports that nobody talks about",
-      "Why following Sports trends is actually ruining your progress (must see)",
-      "Wait! Are you making this deadly mistake with Sports?",
-      "If you are practicing Sports, you are probably doing this wrong (must see)",
-      "Why I will never listen to mainstream media about Sports (must see)",
-      "Wait! My 5 non-negotiable rules for Sports",
-      "Wait! Unlock the secret behind Sports",
-      "I went from struggling to conquered Sports. Here is how. (must see)",
-      "Unpopular opinion: Sports is terrible advice",
-      "Wait! They are lying to you about Sports. Here is the truth.",
-      "They are lying to you about Sports. Here is the truth. (must see)",
-      "Unlock the secret behind Sports (must see)",
-      "The secret to succeed in Sports that mainstream media do not want you to know (must see)",
-      "How to succeed in Sports in 30 days (step by step)",
-      "Stop scrolling if you are one of these Sports enthusiasts",
-      "If you want to succeed in Sports, you need to hear this reality check",
-      "Wait! The harsh truth about Sports in 2025",
-      "Wait! How to succeed in Sports in 30 days (step by step)",
-      "Here is a closely guarded secret about Sports (must see)",
-      "Wait! I found a cheat code for Sports",
-      "The harsh truth about Sports in 2025",
-      "Wait! The real reason why most Sports enthusiasts fail at practicing Sports",
-      "I wish I knew this before I started practicing Sports (must see)",
-      "The biggest mistake Sports enthusiasts make when trying to succeed in Sports (must see)",
-      "I went from struggling to conquered Sports. Here is how.",
-      "What the top 1% of Sports enthusiasts do differently (must see)",
-      "Wait! The 1 rule for succeed in Sports that nobody talks about",
-      "Wait! This is your sign to stop following Sports trends",
-      "Wait! 5 tools for practicing Sports you need to try today",
-      "If you want to succeed in Sports, listen to this carefully",
-      "Wait! This is why you cannot succeed in Sports (and how to fix it)",
-      "Everything you know about Sports is wrong",
-      "My entire strategy for practicing Sports revealed in 60 seconds (must see)",
-      "This is your sign to stop following Sports trends",
-      "Nobody tells you this about Sports (must see)",
-      "Are you making this deadly mistake with Sports?",
-      "Wait! Nobody tells you this about Sports"
+      {
+        "topic": "Dribbling head position",
+        "hook": "Most amateur players dribble with their head down, and it costs them every single game."
+      },
+      {
+        "topic": "Weak foot training",
+        "hook": "I trained my weak foot for 90 days straight, and it still lost me the ball."
+      },
+      {
+        "topic": "Free throw elbow",
+        "hook": "Your free throw is short because your elbow flares, and I can prove it in ten seconds."
+      },
+      {
+        "topic": "Game film breakdown",
+        "hook": "Watch me break down the one play that won our league final, frame by frame."
+      },
+      {
+        "topic": "Possession vs results",
+        "hook": "Everyone says possession wins games, but my team lost three straight with 70 percent of the ball."
+      },
+      {
+        "topic": "Youth coaching lessons",
+        "hook": "Coaching nine-year-olds taught me more about passing than any Premier League documentary ever did."
+      },
+      {
+        "topic": "Free throw challenge",
+        "hook": "Challenge: I'm going to hit ten free throws in a row before my coffee gets cold."
+      },
+      {
+        "topic": "Goalkeeper pickup game",
+        "hook": "POV: you're the only one who can actually play goalkeeper at the park."
+      },
+      {
+        "topic": "Sprint acceleration mechanics",
+        "hook": "Here's the reason your sprints die at the 30-yard mark, and it's not your legs."
+      },
+      {
+        "topic": "Five-a-side first game",
+        "hook": "My first five-a-side game ended with me limping off in four minutes, so here's what I changed."
+      },
+      {
+        "topic": "Ankle cutting routine",
+        "hook": "Three weeks of 6 a.m. ankle work changed how I cut, and I'll show you the exact routine."
+      },
+      {
+        "topic": "Defensive positioning",
+        "hook": "Stop chasing the ball, because the best defenders in pickup games never run toward it."
+      },
+      {
+        "topic": "Pick and roll defense",
+        "hook": "Compare a basic pick and roll to this one and tell me which one you'd rather defend."
+      },
+      {
+        "topic": "Fantasy draft strategy",
+        "hook": "My fantasy draft plan collapsed in round two, and the reason is embarrassing."
+      },
+      {
+        "topic": "Pre-match checklist",
+        "hook": "Two hours before kickoff, I run the same checklist, and it has never failed me."
+      },
+      {
+        "topic": "Speed ladder drills",
+        "hook": "Speed ladder drills gave me two extra steps by week six, and nobody believed me."
+      },
+      {
+        "topic": "Referee communication",
+        "hook": "Referees hate this one question, and asking it cost me a yellow card last Saturday."
+      },
+      {
+        "topic": "Team pressing",
+        "hook": "Pressing as a team sounds simple until you realize only two of you are actually moving."
+      },
+      {
+        "topic": "Replay positioning",
+        "hook": "Pause the replay at the 62nd minute and look where our left back is standing."
+      },
+      {
+        "topic": "Post-loss review",
+        "hook": "The first thing I do after every loss is watch the tape, and this is why."
+      },
+      {
+        "topic": "Ball control meaning",
+        "hook": "Rookies think ball control means keeping it, but I'll show you what it really means."
+      },
+      {
+        "topic": "Panic breathing drill",
+        "hook": "I used to panic after one missed shot, until I started doing this one breathing drill."
+      },
+      {
+        "topic": "Goalkeeper diving",
+        "hook": "Goalkeepers who dive early on every shot are doing the exact thing strikers want."
+      },
+      {
+        "topic": "Stadium day trip",
+        "hook": "We drove six hours to see a match in a stadium with 800 seats, and it was the best day."
+      },
+      {
+        "topic": "New season rebuild",
+        "hook": "My rec team lost every game in autumn, so for the new year I'm rebuilding everything from scratch."
+      }
     ]
   },
   {
     "category": "Crypto",
     "hooks": [
-      "Wait! Stop making this 1 massive mistake when practicing Crypto",
-      "Why following Crypto trends is actually ruining your progress (must see)",
-      "3 mistakes Crypto enthusiasts always make when Crypto",
-      "Why I will never listen to mainstream media about Crypto (must see)",
-      "The biggest mistake Crypto enthusiasts make when trying to succeed in Crypto (must see)",
-      "Wait! If you want to succeed in Crypto, listen to this carefully",
-      "My 5 non-negotiable rules for Crypto (must see)",
-      "Why I will never listen to mainstream media about Crypto",
-      "The top 4 resources to help you succeed in Crypto (must see)",
-      "This is your sign to stop following Crypto trends (must see)",
-      "3 mistakes Crypto enthusiasts always make when Crypto (must see)",
-      "Wait! Stop scrolling if you are one of these Crypto enthusiasts",
-      "5 tools for practicing Crypto you need to try today (must see)",
-      "Most Crypto enthusiasts will never achieve succeed in Crypto. Here is why. (must see)",
-      "Wait! This is why you cannot succeed in Crypto (and how to fix it)",
-      "Wait! Here is a closely guarded secret about Crypto",
-      "Are you making this deadly mistake with Crypto? (must see)",
-      "The exact framework I used to succeed in Crypto (must see)",
-      "Wait! My entire strategy for practicing Crypto revealed in 60 seconds",
-      "Wait! Unpopular opinion: Crypto is terrible advice",
-      "Wait! The biggest mistake Crypto enthusiasts make when trying to succeed in Crypto",
-      "Unpopular opinion: Crypto is terrible advice (must see)",
-      "If you want to succeed in Crypto, listen to this carefully (must see)",
-      "My 5 non-negotiable rules for Crypto",
-      "Stop scrolling if you are one of these Crypto enthusiasts (must see)",
-      "They are lying to you about Crypto. Here is the truth. (must see)",
-      "Wait! Unlock the secret behind Crypto",
-      "Everything you know about Crypto is wrong (must see)",
-      "They are lying to you about Crypto. Here is the truth.",
-      "The 1 rule for succeed in Crypto that nobody talks about (must see)",
-      "My entire strategy for practicing Crypto revealed in 60 seconds (must see)",
-      "Wait! 3 things I do every single day to succeed in Crypto",
-      "Wait! I stopped following Crypto trends and this is what happened",
-      "This is your sign to stop following Crypto trends",
-      "The exact framework I used to succeed in Crypto",
-      "Wait! I went from struggling to conquered Crypto. Here is how.",
-      "How to succeed in Crypto in 30 days (step by step)",
-      "I stopped following Crypto trends and this is what happened (must see)",
-      "Wait! Everything you know about Crypto is wrong",
-      "The secret to succeed in Crypto that mainstream media do not want you to know",
-      "Wait! I wish I knew this before I started practicing Crypto",
-      "Wait! The real reason why most Crypto enthusiasts fail at practicing Crypto",
-      "Wait! If you are practicing Crypto, you are probably doing this wrong",
-      "4 warning signs you are failing at Crypto",
-      "Stop following Crypto trends. Do this instead to succeed in Crypto",
-      "Wait! 5 tools for practicing Crypto you need to try today",
-      "The 1 rule for succeed in Crypto that nobody talks about",
-      "Stop scrolling if you are one of these Crypto enthusiasts",
-      "Why following Crypto trends is actually ruining your progress",
-      "Nobody tells you this about Crypto (must see)",
-      "Wait! Nobody tells you this about Crypto",
-      "5 tools for practicing Crypto you need to try today",
-      "The harsh truth about Crypto in 2025",
-      "Wait! How to succeed in Crypto in 30 days (step by step)",
-      "The biggest mistake Crypto enthusiasts make when trying to succeed in Crypto",
-      "If you are practicing Crypto, you are probably doing this wrong",
-      "Wait! Why I will never listen to mainstream media about Crypto",
-      "Wait! The 1 rule for succeed in Crypto that nobody talks about",
-      "Wait! Do not start practicing Crypto until you fix this mistake",
-      "Everything you know about Crypto is wrong",
-      "Nobody tells you this about Crypto",
-      "I went from struggling to conquered Crypto. Here is how. (must see)",
-      "Unlock the secret behind Crypto (must see)",
-      "Wait! The exact framework I used to succeed in Crypto",
-      "Wait! My 5 non-negotiable rules for Crypto",
-      "This hidden trick will help you succeed in Crypto instantly",
-      "How to succeed in Crypto in 30 days (step by step) (must see)",
-      "Here is a closely guarded secret about Crypto (must see)",
-      "I found a cheat code for Crypto (must see)",
-      "If you want to succeed in Crypto, listen to this carefully",
-      "What the top 1% of Crypto enthusiasts do differently",
-      "Most Crypto enthusiasts will never achieve succeed in Crypto. Here is why."
+      {
+        "topic": "Seed phrase safety",
+        "hook": "Never type your seed phrase into a website, even if it looks exactly like the real one."
+      },
+      {
+        "topic": "Bitcoin halving explained",
+        "hook": "Everyone talks about the halving, but almost nobody explains what actually changes for miners."
+      },
+      {
+        "topic": "Public and private keys",
+        "hook": "I explained public and private keys to my grandma in 90 seconds, here is how."
+      },
+      {
+        "topic": "Recovery phrase screenshots",
+        "hook": "The most common crypto mistake takes four seconds: screenshotting your recovery phrase to your camera roll."
+      },
+      {
+        "topic": "Hot vs cold wallets",
+        "hook": "A hot wallet and a cold wallet are not the same thing, and mixing them up costs people everything."
+      },
+      {
+        "topic": "Crypto anonymity myth",
+        "hook": "Myth: crypto is anonymous. Every Bitcoin transaction is public, which is why investigators love it."
+      },
+      {
+        "topic": "Ethereum gas fees",
+        "hook": "Your ethereum transaction failed and you still paid the fee, here is the reason in under a minute."
+      },
+      {
+        "topic": "Fake wallet support",
+        "hook": "Someone in my DMs said they were wallet support, and I almost fell for it at 2am."
+      },
+      {
+        "topic": "Spotting giveaway scams",
+        "hook": "I'm going to spot five fake crypto giveaway scams in under 60 seconds, timer starts now."
+      },
+      {
+        "topic": "Hardware wallet setup",
+        "hook": "Set up a hardware wallet in 15 minutes and you will never need to trust a random app again."
+      },
+      {
+        "topic": "Bitcoin boom and bust",
+        "hook": "Bitcoin has had several boom and bust cycles, and the pattern repeats more than the hype admits."
+      },
+      {
+        "topic": "DeFi self-custody",
+        "hook": "DeFi means you are your own bank, which also means you are your own customer support."
+      },
+      {
+        "topic": "Token approval risk",
+        "hook": "A token approval you signed last month can still drain your wallet today, so check it now."
+      },
+      {
+        "topic": "Revoking wallet permissions",
+        "hook": "Spend five minutes revoking old wallet permissions and you can block most drain attacks before they start."
+      },
+      {
+        "topic": "Crypto tax records",
+        "hook": "My first year of crypto taxes took 40 hours because I forgot to export my transaction history."
+      },
+      {
+        "topic": "Dollar cost averaging",
+        "hook": "Dollar cost averaging is not a strategy that guarantees profit, it is a way to stop obsessing over timing."
+      },
+      {
+        "topic": "Stablecoin stability",
+        "hook": "Stablecoins are designed to hold a steady value, and they have still broken that promise before."
+      },
+      {
+        "topic": "Metal seed backups",
+        "hook": "Write your seed phrase on metal, not paper, because fire and water can ruin paper fast."
+      },
+      {
+        "topic": "Discord DM scams",
+        "hook": "The Discord admin who DMs you first is a scammer, every single time, and here is why."
+      },
+      {
+        "topic": "Bitcoin address checks",
+        "hook": "A Bitcoin address looks random, but you can check it on a block explorer in ten seconds."
+      },
+      {
+        "topic": "Bitcoin vs Ethereum",
+        "hook": "Bitcoin is digital gold to most people, Ethereum is a computer that anyone can program."
+      },
+      {
+        "topic": "Crypto ATM scams",
+        "hook": "Anyone who tells you to feed cash into a crypto ATM to help them out is running a scam."
+      },
+      {
+        "topic": "Fake airdrop wallet connect",
+        "hook": "Got a token airdrop asking you to connect your wallet and sign? Pause, because that is the trap."
+      },
+      {
+        "topic": "Vetting new tokens",
+        "hook": "Before I trust any new token I read its docs and the vague ones tell you everything."
+      },
+      {
+        "topic": "Crypto news overload",
+        "hook": "Friends are sending me crypto news every hour, so I made a rule to read one source a day."
+      }
     ]
   }
 ]

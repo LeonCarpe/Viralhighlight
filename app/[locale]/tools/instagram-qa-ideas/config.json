@@ -1,7 +1,7 @@
 {
-    "slug": "instagram-q&a-ideas",
-    "nameKey": "tools.instagram_q&a_ideas.name",
-    "descriptionKey": "tools.instagram_q&a_ideas.description",
+    "slug": "instagram-qa-ideas",
+    "nameKey": "tools.instagram_qa_ideas.name",
+    "descriptionKey": "tools.instagram_qa_ideas.description",
     "category": "instagram",
     "isPremium": false,
     "icon": "Sparkles",

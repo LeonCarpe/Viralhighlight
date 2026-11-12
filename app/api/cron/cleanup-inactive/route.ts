@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sql } from '@/lib/db'
 import { sendTelegramNotification } from '@/lib/telegram'
+import { bearerToken, isValidSecret } from '@/lib/auth/secret'
 
-const CRON_SECRET = process.env.CRON_SECRET || 'secret'
 const INACTIVE_DAYS = 30
 
 export async function POST(req: NextRequest) {
-    const authHeader = req.headers.get('authorization')
-    if (authHeader !== `Bearer ${CRON_SECRET}`) {
+    if (!isValidSecret(bearerToken(req), process.env.CRON_SECRET)) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 

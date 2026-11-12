@@ -4,7 +4,7 @@ export const buildPrompt = (input, locale, context) => {
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformStrategy = {
-        instagram: 'Instagram 2026: Use 3-5 targeted hashtags in caption. Mix mega (1M+), large (100K-1M), medium (10K-100K), and niche (<10K) tags. Relevance beats volume.',
+        instagram: 'Instagram (Nov 2026): hashtags only help categorise a post; captions, on-screen text and keywords carry more weight for discovery. Use 3-5 targeted hashtags. Mix broad (1M+ posts), mid-size (100K-1M), and niche (<100K) tags. Relevance beats volume.',
         tiktok: 'TikTok: Use 3-5 hashtags max. Focus on 1 broad category tag, 1-2 specific topic tags, 1 community tag. Skip generic tags like #fyp or #viral.',
         youtube: 'YouTube: Use 3-5 hashtags in description. Focus on search-intent tags with their own content page. Avoid generic tags.',
     };

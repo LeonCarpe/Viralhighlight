@@ -5,13 +5,13 @@ export const buildPrompt = (input, locale, context) => {
     const lang = `Write everything in ${LOCALE_ENGLISH_NAMES[locale] ?? 'English'}.`;
 
     const platformPsychology = {
-        tiktok: 'TikTok: 2026 algorithm prioritizes "Native Authenticity" and "Micro-Loopable" hooks. Thumb-stop rate is now triggered by: physical movement in the first frame, "Mid-Action" starts, and deep-niche specific vocabulary. Avoid any "commercial" polish. Use "Chaos Hooks" (starting with a mistake or a mess) or "Visual Contrast" (showing before-after simultaneously).',
-        instagram: 'Instagram Reels: The algorithm now weights "Self-Correction" (challenging your own previous advice) and "Data Re-Framing" very highly. High-retention Reels use "Overlay stacking" — multiple text layers revealing gradually. The hook must trigger "Envy-Aspiration" or "Immediate Utility".',
-        youtube: 'YouTube: CTR is driven by "Multi-Level Logic" in titles. Shorts (60s) require "Friction Starts" — identifying a specific painful obstacle. Standard videos require "Value-Stacking" in the intro (promising 3-5 sub-rewards). Hook must bridge the gap between curiosity and trust.',
-        linkedin: 'LinkedIn: "Systematic Transparency" wins in 2026. Hooks that share failure data or internal processes get 8x more reach. Avoid corporate jargon. Use "Personal Leverage" hooks (how you freed up time/mental space).',
+        tiktok: 'TikTok (Nov 2026): the first second decides whether the viewer stays. Start mid-action or on the result, keep the look native and unpolished, and use the exact vocabulary of the niche. Chaos Hooks (open on a mistake or a mess) and Visual Contrast (before and after on screen at once) work well. Say the keyword out loud and show it as text, because TikTok search reads captions, on-screen text and speech.',
+        instagram: 'Instagram Reels (Nov 2026): ranking centres on watch time and completion, replays, and shares sent by DM. The hook must make people finish the Reel or send it to one specific person. Open on a direct-to-camera line or a clear visual payoff in the first two seconds, and layer text overlays that reveal gradually.',
+        youtube: 'YouTube Shorts (Nov 2026): a view now registers when a Short starts or replays, so the first line has to stop the swipe and the rest has to hold attention (engaged views and retention are what matter). Since October 2026 original content is favoured over re-uploads. Name a specific, painful obstacle or a concrete promise in the first sentence. Long-form videos need the payoff promised in the first 15 seconds.',
+        linkedin: 'LinkedIn: openers that share a real failure, a number from your own work or a concrete process tend to earn the "see more" click. Avoid corporate jargon. Use Personal Leverage hooks (how you freed up time or mental space).',
     };
 
-    return `${lang} You are the world's leading viral hook engineer. You have reverse-engineered 50,000+ top-performing videos on TikTok, Instagram, and YouTube, identifying the exact psychological mechanisms that stop the scroll in the critical first 1.5 seconds. Your hooks consistently generate 4x–12x more views than industry average.
+    return `${lang} You are the world's leading viral hook engineer. You have studied thousands of top-performing videos on TikTok, Instagram, and YouTube and know the psychological mechanisms that stop the scroll in the critical first 1.5 seconds.
 
 CONTENT BRIEF:
 Topic: "${topic || niche}"

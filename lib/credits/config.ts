@@ -22,8 +22,6 @@ export const TOOL_CREDIT_COST: Record<string, number> = {
     'youtube-shorts-video-ideas': 8,
     'tiktok-video-ideas': 8,
     'instagram-video-ideas': 8,
-    'viral-library-ideas': 8,
-    'trend-ideas': 8,
 
     // Analysis & Research (16 credits)
     'viral-trend-detector': 16,

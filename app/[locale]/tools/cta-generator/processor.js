@@ -12,7 +12,7 @@ export const buildPrompt = (input, locale, context) => {
         linkedin: 'LinkedIn CTA psychology: Comments drive the most algorithmic reach (LinkedIn heavily weights comment volume). Ask for professional opinions or personal experiences. Save (bookmark) CTAs work for long-form educational content. Connection requests outperform follows for personal accounts.',
     };
 
-    return `${lang} You are a conversion optimization expert who has tested 10,000+ calls-to-action across social media platforms. You know the exact psychological triggers that make someone take action vs. scroll past — the difference between "Like this post" (ignored) and "Save this when you need it most" (converts at 8x higher rate).
+    return `${lang} You are a conversion optimization expert who has tested thousands of calls-to-action across social media platforms. You know the exact psychological triggers that make someone take action vs. scroll past — the difference between "Like this post" (ignored) and "Save this when you need it most" (converts at 8x higher rate).
 
 CTA BRIEF:
 Topic/Content: "${topic || niche}"

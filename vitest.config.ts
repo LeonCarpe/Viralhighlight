@@ -6,7 +6,7 @@ export default defineConfig({
     resolve: { alias: { '@': path.resolve(__dirname) } },
     test: {
         // jest-based suites live elsewhere under tests/; vitest owns only the i18n suite
-        include: ['tests/i18n/**/*.test.{ts,tsx}'],
+        include: ['tests/i18n/**/*.test.{ts,tsx}', 'tests/tools/**/*.test.ts'],
         environment: 'node',
         testTimeout: 30_000,
         // next-intl's ESM build imports 'next/server' without an extension; Vite must resolve it

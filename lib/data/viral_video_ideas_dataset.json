@@ -1,486 +1,2102 @@
 [
   {
-    "category": "Tech",
+    "niche": "Tech",
     "ideas": [
-      "Why I stopped watching tutorials without building",
-      "3 tips for coding",
-      "Why I stopped watching tutorials without building in 2025",
-      "Day in the life of a developers in 2025",
-      "The truth about coding in 2025",
-      "How to built a 6-figure app in 2025",
-      "My coding routine",
-      "My coding routine in 2025",
-      "Advance coding strategies",
-      "Tech for beginners in 2025",
-      "3 tips for coding in 2025",
-      "Tools I use for coding in 2025",
-      "How to built a 6-figure app",
-      "Common mistakes in coding",
-      "Day in the life of a developers",
-      "The truth about coding",
-      "Advance coding strategies in 2025",
-      "Common mistakes in coding in 2025",
-      "Tools I use for coding"
+      {
+        "format": "Talking head",
+        "hook": "I stopped letting AI write my first draft, and my code reviews got shorter.",
+        "videoIdea": "Creator holds up two pull request threads on screen, one from March with 14 comments and one from October with 2. Ends on the teammate's approval message."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Watch me fix a bug in 4 minutes that took my team two days.",
+        "videoIdea": "Timer overlay runs from the first console log of a login bug to the one-line fix in an input validator. Closes on the test suite turning green."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Same laptop, same browser, one Chrome setting changed, and this is the result.",
+        "videoIdea": "Split screen loads the same page with 40 extensions enabled on one side and 9 on the other, with a load timer on each. Ends on the faster number."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five free AI tools that replaced my $80-a-month subscriptions.",
+        "videoIdea": "Each tool gets five seconds of screen capture and a one-line overlay with the monthly cost it replaces. A running total at the bottom climbs to the final figure."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to the cheapest USB-C charger on Amazon that claims 100 watts.",
+        "videoIdea": "Creator plugs the charger into a power meter and reads the output aloud. The reaction lands when the reading peaks at 61 watts."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "No, you don't need a Mac to build iPhone apps, here's what you actually need.",
+        "videoIdea": "Creator writes the myth on a whiteboard, then builds an iOS app on a Windows laptop using a free Expo account and a cloud build service. Ends with the app running on a phone."
+      },
+      {
+        "format": "Storytime",
+        "hook": "The job offer I almost turned down because of one question in the interview.",
+        "videoIdea": "Voiceover narration over a slow pan across a notepad with the interviewer's question written on it. Reveals the answer that got the written offer a week later."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I'm giving myself one weekend to build a tiny app and charge a dollar for it.",
+        "videoIdea": "Time-lapse of a single-purpose utility being built, with a visible countdown. The final cut shows the first payment notification arriving."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A Tuesday as a junior developer, from standup to the bug I fixed before lunch.",
+        "videoIdea": "Follows the creator from standup notes to a debugging session, then a code review over lunch. Closes on the commit that finally passes CI."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Set up a free local AI chatbot on your laptop in under ten minutes.",
+        "videoIdea": "Screen recording installs a local model runner, pulls a small open-weight model, and sends the first prompt. Terminal commands appear in large text."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: you ship your first app and the first user is a stranger in another country.",
+        "videoIdea": "Phone shows an analytics notification naming a country the creator has never visited. Reaction shot, then a wide shot of the desk with the laptop still open."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching the claim that laptops from 2020 are obsolete, because I still use mine.",
+        "videoIdea": "Creator stitches the original clip, then runs a video editor and 20 browser tabs on a 2020 laptop. Lists the specs and the one upgrade that would actually matter."
+      },
+      {
+        "format": "Interview",
+        "hook": "Asking a backend engineer the question everyone is afraid to ask about microservices.",
+        "videoIdea": "Two people at a desk. The creator asks one blunt question, and the engineer answers with a whiteboard sketch of a monolith before and after splitting it."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "The secret life of a USB-C cable, from the factory line to your desk drawer.",
+        "videoIdea": "Stock-style footage of cable assembly and packaging with a calm voiceover explaining what the connector chip does. Ends on a drawer full of tangled cables."
+      },
+      {
+        "format": "Before/After",
+        "hook": "My laptop was unusable for coding until I changed these three settings.",
+        "videoIdea": "Left side shows a fan roaring and RAM at 90 percent. After disabling startup apps and switching to a lighter editor, the same meter reads 40 percent."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Black Friday is coming, and this is the one tech deal worth waiting for.",
+        "videoIdea": "Creator pulls up a price history chart for a mechanical keyboard, explains the three price drops over the last year, and names the target price to watch."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Three holiday gifts for coders under $30 that they will actually use.",
+        "videoIdea": "Three numbered segments show each product on a desk beside a laptop running code, with a price overlay. Ends on the one a developer would open first."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to a beginner's first AI-generated game, and the glitches are the best part.",
+        "videoIdea": "Creator plays the prototype on a tablet, pauses at a glitch where the character floats, and reacts with delight while the beginner explains the fix."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Build a personal website with Next.js and a free host in one afternoon.",
+        "videoIdea": "Screen recording goes from an empty folder to a deployed page, with a timer overlay. Ends with the final URL typed into a browser."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Year-end review: the eleven software subscriptions I cancelled and what I replaced them with.",
+        "videoIdea": "Spreadsheet of subscriptions, with each cancellation shown in the account settings. Closes on the free alternatives used every day in January."
+      }
     ]
   },
   {
-    "category": "Finance",
+    "niche": "Finance",
     "ideas": [
-      "3 tips for investing in 2025",
-      "My investing routine in 2025",
-      "Why I stopped keeping money in a savings account in 2025",
-      "How to hit 1M net worth",
-      "Finance for beginners in 2025",
-      "Advance investing strategies in 2025",
-      "My investing routine",
-      "Tools I use for investing in 2025",
-      "Tools I use for investing",
-      "Day in the life of a investors in 2025",
-      "Finance for beginners",
-      "The truth about investing",
-      "The truth about investing in 2025",
-      "Common mistakes in investing",
-      "Day in the life of a investors",
-      "Why I stopped keeping money in a savings account",
-      "Common mistakes in investing in 2025",
-      "How to hit 1M net worth in 2025",
-      "Advance investing strategies"
+      {
+        "format": "Screen recording",
+        "hook": "Here is my bank statement from the month I almost quit budgeting.",
+        "videoIdea": "Screen record of a categorized bank export, pausing on the Dining total that caused the reset and ending with the new weekly cap."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Your savings account is not an emergency fund unless you can reach it in a day.",
+        "videoIdea": "Face to camera explaining the difference between a savings balance and cash you can access same day, with a quick checklist on screen."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Build a sinking funds tracker in Google Sheets in under five minutes, no templates.",
+        "videoIdea": "Sped-up screen recording building one tab with a column per goal, ending with the formula that shows how many months each fund needs."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Three bills I renegotiated in one phone call, and what each one saved me.",
+        "videoIdea": "Three numbered cards with the old monthly price, the new price, and the exact script I used on the call."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Same family, same stores, my January grocery receipt versus this January.",
+        "videoIdea": "Split-screen of two grocery receipts side by side, with the three swaps that closed the gap circled on screen."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "I open every envelope before I spend a single dollar, here is the Tuesday version.",
+        "videoIdea": "Morning routine where I fill each envelope from the paycheck, narrated as I hit the one that is always short."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to a viewer's brokerage account with 31 dollars in gains after two years.",
+        "videoIdea": "Viewer submits a screenshot, I react honestly, then walk through why small early contributions matter more than the return."
+      },
+      {
+        "format": "Challenge",
+        "hook": "Paying off a 1,200 dollar credit card in 60 days using only side gig money.",
+        "videoIdea": "Weekly progress card on screen with each side gig payout added, ending on the day the balance hits zero."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked a bank teller which account fee people never notice until it is too late.",
+        "videoIdea": "Short sit-down with a teller explaining the overdraft and monthly maintenance traps, with the fix shown on the app."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Myth: you need a financial advisor before you can invest, and that is wrong.",
+        "videoIdea": "Shows a three-fund portfolio built in a brokerage app, with the fees line by line to prove the setup costs almost nothing."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Coffee shop footage, voiceover, and the exact reason I stopped buying lunch.",
+        "videoIdea": "Cinematic B-roll of a packed lunch and a receipt-free desk while the voiceover explains the monthly saving."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching the claim that renting is always throwing money away, with real math.",
+        "videoIdea": "Stitch the original clip, then run the rent versus buy numbers on screen with a local mortgage calculator and a clear verdict."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: you open your card statement the Monday after a Black Friday weekend.",
+        "videoIdea": "Acted scene of opening the statement, reacting to the total, then showing the three-line rule that stops the next spending spree."
+      },
+      {
+        "format": "Storytime",
+        "hook": "A 40 dollar parking ticket turned into my very first real budget.",
+        "videoIdea": "Story told over a timeline of the ticket, the panic, and the first spreadsheet, ending on the budget that replaced the panic."
+      },
+      {
+        "format": "Comparison",
+        "hook": "Matching 401k contribution versus paying off a 6 percent loan, which one wins?",
+        "videoIdea": "Side-by-side calculator screens showing the two outcomes over 10 years, with the tie-breaker explained at the end."
+      },
+      {
+        "format": "Talking head",
+        "hook": "A 3 percent savings account beats a high yield checking account with monthly fees.",
+        "videoIdea": "Direct explanation with a fee table on screen, showing the net return after monthly charges for each account type."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Automatic transfers that fire on payday, so savings happen before I can spend them.",
+        "videoIdea": "Walkthrough of setting a recurring transfer in a banking app, ending on the account balance that grows without a decision."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Six people, one 300 dollar gift envelope, zero credit card swipes this December.",
+        "videoIdea": "Six gift cards laid out as the envelope empties, with a quick tip for each person and the total left at the end."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Setting my 2027 money goal with one number instead of five vague resolutions.",
+        "videoIdea": "Creator explains why one target beats a list, then writes the single number on a sticky note and sticks it on the fridge."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Three winter heating fixes that cost under 30 dollars and took one weekend.",
+        "videoIdea": "Three fast fixes shown on camera with cost on screen, followed by the month-by-month bill comparison."
+      }
     ]
   },
   {
-    "category": "Fitness",
+    "niche": "Fitness",
     "ideas": [
-      "How to lost 50 lbs in 2025",
-      "How to lost 50 lbs",
-      "Day in the life of a beginners in 2025",
-      "3 tips for weight loss",
-      "Advance weight loss strategies",
-      "Tools I use for weight loss",
-      "My weight loss routine in 2025",
-      "Day in the life of a beginners",
-      "My weight loss routine",
-      "Why I stopped doing hours of cardio",
-      "Common mistakes in weight loss",
-      "Fitness for beginners in 2025",
-      "Fitness for beginners",
-      "Advance weight loss strategies in 2025",
-      "The truth about weight loss in 2025",
-      "Tools I use for weight loss in 2025",
-      "The truth about weight loss",
-      "Why I stopped doing hours of cardio in 2025",
-      "Common mistakes in weight loss in 2025",
-      "3 tips for weight loss in 2025"
+      {
+        "format": "Talking head",
+        "hook": "Nobody told me my bench would stall because I never trained my upper back.",
+        "videoIdea": "Talking head at the squat rack, pointing to the back muscles on a printed diagram, then cutting to a row day where the bench goes up two weeks later."
+      },
+      {
+        "format": "Before/After",
+        "hook": "My 12 week progress came from zero supplements and one change to dinner.",
+        "videoIdea": "Split screen of the same front pose at week 0 and week 12, with the dinner plate shown after each photo and the changes listed on screen."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "My running app shows something weird after eight weeks, my easy pace got slower on purpose.",
+        "videoIdea": "Screen recording of the weekly log, scrolling through eight weeks of runs and pausing on the pace column to show the slowdown."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Stretching before a workout is not the warm up you think it is, so here is what I do instead.",
+        "videoIdea": "Split screen: a static hamstring hold on one side, dynamic leg swings on the other, then a set of heavy Romanian deadlifts on each side with text naming what changed."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five gym machines I skip and the free weight swap that gives the same result.",
+        "videoIdea": "Five numbered clips, each showing one machine, a quick cut to the free weight alternative, and one line on why it targets the same muscle."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "Here is a Tuesday in my life as a nurse who trains at 5 a.m.",
+        "videoIdea": "Vertical clips from the 5 a.m. alarm, a 30 minute home workout in the garage, a packed lunch of chicken and rice, and a 9 p.m. wind down, each labeled with the time."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to my first gym video from three years ago, and I am still embarrassed by the form.",
+        "videoIdea": "Split screen with the old footage on the left and today's set on the right, pausing to comment on knee position and the cue that finally fixed it."
+      },
+      {
+        "format": "Duet",
+        "hook": "Stitching a viewer who says you should only do cardio to lose weight, because the math skips something.",
+        "videoIdea": "Stitch the original clip, then respond on camera with a whiteboard calculation comparing calories burned in a cardio session against a strength session and what muscle does over time."
+      },
+      {
+        "format": "Challenge",
+        "hook": "Doing a 30 day push up challenge starting from zero, with a rule that I cannot skip a single day.",
+        "videoIdea": "Daily clip of the set count written on a whiteboard, a failed set on day 9, and a comeback on day 10 that shows the reset and the next rep done clean."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Nobody sees the 6 a.m. alarm, the cold garage, and the second set that almost broke me.",
+        "videoIdea": "Slow motion B-roll of chalk, a loaded barbell, and sneakers on a dark garage floor, with voiceover describing the hardest rep of the week."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked a physical therapist the one question every lifter is scared to ask.",
+        "videoIdea": "Talking head interview with the therapist answering the question on screen, then a 20 second demo of the safer movement variation she recommends."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Four minutes of band work stopped my shoulder from clicking during overhead presses.",
+        "videoIdea": "Close-up of the shoulder, then three band exercises demonstrated in order with rep counts overlaid, ending with the overhead press done pain free."
+      },
+      {
+        "format": "Comparison",
+        "hook": "Greek yogurt versus cottage cheese, I priced both per 30 gram of protein.",
+        "videoIdea": "Grocery receipt style on screen, two tubs side by side with prices, the cost per 30 gram of protein calculated in text, and the winner revealed at the end."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: the gym is empty at 5 a.m. and the squat rack is all yours.",
+        "videoIdea": "First person walk into an empty gym, camera at chest height, showing the rack, the chalk, and the first warm up set, ending with a neighbor walking in."
+      },
+      {
+        "format": "Storytime",
+        "hook": "Story time: I got banned from my own apartment gym because of one loud deadlift.",
+        "videoIdea": "Talking head storytime with a text overlay of the building rules, then a dramatized rep with the weights moved to a rubber mat for quieter lifting."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Forgetting to brace turns every heavy deadlift into a lower back gamble.",
+        "videoIdea": "Side angle clip of a rounded deadlift in slow motion, then a rerun with a proper brace, a hand on the belly, and text labeling each step."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Three home workout mistakes that make a 20 minute routine useless.",
+        "videoIdea": "Numbered text overlays across one living room workout, pausing on each mistake and showing the fix in a quick side-by-side."
+      },
+      {
+        "format": "Time-lapse",
+        "hook": "Can I hit a 5K in under 25 minutes after starting running at 40? Let me try.",
+        "videoIdea": "Time-lapse of weekly 5K attempts with a stopwatch overlay, the first attempt in week one and the final attempt in week eight, with a reaction after each run."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Muscle memory is real, and it means coming back after a month off is way easier.",
+        "videoIdea": "Kitchen table talking head about a 30 day break, then a side-by-side of the first week back against the old numbers, showing the faster climb."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Grab a sheet pan and I will show you dinner for four under ten dollars, high protein.",
+        "videoIdea": "Overhead camera tutorial of a sheet pan with chicken thighs, potatoes, and broccoli, ingredient prices flashed on screen, and the final plate shown with macros."
+      }
     ]
   },
   {
-    "category": "Business",
+    "niche": "Business",
     "ideas": [
-      "My sales routine",
-      "How to scaled my agency",
-      "Why I stopped working 80 hours a week",
-      "Day in the life of a entrepreneurs",
-      "3 tips for sales in 2025",
-      "Day in the life of a entrepreneurs in 2025",
-      "Tools I use for sales in 2025",
-      "3 tips for sales",
-      "The truth about sales",
-      "Business for beginners",
-      "Tools I use for sales",
-      "How to scaled my agency in 2025",
-      "Advance sales strategies in 2025",
-      "Common mistakes in sales",
-      "Advance sales strategies",
-      "Common mistakes in sales in 2025",
-      "The truth about sales in 2025",
-      "Why I stopped working 80 hours a week in 2025",
-      "My sales routine in 2025",
-      "Business for beginners in 2025"
+      {
+        "format": "Talking head",
+        "hook": "Your side hustle does not need a website on day one, it needs ten paying conversations.",
+        "videoIdea": "Creator sits at a kitchen table with a notepad, counts the DMs and calls that turned into booked work, then flashes the first signed invoice on screen."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Watch me build a profit calculator in Google Sheets in under four minutes.",
+        "videoIdea": "Blank sheet to working model with revenue, cost and margin cells, ending on the one number that shows real profit per sale."
+      },
+      {
+        "format": "Storytime",
+        "hook": "I almost signed a storefront lease I could not afford, and one spreadsheet stopped me.",
+        "videoIdea": "Creator walks through the lease terms, sketches the rent-to-revenue math on a whiteboard, and ends with the walk-away number they set."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Same product, one listing change, and my add-to-cart rate went up by 40 percent.",
+        "videoIdea": "Split screen: the old listing with a flat photo on white, then the new one with a lifestyle shot and three bullets, final frame shows the analytics jump."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five free tools I use to run my whole business before I spend a dollar on software.",
+        "videoIdea": "Quick cuts of each tool in use, one sentence on what it replaces, ending with the single paid tool the creator says is worth the money."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A day in the life of a one-person cleaning business with no employees and a full calendar.",
+        "videoIdea": "Route planning at 7 a.m., two client walkthroughs, invoicing from the tailgate, and the day's revenue read aloud at the end."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to my first ever sales call recording, and I cringe at minute two.",
+        "videoIdea": "Creator watches an old discovery call, pauses on each rambling answer, then shows the tighter opener that closed their next call."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Myth: you need a 50-page business plan before a bank will look at your application.",
+        "videoIdea": "Creator holds up a thick printed plan, sets it down, and shows the one-page summary the loan officer actually asked for."
+      },
+      {
+        "format": "Challenge",
+        "hook": "Challenge: sell one thing a day for 30 days on a 10-dollar budget, no excuses.",
+        "videoIdea": "Daily tally on a whiteboard with sold and not sold marks, a rough first week, and a day 30 total revenue reveal."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked a bookkeeper what the first red flag in a small business ledger looks like.",
+        "videoIdea": "Bookkeeper answers three quick questions in a cafe while the creator flips through a sample ledger and taps the line that gave it away."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Nobody sees the 4 a.m. packing shifts behind a 40-dollar candle sale.",
+        "videoIdea": "Wax pouring, label stamping and box sealing in B-roll with voiceover on order volume, ending with the true profit after shipping and fees."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching this post about raising prices, because my clients stayed and my margin doubled.",
+        "videoIdea": "Original clip plays and freezes on the claim, then the creator shares the price-increase email they sent and the reply that came back."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: you just got your first wholesale order and have no idea what to quote.",
+        "videoIdea": "Handheld first-person shots of opening the email, a phone calculator with a rough cost stack, and the quote sent before the coffee cools."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "How to write a cold email that gets a reply, step by step, with the exact template.",
+        "videoIdea": "Screen recording of the template with three highlighted lines, then the creator sends one live and shows the reply notification arriving."
+      },
+      {
+        "format": "Walkthrough",
+        "hook": "Walkthrough of the new shop layout that cut checkout time from six minutes to two.",
+        "videoIdea": "Camera moves through the store as the owner points at each station, then runs a timed checkout on screen to prove the gap."
+      },
+      {
+        "format": "Hot take",
+        "hook": "Hot take: a weekly cash flow review beats any business plan you will ever write.",
+        "videoIdea": "Creator at a laptop ranks three weekly review habits, then shows a one-page cash flow sheet filled in with real categories."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Planning my 2027 goals starts with deleting three commitments I said yes to this year.",
+        "videoIdea": "Creator reads a list of three commitments, crosses each out on a notepad, and explains what time they freed up for the next quarter."
+      },
+      {
+        "format": "Talking head",
+        "hook": "New Year price check: the four-line test I run before raising anything for my clients.",
+        "videoIdea": "Creator shows a four-line sheet with current price, cost, demand signal and new price, then runs it on a real client account."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Before you order holiday stock, check these three numbers in your sheet.",
+        "videoIdea": "Creator stands beside a shelf of boxed products, points at three figures on a printed sales report, then reveals the reorder quantity picked."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Four cheap ways to get your first 100 Google reviews without bribing anyone.",
+        "videoIdea": "Each method appears as an on-screen card with a short phone text example, ending with a review counter ticking up over a week."
+      }
     ]
   },
   {
-    "category": "Marketing",
+    "niche": "Marketing",
     "ideas": [
-      "My Marketing routine in 2025",
-      "Day in the life of a Marketing enthusiasts in 2025",
-      "Day in the life of a Marketing enthusiasts",
-      "Tools I use for Marketing",
-      "Why I stopped following Marketing trends",
-      "How to mastered Marketing in 2025",
-      "My Marketing routine",
-      "Common mistakes in Marketing in 2025",
-      "Marketing for beginners in 2025",
-      "Common mistakes in Marketing",
-      "3 tips for Marketing",
-      "How to mastered Marketing",
-      "3 tips for Marketing in 2025",
-      "The truth about Marketing in 2025",
-      "Advance Marketing strategies in 2025",
-      "Why I stopped following Marketing trends in 2025",
-      "Tools I use for Marketing in 2025",
-      "Marketing for beginners",
-      "The truth about Marketing",
-      "Advance Marketing strategies"
+      {
+        "format": "Talking head",
+        "hook": "Your bio is a sales page, so write it like one with a clear offer.",
+        "videoIdea": "The creator holds up their Instagram bio, circles three vague phrases, then rewrites each one into a specific offer with a call to action in under 20 seconds."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Watch me build a month of Pinterest pins in 12 minutes with one template.",
+        "videoIdea": "Screen capture of a template being duplicated, text swapped by keyword, and exported as 30 pins, ending on the scheduler queue filled for the week."
+      },
+      {
+        "format": "Before/After",
+        "hook": "This landing page got 3x more sign-ups after changing one word in the button.",
+        "videoIdea": "Split screen of two versions of the same landing page, button text Submit versus Get my free audit, with the sign-up counter for each shown at the end."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five free tools I use to design brand kits, and one I deleted after a week.",
+        "videoIdea": "Quick cut through five tool screenshots with a one-line verdict each, ending on the deleted tool and why its export watermark ruined the final look."
+      },
+      {
+        "format": "Storytime",
+        "hook": "I got fired from my agency job on a Tuesday and launched my freelance page by Friday.",
+        "videoIdea": "Talking head with b-roll of the empty desk, then the portfolio page going live, and the first client inquiry that arrived through a comment on a Reel."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Myth: posting at 6am is the best time, your audience decides that.",
+        "videoIdea": "Creator pulls up analytics showing peak hours at 9pm and noon, then tells viewers to check their own Insights tab instead of copying someone else's chart."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to a brand's Instagram feed that looks great but has zero comments.",
+        "videoIdea": "Creator scrolls a sample feed with paused frames, points at the empty comment sections, and suggests two questions to add to captions to start a conversation."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching this viral post to show why its secret hook falls apart after five seconds.",
+        "videoIdea": "Stitch on a viral clip freezes the first five seconds, then plays the full clip to show where the payoff is buried and how the hook overpromises."
+      },
+      {
+        "format": "Challenge",
+        "hook": "Can I get 1,000 followers on LinkedIn using only comments, no posts, in 30 days?",
+        "videoIdea": "Day-by-day counter in the corner while the creator leaves thoughtful comments on five posts daily, and the final screen shows the follower number and what worked."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A day in the life of a one-person marketing team running six client accounts.",
+        "videoIdea": "Morning-to-night vlog with a timed to-do list on the wall, batching captions in a coffee shop, and a closing shot of the scheduler showing all six accounts posted."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Voiceover here is the exact spreadsheet I use to plan every post for the quarter.",
+        "videoIdea": "Overhead shots of a laptop and notebook while the voiceover explains the columns for pillar, hook style, and goal, with the finished sheet scrolling past."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked a former TikTok ads buyer what she ignores when reviewing a brand's creative.",
+        "videoIdea": "Split-screen interview where the guest scores three ad drafts out loud and names the one thing that would make her stop scrolling."
+      },
+      {
+        "format": "Comparison",
+        "hook": "Instagram reels versus YouTube Shorts: same clip, one week, very different results.",
+        "videoIdea": "The same 30-second edit is posted on both platforms, and the creator shows side-by-side analytics for reach, watch time, and follower gain at day seven."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Set up a seven-email welcome sequence in Mailchimp in under twenty minutes, copy my setup.",
+        "videoIdea": "Screen recording with voiceover that clicks through each email step, shows timers on screen, and ends with a preview of the first email's subject line."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Hot take: your Linktree is costing you more clicks than a bad thumbnail.",
+        "videoIdea": "Creator holds up a phone with a link-in-bio page, cuts to a page with a single call-to-action button, and explains why the click path matters more than the design."
+      },
+      {
+        "format": "Split screen",
+        "hook": "Stop pasting the same hashtag block on every post, it looks like spam to people and algorithms.",
+        "videoIdea": "Creator shows a block of 30 identical tags pasted under two posts, then swaps in three tags tied to the specific topic and explains the reach difference."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: you just got your first paid client and you have no idea what to charge.",
+        "videoIdea": "First-person phone camera stares at a blank invoice, then cuts to a simple three-tier pricing sheet and the message that landed the deal."
+      },
+      {
+        "format": "Reaction",
+        "hook": "I sent 50 personalized cold emails to local gyms, here are the replies.",
+        "videoIdea": "Creator reads each reply in a deadpan voice, grouping them into no, maybe, and yes, then reveals the one subject line that got two calls back."
+      },
+      {
+        "format": "Trend remix",
+        "hook": "Turning a trending sound into a how-to video for a boring industry, and the views surprised me.",
+        "videoIdea": "Creator lip-syncs the trending audio over a quick accounting how-to, using text overlays to hit the beat, and ends with a clear call to book a consult."
+      },
+      {
+        "format": "Listicle",
+        "hook": "The three posts that drove real sales in 2026, and the ten I wasted hours on.",
+        "videoIdea": "Talking head with a sticky-note list counts the winners on fingers, then flips to the wasted-hours tally and explains the one pattern the losers share."
+      }
     ]
   },
   {
-    "category": "Productivity",
+    "niche": "Productivity",
     "ideas": [
-      "My Productivity routine in 2025",
-      "How to mastered Productivity in 2025",
-      "Day in the life of a Productivity enthusiasts in 2025",
-      "My Productivity routine",
-      "Why I stopped following Productivity trends",
-      "The truth about Productivity",
-      "Common mistakes in Productivity",
-      "Tools I use for Productivity",
-      "How to mastered Productivity",
-      "Day in the life of a Productivity enthusiasts",
-      "Why I stopped following Productivity trends in 2025",
-      "Common mistakes in Productivity in 2025",
-      "Productivity for beginners in 2025",
-      "Advance Productivity strategies in 2025",
-      "Productivity for beginners",
-      "The truth about Productivity in 2025",
-      "Advance Productivity strategies",
-      "3 tips for Productivity",
-      "3 tips for Productivity in 2025",
-      "Tools I use for Productivity in 2025"
+      {
+        "format": "Screen recording",
+        "hook": "Watch me rebuild my whole task system in Notion in under ten minutes.",
+        "videoIdea": "Screen recording of a blank Notion page turning into a working dashboard with a task database, a weekly view and a quick-capture inbox. Ends with the creator checking off the first real task of the day."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Here's the Obsidian setting that stopped me from losing a single note.",
+        "videoIdea": "Tutorial inside Obsidian: turning on automatic backups, adding a daily note template and restoring a deleted note from the backup folder. Payoff is the note coming back on screen."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Left: my desk in March. Right: the same desk after one afternoon of decluttering.",
+        "videoIdea": "Split-screen photos of a cluttered desk and the cleared version with one notebook, one pen and a charger. Creator narrates what got removed and how work sessions felt different that week."
+      },
+      {
+        "format": "Storytime",
+        "hook": "My manager thought I was a morning person until she saw what I was really doing at 6 a.m.",
+        "videoIdea": "Creator tells how a 6 a.m. quiet hour became their only deep work block, showing the empty office and the document they finished. Ends with them presenting the result in a team meeting."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I'm giving myself one week with no notifications, and I'll film every relapse.",
+        "videoIdea": "Creator silences every app for seven days and taps a counter each time they reach for the phone. Final frame shows the tally and the one notification they kept on purpose."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five study apps I deleted this semester, and the two that replaced them.",
+        "videoIdea": "Creator flips through five app icons, giving one quick reason for each deletion, then reveals the two that stayed on the home screen."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: it's Monday morning and your whole week is already planned in ten minutes.",
+        "videoIdea": "Camera follows a student opening a laptop to a week already planned, then cuts to them checking off the first block before their coffee is poured."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A day in the life of a freelance designer who works four hours and still hits every deadline.",
+        "videoIdea": "Vlog of a freelance designer's schedule with time blocks overlaid on screen, from a 9 a.m. client call to a 2 p.m. deep work stretch and a 4 p.m. shutdown ritual."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Myth: you need perfect habits to build a routine. Watch me miss three days straight.",
+        "videoIdea": "Creator sets up a five-habit tracker, skips three days on camera, then shows how a two-minute restart brought the streak back."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to the most viral planner setup on my feed, and I have some notes.",
+        "videoIdea": "Creator watches a viral planner setup video and pauses to point out which spreads look great but cost 40 minutes a week to maintain."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching the claim that you need five hours of deep work every single day.",
+        "videoIdea": "Creator plays a clip claiming five hours of deep work daily, then shows their own two-hour blocks and what they produced in one week."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked three nurses how they track shift handoffs, and their answers surprised me.",
+        "videoIdea": "Creator sits with three nurses in a break room, each sharing one paper or app habit and the moment it saved them during a busy shift."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Every time you switch tasks, your brain pays a tax nobody talks about.",
+        "videoIdea": "Calm B-roll of a notebook, a laptop and a cold coffee cup, with voiceover explaining context switching and one rule: batch similar tasks together."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Your phone isn't the problem. It's the three apps you open without thinking.",
+        "videoIdea": "Creator names the three apps they open without thinking, then moves each one into a folder off the home screen and shows the drop in daily unlocks."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Build a weekly review template in Google Sheets in five minutes flat.",
+        "videoIdea": "Screen recording adding columns for wins, blockers and next week's three priorities in Google Sheets, then duplicating the sheet so the totals fill in automatically."
+      },
+      {
+        "format": "Before/After",
+        "hook": "My study notes before and after I switched from highlighting to flashcards.",
+        "videoIdea": "Side-by-side shots of a page covered in yellow highlighter and a stack of index cards with questions, ending on a quiz score overlay."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Winter break is the best time to rebuild your routine, and here is why.",
+        "videoIdea": "Creator at a kitchen table explains using the holiday gap to set a simple morning routine, then shows the three-step checklist they start on January 2."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Three questions I answer every December before I plan the year ahead.",
+        "videoIdea": "Creator reads three reflection prompts from a notebook, answers them on screen, and circles the one habit to keep going into the next year."
+      },
+      {
+        "format": "Challenge",
+        "hook": "Three discounted productivity apps, one weekend, and only one is worth your Black Friday money.",
+        "videoIdea": "Creator tests three discounted productivity apps over one weekend, rating each on setup time and whether it actually sticks, then names the winner. Black Friday deals in 2026 set the price tag."
+      },
+      {
+        "format": "Storytime",
+        "hook": "Writing my 2027 goals in a spreadsheet taught me what no planner ever did.",
+        "videoIdea": "Creator opens a spreadsheet of last January's goals, marks which ones got done, and explains the single change that shifted the results."
+      }
     ]
   },
   {
-    "category": "Beauty",
+    "niche": "Beauty",
     "ideas": [
-      "The truth about Beauty in 2025",
-      "How to mastered Beauty in 2025",
-      "Common mistakes in Beauty",
-      "Day in the life of a Beauty enthusiasts",
-      "My Beauty routine",
-      "3 tips for Beauty",
-      "Advance Beauty strategies in 2025",
-      "My Beauty routine in 2025",
-      "Beauty for beginners",
-      "The truth about Beauty",
-      "3 tips for Beauty in 2025",
-      "Advance Beauty strategies",
-      "Why I stopped following Beauty trends",
-      "Day in the life of a Beauty enthusiasts in 2025",
-      "Tools I use for Beauty in 2025",
-      "Why I stopped following Beauty trends in 2025",
-      "Common mistakes in Beauty in 2025",
-      "Beauty for beginners in 2025",
-      "Tools I use for Beauty"
+      {
+        "format": "Before/After",
+        "hook": "Same face, same camera, two weeks apart, and the only change is my night routine.",
+        "videoIdea": "Split frame in natural window light: day zero on the left, day fourteen on the right after adding a gentle exfoliant twice a week. Pan to the bathroom shelf at the end showing what got cut."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "I read the ingredient list of ten SPF bottles so you don't have to, and most fail one test.",
+        "videoIdea": "Screen capture of a notes app where I paste each label's active ingredients and score them. The final shot is the one sunscreen that passes, with its price on screen."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Here is the exact order to layer a serum, moisturizer, and sunscreen without pilling.",
+        "videoIdea": "Hands-only demo on the back of my wrist, each product timed at about 30 seconds. Close with a rub test that shows smooth layers instead of crumbly ones."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five makeup brushes under five dollars that outperform the ones I paid forty for.",
+        "videoIdea": "Five quick cuts, each brush used on the same cream shadow with a five-second verdict card. The forty-dollar brush gets tested last and loses on blending."
+      },
+      {
+        "format": "Storytime",
+        "hook": "My stylist said the word fringe and I walked out with a different haircut than I asked for.",
+        "videoIdea": "Sitting in the salon chair with the phone propped up, I recount the consultation word by word. Then I show the three-photo reference I should have brought and the bob trim that fixed it."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: your first gel manicure lasts three weeks, but only if you do this one thing.",
+        "videoIdea": "First-person shot of hands applying base coat, color, and topcoat with the free edge capped. A text overlay names the one step, and the closing frame is a close-up with no chips at the three-week mark."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A full day with curly hair in a humid city, with zero heat tools and one leave-in.",
+        "videoIdea": "Vlog from wake-up to evening with timestamps on screen. It shows the wash-and-scrunch in the morning, a frizz check at noon, and the curls holding after a sweaty gym session."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Cold water does not close your pores, but it does calm redness for about ten minutes.",
+        "videoIdea": "Macro close-up of a pore before and after a cold splash, cut against a simple redness check on the cheeks. It ends with the one habit that visibly shrinks pores over time, which is consistent exfoliation."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to a viral lip gloss that promised no stickiness, and I have questions.",
+        "videoIdea": "I apply the gloss in the first three seconds, then pause on a close-up while I test it on a coffee cup and a sleeve. The video ends with a verdict rated out of ten."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching this guy who says you should never wash your face at night, here's the part he missed.",
+        "videoIdea": "Stitch the original clip, then cut to a split screen of my night routine: cleanser first, then a thin layer of barrier cream. I explain that skipping cleanser may suit dry skin but not oily or makeup-wearing skin."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked a dermatologist the three questions I was too embarrassed to ask at my appointment.",
+        "videoIdea": "Sit-down with a dermatologist guest, with three questions on lower-third cards. The answer that surprises me comes at about 40 seconds, while a sunscreen bottle sits on the table between us."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Your bathroom shelf is basically a list of what you believe about your skin, so let's audit it.",
+        "videoIdea": "Slow B-roll over the shelf with a warm voiceover, the camera gliding past each bottle. I pick up each one, read the top three ingredients aloud, and bin two items in the closing shot."
+      },
+      {
+        "format": "Challenge",
+        "hook": "Seven days of makeup using only products under ten dollars, and I'm tracking every spend.",
+        "videoIdea": "Daily 20-second clips with the day number and running total in the corner. Day seven ends with a full face and a receipt-style graphic summarizing the cost per wear."
+      },
+      {
+        "format": "Comparison",
+        "hook": "Department store mascara versus a twelve dollar drugstore one, tested on lashes that never curl.",
+        "videoIdea": "Split-screen application on two sets of lashes with the same curler and the same number of coats. The final frame shows both sets after an hour, with the timestamp on screen."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Winged liner in three strokes, and it works even if your hands shake in the morning.",
+        "videoIdea": "Close-up tutorial with slow motion on each stroke, using a tape guide on the outer corner. The first stroke is the thin tail, the second fills the wing, and the third cleans the inner edge with a cotton swab."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Seven hair mistakes that make curls look flat, and number four surprised me most.",
+        "videoIdea": "Numbered text cards with a quick demo for each, such as over-brushing dry curls or washing with hot water. Mistake number four gets the longest demo, showing a diffuser left on high heat until the curls frizz."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Eight weeks without my nightly alcohol-based toner, and the redness is finally gone.",
+        "videoIdea": "Weekly close-ups under the same window light, with a lighting-check card in frame. Each clip ends on the week number, building to the week-eight reveal."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Trimming my own beard every Sunday with a five-minute routine that stays neat all week.",
+        "videoIdea": "Real-time trim in front of a bathroom mirror with a timer on screen. Comb, guard, edge line, then a quick neck clean-up, ending with a Monday morning shot that still looks sharp."
+      },
+      {
+        "format": "Haul",
+        "hook": "My holiday gift guide for the beauty person who owns everything already, with prices under 30 dollars.",
+        "videoIdea": "Each gift shown unwrapped on a table with a price tag overlay, grouped into a scent, a tool, and a refill. The closing card totals all three as one bundle."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Your favorite perfume smells different in summer because heat opens the top notes, not because it changed.",
+        "videoIdea": "Direct to camera by a window with the bottle on the desk. I spray one paper strip in the morning and one at 4 PM to show the difference, then explain that heat changes what you smell first."
+      }
     ]
   },
   {
-    "category": "Travel",
+    "niche": "Travel",
     "ideas": [
-      "The truth about Travel in 2025",
-      "Day in the life of a Travel enthusiasts",
-      "Advance Travel strategies",
-      "Travel for beginners",
-      "3 tips for Travel in 2025",
-      "How to mastered Travel",
-      "Travel for beginners in 2025",
-      "Why I stopped following Travel trends in 2025",
-      "3 tips for Travel",
-      "Common mistakes in Travel",
-      "My Travel routine",
-      "My Travel routine in 2025",
-      "Common mistakes in Travel in 2025",
-      "The truth about Travel",
-      "Tools I use for Travel in 2025",
-      "Tools I use for Travel",
-      "Why I stopped following Travel trends",
-      "How to mastered Travel in 2025",
-      "Advance Travel strategies in 2025",
-      "Day in the life of a Travel enthusiasts in 2025"
+      {
+        "format": "Screen recording",
+        "hook": "Watch me find a 4 a.m. flight for 41 dollars using nothing but one browser tab.",
+        "videoIdea": "Screen recording of Google Flights with the date grid open, shifting dates one day at a time until the 41-dollar fare appears. Payoff: the final booking page with the price circled in red."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Same hotel, same week, two booking methods, and the second one saved me 180 dollars.",
+        "videoIdea": "Split-screen of the same hotel booked two ways, direct site versus a discount route, with both totals on screen. Ends on the 180-dollar gap and the one-line rule behind it."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A day in my life in Chiang Mai, working remotely on 1,200 dollars a month of total costs.",
+        "videoIdea": "Vlog-style day from wake-up to the last meeting, with a text overlay tracking each cost in dollars. Payoff: a final total card showing the whole day under 40 dollars."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five things I stopped buying on the road that quietly saved more than my flights did.",
+        "videoIdea": "Five quick cuts, each showing one item on a hotel desk with a one-line reason it saves money. The final card asks viewers which item they would drop first."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to the 300-dollar hotel bill I got in Reykjavik after booking the wrong dates.",
+        "videoIdea": "Creator reads the bill out loud on camera, then walks through the booking screen where the wrong dates were entered. Ends with the refund request email on screen."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "No, you do not need a VPN to get cheaper flights, and here is what actually changes the price.",
+        "videoIdea": "Talking head breaking down the VPN claim with a fare tracker in the background, showing which factors actually moved prices. Closes with the one setting to change before booking."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Here is how to turn one credit card sign-up bonus into three nights in a hotel, step by step.",
+        "videoIdea": "Step-by-step screen capture of applying a sign-up bonus, then redeeming the points for hotel nights on a booking portal. Shows the points balance before and after."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked a hostel owner in Porto the one question guests never ask about checking in.",
+        "videoIdea": "Interview at a hostel reception desk, with subtitles on the guest mistakes the owner describes. The creator ends by asking viewers to share their own check-in horror story."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Slow mornings on a night train through Vietnam, narrated by the one mistake I made booking it.",
+        "videoIdea": "Voiceover over slow footage from a sleeper train window, narrating the booking mistake that left the creator in a top bunk. Final shot is the arrival station at sunrise."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching this viral claim that hostels are always cheaper, because I stayed in one that cost 90 a night.",
+        "videoIdea": "Creator stitches the original clip, then pulls up a booking receipt showing 90 dollars a night for a hostel bed. Ends with a question about which city the viewer wants compared next."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I have 48 hours in Athens and 30 euros, and I am trying to eat, sleep, and see the Acropolis.",
+        "videoIdea": "Countdown timer on screen while the creator rushes through Athens: street food, a metro ticket, and the Acropolis entrance. Final card shows the 4 euros left over."
+      },
+      {
+        "format": "Storytime",
+        "hook": "The night my flight got canceled in Istanbul, the airline gave me a hotel voucher I almost threw away.",
+        "videoIdea": "Storytime over phone footage of the airport gate board, then the voucher on screen with the hotel name. Ends with the tip about asking for compensation at the desk."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: you just landed in Tokyo with 4 dollars in cash and an ATM that rejects your card.",
+        "videoIdea": "Handheld POV walking off a plane while a card-declined error shows on a phone, then finding a convenience store ATM. Payoff: the first cash withdrawal and a quick list of backup cash tips."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Stop paying for airport parking when a 14-dollar rideshare to the terminal costs less.",
+        "videoIdea": "Talking head with a parking receipt on the table next to a rideshare fare screen, comparing the two totals. Closes with the cost of a week of parking versus the rideshare."
+      },
+      {
+        "format": "Comparison",
+        "hook": "Cheap airline versus full-service airline on the same route, and the real total surprised me.",
+        "videoIdea": "Split-screen of two booking pages on the same route, with bag and seat fees added up live. Ends on the real total, where the cheaper fare ends up costing more."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "Day in my life as a nomad in Mexico City, from a 6 a.m. run to my 11 p.m. client call.",
+        "videoIdea": "Day-in-the-life cut from a dawn run to a late client call, with a laptop screen showing invoices along the way. Payoff: the creator reveals the monthly income number at the end."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Before I learned this, my hotel desk looked like a crime scene, and now it works in ten minutes.",
+        "videoIdea": "Before/After of a cramped Airbnb desk with tangled cables and a laptop on the bed, then a clean setup with a cheap stand and power strip. Ends with the setup total of 34 dollars."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "How to read a flight price calendar in under 60 seconds so you never overpay again.",
+        "videoIdea": "Screen recording of a flight price calendar, with a cursor pointing at the cheapest day and a timer in the corner. Ends with a quick checklist of the three signals to watch."
+      },
+      {
+        "format": "Challenge",
+        "hook": "Can I get from Bangkok to Hanoi for under 100 dollars without taking a single flight?",
+        "videoIdea": "Route map on screen with bus and train legs and their prices added up for each segment. The final card shows the total under 100 dollars with the slowest leg highlighted."
+      },
+      {
+        "format": "Talking head",
+        "hook": "My travel recap for this year, with the total I spent, the three countries I regret, and the one I would repeat.",
+        "videoIdea": "Talking head at a desk with a printed recap list, reading out totals and the three countries the creator regrets. Ends with a question about the one trip the viewer would repeat."
+      }
     ]
   },
   {
-    "category": "Gaming",
+    "niche": "Gaming",
     "ideas": [
-      "Gaming for beginners in 2025",
-      "Why I stopped following Gaming trends",
-      "Tools I use for Gaming",
-      "The truth about Gaming in 2025",
-      "Common mistakes in Gaming",
-      "Common mistakes in Gaming in 2025",
-      "My Gaming routine in 2025",
-      "How to mastered Gaming in 2025",
-      "Why I stopped following Gaming trends in 2025",
-      "Gaming for beginners",
-      "How to mastered Gaming",
-      "Day in the life of a Gaming enthusiasts",
-      "Advance Gaming strategies",
-      "Tools I use for Gaming in 2025",
-      "Advance Gaming strategies in 2025",
-      "The truth about Gaming",
-      "3 tips for Gaming",
-      "Day in the life of a Gaming enthusiasts in 2025",
-      "My Gaming routine",
-      "3 tips for Gaming in 2025"
+      {
+        "format": "Tutorial",
+        "hook": "Crank this one setting and your shadows stop eating enemies in dark corners.",
+        "videoIdea": "Screen recording of a dark dungeon with the gamma slider moved, then the same spot after the change, with the setting name shown on screen."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Seven free games that outplayed my paid library last month.",
+        "videoIdea": "Quick cuts of each game's opening ten seconds with a text card for price and platform, ending on the one I'd pick for a rainy day."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Watching my little sister beat her first boss on hard mode with zero healing items.",
+        "videoIdea": "Split screen with her face on the left and the boss health bar on the right, cutting to her reaction as the final hit lands."
+      },
+      {
+        "format": "Before/After",
+        "hook": "This dusty ten-year-old laptop went from unplayable to smooth in one afternoon.",
+        "videoIdea": "Side-by-side frame counter in the corner, first at the old settings and then after switching to the lighter preset and cleaning the fans."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Narrating the cozy farming game I've been hiding from my group chat all month.",
+        "videoIdea": "Soft voiceover over a montage of harvest loops and idle animations, with a text card revealing the three hours I lost on day one."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "Here is my entire day as a part-time streamer with a full-time job and two cats.",
+        "videoIdea": "Vertical clips timestamped from six in the morning to midnight, showing a headset grab between meetings and a stream that starts at 9 p.m."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I'll stream one game for an hour, and every time I die I have to do ten push-ups.",
+        "videoIdea": "Camera on the floor by the mat, with a death counter overlay ticking up and a final tally of push-ups at the end of the hour."
+      },
+      {
+        "format": "Interview",
+        "hook": "Asked a pro-level esports coach what I'm doing wrong, and the answer was my warm-up.",
+        "videoIdea": "Two-shot interview with the coach on a call, cutting between their tips and the warm-up routine demonstrated on a second camera."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Responding to the comment that every free-to-play game is a cash grab, and I spent a month testing it.",
+        "videoIdea": "Their comment clip plays first, then I cut to a spreadsheet of money spent versus free rewards from a month of play, ending on the verdict."
+      },
+      {
+        "format": "POV",
+        "hook": "Picture this: the final round, one bullet left, and your teammate types gg in chat.",
+        "videoIdea": "First-person clip with the crosshair centered and the chat box visible, then a slow-motion replay showing the real reason the round was lost."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Turning off motion blur does not give you a competitive edge, and I measured it.",
+        "videoIdea": "Split screen of the same scene with motion blur on and off, followed by a reaction-time drill result written on a notepad."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Recording my thumbs on the screen for the entire puzzle level so you can see the mistake.",
+        "videoIdea": "Full-screen recording of a match-three level with a touch overlay showing where I tapped, then the three-second fix on the replay."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Real talk: most mobile games are not free, they just charge you in a different way.",
+        "videoIdea": "Creator looks straight at the camera with a sticky note listing three hidden costs, energy timers, loot boxes and subscription bundles, and crosses each one off."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Four cheap accessories that improved my controller grip more than the premium one.",
+        "videoIdea": "Close-up of each accessory clipped onto a controller, with a comfort rating and price on screen, ending on the budget pick."
+      },
+      {
+        "format": "Storytime",
+        "hook": "Our guild lost its main raid leader to a wedding, so I took over on a Tuesday night.",
+        "videoIdea": "Narrated timeline with screenshots of the group chat and the first raid run, ending with the boss kill counter and a shout-out to the old leader."
+      },
+      {
+        "format": "Before/After",
+        "hook": "The character I made on day one looked like a potato, and this is six months later.",
+        "videoIdea": "Side-by-side character creator screens from day one and month six, with a timer overlay and a short clip of the same boss fight at each stage."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to a pro's first attempt at a game I've been playing for six years.",
+        "videoIdea": "Picture-in-picture of the creator's face beside a recording of a stranger's first run, pausing on every mistake the creator would have avoided."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Hosting a holiday game night with eight people and only two controllers, so here's the setup.",
+        "videoIdea": "Overhead shot of the living room with a labelled diagram of a split-screen TV, a wall bracket, and a sign-up sheet for the four-player bracket."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Cyber Monday discounts are fake for most games, and I checked the price history for fifty titles.",
+        "videoIdea": "Fast-cut screen recordings of a price tracker graph for each title, with the lowest price on screen and a final card naming the one real deal."
+      },
+      {
+        "format": "Comparison",
+        "hook": "A used gaming monitor versus a brand-new one, and the cheaper one won by a mile.",
+        "videoIdea": "Two monitors side by side on the same desk running the same game, with price tags shown before a blind pick at the end."
+      }
     ]
   },
   {
-    "category": "Food",
+    "niche": "Food",
     "ideas": [
-      "How to mastered Food",
-      "The truth about Food in 2025",
-      "The truth about Food",
-      "Food for beginners",
-      "Common mistakes in Food",
-      "Why I stopped following Food trends",
-      "Advance Food strategies",
-      "Advance Food strategies in 2025",
-      "Why I stopped following Food trends in 2025",
-      "How to mastered Food in 2025",
-      "My Food routine",
-      "Food for beginners in 2025",
-      "My Food routine in 2025",
-      "Day in the life of a Food enthusiasts in 2025",
-      "Tools I use for Food",
-      "3 tips for Food in 2025",
-      "Tools I use for Food in 2025",
-      "Day in the life of a Food enthusiasts"
+      {
+        "format": "Tutorial",
+        "hook": "Here is the exact order I fold egg whites so my souffle does not collapse.",
+        "videoIdea": "Overhead close-ups of folding whites into a yolk base, then a cut to the oven window at minute 12 where the souffle rises clean. Payoff: a tall, stable souffle with a visible rim."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Scrolling four hundred restaurant reviews taught me one phrase that always means bad food.",
+        "videoIdea": "Screen recording of a review app with the phrase highlighted, then three dishes ordered on nights the warning showed up. Payoff: viewers get a filter they can use on their next night out."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Cut your grocery list in half by planning meals around the store flyer.",
+        "videoIdea": "Creator sits at the counter with a printed flyer, circles five items, and builds three dinners from them in a notebook. Payoff: the final receipt total next to the old average."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Same leftover rice, two ways, and only one of them still tastes fresh tomorrow.",
+        "videoIdea": "Split screen: rice microwaved dry in the bowl versus fried in a hot pan with a splash of water and an egg. Payoff: a side-by-side texture reveal and a taste test."
+      },
+      {
+        "format": "Challenge",
+        "hook": "Shopping only the discount bin for seven days, then cooking dinner for four.",
+        "videoIdea": "Daily clips of the discount-shelf haul, ending with a finished dinner for four made only from those items. Payoff: the total spend shown on screen against the usual weekly budget."
+      },
+      {
+        "format": "Storytime",
+        "hook": "The night my oven caught fire during a first date, and the pizza was still edible.",
+        "videoIdea": "Talking head tells the story with the pizza on the table, then a quick rewatch of the damage and the fix. Payoff: the one rule the creator now follows before every oven use."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: you are the one bringing dessert to the holiday potluck and everyone wants the recipe.",
+        "videoIdea": "First-person camera walks into a crowded kitchen with a tray, sets it down, and watches guests reach for it. Payoff: the recipe card is handed out at the end."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five pantry staples that make store-bought sauce taste like it came from a kitchen.",
+        "videoIdea": "Five quick cards, one staple each, with the exact amount added to a jar of plain sauce on camera. Payoff: a blind taste test against the unmodified jar."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "No, you do not need to rinse raw chicken, and here is what rinsing actually spreads.",
+        "videoIdea": "Creator rinses chicken in a sink, then shows glitter standing in for bacteria spreading onto the counter. Payoff: the correct cooking temperature and cleanup step."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Rebuilding a viewer's sad frozen lasagna into a dinner in fifteen minutes.",
+        "videoIdea": "Reaction to a viewer's photo of a freezer lasagna, then a fast rebuild with a fresh sauce and broiled top. Payoff: the reveal of the finished plate next to the original photo."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching the claim that searing steak needs a smoking hot pan, and testing it.",
+        "videoIdea": "Stitch the original clip, then sear two steaks side by side in a hot pan and a medium one with a thermometer on screen. Payoff: crust color and internal temperature compared."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "Thursday at 4pm, when three dishes have to finish before the six o'clock pickup.",
+        "videoIdea": "Timeline with clock overlays: prep at 4, oven at 4:40, dinner on the table at 5:55. Payoff: the table set with everything done and the kitchen still clean."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked a food truck owner how she plans a whole week of meals in one hour.",
+        "videoIdea": "Sit-down chat over a cutting board, cutting to a quick demo of her Sunday prep shortcut. Payoff: a one-hour weekly planning method viewers can copy."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Slow motion flour, butter, and a croissant that took three days to make.",
+        "videoIdea": "Slow motion shots of lamination folds with voiceover explaining each day of the process. Payoff: the final flaky croissant cut open to show the layers."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I tried every frozen pizza at my grocery store so you do not have to.",
+        "videoIdea": "Quick bites from each box with a score card on screen, ending with the winner revealed and the runner-up discussed. Payoff: the cheapest pizza that beat the premium brands."
+      },
+      {
+        "format": "Comparison",
+        "hook": "Gas stove versus air fryer for the same wings, and the winner surprised me.",
+        "videoIdea": "Two identical wing batches cooked side by side with timers, then a crunch test and a blind tasting. Payoff: time, energy, and taste compared on one final card."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Sharpen a dull knife on the bottom of a ceramic mug in sixty seconds.",
+        "videoIdea": "Close-up of the angle and strokes on the unglazed rim of a mug, then a paper slice test before and after. Payoff: a clean cut through a tomato skin."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Holiday cookie swap dessert that needs no oven, no skill, and no stress.",
+        "videoIdea": "Creator assembles a no-bake treat in a bowl while listing the three ingredients and the chilling time. Payoff: the finished tray sliced for the table, ready to take to the swap."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Logging my food waste for sixty days, and herbs were the biggest culprit.",
+        "videoIdea": "Spreadsheet screen recording with each entry added as the fridge is emptied, then a chart of the top three wasted items. Payoff: a storage fix for herbs that cut waste in half."
+      },
+      {
+        "format": "Talking head",
+        "hook": "January meal plan for beginners who want to stop ordering delivery on weeknights.",
+        "videoIdea": "Creator walks through a five-night plan on a whiteboard, with prep time and cost per night on each card. Payoff: a printable grid viewers can save for the month."
+      }
     ]
   },
   {
-    "category": "Real Estate",
+    "niche": "Real Estate",
     "ideas": [
-      "My Real Estate routine",
-      "3 tips for Real Estate",
-      "How to mastered Real Estate in 2025",
-      "Why I stopped following Real Estate trends in 2025",
-      "The truth about Real Estate in 2025",
-      "Tools I use for Real Estate",
-      "My Real Estate routine in 2025",
-      "Day in the life of a Real Estate enthusiasts in 2025",
-      "Common mistakes in Real Estate in 2025",
-      "Real Estate for beginners",
-      "Advance Real Estate strategies",
-      "The truth about Real Estate",
-      "How to mastered Real Estate",
-      "Day in the life of a Real Estate enthusiasts",
-      "Real Estate for beginners in 2025",
-      "Why I stopped following Real Estate trends",
-      "3 tips for Real Estate in 2025",
-      "Advance Real Estate strategies in 2025"
+      {
+        "format": "Talking head",
+        "hook": "My agent will hate this video, but here is what a 2.5 percent listing fee actually buys you.",
+        "videoIdea": "Creator sits at a kitchen table with a printed listing agreement and walks through the commission line by line, then shows a side-by-side of what a flat-fee broker would charge for the same sale."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Here is the exact spreadsheet I use to decide if a rental pays for itself.",
+        "videoIdea": "Screen recording of a sheet with rent, taxes, insurance, an 8 percent vacancy line and a repairs line; the cash flow cell turns green or red on screen, giving a go or no-go verdict on a duplex."
+      },
+      {
+        "format": "Home tour",
+        "hook": "Walk through a 900 square foot condo that somehow fits a queen bed and a desk.",
+        "videoIdea": "Slow handheld walkthrough while the creator narrates small-space tricks: a platform bed with drawers, a fold-down desk by the window, a mirror across from the window. Ends with the price and the creator saying they would live there."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A day in the life of a realtor who closes three deals in one week.",
+        "videoIdea": "Vlog from 6am coffee to 9pm, with a timeline overlay of showings, a lockbox code, a lender call and a closing table signing; the payoff is the final shot of the signed keys."
+      },
+      {
+        "format": "Before/After",
+        "hook": "This bathroom sold in six days after I spent $900 and one afternoon on it.",
+        "videoIdea": "Split-screen of a dated tile bathroom: new paint on the vanity, cabinet pulls, an LED mirror and fresh caulk. The creator reveals the list price change and the days on market from the agent's report."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Stop believing that you need 20 percent down to buy your first home.",
+        "videoIdea": "Creator stands at a whiteboard listing down payment options such as 3 percent conventional and FHA at 3.5 percent, shows the monthly PMI math for each, and ends with the one question to ask a lender."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to a listing photo that hides the only bedroom window behind a dresser.",
+        "videoIdea": "Creator pulls up a listing on their phone, pauses on each photo, zooms into corners and calls out cropped angles and bad lighting, ending with a checklist of what to look for in listing photos."
+      },
+      {
+        "format": "Storytime",
+        "hook": "The landlord who returned my full deposit with a handwritten thank-you card.",
+        "videoIdea": "Creator tells the story of moving out of a rental, the walkthrough and the handwritten card, then closes with a tip about documenting move-in with timestamped video."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five questions to ask a seller's agent before you make an offer.",
+        "videoIdea": "Numbered on-screen cards, one per question (why the sellers are moving, how many offers came in, days on market, past price cuts, closing flexibility), each with a short example. The last card asks viewers to save the video before their next tour."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I spent 30 days researching one zip code before I looked at a single house.",
+        "videoIdea": "Creator logs a daily discovery in a notebook (school ratings, flood maps, noise at 7am, street parking) with a 15-second clip each day. The day 30 reveal shows whether the creator bought there."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked a 20-year mortgage broker what first-time buyers always get wrong.",
+        "videoIdea": "Sit-down interview with the broker, quick cuts to the creator's follow-up questions and B-roll of loan documents on a desk. The payoff is three mistakes the broker names, each with a fix shown as on-screen text."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching this because the advice to always rent the cheapest unit is wrong in a high-cost city.",
+        "videoIdea": "Creator stitches a clip of someone saying to always pick the cheapest unit, then counters with a short rent-versus-buy table for a high-cost city and asks viewers for their own rent figure."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: the appraisal came in $15,000 under your offer and the seller just said no.",
+        "videoIdea": "Close-up of the creator reading an appraisal email on a phone, the mood shifting from excitement to tension, then the negotiation script: asking the seller to split the gap, and the final call where they meet in the middle."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Neighborhood walks at dusk, with the one thing nobody mentions in the listing.",
+        "videoIdea": "Silent B-roll of a street at golden hour: a bakery opening, kids on scooters, a bus stop, and a loud bar at the end of the block. The voiceover explains the noise, traffic and light patterns that matter to buyers, and why the creator would still buy there."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Your agent gets paid when the deal closes, so ask what happens if it never does.",
+        "videoIdea": "Creator looks straight at camera and taps the termination clause on a printed buyer agreement, then explains three questions to ask before signing an exclusive contract."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Here is how to read a seller disclosure form without a lawyer in the room.",
+        "videoIdea": "Screen-share of a sample disclosure PDF with highlighter annotations for roof age, water intrusion and past repairs; the creator marks red, yellow and green items and ends with a template for the follow-up email to the seller's agent."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Rates moved this week, and most buyers will react to the headline instead of the math.",
+        "videoIdea": "Whiteboard talking head showing how a 0.25 percent rate change on a 400,000 dollar loan moves the monthly payment, then telling viewers to compare the lender's loan estimate, not the rate ad."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Screen recording the exact search filters I use to find off-market listings in 10 minutes.",
+        "videoIdea": "Creator screen-records a listing portal, applies filters for days on market over 60, price cut history and owner-occupied sellers, then shows a saved search alert arriving on their phone."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Three upgrades under $500 that make a rental feel like a home to tenants.",
+        "videoIdea": "Three numbered segments with product close-ups and prices on screen: a smart thermostat, an LED bulb set and a brass hardware refresh. Each shows a before and after shot and ends with the tenant who noticed the change first."
+      },
+      {
+        "format": "Year-end review",
+        "hook": "Every December I rerun my house budget for the coming year, and this time the numbers changed my mind.",
+        "videoIdea": "Creator sits at a laptop with a cozy winter background, updates the salary, insurance and property tax rows for 2027, and shows the monthly buying budget moving from maybe to not yet."
+      }
     ]
   },
   {
-    "category": "Parenting",
+    "niche": "Parenting",
     "ideas": [
-      "Parenting for beginners in 2025",
-      "Advance Parenting strategies in 2025",
-      "Common mistakes in Parenting in 2025",
-      "How to mastered Parenting in 2025",
-      "3 tips for Parenting in 2025",
-      "Advance Parenting strategies",
-      "The truth about Parenting",
-      "3 tips for Parenting",
-      "Why I stopped following Parenting trends in 2025",
-      "How to mastered Parenting",
-      "Day in the life of a Parenting enthusiasts",
-      "My Parenting routine",
-      "The truth about Parenting in 2025",
-      "Parenting for beginners",
-      "Common mistakes in Parenting",
-      "Tools I use for Parenting in 2025",
-      "Why I stopped following Parenting trends",
-      "Tools I use for Parenting",
-      "My Parenting routine in 2025",
-      "Day in the life of a Parenting enthusiasts in 2025"
+      {
+        "format": "Day in the life",
+        "hook": "Day in the life with a six month old and a four year old, no nap for either.",
+        "videoIdea": "Vlog from a 6 a.m. wake-up to a 9 p.m. bedtime, cutting to the moment the baby finally naps while mom eats cold toast standing up. Ends with that toast finally getting eaten at 4 p.m."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Tutorial: the three-step bath routine that ended our nightly bath fights for good.",
+        "videoIdea": "Overhead shot of a laminated card with three steps in order: wash, rinse, one song. Payoff: the kid walks out in pajamas without a single fight."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five things I stopped buying for my toddler after the first year.",
+        "videoIdea": "Quick cuts of each item on the counter with a crossed-out sticker and one line on why. Ends with the one thing I would buy again."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Watching a viral sleep video that says babies never need a night feed, and I have notes.",
+        "videoIdea": "Split screen: the clip on the left, my own night feeding log on the right with the 2 a.m. entries circled. Ends with a plain-spoken note for new parents about what worked for us."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Before and after my kitchen command center, and the cheap bin that made it work.",
+        "videoIdea": "Left side: permission slips piled on the counter. Right side: a clear bin with labeled slots and a three-second search for keys that used to take fifteen minutes."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Phone screen recording of the morning checklist app that finally got my kids dressed by 7:15.",
+        "videoIdea": "Scroll through the checklist with each kid's checkmarks, then cut to the clock at 7:14 and two kids putting on shoes at the door."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: it is 3 p.m. on a snow day and you have forty minutes until dinner.",
+        "videoIdea": "Handheld shot of a kitchen with a bag of frozen peas and three kids asking for snacks at once. Ends with the kids turning the peas into a game."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Voiceover over clips of my three kids cleaning the garage, because nobody believes me otherwise.",
+        "videoIdea": "Clips of three kids sorting bins and sweeping, with a voiceover naming each job and how long it took. Ends with pizza on the porch and the clean garage behind them."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching a dad who says toddlers should never see a screen before age three.",
+        "videoIdea": "His clip plays first, then my answer with what our pediatrician told us and the screen rule we actually follow at home. Ends by asking viewers what their rule is."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Myth: you have to wash baby clothes separately, and I ignored that rule for a year.",
+        "videoIdea": "Talking head in the laundry room, sorting one load of tiny socks and onesies together. Ends with the same clothes shown a year later, no pilling and no fading."
+      },
+      {
+        "format": "Interview",
+        "hook": "Interviewing my eleven year old about what her friends' parents get wrong.",
+        "videoIdea": "Kitchen table two-shot with her answering questions while mom listens and nods. Ends with her naming the one house rule she wants to keep forever."
+      },
+      {
+        "format": "Storytime",
+        "hook": "Storytime: the morning I forgot the diaper bag at the grocery store and went back for it.",
+        "videoIdea": "Talking head in the grocery store parking lot, then a quick reenactment of the wrong turn. Ends with the packing list I now keep by the front door."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Talking head: why I stopped saying good job and started saying what I noticed.",
+        "videoIdea": "Creator on a plain background with two drawings on the table: one praised with good job, one described in detail. Ends with the kid's face when she hears the second version."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Cyber Monday list: four toys that kept my two year old busy all week.",
+        "videoIdea": "Each toy on the rug with a price tag and a timer showing how long it held her attention. Ends with the one still in use after the holidays."
+      },
+      {
+        "format": "Comparison",
+        "hook": "Week one of bedtime with a picture schedule versus week one without, and the difference was obvious.",
+        "videoIdea": "Split screen: a fridge chart with picture steps in one week, the same bedtime with no chart the next. Ends with the kid walking to bed alone at 7:30 p.m. on the chart week."
+      },
+      {
+        "format": "Challenge",
+        "hook": "Challenge: a 30-day no-yelling reset, and I'm logging every slip in a notebook.",
+        "videoIdea": "Weekly check-ins on camera with the notebook open, showing the slip count dropping from nine to two. Ends with the page where the count hits zero for a full day."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Tutorial: how I pack a week of freezer toddler dinners in one afternoon.",
+        "videoIdea": "Screen-free timelapse of a Sunday kitchen: chopping, portioning into labeled bags, stacking in the freezer. Ends with the freezer door closing on twelve dinners."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Honest version: three things I would tell my pregnant self in the first trimester.",
+        "videoIdea": "Creator on a plain couch with one card per tip on the table, flipped over as she speaks. Ends with the last card: sleep when the baby sleeps, even if the dishes wait."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Listicle: seven activities that keep my three year old busy at the kitchen table for an hour.",
+        "videoIdea": "Hands on the table with each activity in a plastic tray and a timer running. Ends with the kid asking for one more round."
+      },
+      {
+        "format": "Reaction",
+        "hook": "My kid reads her first report card comment out loud, and I am not ready.",
+        "videoIdea": "Close shot of the card on the table, then her reading the teacher's line with a grin, then mom's reaction. Ends with the sticker that goes on the fridge."
+      }
     ]
   },
   {
-    "category": "Education",
+    "niche": "Education",
     "ideas": [
-      "Common mistakes in Education",
-      "The truth about Education",
-      "Tools I use for Education",
-      "Advance Education strategies in 2025",
-      "Education for beginners in 2025",
-      "Advance Education strategies",
-      "Tools I use for Education in 2025",
-      "The truth about Education in 2025",
-      "Day in the life of a Education enthusiasts in 2025",
-      "Why I stopped following Education trends in 2025",
-      "3 tips for Education in 2025",
-      "Why I stopped following Education trends",
-      "3 tips for Education",
-      "Common mistakes in Education in 2025",
-      "My Education routine",
-      "How to mastered Education in 2025",
-      "Day in the life of a Education enthusiasts",
-      "My Education routine in 2025",
-      "How to mastered Education"
+      {
+        "format": "Talking head",
+        "hook": "I got a 4.0 without going to a single lecture, and it wasn't luck.",
+        "videoIdea": "Creator sits at a dorm desk with a color-coded weekly calendar and explains the three lecture-recording habits that replaced attendance. Ends with the grade breakdown on screen."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Watch me turn a 40-slide lecture deck into 12 practice questions in four minutes.",
+        "videoIdea": "Screen capture of a 40-slide PDF pasted into a note tool, with twelve questions appearing beside the slides. Ends with the creator answering the questions against a visible timer."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Here's the Cornell note layout I use for chemistry, drawn in under two minutes.",
+        "videoIdea": "Hand-drawn Cornell layout built step by step on a notebook page, then filled with a sample chemistry lesson. Payoff: the creator quizzes themselves using only the left column."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Three study spots on campus that actually make you focus, and one that doesn't.",
+        "videoIdea": "Walks through three campus study spots with a timer on screen for each, rating focus and noise level. The fourth spot gets a quick fail and a one-line reason."
+      },
+      {
+        "format": "Before/After",
+        "hook": "This is my desk before finals week and the same desk on the last day.",
+        "videoIdea": "Same desk filmed on the first day of a semester and on the last day of finals, comparing the piles and sticky notes. Payoff: the final-day study plan taped to the wall."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to my professor's grading rubric and realizing I wrote the wrong essay.",
+        "videoIdea": "Creator reads the rubric aloud on camera, realizes the essay answered a different question, and pulls up the assignment brief. Ends with a rewrite plan for the first paragraph."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching a viral study tip that says sleep is useless, with my actual exam data.",
+        "videoIdea": "Stitches a viral claim that sleep does not matter for exams, then shows a two-week log of sleep hours beside test scores. Ends with the creator asking viewers to run the same test."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A Tuesday at med school, from a 6am anatomy lab to a 2am flashcard session.",
+        "videoIdea": "Timelapse of a med school Tuesday: anatomy lab, lunch in the library, study group, and a late flashcard session. Ends with the alarm set for the next morning."
+      },
+      {
+        "format": "Interview",
+        "hook": "Three straight-A students answer the one study question everyone hates answering.",
+        "videoIdea": "Creator asks three top students what they actually do when studying and which advice they ignore. Cuts between answers with on-screen captions and one closing tip from each."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Nobody tells you the quietest library floor is the worst place to study.",
+        "videoIdea": "Slow pans across empty library floors while the voiceover explains why total silence makes students overthink. Payoff: the creator sets up at a busy cafe and finishes a chapter."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I'm giving myself 48 hours to memorize the first 20 elements of the periodic table.",
+        "videoIdea": "Creator sets a 48-hour timer, quizzes themselves on a whiteboard each morning, and tests at the end. Payoff: a tally of right and wrong answers on screen."
+      },
+      {
+        "format": "Storytime",
+        "hook": "The night before my thesis defense my laptop died, and I had to wing it.",
+        "videoIdea": "Creator tells the story of a dead laptop the night before a defense, showing the handwritten backup notes and the printed slides. Ends with the one habit that changed afterward."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "You don't learn better with three browser tabs open, no matter what your friends say.",
+        "videoIdea": "Split-screen test: one student with three browser tabs open versus one with a single tab, both doing the same quiz. Payoff: the two scores side by side."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: it's 3 a.m. and your only study buddy is a crumpled practice exam.",
+        "videoIdea": "Handheld camera from the student's chair at 3 a.m., with a crumpled practice exam, cold coffee, and a countdown on a phone. Ends with the last question finally answered."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Learning a new language with a 15-minute shadowing routine, using only a podcast.",
+        "videoIdea": "Creator sets up a 15-minute shadowing routine with a Spanish podcast, pausing to repeat each sentence aloud. Payoff: a clip of the creator repeating a full paragraph without pausing."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Hearing my own recorded oral presentation for the first time, and I'm mortified.",
+        "videoIdea": "Creator watches their own recorded presentation for the first time, pausing on the moments they rushed. Ends with three fixes and a second recording to compare."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "My flashcard deck had 4,000 cards, so I deleted half and passed anyway.",
+        "videoIdea": "Screen recording of a flashcard app showing a 4,000-card deck being sorted and cut in half, with the daily review count dropping. Payoff: the exam result that followed."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five study tools I'd buy this Black Friday if I could only pick five.",
+        "videoIdea": "Five study tools, each shown in a 20-second clip with its price and one use case, filmed while the creator shops a Black Friday sale. Ends with the single tool they would keep alone."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Winter break is the best time to start the course your advisor keeps recommending.",
+        "videoIdea": "Creator lays out a winter break plan on a whiteboard and picks one course to start early. Payoff: a calendar with the first assignment marked for the first week back."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Year-end review: the grades I missed in 2026 and the study plan I'm building for January.",
+        "videoIdea": "Creator pulls up a spreadsheet of missed grades from the year, then builds a January study timeline from the weakest subjects. Ends with the first session filmed the night before it starts."
+      }
     ]
   },
   {
-    "category": "DIY",
+    "niche": "DIY",
     "ideas": [
-      "Advance DIY strategies",
-      "Tools I use for DIY",
-      "Advance DIY strategies in 2025",
-      "Day in the life of a DIY enthusiasts in 2025",
-      "How to mastered DIY",
-      "The truth about DIY in 2025",
-      "My DIY routine",
-      "3 tips for DIY in 2025",
-      "Day in the life of a DIY enthusiasts",
-      "3 tips for DIY",
-      "DIY for beginners",
-      "Common mistakes in DIY",
-      "My DIY routine in 2025",
-      "How to mastered DIY in 2025",
-      "Why I stopped following DIY trends",
-      "Common mistakes in DIY in 2025",
-      "Why I stopped following DIY trends in 2025",
-      "Tools I use for DIY in 2025"
+      {
+        "format": "Before/After",
+        "hook": "This dull oak nightstand looked like trash until I did one thing with the drawer front.",
+        "videoIdea": "Before shot with dust and scratches, then stripping, sanding, and two coats of dark wax, ending on a slow pan of the finished drawer front. Payoff: the grain glows under the lamp."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Here is the exact jig I use to cut perfect 45 degree miter corners with a circular saw.",
+        "videoIdea": "Overhead shot of building a plywood jig with a stop block, then cutting four frame pieces and fitting them with no gaps. Payoff: the frame closes tight on the first try."
+      },
+      {
+        "format": "Challenge",
+        "hook": "Can I fix a wobbly kitchen chair in under ten minutes with stuff already in my junk drawer?",
+        "videoIdea": "Timer on screen while the creator tightens the loose leg joint, shims it with folded cardboard, and checks the wobble. Payoff: the chair stops rocking and the timer reads 6:42."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to the worst YouTube woodworking advice I have ever seen, starting with glue-only joints.",
+        "videoIdea": "Split screen with a clip of glue-only butt joints, then the creator pulls them apart by hand. Payoff: the joint pops apart and the creator shows the right fix with pocket screws."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching a response to the guy who said you cannot repair drywall without a professional.",
+        "videoIdea": "The claim plays first, then the creator patches a dime-sized hole with a mesh patch and three thin coats of joint compound. Payoff: the sanded patch disappears under a fresh coat of paint."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five tools I'd buy first if I had a hundred dollars and no garage yet.",
+        "videoIdea": "Quick cuts of each tool in use with its price tag on screen. Payoff: the running total at the end lands under a hundred dollars."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A full Saturday in my cramped garage, from the first coffee to the last coat of finish.",
+        "videoIdea": "Morning coffee on the workbench, then fast cuts of sanding, cutting, and finishing with a clock overlay. Payoff: the last shot is the finish drying under the shop light at dusk."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Narrated over silent shots of a rusty gate, here is how I got it swinging smooth again.",
+        "videoIdea": "Slow motion of rust scraped off the hinge pins, a drop of penetrating oil, then the gate swinging open with one finger. Voiceover explains the pin was the real problem, not the hinge."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Myth: sanding always makes wood better, and sometimes it ruins the grain.",
+        "videoIdea": "Creator sands one pine board to 400 grit and another to 120, then wipes on stain to show the blotchy result. Payoff: the coarser board takes stain evenly and looks better."
+      },
+      {
+        "format": "Storytime",
+        "hook": "The day my table saw kicked a board back at me and I learned why the riving knife matters.",
+        "videoIdea": "Creator tells the story over a still photo of the scorch mark on the fence, then shows a riving knife fitted to the saw. Payoff: a close-up of the blade guard clicking into place."
+      },
+      {
+        "format": "Comparison",
+        "hook": "Hand-cut dovetails versus router jig dovetails, and I'll rate both on a real drawer.",
+        "videoIdea": "Two identical drawers side by side, each pulled and tapped to test the fit. Payoff: the hand-cut drawer wins on fit, but the jig drawer closes in half the time."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: first dovetail attempt, and it looks like a crooked row of broken teeth.",
+        "videoIdea": "First-person camera at the bench with the chisel in hand, the cut joint shown up close with the gaps visible. Payoff: the second attempt is set up and the gaps are gone."
+      },
+      {
+        "format": "Interview",
+        "hook": "Interviewing my neighbor who rebuilt his porch steps after a winter of ice damage.",
+        "videoIdea": "Handheld interview on the porch, then cutaways of the rotten stringer swapped for pressure-treated lumber. Payoff: the neighbor shows the new steps and the cost breakdown on screen."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Real talk: your garage is not a workshop until you have a dust collection plan.",
+        "videoIdea": "Creator stands in a cluttered garage, points to a shop vac, then shows a cheap cyclone lid made from a bucket. Payoff: the pile of fine dust on the floor is visibly smaller after one cut."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Screen recording of my cut list in a free app, with every board I need for a bookshelf.",
+        "videoIdea": "Clean capture of the cut list being typed in, then the plywood sheet with the cut lines drawn on. Payoff: the final board count fits on exactly one sheet with no waste."
+      },
+      {
+        "format": "Thrift haul",
+        "hook": "Thrift haul of junk furniture with a price tag on every piece, and I'll show what each became.",
+        "videoIdea": "Quick cuts of each thrifted item with its price on screen, then the finished version of each. Payoff: the total spend is under sixty dollars and the best flip sells for more than the whole haul."
+      },
+      {
+        "format": "Build-along",
+        "hook": "Building a nightstand with only a hand saw, and the timer starts right now.",
+        "videoIdea": "Timer on screen while the creator cuts boards by hand, drills pilot holes with a hand drill, and assembles with glue and nails. Payoff: the nightstand stands as the timer hits zero."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Ugly cracked vinyl floor, one weekend, and forty bucks of peel-and-stick planks.",
+        "videoIdea": "Slow pan of the cracked vinyl before, then a time-lapse of the planks going down row by row in the same room. Payoff: a full reveal in one shot with the floor lit by morning light."
+      },
+      {
+        "format": "Unboxing",
+        "hook": "Unboxing a forty dollar random orbital sander and testing it on my actual kitchen cabinets.",
+        "videoIdea": "Unboxing shot with the price tag visible, then the sander working on a cabinet door with a before and after swipe across the same spot. Payoff: the sanded section is smooth and swirl-free."
+      },
+      {
+        "format": "Mistake warning",
+        "hook": "Don't let the paint dry in your brush over lunch, because the bristles will be ruined.",
+        "videoIdea": "Creator shows a brush left in a jar with dried paint, then cleans a fresh one with soap and water. Payoff: the bristles on the cleaned brush spring back in the second clip."
+      }
     ]
   },
   {
-    "category": "Career",
+    "niche": "Career",
     "ideas": [
-      "How to mastered Career",
-      "3 tips for Career in 2025",
-      "Tools I use for Career",
-      "The truth about Career in 2025",
-      "Tools I use for Career in 2025",
-      "Why I stopped following Career trends in 2025",
-      "Common mistakes in Career",
-      "Common mistakes in Career in 2025",
-      "My Career routine in 2025",
-      "The truth about Career",
-      "Day in the life of a Career enthusiasts",
-      "Career for beginners in 2025",
-      "Advance Career strategies in 2025",
-      "How to mastered Career in 2025",
-      "Advance Career strategies",
-      "Career for beginners",
-      "Day in the life of a Career enthusiasts in 2025",
-      "Why I stopped following Career trends",
-      "My Career routine"
+      {
+        "format": "Talking head",
+        "hook": "Hiring managers skim cover letters in under ten seconds, so I rebuilt mine.",
+        "videoIdea": "Sitting in front of a plain wall, I read my old cover letter out loud and the timer says 22 seconds. Then I cut it to three lines and show the new version with the timer at 9 seconds."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Watch me tailor a resume to a job post in four minutes flat.",
+        "videoIdea": "The job description sits beside a resume doc while every matching skill gets highlighted in yellow and the weak bullets get rewritten live. The payoff is a side by side of the match count going from 4 to 13 listed skills."
+      },
+      {
+        "format": "Before/After",
+        "hook": "This was my LinkedIn headline for two years and it got me zero messages.",
+        "videoIdea": "Split screen with the old headline, a generic title with no numbers, on the left and the rewrite with a clear role and a specific result on the right. The rewrite goes live and the creator shows the profile after one week."
+      },
+      {
+        "format": "Storytime",
+        "hook": "The day I got laid off, a former coworker texted me a job offer by lunch.",
+        "videoIdea": "Face to camera starting at a desk with a box of personal things. Cut to the coworker text on my phone, then the payoff: I now keep a list of 40 people I can message first when things go wrong."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I am sending one cold email a day to a hiring manager for 30 days.",
+        "videoIdea": "Daily clips with a counter in the corner showing emails sent and replies received. Day 30 is the reveal of the replies and the one call that turned into an interview."
+      },
+      {
+        "format": "Interview",
+        "hook": "As a recruiter, these are the three answers that make me stop listening.",
+        "videoIdea": "A mock interview with a friend playing the hiring manager. Each weak answer gets a rewrite on screen, and the final clip is a 20 second version of the same question that lands."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Here is how to write a salary counter offer in three sentences.",
+        "videoIdea": "Text overlay tutorial over a phone recording of the real email. Walk through the three sentences: the number, the reason, and the question about flexibility, with the full script visible for copying."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Myth: a longer resume makes you look more experienced to recruiters.",
+        "videoIdea": "Flipping between a two page resume and a one page version. The one page version gets the callback, and the creator explains which ten years of old jobs to cut."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to my own interview recording from two years ago, and yes, it is painful.",
+        "videoIdea": "Pause on the ugliest moments, the rambling answer and the nervous laugh, with captions explaining what I would say now. Ends with a side by side of the same question answered cleanly."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A day in the life of a job seeker who applies to fifteen roles.",
+        "videoIdea": "Time-stamped clips from 8 AM to 9 PM: coffee and a tracker spreadsheet, two applications before lunch, a rejection email, and a late interview. Payoff: the spreadsheet with 15 rows and the one reply highlighted in green."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five questions to ask in every interview that make you look like a peer.",
+        "videoIdea": "Five numbered text cards over a walking shot, each with the question and a two second reason it works. The last card shows a weak question with an X over it."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Nobody tells you that the job market slows down right before the holidays.",
+        "videoIdea": "Voiceover over slow shots of an empty desk, a calendar with December circled, and an open laptop. The payoff is a plan to send applications in early December so they land while teams are still filling Q1 roles."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching this claim that you should never mention salary in a first interview.",
+        "videoIdea": "The original claim plays first, then my answer on screen with two counter examples from job posts I read this week. Ends by asking viewers which channel got them their last role."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: the recruiter says they can offer you the job, but only if you start Monday.",
+        "videoIdea": "First person shot of a phone lighting up with a recruiter call, then the reaction, the notes app with two questions, and a cut to the counter offer. Ends with the creator asking for one more week, with the answer in the caption."
+      },
+      {
+        "format": "Before/After",
+        "hook": "This retail shift lead resume got zero callbacks, so I rewrote the top third.",
+        "videoIdea": "Left side shows the original summary paragraph, right side the rewrite with three numbers added: team size, budget, and the waste reduction. Scroll through the top third only, under 40 seconds."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I will only apply to jobs that match 80 percent of my skills for a week.",
+        "videoIdea": "Daily check-ins showing the job listing, the skill match checklist, and either the apply button or the skip button. Day seven ends with the count of applications sent and the replies received."
+      },
+      {
+        "format": "Q&A",
+        "hook": "Q and A: can I negotiate salary after I already said yes to the offer?",
+        "videoIdea": "Face to camera with the question as a text overlay. The answer is yes if you come back within a day and frame it as a clarification, with a short script on screen and a note on the worst case."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Quitting my job with no backup plan was the best career move I ever made.",
+        "videoIdea": "Direct to camera with a coffee mug, explaining the three months of savings and the freelance project that paid the first bill. Ends with the scariest week and the one habit that kept me moving."
+      },
+      {
+        "format": "Roleplay",
+        "hook": "Mock interview with my friend who works in HR, and she was brutal.",
+        "videoIdea": "Full roleplay clip with the HR friend asking three pointed questions. Captions show the moment each answer lost her, then a second take that holds her attention to the end."
+      },
+      {
+        "format": "Vlog",
+        "hook": "Holiday party small talk is a networking tool, and most people waste it.",
+        "videoIdea": "Vlog of a company holiday party with a checklist on the phone: three people to talk to and two follow up messages sent from the car. Payoff: a LinkedIn message to a director that gets a reply by Monday."
+      }
     ]
   },
   {
-    "category": "Photography",
+    "niche": "Photography",
     "ideas": [
-      "Advance Photography strategies",
-      "My Photography routine",
-      "Photography for beginners",
-      "Tools I use for Photography",
-      "Day in the life of a Photography enthusiasts in 2025",
-      "The truth about Photography in 2025",
-      "How to mastered Photography in 2025",
-      "Common mistakes in Photography",
-      "Why I stopped following Photography trends",
-      "Advance Photography strategies in 2025",
-      "Why I stopped following Photography trends in 2025",
-      "3 tips for Photography",
-      "Common mistakes in Photography in 2025",
-      "Day in the life of a Photography enthusiasts",
-      "Photography for beginners in 2025",
-      "How to mastered Photography",
-      "Tools I use for Photography in 2025"
+      {
+        "format": "Tutorial",
+        "hook": "Here is the one camera setting I change before every street photo.",
+        "videoIdea": "Screen recording of phone pro mode with ISO and shutter adjusted live, showing the same street scene at default settings and then tuned settings side by side."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Same subject, same spot, and the only thing I changed was my position.",
+        "videoIdea": "Two shots of a coffee cup on a cafe table, one from standing height and one from two feet lower, with a caption over the cut explaining the difference."
+      },
+      {
+        "format": "Storytime",
+        "hook": "I missed a wedding shot because I was scared to ask the couple for thirty seconds.",
+        "videoIdea": "Talking head over wedding album B-roll: she explains the moment she froze, then shows the one candid she did get and how she now asks for a 30-second break."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "Following me around a shoot where the client changed the location twice.",
+        "videoIdea": "Cut from 6 AM coffee to a rooftop session, with quick clips of location scouting, a rain pivot to a parking garage, and the final delivered photo."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five free phone apps that do what my 800 dollar lightroom plugins used to do.",
+        "videoIdea": "Each app gets six seconds of screen recording showing one edit, with its name in a bottom text bar and a closing slide naming the one worth paying for."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Watch me edit this ugly indoor photo in under 60 seconds on my phone.",
+        "videoIdea": "Full-screen recording of the editing app with a running timer in the corner, showing white balance, selective brightening of the face, and the final export."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I am shooting one roll of film a week for a month to fix my lazy composition.",
+        "videoIdea": "Week-by-week montage of the four rolls, each contact sheet shown on screen, ending with the frame that finally broke the habit."
+      },
+      {
+        "format": "Reaction",
+        "hook": "My client rejected this photo, so I asked her to point at the one she liked.",
+        "videoIdea": "Split screen with the rejected frame on the left and the client's pick on the right, with a reaction shot of the photographer as the pick appears."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Someone said you need a full-frame camera for shallow depth of field, so here is my answer.",
+        "videoIdea": "Stitch the original claim, then show the same portrait on a phone in portrait mode with a cheap 50mm clip-on, labeling the subject-to-background distance."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "No, your phone does not need a lens cleaner kit, just a microfiber cloth.",
+        "videoIdea": "Talking head holding a cloth and a cheap kit, wiping a fingerprint off the lens and comparing two night shots of the same neon sign."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "The best portrait lighting is usually the window you have been ignoring for years.",
+        "videoIdea": "Voiceover over slow B-roll of one window at 9 AM, 1 PM and 5 PM, showing how the same chair and face change with each light."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked three street photographers what they wish they knew when they started.",
+        "videoIdea": "Quick-cut interview with three local shooters answering the same question, each answer followed by one photo they took in their first year."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: your tripod arrives and the self-timer becomes your new best friend.",
+        "videoIdea": "Phone on a tripod at the kitchen table, first shot ruined by a shadow, then the timer set and a 3-second countdown leads to a clean portrait."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Your food photos get better the moment you stop using flash on the phone.",
+        "videoIdea": "Talking head beside two plates of pasta, one shot with flash that flattens the sauce and one near a window with a white card, both shown full frame."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Same phone, same sunset, one change, and the second photo is twice as bright.",
+        "videoIdea": "Side-by-side sunset: the first shot exposed for the sky, the second with exposure locked on the foreground, with a finger tap on screen shown to lock it."
+      },
+      {
+        "format": "Comparison",
+        "hook": "Vertical or horizontal, one of them gets you more views on Reels, and it is not the one you think.",
+        "videoIdea": "Split screen of one dance move framed vertically and horizontally, ending with a text card saying which frame the creator keeps for every post."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A day shooting real estate photos with a phone, from sunrise to the last edit.",
+        "videoIdea": "Timelapse with clock overlays: sunrise shoot, lunch at the next house, sunset exterior, then the phone edit finished in the car before dinner."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Watching my niece beat my portraits with a 3 dollar ring light.",
+        "videoIdea": "Reaction to her portrait reel, pausing on the catchlight in the eyes and explaining why the ring light placement worked."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Four composition mistakes that make your street photos look like security camera footage.",
+        "videoIdea": "Four quick cuts, each showing the bad frame, then the fixed version, with a number overlay and one sentence on the fix."
+      },
+      {
+        "format": "Talking head",
+        "hook": "The phone in your pocket shoots sharper video than the camcorder your parents bought twenty years ago.",
+        "videoIdea": "Walk-and-talk filmed on both the old camcorder and the phone, shown in one split frame at the end with the difference in sharpness called out."
+      }
     ]
   },
   {
-    "category": "E-commerce",
+    "niche": "E-commerce",
     "ideas": [
-      "Tools I use for E-commerce in 2025",
-      "How to mastered E-commerce in 2025",
-      "The truth about E-commerce in 2025",
-      "Advance E-commerce strategies in 2025",
-      "Day in the life of a E-commerce enthusiasts in 2025",
-      "My E-commerce routine",
-      "3 tips for E-commerce in 2025",
-      "How to mastered E-commerce",
-      "The truth about E-commerce",
-      "E-commerce for beginners in 2025",
-      "Common mistakes in E-commerce",
-      "3 tips for E-commerce",
-      "Common mistakes in E-commerce in 2025",
-      "Why I stopped following E-commerce trends",
-      "My E-commerce routine in 2025",
-      "E-commerce for beginners",
-      "Why I stopped following E-commerce trends in 2025",
-      "Day in the life of a E-commerce enthusiasts",
-      "Tools I use for E-commerce"
+      {
+        "format": "Talking head",
+        "hook": "Your product page does not need more adjectives, it needs one measurement.",
+        "videoIdea": "Creator holds up two product pages, one with vague adjectives and one listing exact dimensions, and reads both aloud to show the difference."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Watch me cut my Shopify checkout from five steps to two in under ten minutes.",
+        "videoIdea": "Screen recording of the checkout settings before and after, with a voiceover explaining which fields were removed and why buyers stopped dropping off."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five products I would never dropship again, and the reason is always the same.",
+        "videoIdea": "Creator counts down five product types, each with a quick clip of the item and one repeated return reason such as breakage in shipping."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Left is my old packing table, right is the setup that cut my packing time in half.",
+        "videoIdea": "Split-screen clip of the cluttered table versus the reorganized one, with a stopwatch overlay on the same order packed twice."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A day in the life of a one-person store packing forty orders before lunch.",
+        "videoIdea": "Time-stamped vlog from 7am to 4pm: pick, pack, label, a quick support reply, and the final batch of labels going out the door."
+      },
+      {
+        "format": "Storytime",
+        "hook": "The supplier emailed me on a Sunday night, and my whole catalog was gone by Monday.",
+        "videoIdea": "Creator reads the supplier email on camera, shows a blank product grid, and explains the three backup suppliers now sitting in a shared sheet."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to a customer unboxing video that shows exactly where my packaging failed.",
+        "videoIdea": "Creator watches a buyer's unboxing clip with sound on, pauses on the crushed corner, and walks through the padding fix for the next shipment."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Free shipping does not sell more products, at least not in the way you think.",
+        "videoIdea": "Creator sets up a two-column sheet comparing a free-shipping price with a slightly higher price plus shipping, then reads the margin per order aloud."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I will sell one product a day from January 2, no paid ads, and document every sale.",
+        "videoIdea": "Calendar wall with a sticker for each day; each clip shows the product listed, whether it sold, and one lesson from the day."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked a fulfillment warehouse manager the one question that changed my shipping costs.",
+        "videoIdea": "Creator interviews a warehouse manager from a partner facility, asks how they price packaging by weight, and the answer appears as on-screen text."
+      },
+      {
+        "format": "Comparison",
+        "hook": "Shopify or Etsy for a handmade candle shop, and the fees decide it for you.",
+        "videoIdea": "Side-by-side fee calculator on screen for the same 30 dollar candle, with listing fees, transaction fees and monthly costs added up in real time."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching a viral claim that you can start a store for free, because it is half true.",
+        "videoIdea": "Creator stitches the original clip, pauses on the claim, then lists the free plan limits and the monthly cost once the store needs a real domain and apps."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Voiceover over slow footage of a print press, explaining why my hoodie costs more than yours.",
+        "videoIdea": "Slow pans across screen printing, thread and a fabric swatch; the voice breaks down blank cost, print cost and the margin needed to survive returns."
+      },
+      {
+        "format": "POV",
+        "hook": "Picture your first order arriving while you are still packing the last one.",
+        "videoIdea": "First-person view from the packing bench: a phone notification, the order screen, a quick jump from the last box to the new one, and a tired smile."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Set up a Shopify discount code that only works for returning customers in three clicks.",
+        "videoIdea": "Screen recording walking through the discount settings step by step, with each click captioned and a test order at the end to confirm new buyers are blocked."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Three free tools for checking a supplier before you pay a deposit.",
+        "videoIdea": "Creator opens each tool in turn, shows what it found for a sample supplier, and flags the one red flag that made them walk away."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Your Shopify theme is not slowing your store down, your uploaded videos are.",
+        "videoIdea": "Talking head with the store open on a second screen, showing a speed score before and after compressing the hero video, and the one setting changed."
+      },
+      {
+        "format": "Unboxing",
+        "hook": "Unboxing my first pallet of stock, and the box I almost sent back.",
+        "videoIdea": "Opens each carton on camera, counts units against the packing list, and lingers on the single damaged box that triggered a supplier claim."
+      },
+      {
+        "format": "Trend remix",
+        "hook": "Trend remix: the viral hauling format, but every item is a product I tested for margin.",
+        "videoIdea": "Fast-cut haul with price tags on screen; each item gets a three-second margin math overlay and a verdict of keep, drop or test."
+      },
+      {
+        "format": "Q&A",
+        "hook": "Answering the question every new seller asks me: how much cash do I really need?",
+        "videoIdea": "Creator answers from a whiteboard, breaking down inventory, ad budget and a reserve for refunds, with the total circled at the end."
+      }
     ]
   },
   {
-    "category": "Mental Health",
+    "niche": "Mental Health",
     "ideas": [
-      "Why I stopped following Mental Health trends",
-      "Advance Mental Health strategies",
-      "Tools I use for Mental Health",
-      "Day in the life of a Mental Health enthusiasts",
-      "3 tips for Mental Health in 2025",
-      "Advance Mental Health strategies in 2025",
-      "Mental Health for beginners",
-      "Common mistakes in Mental Health in 2025",
-      "How to mastered Mental Health",
-      "Common mistakes in Mental Health",
-      "Mental Health for beginners in 2025",
-      "Day in the life of a Mental Health enthusiasts in 2025",
-      "Why I stopped following Mental Health trends in 2025",
-      "How to mastered Mental Health in 2025",
-      "The truth about Mental Health in 2025",
-      "The truth about Mental Health",
-      "Tools I use for Mental Health in 2025",
-      "My Mental Health routine in 2025",
-      "My Mental Health routine"
+      {
+        "format": "Talking head",
+        "hook": "The 4-7-8 breathing trick is popular, but here's why I switched to a longer exhale instead.",
+        "videoIdea": "Creator sits by a window and explains why she switched to a six-count exhale after a week of testing, with the phone timer on screen. She ends by sharing the one cue that made it stick."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Here's my phone's screen time report from the week I finally put Instagram on a timer.",
+        "videoIdea": "Screen recording walks through the screen time chart with a voiceover explaining where the evening hours went. The timer cut late-night scrolling by almost half, and the chart shows it."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five low-effort things I do on bad mental health days so I still count the day as a win.",
+        "videoIdea": "Numbered text cards over soft lo-fi music, one habit per card, each paired with a short clip such as a glass of water or swapping into soft clothes. The last card reframes a low-energy day as a win worth counting."
+      },
+      {
+        "format": "Storytime",
+        "hook": "The night I canceled every plan for the week, I realized I'd been hiding from my own calendar.",
+        "videoIdea": "Creator narrates over a cozy kitchen shot, describing the Sunday she canceled everything and what the empty hours felt like. She ends with the one boundary text she now sends before saying yes to anything."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: a friend cancels plans and you feel relieved instead of disappointed, and that matters.",
+        "videoIdea": "Creator acts out the scene with a phone in hand, then sits down and unpacks what the relief says about how much social energy she has left. The payoff is a simple script for turning down plans without guilt."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I'm challenging you to write down one worry before bed and one thing you can control tomorrow.",
+        "videoIdea": "Creator sets a timer for a two-minute brain dump on camera, then sorts the list into worries she can act on and worries she can release. The final shot shows the notebook, with most of the list landing in the release column."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching this because someone said therapy is only for crisis, and I want to push back on that.",
+        "videoIdea": "Creator stitches a clip of the claim, then explains how she uses weekly sessions as maintenance, like a checkup before problems build up. She closes by asking viewers what they wish they had known sooner."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A day in my life managing stress as a nurse who works twelve-hour night shifts.",
+        "videoIdea": "Vlog shots move from a dark 7 a.m. commute to a short walk at lunch, with on-screen captions marking when she takes breaks. The clip ends with her wind-down routine after the shift, dimming the lights and setting her phone across the room."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Before and after three months of journaling for five minutes, same notebook, same messy handwriting.",
+        "videoIdea": "Split screen of the first page next to page ninety, both from the same notebook, with the creator reading one line from each. The early entries are all venting, and the later ones end with a small plan."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to the worst sleep advice I found online, starting with drinking wine to fall asleep.",
+        "videoIdea": "Creator watches a viral sleep hack clip, pauses on each claim, and reacts with a face and a short correction. She ends with the three boring habits that actually helped her sleep, like a cool room and a fixed wake time."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked a sleep coach the question everyone is embarrassed to ask about naps.",
+        "videoIdea": "Creator sits across from a sleep coach in a bright office, with captions for each answer. Viewers leave with a clear rule about nap length and timing, plus a reminder that persistent sleep trouble deserves a doctor's visit."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Your brain is not broken for needing a slow morning, even if the calendar says otherwise.",
+        "videoIdea": "Slow-motion B-roll of coffee steaming, a bike parked by a window, and a notebook opening, with a calm voiceover about giving yourself permission to pace the day. The clip ends with a question asking viewers which part of their morning they would slow down first."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Here's how to set a worry window so anxious thoughts get a time slot, not your whole evening.",
+        "videoIdea": "Screen recording of a phone calendar with a 20-minute worry block at 6 p.m., the creator typing each concern into a note during that block. Thoughts that show up at 11 p.m. get a note saying to save them for tomorrow's window."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Myth: journaling only works if you write every day, and I proved it wrong with a weekly habit.",
+        "videoIdea": "Creator holds up a calendar with seven Sunday checkmarks while explaining her weekly one-page reflection. The clip ends with a quick template on screen and a note that missing a day is fine."
+      },
+      {
+        "format": "Mistake warning",
+        "hook": "Don't use your bed as a workspace unless you want your brain to associate sleep with stress.",
+        "videoIdea": "Creator films a bed with a laptop on it, then moves the laptop to a desk and sets a clear start-and-stop ritual with a lamp switch. The final shot shows the bed made and the desk cleared, with a calm closing line."
+      },
+      {
+        "format": "Comparison",
+        "hook": "Meditation apps versus a five-minute walk: which one actually lowered my stress on a busy week?",
+        "videoIdea": "Split screen compares a guided meditation session with a walk around the block, with the creator logging her mood before and after each. She says the walk worked better for her, while noting that both tools can help."
+      },
+      {
+        "format": "Trend response",
+        "hook": "Everyone is talking about cold plunges, so I tried a cheaper two-minute version instead.",
+        "videoIdea": "Creator runs cold water over her wrists and face at the sink while narrating what she felt, with a timer on screen. It is a simple reset she can do between meetings, and she is clear that it is a pause, not a cure."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Winter makes everything heavier for me, so I plan three bright tasks a week in November.",
+        "videoIdea": "Creator sits by a lamp with a sunrise alarm, explaining the three small tasks she schedules to get outside before work. She shows her week's planner and a daylight walk that fits into the lunch break."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Holiday dinner anxiety is real, so I wrote a script for the three questions I always dread.",
+        "videoIdea": "Creator reads her three scripted answers from a phone note, then acts out a relative asking about her job and demonstrates a calm reply. She closes by saying the script protects her energy without starting an argument."
+      },
+      {
+        "format": "Montage",
+        "hook": "Planning my 2027 reset means cutting one goal, not adding five, and here's why that helped.",
+        "videoIdea": "Quick montage of a notebook with one goal written on the first page, crossed-out lists in the margins, and a cup of tea. The creator says the one goal is about sleeping at a steady hour, a goal she can actually keep."
+      }
     ]
   },
   {
-    "category": "Sports",
+    "niche": "Sports",
     "ideas": [
-      "Tools I use for Sports in 2025",
-      "Sports for beginners in 2025",
-      "The truth about Sports in 2025",
-      "Day in the life of a Sports enthusiasts in 2025",
-      "Advance Sports strategies in 2025",
-      "Why I stopped following Sports trends in 2025",
-      "Common mistakes in Sports in 2025",
-      "3 tips for Sports",
-      "Why I stopped following Sports trends",
-      "Advance Sports strategies",
-      "How to mastered Sports",
-      "My Sports routine in 2025",
-      "Common mistakes in Sports",
-      "My Sports routine",
-      "Sports for beginners",
-      "The truth about Sports",
-      "Day in the life of a Sports enthusiasts",
-      "How to mastered Sports in 2025",
-      "3 tips for Sports in 2025",
-      "Tools I use for Sports"
+      {
+        "format": "Tutorial",
+        "hook": "Stand on one leg for thirty seconds before you train, and watch how wobbly you really are.",
+        "videoIdea": "Split screen: a balance test before and after two weeks of single-leg drills, ending on a clean ten-second hold."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "Our Saturday team scored twice from one corner routine, so I'm breaking it down now.",
+        "videoIdea": "Animated tactics board that moves each runner step by step, ending with the goal from the exact angle we practiced."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Four drills I'd keep if I could only train on a mini pitch for a month.",
+        "videoIdea": "Quick cuts of each drill with a number on screen and a one-line reason, ending on the one I rank first."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "Six a.m. coffee, a basketball gym for two hours, and a shift at the hardware store.",
+        "videoIdea": "Vlog following an amateur hooper through a shift at work, a dawn shoot-around, and a late film session."
+      },
+      {
+        "format": "Before/After",
+        "hook": "This is my dribble after thirty days of cone work, and my left hand finally listens.",
+        "videoIdea": "Side-by-side clips of the same cone course on day one and day thirty, with the time displayed in the corner."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to my own game footage from last weekend, and I'm not proud of the first ten minutes.",
+        "videoIdea": "Camera on the creator's face while the footage plays, pausing on each mistake to name it, ending on a fixed play."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "No, you don't need expensive boots to play better, and I'll prove it with the cheapest pair.",
+        "videoIdea": "Creator plays one half in a budget pair and one in a premium pair, then lets the viewer judge, with a cheap pair reveal at the end."
+      },
+      {
+        "format": "Challenge",
+        "hook": "Can I beat my dad at one-on-one if I only get to use my weak hand?",
+        "videoIdea": "Full first-to-eleven match played with the weak hand only, shown with a score overlay, ending on the final scoreline and a rematch tease."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "Our Tuesday night pitch turned into a swamp, and this footage shows how to still play well.",
+        "videoIdea": "Muddy pitch B-roll with slow-motion slides and a calm voiceover explaining how to adjust your first touch on heavy ground."
+      },
+      {
+        "format": "Stitch response",
+        "hook": "Stitching this take from a coach who says you should never dribble in your own half.",
+        "videoIdea": "Opens on the original clip frozen, then shows two real examples where a dribble out of defense created a goal chance, ending on a verdict."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked our rec league's oldest player the one thing he still does before every match.",
+        "videoIdea": "Two-shot interview on a park bench asking one question, then a demo of his one-touch wall routine."
+      },
+      {
+        "format": "Storytime",
+        "hook": "The referee told me to calm down, and that's how I ended up coaching my nephew's team.",
+        "videoIdea": "Talking head telling the sequence in order, with a quick cut to the touchline and a final shot of the nephew's first training session."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Black Friday shopping tip: skip the flashy jersey and buy a pair of cones and a mini ball.",
+        "videoIdea": "Creator unboxes a three-item cart of training gear bought at a discount, showing price tags and explaining why each item beats the jersey."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Holiday gift guide for the player who has everything except a proper pair of shin guards.",
+        "videoIdea": "Quick-cut gift picks for a soccer or basketball player, each with a price range and one reason the player will actually use it."
+      },
+      {
+        "format": "Duet",
+        "hook": "Duetting a viral dunk claim from a kid at the park, and the rim decides it.",
+        "videoIdea": "Split screen: the original claim in the top half, the creator's real attempt below, ending with a clear verdict card."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "Reviewing my whole year of matches on a Sunday night, and some numbers surprised me.",
+        "videoIdea": "Creator scrolls through a spreadsheet of goals, minutes and assists for the year, revealing the single stat that changed their training plan."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: you're the parent in the stands during a 6-0 loss, and you've got opinions.",
+        "videoIdea": "Creator acts out the parent's inner monologue on the sideline with exaggerated reactions, then flips to the kid's perspective in the last ten seconds."
+      },
+      {
+        "format": "Before/After",
+        "hook": "New Year resolution for your game: track every touch for thirty days and see what changes.",
+        "videoIdea": "Creator shows a notebook tallying touches per game, first week versus fourth week, and ends on the touch count graph."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Shooting with your eyes closed will not fix your form, but this drill will.",
+        "videoIdea": "Close-up of a shooter's release from the side, showing the wrist snap and elbow alignment, followed by a slow-motion make from the arc."
+      },
+      {
+        "format": "Screen recording",
+        "hook": "My fantasy league trade that everyone called a robbery, and the stats say I was right.",
+        "videoIdea": "Screen recording of the trade window with player stat tables, scrolling through the season numbers and ending on a weekly scoreboard."
+      }
     ]
   },
   {
-    "category": "Crypto",
+    "niche": "Crypto",
     "ideas": [
-      "My Crypto routine",
-      "Day in the life of a Crypto enthusiasts in 2025",
-      "Why I stopped following Crypto trends in 2025",
-      "How to mastered Crypto in 2025",
-      "Common mistakes in Crypto in 2025",
-      "The truth about Crypto in 2025",
-      "The truth about Crypto",
-      "My Crypto routine in 2025",
-      "Advance Crypto strategies",
-      "Day in the life of a Crypto enthusiasts",
-      "How to mastered Crypto",
-      "Tools I use for Crypto in 2025",
-      "3 tips for Crypto in 2025",
-      "Why I stopped following Crypto trends",
-      "Advance Crypto strategies in 2025",
-      "Crypto for beginners",
-      "3 tips for Crypto",
-      "Crypto for beginners in 2025",
-      "Tools I use for Crypto",
-      "Common mistakes in Crypto"
+      {
+        "format": "Screen recording",
+        "hook": "Here is exactly how I checked whether a browser extension was a clone.",
+        "videoIdea": "Screen recording of the browser store listing, comparing the developer name, review count, and install history against the official site. Ends on the one check that exposed the clone."
+      },
+      {
+        "format": "Reaction",
+        "hook": "Reacting to the scam video that promised to double any Bitcoin I sent.",
+        "videoIdea": "Reaction with the scam clip on a split screen, pausing on a fake countdown timer and a wallet address that changes between shots. Payoff: a three-item red flag checklist viewers can run in seconds."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Five phrases that should make you close the tab immediately if you see them.",
+        "videoIdea": "Text-overlay list of five phrases scammers use, like 'urgent account verification' and 'guaranteed returns', each with a five-second example DM. Ends with the rule: no legitimate support team asks for your seed phrase."
+      },
+      {
+        "format": "Storytime",
+        "hook": "Last spring a man at my gym offered to teach me crypto over protein shakes.",
+        "videoIdea": "Storytime over B-roll of protein shakes and a phone screen, following the gym contact who pushed a can't-lose app. Payoff: the questions the creator should have asked, and what the app wanted in return."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "Setting up a hardware wallet takes ten minutes, and most people skip the one step that matters.",
+        "videoIdea": "Time-lapse tutorial unboxing a hardware wallet, setting it up offline, and writing the recovery words on a metal card. Ends with the card stored somewhere fireproof and the PIN step done before the timer hits ten minutes."
+      },
+      {
+        "format": "Myth-busting",
+        "hook": "Think your coins live inside your wallet app? That is the myth I want to kill.",
+        "videoIdea": "Talking head with a blockchain diagram cutaway showing that coins live on the ledger and the app only holds keys. Payoff: why a lost phone is recoverable with the seed phrase, but a lost seed phrase is not."
+      },
+      {
+        "format": "POV",
+        "hook": "POV: the wallet address on the screen does not match the one your app shows.",
+        "videoIdea": "Split-screen POV with a phone wallet app on the left and a web checkout on the right, the address differing by a few characters. Payoff: compare the first and last six characters before every send."
+      },
+      {
+        "format": "Before/After",
+        "hook": "Before and after my wallet cleanup: 14 old approvals down to two.",
+        "videoIdea": "Split screen of a token approvals page before and after revoking, with counters ticking down on screen. Ends by framing approvals as permission slips worth reviewing once a month."
+      },
+      {
+        "format": "Challenge",
+        "hook": "I'll try to get a fake support agent to admit they are fake in one message.",
+        "videoIdea": "Creator and a friend roleplay a fake support chat, with the friend playing the scammer, and the creator runs through the questions that expose a fake. Ends with the one question a fake agent always dodges."
+      },
+      {
+        "format": "Interview",
+        "hook": "I asked a hardware wallet engineer the one question every beginner is too scared to ask.",
+        "videoIdea": "Sit-down interview with a guest who has worked on hardware wallet firmware, shot on one camera with captions. Payoff: whether a beginner can lose funds by updating firmware, and the one safe habit the guest recommends."
+      },
+      {
+        "format": "Voiceover B-roll",
+        "hook": "This is what a blockchain looks like after a thousand blocks, and why editing it is so hard.",
+        "videoIdea": "Voiceover over abstract visuals of linked boxes and hashes, explaining how each block points to the one before it. Payoff: why changing one old record means redoing the whole chain."
+      },
+      {
+        "format": "Duet/Stitch response",
+        "hook": "Stitching this crypto guru who says you can double your money with no risk.",
+        "videoIdea": "Stitch the original claim, then explain the threat model: a hardware wallet protects keys from a compromised computer, not from every risk. Ends with the honest tradeoff between cost, convenience, and backup."
+      },
+      {
+        "format": "Day in the life",
+        "hook": "A day in my life as a crypto educator who refuses to post price targets.",
+        "videoIdea": "Day-in-the-life vlog with coffee, a laptop of blurred screenshots, and a phone buzzing with new DMs. Payoff: a short reply template and the reason every reply starts with 'do not send anything'."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Lending on DeFi is just a savings account with the bank removed and the risk added back.",
+        "videoIdea": "Talking head with a whiteboard sketch of a lender, a borrower, and a smart contract holding collateral. Payoff: the liquidation rule that closes a position automatically when collateral value drops."
+      },
+      {
+        "format": "Tutorial",
+        "hook": "My tax export was 4,000 rows long, so I built a filter that finds what matters.",
+        "videoIdea": "Spreadsheet screen recording: importing a wallet CSV export, sorting by date and token, and flagging transfers between your own wallets. Payoff: how to separate transfers from taxable events before anything goes to an accountant."
+      },
+      {
+        "format": "Listicle",
+        "hook": "Black Friday crypto deals are the best time to find someone selling you a fake wallet.",
+        "videoIdea": "Talking head over a shopping banner, listing three holiday traps: fake hardware wallet listings, discount seed phrase tools, and giveaway pages. Payoff: one rule, buy hardware only from the manufacturer or an authorized seller."
+      },
+      {
+        "format": "Talking head",
+        "hook": "Thinking of gifting a hardware wallet this holiday season? Read this before you wrap it.",
+        "videoIdea": "Before-and-after shot of a gift box, then a screen recording showing why the recipient should set up a gifted wallet, not the giver. Payoff: a gifting method that keeps the seed phrase private from the person who bought it."
+      },
+      {
+        "format": "Recap",
+        "hook": "I reviewed every transfer and fee from my wallets this year, and the fees surprised me most.",
+        "videoIdea": "Year-end recap at a laptop with a simple table of network fees by month, showing how timing and transaction size changed the cost. Payoff: a checklist for cutting fees next year, like batching sends and checking network congestion first."
+      },
+      {
+        "format": "Talking head",
+        "hook": "My New Year resolution for crypto is boring, and that is exactly why I'm keeping it.",
+        "videoIdea": "Talking head with a sticky note listing three resolutions: store seed phrases offline, review token approvals monthly, and never click wallet links from DMs. Payoff: why boring routines beat big plans."
+      },
+      {
+        "format": "Storytime",
+        "hook": "A reader sent me their screenshot of a seed phrase, and I had to explain what to do next.",
+        "videoIdea": "Storytime with a blurred screenshot, walking through emergency steps: create a fresh wallet on a clean device, move funds, and never reuse the exposed phrase. Payoff: the priority list for a leaked seed phrase, in order."
+      }
     ]
   }
 ]

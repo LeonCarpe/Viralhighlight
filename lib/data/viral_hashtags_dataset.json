@@ -1,2262 +1,2502 @@
 [
   {
-    "category": "Tech",
+    "niche": "Tech",
     "hashtags": [
-      "#tech",
-      "#techtips",
-      "#techhacks",
-      "#techviral",
-      "#viraltech",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#tech0",
-      "#tech1",
-      "#tech2",
-      "#tech3",
-      "#tech4",
-      "#tech5",
-      "#tech6",
-      "#tech7",
-      "#tech8",
-      "#tech9",
-      "#tech10",
-      "#tech11",
-      "#tech12",
-      "#tech13",
-      "#tech14",
-      "#tech15",
-      "#tech16",
-      "#tech17",
-      "#tech18",
-      "#tech19",
-      "#tech20",
-      "#tech21",
-      "#tech22",
-      "#tech23",
-      "#tech24",
-      "#tech25",
-      "#tech26",
-      "#tech27",
-      "#tech28",
-      "#tech29",
-      "#tech30",
-      "#tech31",
-      "#tech32",
-      "#tech33",
-      "#tech34",
-      "#tech35",
-      "#tech36",
-      "#tech37",
-      "#tech38",
-      "#tech39",
-      "#tech40",
-      "#tech41",
-      "#tech42",
-      "#tech43",
-      "#tech44",
-      "#tech45",
-      "#tech46",
-      "#tech47",
-      "#tech48",
-      "#tech49",
-      "#tech50",
-      "#tech51",
-      "#tech52",
-      "#tech53",
-      "#tech54",
-      "#tech55",
-      "#tech56",
-      "#tech57",
-      "#tech58",
-      "#tech59",
-      "#tech60",
-      "#tech61",
-      "#tech62",
-      "#tech63",
-      "#tech64",
-      "#tech65",
-      "#tech66",
-      "#tech67",
-      "#tech68",
-      "#tech69",
-      "#tech70",
-      "#tech71",
-      "#tech72",
-      "#tech73",
-      "#tech74",
-      "#tech75",
-      "#tech76",
-      "#tech77",
-      "#tech78",
-      "#tech79",
-      "#tech80",
-      "#tech81",
-      "#tech82",
-      "#tech83",
-      "#tech84",
-      "#tech85",
-      "#tech86",
-      "#tech87",
-      "#tech88",
-      "#tech89",
-      "#tech90",
-      "#tech91",
-      "#tech92",
-      "#tech93",
-      "#tech94",
-      "#tech95",
-      "#tech96",
-      "#tech97",
-      "#tech98",
-      "#tech99"
+      {
+        "hashtag": "#tech",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#technology",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#ai",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#coding",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#gadgets",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#programming",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#chatgpt",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#techtok",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#aitools",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#softwareengineer",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#webdev",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#python",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#javascript",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#iphone",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#applewatch",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#techreview",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#codingtips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#techhacks",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#gamingsetup",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#productivitytools",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#desksetup",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#codinglife",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#juniordev",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#learntocode",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#buildinpublic",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#techcareers",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#hometechsetup",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#promptengineering",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#laptopsetup",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#aitoolsforcreators",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Finance",
+    "niche": "Finance",
     "hashtags": [
-      "#finance",
-      "#financetips",
-      "#financehacks",
-      "#financeviral",
-      "#viralfinance",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#finance0",
-      "#finance1",
-      "#finance2",
-      "#finance3",
-      "#finance4",
-      "#finance5",
-      "#finance6",
-      "#finance7",
-      "#finance8",
-      "#finance9",
-      "#finance10",
-      "#finance11",
-      "#finance12",
-      "#finance13",
-      "#finance14",
-      "#finance15",
-      "#finance16",
-      "#finance17",
-      "#finance18",
-      "#finance19",
-      "#finance20",
-      "#finance21",
-      "#finance22",
-      "#finance23",
-      "#finance24",
-      "#finance25",
-      "#finance26",
-      "#finance27",
-      "#finance28",
-      "#finance29",
-      "#finance30",
-      "#finance31",
-      "#finance32",
-      "#finance33",
-      "#finance34",
-      "#finance35",
-      "#finance36",
-      "#finance37",
-      "#finance38",
-      "#finance39",
-      "#finance40",
-      "#finance41",
-      "#finance42",
-      "#finance43",
-      "#finance44",
-      "#finance45",
-      "#finance46",
-      "#finance47",
-      "#finance48",
-      "#finance49",
-      "#finance50",
-      "#finance51",
-      "#finance52",
-      "#finance53",
-      "#finance54",
-      "#finance55",
-      "#finance56",
-      "#finance57",
-      "#finance58",
-      "#finance59",
-      "#finance60",
-      "#finance61",
-      "#finance62",
-      "#finance63",
-      "#finance64",
-      "#finance65",
-      "#finance66",
-      "#finance67",
-      "#finance68",
-      "#finance69",
-      "#finance70",
-      "#finance71",
-      "#finance72",
-      "#finance73",
-      "#finance74",
-      "#finance75",
-      "#finance76",
-      "#finance77",
-      "#finance78",
-      "#finance79",
-      "#finance80",
-      "#finance81",
-      "#finance82",
-      "#finance83",
-      "#finance84",
-      "#finance85",
-      "#finance86",
-      "#finance87",
-      "#finance88",
-      "#finance89",
-      "#finance90",
-      "#finance91",
-      "#finance92",
-      "#finance93",
-      "#finance94",
-      "#finance95",
-      "#finance96",
-      "#finance97",
-      "#finance98",
-      "#finance99"
+      {
+        "hashtag": "#personalfinance",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#money",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#investing",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#budgeting",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#financialfreedom",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#stocks",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#moneymanagement",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#debtfree",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#financetok",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#moneytips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#budgettips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#savingmoney",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#debtpayoff",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#frugalliving",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#creditscore",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#investingforbeginners",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#financetips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#wealthbuilding",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#emergencyfund",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#rothira",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#indexfunds",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#moneymindset",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#nospendchallenge",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#sinkingfunds",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#cashstuffing",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#envelopebudgeting",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#debtsnowball",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#zerobasedbudget",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#nospend",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#payoffdebt",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Fitness",
+    "niche": "Fitness",
     "hashtags": [
-      "#fitness",
-      "#fitnesstips",
-      "#fitnesshacks",
-      "#fitnessviral",
-      "#viralfitness",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#fitness0",
-      "#fitness1",
-      "#fitness2",
-      "#fitness3",
-      "#fitness4",
-      "#fitness5",
-      "#fitness6",
-      "#fitness7",
-      "#fitness8",
-      "#fitness9",
-      "#fitness10",
-      "#fitness11",
-      "#fitness12",
-      "#fitness13",
-      "#fitness14",
-      "#fitness15",
-      "#fitness16",
-      "#fitness17",
-      "#fitness18",
-      "#fitness19",
-      "#fitness20",
-      "#fitness21",
-      "#fitness22",
-      "#fitness23",
-      "#fitness24",
-      "#fitness25",
-      "#fitness26",
-      "#fitness27",
-      "#fitness28",
-      "#fitness29",
-      "#fitness30",
-      "#fitness31",
-      "#fitness32",
-      "#fitness33",
-      "#fitness34",
-      "#fitness35",
-      "#fitness36",
-      "#fitness37",
-      "#fitness38",
-      "#fitness39",
-      "#fitness40",
-      "#fitness41",
-      "#fitness42",
-      "#fitness43",
-      "#fitness44",
-      "#fitness45",
-      "#fitness46",
-      "#fitness47",
-      "#fitness48",
-      "#fitness49",
-      "#fitness50",
-      "#fitness51",
-      "#fitness52",
-      "#fitness53",
-      "#fitness54",
-      "#fitness55",
-      "#fitness56",
-      "#fitness57",
-      "#fitness58",
-      "#fitness59",
-      "#fitness60",
-      "#fitness61",
-      "#fitness62",
-      "#fitness63",
-      "#fitness64",
-      "#fitness65",
-      "#fitness66",
-      "#fitness67",
-      "#fitness68",
-      "#fitness69",
-      "#fitness70",
-      "#fitness71",
-      "#fitness72",
-      "#fitness73",
-      "#fitness74",
-      "#fitness75",
-      "#fitness76",
-      "#fitness77",
-      "#fitness78",
-      "#fitness79",
-      "#fitness80",
-      "#fitness81",
-      "#fitness82",
-      "#fitness83",
-      "#fitness84",
-      "#fitness85",
-      "#fitness86",
-      "#fitness87",
-      "#fitness88",
-      "#fitness89",
-      "#fitness90",
-      "#fitness91",
-      "#fitness92",
-      "#fitness93",
-      "#fitness94",
-      "#fitness95",
-      "#fitness96",
-      "#fitness97",
-      "#fitness98",
-      "#fitness99"
+      {
+        "hashtag": "#fitness",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#gym",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#workout",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#fitnessmotivation",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#homeworkout",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#running",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#fitfam",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#gymtok",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#gymmotivation",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#strengthtraining",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#hypertrophy",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#proteinpowder",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#mealprep",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#runnersofinstagram",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#5ktraining",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#bodyweightworkout",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#calisthenics",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#gymlife",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#fitnesstips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#weightlifting",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#deadliftday",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#squatchallenge",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#marathontraining",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#beginnerrunner",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#garagegym",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#homegym",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#macrosforbeginners",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#highproteinmeals",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#pullupprogress",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#zone2training",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Business",
+    "niche": "Business",
     "hashtags": [
-      "#business",
-      "#businesstips",
-      "#businesshacks",
-      "#businessviral",
-      "#viralbusiness",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#business0",
-      "#business1",
-      "#business2",
-      "#business3",
-      "#business4",
-      "#business5",
-      "#business6",
-      "#business7",
-      "#business8",
-      "#business9",
-      "#business10",
-      "#business11",
-      "#business12",
-      "#business13",
-      "#business14",
-      "#business15",
-      "#business16",
-      "#business17",
-      "#business18",
-      "#business19",
-      "#business20",
-      "#business21",
-      "#business22",
-      "#business23",
-      "#business24",
-      "#business25",
-      "#business26",
-      "#business27",
-      "#business28",
-      "#business29",
-      "#business30",
-      "#business31",
-      "#business32",
-      "#business33",
-      "#business34",
-      "#business35",
-      "#business36",
-      "#business37",
-      "#business38",
-      "#business39",
-      "#business40",
-      "#business41",
-      "#business42",
-      "#business43",
-      "#business44",
-      "#business45",
-      "#business46",
-      "#business47",
-      "#business48",
-      "#business49",
-      "#business50",
-      "#business51",
-      "#business52",
-      "#business53",
-      "#business54",
-      "#business55",
-      "#business56",
-      "#business57",
-      "#business58",
-      "#business59",
-      "#business60",
-      "#business61",
-      "#business62",
-      "#business63",
-      "#business64",
-      "#business65",
-      "#business66",
-      "#business67",
-      "#business68",
-      "#business69",
-      "#business70",
-      "#business71",
-      "#business72",
-      "#business73",
-      "#business74",
-      "#business75",
-      "#business76",
-      "#business77",
-      "#business78",
-      "#business79",
-      "#business80",
-      "#business81",
-      "#business82",
-      "#business83",
-      "#business84",
-      "#business85",
-      "#business86",
-      "#business87",
-      "#business88",
-      "#business89",
-      "#business90",
-      "#business91",
-      "#business92",
-      "#business93",
-      "#business94",
-      "#business95",
-      "#business96",
-      "#business97",
-      "#business98",
-      "#business99"
+      {
+        "hashtag": "#entrepreneur",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#business",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#smallbusiness",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#startup",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#sidehustle",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#marketing",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#sales",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#smallbusinessowner",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#entrepreneurtips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#businesstips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#ecommerce",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#freelancer",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#salestips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#businessowner",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#localbusiness",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#solopreneur",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#smallbiz",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#biztok",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#businessgrowth",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#retailbusiness",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#smallbusinesstips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#coldoutreach",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#cashflowtips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#bookkeeping",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#pricingstrategy",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#freelancetips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#etsyseller",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#shopifyseller",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#profitmargins",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#wholesalebusiness",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Marketing",
+    "niche": "Marketing",
     "hashtags": [
-      "#marketing",
-      "#marketingtips",
-      "#marketinghacks",
-      "#marketingviral",
-      "#viralmarketing",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#marketing0",
-      "#marketing1",
-      "#marketing2",
-      "#marketing3",
-      "#marketing4",
-      "#marketing5",
-      "#marketing6",
-      "#marketing7",
-      "#marketing8",
-      "#marketing9",
-      "#marketing10",
-      "#marketing11",
-      "#marketing12",
-      "#marketing13",
-      "#marketing14",
-      "#marketing15",
-      "#marketing16",
-      "#marketing17",
-      "#marketing18",
-      "#marketing19",
-      "#marketing20",
-      "#marketing21",
-      "#marketing22",
-      "#marketing23",
-      "#marketing24",
-      "#marketing25",
-      "#marketing26",
-      "#marketing27",
-      "#marketing28",
-      "#marketing29",
-      "#marketing30",
-      "#marketing31",
-      "#marketing32",
-      "#marketing33",
-      "#marketing34",
-      "#marketing35",
-      "#marketing36",
-      "#marketing37",
-      "#marketing38",
-      "#marketing39",
-      "#marketing40",
-      "#marketing41",
-      "#marketing42",
-      "#marketing43",
-      "#marketing44",
-      "#marketing45",
-      "#marketing46",
-      "#marketing47",
-      "#marketing48",
-      "#marketing49",
-      "#marketing50",
-      "#marketing51",
-      "#marketing52",
-      "#marketing53",
-      "#marketing54",
-      "#marketing55",
-      "#marketing56",
-      "#marketing57",
-      "#marketing58",
-      "#marketing59",
-      "#marketing60",
-      "#marketing61",
-      "#marketing62",
-      "#marketing63",
-      "#marketing64",
-      "#marketing65",
-      "#marketing66",
-      "#marketing67",
-      "#marketing68",
-      "#marketing69",
-      "#marketing70",
-      "#marketing71",
-      "#marketing72",
-      "#marketing73",
-      "#marketing74",
-      "#marketing75",
-      "#marketing76",
-      "#marketing77",
-      "#marketing78",
-      "#marketing79",
-      "#marketing80",
-      "#marketing81",
-      "#marketing82",
-      "#marketing83",
-      "#marketing84",
-      "#marketing85",
-      "#marketing86",
-      "#marketing87",
-      "#marketing88",
-      "#marketing89",
-      "#marketing90",
-      "#marketing91",
-      "#marketing92",
-      "#marketing93",
-      "#marketing94",
-      "#marketing95",
-      "#marketing96",
-      "#marketing97",
-      "#marketing98",
-      "#marketing99"
+      {
+        "hashtag": "#marketing",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#socialmediamarketing",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#contentmarketing",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#digitalmarketing",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#contentcreator",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#copywriting",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#emailmarketing",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#marketingstrategy",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#facebookads",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#marketingtips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#socialmediatips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#smallbusinessmarketing",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#contentstrategy",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#brandingtips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#seotips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#creatoreconomy",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#growthmarketing",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#tiktokmarketing",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#instagrammarketing",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#youtubegrowth",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#socialmediamanager",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#googleads",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#ugccreator",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#metaads",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#tiktokads",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#contentcalendar",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#marketingagency",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#brandidentity",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#ppcads",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#shortformcontent",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Productivity",
+    "niche": "Productivity",
     "hashtags": [
-      "#productivity",
-      "#productivitytips",
-      "#productivityhacks",
-      "#productivityviral",
-      "#viralproductivity",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#productivity0",
-      "#productivity1",
-      "#productivity2",
-      "#productivity3",
-      "#productivity4",
-      "#productivity5",
-      "#productivity6",
-      "#productivity7",
-      "#productivity8",
-      "#productivity9",
-      "#productivity10",
-      "#productivity11",
-      "#productivity12",
-      "#productivity13",
-      "#productivity14",
-      "#productivity15",
-      "#productivity16",
-      "#productivity17",
-      "#productivity18",
-      "#productivity19",
-      "#productivity20",
-      "#productivity21",
-      "#productivity22",
-      "#productivity23",
-      "#productivity24",
-      "#productivity25",
-      "#productivity26",
-      "#productivity27",
-      "#productivity28",
-      "#productivity29",
-      "#productivity30",
-      "#productivity31",
-      "#productivity32",
-      "#productivity33",
-      "#productivity34",
-      "#productivity35",
-      "#productivity36",
-      "#productivity37",
-      "#productivity38",
-      "#productivity39",
-      "#productivity40",
-      "#productivity41",
-      "#productivity42",
-      "#productivity43",
-      "#productivity44",
-      "#productivity45",
-      "#productivity46",
-      "#productivity47",
-      "#productivity48",
-      "#productivity49",
-      "#productivity50",
-      "#productivity51",
-      "#productivity52",
-      "#productivity53",
-      "#productivity54",
-      "#productivity55",
-      "#productivity56",
-      "#productivity57",
-      "#productivity58",
-      "#productivity59",
-      "#productivity60",
-      "#productivity61",
-      "#productivity62",
-      "#productivity63",
-      "#productivity64",
-      "#productivity65",
-      "#productivity66",
-      "#productivity67",
-      "#productivity68",
-      "#productivity69",
-      "#productivity70",
-      "#productivity71",
-      "#productivity72",
-      "#productivity73",
-      "#productivity74",
-      "#productivity75",
-      "#productivity76",
-      "#productivity77",
-      "#productivity78",
-      "#productivity79",
-      "#productivity80",
-      "#productivity81",
-      "#productivity82",
-      "#productivity83",
-      "#productivity84",
-      "#productivity85",
-      "#productivity86",
-      "#productivity87",
-      "#productivity88",
-      "#productivity89",
-      "#productivity90",
-      "#productivity91",
-      "#productivity92",
-      "#productivity93",
-      "#productivity94",
-      "#productivity95",
-      "#productivity96",
-      "#productivity97",
-      "#productivity98",
-      "#productivity99"
+      {
+        "hashtag": "#digitalplanner",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#weeklyreset",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#stayfocused",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#adhdtips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#examprep",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#studygram",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#productivityapp",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#todolist",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#bulletjournal",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#getthingsdone",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#workfromhome",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#notionsetup",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#productivitytips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#timemanagement",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#studytips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#notetaking",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#obsidian",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#studywithme",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#deepwork",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#habittracker",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#plannerlife",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#pomodoro",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#remotework",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#studytok",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#productivity",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#selfimprovement",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#morningroutine",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#habits",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#notion",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#study",
+        "competition": "high"
+      }
     ]
   },
   {
-    "category": "Beauty",
+    "niche": "Beauty",
     "hashtags": [
-      "#beauty",
-      "#beautytips",
-      "#beautyhacks",
-      "#beautyviral",
-      "#viralbeauty",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#beauty0",
-      "#beauty1",
-      "#beauty2",
-      "#beauty3",
-      "#beauty4",
-      "#beauty5",
-      "#beauty6",
-      "#beauty7",
-      "#beauty8",
-      "#beauty9",
-      "#beauty10",
-      "#beauty11",
-      "#beauty12",
-      "#beauty13",
-      "#beauty14",
-      "#beauty15",
-      "#beauty16",
-      "#beauty17",
-      "#beauty18",
-      "#beauty19",
-      "#beauty20",
-      "#beauty21",
-      "#beauty22",
-      "#beauty23",
-      "#beauty24",
-      "#beauty25",
-      "#beauty26",
-      "#beauty27",
-      "#beauty28",
-      "#beauty29",
-      "#beauty30",
-      "#beauty31",
-      "#beauty32",
-      "#beauty33",
-      "#beauty34",
-      "#beauty35",
-      "#beauty36",
-      "#beauty37",
-      "#beauty38",
-      "#beauty39",
-      "#beauty40",
-      "#beauty41",
-      "#beauty42",
-      "#beauty43",
-      "#beauty44",
-      "#beauty45",
-      "#beauty46",
-      "#beauty47",
-      "#beauty48",
-      "#beauty49",
-      "#beauty50",
-      "#beauty51",
-      "#beauty52",
-      "#beauty53",
-      "#beauty54",
-      "#beauty55",
-      "#beauty56",
-      "#beauty57",
-      "#beauty58",
-      "#beauty59",
-      "#beauty60",
-      "#beauty61",
-      "#beauty62",
-      "#beauty63",
-      "#beauty64",
-      "#beauty65",
-      "#beauty66",
-      "#beauty67",
-      "#beauty68",
-      "#beauty69",
-      "#beauty70",
-      "#beauty71",
-      "#beauty72",
-      "#beauty73",
-      "#beauty74",
-      "#beauty75",
-      "#beauty76",
-      "#beauty77",
-      "#beauty78",
-      "#beauty79",
-      "#beauty80",
-      "#beauty81",
-      "#beauty82",
-      "#beauty83",
-      "#beauty84",
-      "#beauty85",
-      "#beauty86",
-      "#beauty87",
-      "#beauty88",
-      "#beauty89",
-      "#beauty90",
-      "#beauty91",
-      "#beauty92",
-      "#beauty93",
-      "#beauty94",
-      "#beauty95",
-      "#beauty96",
-      "#beauty97",
-      "#beauty98",
-      "#beauty99"
+      {
+        "hashtag": "#skincare",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#makeup",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#skincareroutine",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#hair",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#nailart",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#skintok",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#makeuptutorial",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#beautytok",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#haircare",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#mensgrooming",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#fragrance",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#gelnails",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#drugstoremakeup",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#sunscreen",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#retinol",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#beautyhacks",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#dupes",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#curlyhair",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#acnejourney",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#glowupjourney",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#beardcare",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#perfumecollection",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#fragrancecommunity",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#nailtech",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#makeupdupes",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#coilyhair",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#skincarecommunity",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#sensitiveskin",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#hairtutorial",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#lipstickshade",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Travel",
+    "niche": "Travel",
     "hashtags": [
-      "#travel",
-      "#traveltips",
-      "#travelhacks",
-      "#travelviral",
-      "#viraltravel",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#travel0",
-      "#travel1",
-      "#travel2",
-      "#travel3",
-      "#travel4",
-      "#travel5",
-      "#travel6",
-      "#travel7",
-      "#travel8",
-      "#travel9",
-      "#travel10",
-      "#travel11",
-      "#travel12",
-      "#travel13",
-      "#travel14",
-      "#travel15",
-      "#travel16",
-      "#travel17",
-      "#travel18",
-      "#travel19",
-      "#travel20",
-      "#travel21",
-      "#travel22",
-      "#travel23",
-      "#travel24",
-      "#travel25",
-      "#travel26",
-      "#travel27",
-      "#travel28",
-      "#travel29",
-      "#travel30",
-      "#travel31",
-      "#travel32",
-      "#travel33",
-      "#travel34",
-      "#travel35",
-      "#travel36",
-      "#travel37",
-      "#travel38",
-      "#travel39",
-      "#travel40",
-      "#travel41",
-      "#travel42",
-      "#travel43",
-      "#travel44",
-      "#travel45",
-      "#travel46",
-      "#travel47",
-      "#travel48",
-      "#travel49",
-      "#travel50",
-      "#travel51",
-      "#travel52",
-      "#travel53",
-      "#travel54",
-      "#travel55",
-      "#travel56",
-      "#travel57",
-      "#travel58",
-      "#travel59",
-      "#travel60",
-      "#travel61",
-      "#travel62",
-      "#travel63",
-      "#travel64",
-      "#travel65",
-      "#travel66",
-      "#travel67",
-      "#travel68",
-      "#travel69",
-      "#travel70",
-      "#travel71",
-      "#travel72",
-      "#travel73",
-      "#travel74",
-      "#travel75",
-      "#travel76",
-      "#travel77",
-      "#travel78",
-      "#travel79",
-      "#travel80",
-      "#travel81",
-      "#travel82",
-      "#travel83",
-      "#travel84",
-      "#travel85",
-      "#travel86",
-      "#travel87",
-      "#travel88",
-      "#travel89",
-      "#travel90",
-      "#travel91",
-      "#travel92",
-      "#travel93",
-      "#travel94",
-      "#travel95",
-      "#travel96",
-      "#travel97",
-      "#travel98",
-      "#travel99"
+      {
+        "hashtag": "#travel",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#traveltok",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#solotravel",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#digitalnomad",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#backpacking",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#traveltips",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#backpackerlife",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#travelhacks",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#budgettravel",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#cheapflights",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#flighthacks",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#travelonabudget",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#hotelhacks",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#nomadlife",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#travelblogger",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#roadtrip",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#travelhacking",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#budgettraveltips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#pointsandmiles",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#milesandpoints",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#creditcardpoints",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#googleflights",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#secretflights",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#packinglight",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#carryononly",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#hostelife",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#slowtravel",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#remoteworkerlife",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#coworkingspace",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#travelrewards",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Gaming",
+    "niche": "Gaming",
     "hashtags": [
-      "#gaming",
-      "#gamingtips",
-      "#gaminghacks",
-      "#gamingviral",
-      "#viralgaming",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#gaming0",
-      "#gaming1",
-      "#gaming2",
-      "#gaming3",
-      "#gaming4",
-      "#gaming5",
-      "#gaming6",
-      "#gaming7",
-      "#gaming8",
-      "#gaming9",
-      "#gaming10",
-      "#gaming11",
-      "#gaming12",
-      "#gaming13",
-      "#gaming14",
-      "#gaming15",
-      "#gaming16",
-      "#gaming17",
-      "#gaming18",
-      "#gaming19",
-      "#gaming20",
-      "#gaming21",
-      "#gaming22",
-      "#gaming23",
-      "#gaming24",
-      "#gaming25",
-      "#gaming26",
-      "#gaming27",
-      "#gaming28",
-      "#gaming29",
-      "#gaming30",
-      "#gaming31",
-      "#gaming32",
-      "#gaming33",
-      "#gaming34",
-      "#gaming35",
-      "#gaming36",
-      "#gaming37",
-      "#gaming38",
-      "#gaming39",
-      "#gaming40",
-      "#gaming41",
-      "#gaming42",
-      "#gaming43",
-      "#gaming44",
-      "#gaming45",
-      "#gaming46",
-      "#gaming47",
-      "#gaming48",
-      "#gaming49",
-      "#gaming50",
-      "#gaming51",
-      "#gaming52",
-      "#gaming53",
-      "#gaming54",
-      "#gaming55",
-      "#gaming56",
-      "#gaming57",
-      "#gaming58",
-      "#gaming59",
-      "#gaming60",
-      "#gaming61",
-      "#gaming62",
-      "#gaming63",
-      "#gaming64",
-      "#gaming65",
-      "#gaming66",
-      "#gaming67",
-      "#gaming68",
-      "#gaming69",
-      "#gaming70",
-      "#gaming71",
-      "#gaming72",
-      "#gaming73",
-      "#gaming74",
-      "#gaming75",
-      "#gaming76",
-      "#gaming77",
-      "#gaming78",
-      "#gaming79",
-      "#gaming80",
-      "#gaming81",
-      "#gaming82",
-      "#gaming83",
-      "#gaming84",
-      "#gaming85",
-      "#gaming86",
-      "#gaming87",
-      "#gaming88",
-      "#gaming89",
-      "#gaming90",
-      "#gaming91",
-      "#gaming92",
-      "#gaming93",
-      "#gaming94",
-      "#gaming95",
-      "#gaming96",
-      "#gaming97",
-      "#gaming98",
-      "#gaming99"
+      {
+        "hashtag": "#gaming",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#gamer",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#videogames",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#pcgaming",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#gamingtips",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#gamingcommunity",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#nintendoswitch",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#ps5",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#gamingsetup",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#speedrun",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#indiegames",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#mobilegaming",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#gamereview",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#retrogaming",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#gamedev",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#steamdeck",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#gamingpc",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#twitchstreamer",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#gamingdeals",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#gamingchair",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#gamingtutorial",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#speedrunner",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#indiegamer",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#androidgaming",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#gamingroomsetup",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#retrogamecollector",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#gamedevlog",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#pcbuildgaming",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#gamingtipsforbeginners",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#gamingmontage",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Food",
+    "niche": "Food",
     "hashtags": [
-      "#food",
-      "#foodtips",
-      "#foodhacks",
-      "#foodviral",
-      "#viralfood",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#food0",
-      "#food1",
-      "#food2",
-      "#food3",
-      "#food4",
-      "#food5",
-      "#food6",
-      "#food7",
-      "#food8",
-      "#food9",
-      "#food10",
-      "#food11",
-      "#food12",
-      "#food13",
-      "#food14",
-      "#food15",
-      "#food16",
-      "#food17",
-      "#food18",
-      "#food19",
-      "#food20",
-      "#food21",
-      "#food22",
-      "#food23",
-      "#food24",
-      "#food25",
-      "#food26",
-      "#food27",
-      "#food28",
-      "#food29",
-      "#food30",
-      "#food31",
-      "#food32",
-      "#food33",
-      "#food34",
-      "#food35",
-      "#food36",
-      "#food37",
-      "#food38",
-      "#food39",
-      "#food40",
-      "#food41",
-      "#food42",
-      "#food43",
-      "#food44",
-      "#food45",
-      "#food46",
-      "#food47",
-      "#food48",
-      "#food49",
-      "#food50",
-      "#food51",
-      "#food52",
-      "#food53",
-      "#food54",
-      "#food55",
-      "#food56",
-      "#food57",
-      "#food58",
-      "#food59",
-      "#food60",
-      "#food61",
-      "#food62",
-      "#food63",
-      "#food64",
-      "#food65",
-      "#food66",
-      "#food67",
-      "#food68",
-      "#food69",
-      "#food70",
-      "#food71",
-      "#food72",
-      "#food73",
-      "#food74",
-      "#food75",
-      "#food76",
-      "#food77",
-      "#food78",
-      "#food79",
-      "#food80",
-      "#food81",
-      "#food82",
-      "#food83",
-      "#food84",
-      "#food85",
-      "#food86",
-      "#food87",
-      "#food88",
-      "#food89",
-      "#food90",
-      "#food91",
-      "#food92",
-      "#food93",
-      "#food94",
-      "#food95",
-      "#food96",
-      "#food97",
-      "#food98",
-      "#food99"
+      {
+        "hashtag": "#cooking",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#recipe",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#foodtok",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#easyrecipes",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#cookingtips",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#foodblogger",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#homecooking",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#mealprep",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#bakingtips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#airfryerrecipes",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#weeknightdinner",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#kitchenhacks",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#dinnerideas",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#sourdough",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#budgetmeals",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#recipeideas",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#batchcooking",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#sheetpanmeals",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#knifeskills",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#microwavemeals",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#leftoverrecipes",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#restaurantreview",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#cakedecorating",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#bakingfails",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#foodreview",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#pantrymeals",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#mealplanning",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#lunchprep",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#foodhacks",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#quickdinner",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Real Estate",
+    "niche": "Real Estate",
     "hashtags": [
-      "#real estate",
-      "#real estatetips",
-      "#real estatehacks",
-      "#real estateviral",
-      "#viralreal estate",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#real estate0",
-      "#real estate1",
-      "#real estate2",
-      "#real estate3",
-      "#real estate4",
-      "#real estate5",
-      "#real estate6",
-      "#real estate7",
-      "#real estate8",
-      "#real estate9",
-      "#real estate10",
-      "#real estate11",
-      "#real estate12",
-      "#real estate13",
-      "#real estate14",
-      "#real estate15",
-      "#real estate16",
-      "#real estate17",
-      "#real estate18",
-      "#real estate19",
-      "#real estate20",
-      "#real estate21",
-      "#real estate22",
-      "#real estate23",
-      "#real estate24",
-      "#real estate25",
-      "#real estate26",
-      "#real estate27",
-      "#real estate28",
-      "#real estate29",
-      "#real estate30",
-      "#real estate31",
-      "#real estate32",
-      "#real estate33",
-      "#real estate34",
-      "#real estate35",
-      "#real estate36",
-      "#real estate37",
-      "#real estate38",
-      "#real estate39",
-      "#real estate40",
-      "#real estate41",
-      "#real estate42",
-      "#real estate43",
-      "#real estate44",
-      "#real estate45",
-      "#real estate46",
-      "#real estate47",
-      "#real estate48",
-      "#real estate49",
-      "#real estate50",
-      "#real estate51",
-      "#real estate52",
-      "#real estate53",
-      "#real estate54",
-      "#real estate55",
-      "#real estate56",
-      "#real estate57",
-      "#real estate58",
-      "#real estate59",
-      "#real estate60",
-      "#real estate61",
-      "#real estate62",
-      "#real estate63",
-      "#real estate64",
-      "#real estate65",
-      "#real estate66",
-      "#real estate67",
-      "#real estate68",
-      "#real estate69",
-      "#real estate70",
-      "#real estate71",
-      "#real estate72",
-      "#real estate73",
-      "#real estate74",
-      "#real estate75",
-      "#real estate76",
-      "#real estate77",
-      "#real estate78",
-      "#real estate79",
-      "#real estate80",
-      "#real estate81",
-      "#real estate82",
-      "#real estate83",
-      "#real estate84",
-      "#real estate85",
-      "#real estate86",
-      "#real estate87",
-      "#real estate88",
-      "#real estate89",
-      "#real estate90",
-      "#real estate91",
-      "#real estate92",
-      "#real estate93",
-      "#real estate94",
-      "#real estate95",
-      "#real estate96",
-      "#real estate97",
-      "#real estate98",
-      "#real estate99"
+      {
+        "hashtag": "#realestate",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#realtor",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#realestateagent",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#homebuying",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#house",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#realestateinvesting",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#firsttimehomebuyer",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#mortgage",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#homeowner",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#housetour",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#rentalproperty",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#landlord",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#homeinspection",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#mortgagetips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#realestatetips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#openhouse",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#househunting",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#homestaging",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#realestatetok",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#propertyinvesting",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#cashflowproperty",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#landlordtips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#firsttimebuyer",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#closingcosts",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#sellerdisclosure",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#propertymanagement",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#duplexlife",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#realestatemarketing",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#offerstrategy",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#realestatelife",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Parenting",
+    "niche": "Parenting",
     "hashtags": [
-      "#parenting",
-      "#parentingtips",
-      "#parentinghacks",
-      "#parentingviral",
-      "#viralparenting",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#parenting0",
-      "#parenting1",
-      "#parenting2",
-      "#parenting3",
-      "#parenting4",
-      "#parenting5",
-      "#parenting6",
-      "#parenting7",
-      "#parenting8",
-      "#parenting9",
-      "#parenting10",
-      "#parenting11",
-      "#parenting12",
-      "#parenting13",
-      "#parenting14",
-      "#parenting15",
-      "#parenting16",
-      "#parenting17",
-      "#parenting18",
-      "#parenting19",
-      "#parenting20",
-      "#parenting21",
-      "#parenting22",
-      "#parenting23",
-      "#parenting24",
-      "#parenting25",
-      "#parenting26",
-      "#parenting27",
-      "#parenting28",
-      "#parenting29",
-      "#parenting30",
-      "#parenting31",
-      "#parenting32",
-      "#parenting33",
-      "#parenting34",
-      "#parenting35",
-      "#parenting36",
-      "#parenting37",
-      "#parenting38",
-      "#parenting39",
-      "#parenting40",
-      "#parenting41",
-      "#parenting42",
-      "#parenting43",
-      "#parenting44",
-      "#parenting45",
-      "#parenting46",
-      "#parenting47",
-      "#parenting48",
-      "#parenting49",
-      "#parenting50",
-      "#parenting51",
-      "#parenting52",
-      "#parenting53",
-      "#parenting54",
-      "#parenting55",
-      "#parenting56",
-      "#parenting57",
-      "#parenting58",
-      "#parenting59",
-      "#parenting60",
-      "#parenting61",
-      "#parenting62",
-      "#parenting63",
-      "#parenting64",
-      "#parenting65",
-      "#parenting66",
-      "#parenting67",
-      "#parenting68",
-      "#parenting69",
-      "#parenting70",
-      "#parenting71",
-      "#parenting72",
-      "#parenting73",
-      "#parenting74",
-      "#parenting75",
-      "#parenting76",
-      "#parenting77",
-      "#parenting78",
-      "#parenting79",
-      "#parenting80",
-      "#parenting81",
-      "#parenting82",
-      "#parenting83",
-      "#parenting84",
-      "#parenting85",
-      "#parenting86",
-      "#parenting87",
-      "#parenting88",
-      "#parenting89",
-      "#parenting90",
-      "#parenting91",
-      "#parenting92",
-      "#parenting93",
-      "#parenting94",
-      "#parenting95",
-      "#parenting96",
-      "#parenting97",
-      "#parenting98",
-      "#parenting99"
+      {
+        "hashtag": "#parenting",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#momlife",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#momtok",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#babytok",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#toddlertok",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#parenthood",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#motherhood",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#toddlermom",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#newmom",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#dadtok",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#parentingtips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#familyroutine",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#babysleep",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#backtoschool",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#mombloggers",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#toddlerlife",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#momtips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#schoolage",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#bedtimeroutine",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#gentleparenting",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#positiveparenting",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#pottytraining",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#pickyeaters",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#siblingrivalry",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#lunchboxideas",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#sahmlife",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#fatherhoodjourney",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#dadlife",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#momof3",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#parentingfails",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Education",
+    "niche": "Education",
     "hashtags": [
-      "#education",
-      "#educationtips",
-      "#educationhacks",
-      "#educationviral",
-      "#viraleducation",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#education0",
-      "#education1",
-      "#education2",
-      "#education3",
-      "#education4",
-      "#education5",
-      "#education6",
-      "#education7",
-      "#education8",
-      "#education9",
-      "#education10",
-      "#education11",
-      "#education12",
-      "#education13",
-      "#education14",
-      "#education15",
-      "#education16",
-      "#education17",
-      "#education18",
-      "#education19",
-      "#education20",
-      "#education21",
-      "#education22",
-      "#education23",
-      "#education24",
-      "#education25",
-      "#education26",
-      "#education27",
-      "#education28",
-      "#education29",
-      "#education30",
-      "#education31",
-      "#education32",
-      "#education33",
-      "#education34",
-      "#education35",
-      "#education36",
-      "#education37",
-      "#education38",
-      "#education39",
-      "#education40",
-      "#education41",
-      "#education42",
-      "#education43",
-      "#education44",
-      "#education45",
-      "#education46",
-      "#education47",
-      "#education48",
-      "#education49",
-      "#education50",
-      "#education51",
-      "#education52",
-      "#education53",
-      "#education54",
-      "#education55",
-      "#education56",
-      "#education57",
-      "#education58",
-      "#education59",
-      "#education60",
-      "#education61",
-      "#education62",
-      "#education63",
-      "#education64",
-      "#education65",
-      "#education66",
-      "#education67",
-      "#education68",
-      "#education69",
-      "#education70",
-      "#education71",
-      "#education72",
-      "#education73",
-      "#education74",
-      "#education75",
-      "#education76",
-      "#education77",
-      "#education78",
-      "#education79",
-      "#education80",
-      "#education81",
-      "#education82",
-      "#education83",
-      "#education84",
-      "#education85",
-      "#education86",
-      "#education87",
-      "#education88",
-      "#education89",
-      "#education90",
-      "#education91",
-      "#education92",
-      "#education93",
-      "#education94",
-      "#education95",
-      "#education96",
-      "#education97",
-      "#education98",
-      "#education99"
+      {
+        "hashtag": "#studytok",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#studywithme",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#studytips",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#education",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#languagelearning",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#teachertok",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#college",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#finalsweek",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#examprep",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#collegelife",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#universitylife",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#medschool",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#nursingschool",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#lawschool",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#learnspanish",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#learnenglish",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#notetaking",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#studyhacks",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#pomodorotechnique",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#spacedrepetition",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#activerecall",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#cornellnotes",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#satprep",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#mcatprep",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#studyvlog",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#studyroutine",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#ankiflashcards",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#lsat",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#nclexprep",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#medschoolprep",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "DIY",
+    "niche": "DIY",
     "hashtags": [
-      "#diy",
-      "#diytips",
-      "#diyhacks",
-      "#diyviral",
-      "#viraldiy",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#diy0",
-      "#diy1",
-      "#diy2",
-      "#diy3",
-      "#diy4",
-      "#diy5",
-      "#diy6",
-      "#diy7",
-      "#diy8",
-      "#diy9",
-      "#diy10",
-      "#diy11",
-      "#diy12",
-      "#diy13",
-      "#diy14",
-      "#diy15",
-      "#diy16",
-      "#diy17",
-      "#diy18",
-      "#diy19",
-      "#diy20",
-      "#diy21",
-      "#diy22",
-      "#diy23",
-      "#diy24",
-      "#diy25",
-      "#diy26",
-      "#diy27",
-      "#diy28",
-      "#diy29",
-      "#diy30",
-      "#diy31",
-      "#diy32",
-      "#diy33",
-      "#diy34",
-      "#diy35",
-      "#diy36",
-      "#diy37",
-      "#diy38",
-      "#diy39",
-      "#diy40",
-      "#diy41",
-      "#diy42",
-      "#diy43",
-      "#diy44",
-      "#diy45",
-      "#diy46",
-      "#diy47",
-      "#diy48",
-      "#diy49",
-      "#diy50",
-      "#diy51",
-      "#diy52",
-      "#diy53",
-      "#diy54",
-      "#diy55",
-      "#diy56",
-      "#diy57",
-      "#diy58",
-      "#diy59",
-      "#diy60",
-      "#diy61",
-      "#diy62",
-      "#diy63",
-      "#diy64",
-      "#diy65",
-      "#diy66",
-      "#diy67",
-      "#diy68",
-      "#diy69",
-      "#diy70",
-      "#diy71",
-      "#diy72",
-      "#diy73",
-      "#diy74",
-      "#diy75",
-      "#diy76",
-      "#diy77",
-      "#diy78",
-      "#diy79",
-      "#diy80",
-      "#diy81",
-      "#diy82",
-      "#diy83",
-      "#diy84",
-      "#diy85",
-      "#diy86",
-      "#diy87",
-      "#diy88",
-      "#diy89",
-      "#diy90",
-      "#diy91",
-      "#diy92",
-      "#diy93",
-      "#diy94",
-      "#diy95",
-      "#diy96",
-      "#diy97",
-      "#diy98",
-      "#diy99"
+      {
+        "hashtag": "#diy",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#woodworking",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#homeimprovement",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#homedecor",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#handmade",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#homerenovation",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#diyproject",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#upcycling",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#furnituremakeover",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#renovation",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#diyfurniture",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#thriftflip",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#diyhacks",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#homerepair",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#budgetmakeover",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#woodworker",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#diycrafts",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#woodworkingproject",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#upcycledfurniture",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#flippingfurniture",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#rentersdiy",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#diyonabudget",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#diyrepair",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#thriftmakeover",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#sawdust",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#woodshop",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#plywoodproject",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#garageworkshop",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#diytok",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#cabinetmakeover",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Career",
+    "niche": "Career",
     "hashtags": [
-      "#career",
-      "#careertips",
-      "#careerhacks",
-      "#careerviral",
-      "#viralcareer",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#career0",
-      "#career1",
-      "#career2",
-      "#career3",
-      "#career4",
-      "#career5",
-      "#career6",
-      "#career7",
-      "#career8",
-      "#career9",
-      "#career10",
-      "#career11",
-      "#career12",
-      "#career13",
-      "#career14",
-      "#career15",
-      "#career16",
-      "#career17",
-      "#career18",
-      "#career19",
-      "#career20",
-      "#career21",
-      "#career22",
-      "#career23",
-      "#career24",
-      "#career25",
-      "#career26",
-      "#career27",
-      "#career28",
-      "#career29",
-      "#career30",
-      "#career31",
-      "#career32",
-      "#career33",
-      "#career34",
-      "#career35",
-      "#career36",
-      "#career37",
-      "#career38",
-      "#career39",
-      "#career40",
-      "#career41",
-      "#career42",
-      "#career43",
-      "#career44",
-      "#career45",
-      "#career46",
-      "#career47",
-      "#career48",
-      "#career49",
-      "#career50",
-      "#career51",
-      "#career52",
-      "#career53",
-      "#career54",
-      "#career55",
-      "#career56",
-      "#career57",
-      "#career58",
-      "#career59",
-      "#career60",
-      "#career61",
-      "#career62",
-      "#career63",
-      "#career64",
-      "#career65",
-      "#career66",
-      "#career67",
-      "#career68",
-      "#career69",
-      "#career70",
-      "#career71",
-      "#career72",
-      "#career73",
-      "#career74",
-      "#career75",
-      "#career76",
-      "#career77",
-      "#career78",
-      "#career79",
-      "#career80",
-      "#career81",
-      "#career82",
-      "#career83",
-      "#career84",
-      "#career85",
-      "#career86",
-      "#career87",
-      "#career88",
-      "#career89",
-      "#career90",
-      "#career91",
-      "#career92",
-      "#career93",
-      "#career94",
-      "#career95",
-      "#career96",
-      "#career97",
-      "#career98",
-      "#career99"
+      {
+        "hashtag": "#careertok",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#salarynegotiation",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#resumetok",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#coverletter",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#careercoach",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#interviewprep",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#careerpivot",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#jobsearchtips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#careergrowth",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#hrtok",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#careeradvice",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#resumetips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#linkedintips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#careerchange",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#workplacetips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#careergoals",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#recruiter",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#jobseeker",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#officelife",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#negotiation",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#layoffs",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#jobsearch",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#jobhunt",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#interviewtips",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#resume",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#jobinterview",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#linkedin",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#remotejobs",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#jobs",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#hiring",
+        "competition": "high"
+      }
     ]
   },
   {
-    "category": "Photography",
+    "niche": "Photography",
     "hashtags": [
-      "#photography",
-      "#photographytips",
-      "#photographyhacks",
-      "#photographyviral",
-      "#viralphotography",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#photography0",
-      "#photography1",
-      "#photography2",
-      "#photography3",
-      "#photography4",
-      "#photography5",
-      "#photography6",
-      "#photography7",
-      "#photography8",
-      "#photography9",
-      "#photography10",
-      "#photography11",
-      "#photography12",
-      "#photography13",
-      "#photography14",
-      "#photography15",
-      "#photography16",
-      "#photography17",
-      "#photography18",
-      "#photography19",
-      "#photography20",
-      "#photography21",
-      "#photography22",
-      "#photography23",
-      "#photography24",
-      "#photography25",
-      "#photography26",
-      "#photography27",
-      "#photography28",
-      "#photography29",
-      "#photography30",
-      "#photography31",
-      "#photography32",
-      "#photography33",
-      "#photography34",
-      "#photography35",
-      "#photography36",
-      "#photography37",
-      "#photography38",
-      "#photography39",
-      "#photography40",
-      "#photography41",
-      "#photography42",
-      "#photography43",
-      "#photography44",
-      "#photography45",
-      "#photography46",
-      "#photography47",
-      "#photography48",
-      "#photography49",
-      "#photography50",
-      "#photography51",
-      "#photography52",
-      "#photography53",
-      "#photography54",
-      "#photography55",
-      "#photography56",
-      "#photography57",
-      "#photography58",
-      "#photography59",
-      "#photography60",
-      "#photography61",
-      "#photography62",
-      "#photography63",
-      "#photography64",
-      "#photography65",
-      "#photography66",
-      "#photography67",
-      "#photography68",
-      "#photography69",
-      "#photography70",
-      "#photography71",
-      "#photography72",
-      "#photography73",
-      "#photography74",
-      "#photography75",
-      "#photography76",
-      "#photography77",
-      "#photography78",
-      "#photography79",
-      "#photography80",
-      "#photography81",
-      "#photography82",
-      "#photography83",
-      "#photography84",
-      "#photography85",
-      "#photography86",
-      "#photography87",
-      "#photography88",
-      "#photography89",
-      "#photography90",
-      "#photography91",
-      "#photography92",
-      "#photography93",
-      "#photography94",
-      "#photography95",
-      "#photography96",
-      "#photography97",
-      "#photography98",
-      "#photography99"
+      {
+        "hashtag": "#photography",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#photographer",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#iphonephotography",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#photographytips",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#videography",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#filmmaker",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#portraitphotography",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#streetphotography",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#photoediting",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#compositiontips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#goldenhour",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#photographytutorial",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#mobilephotography",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#filmmakingtips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#naturephotography",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#reelstips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#phonephotographytips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#snapseed",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#lightroompresets",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#tripodtips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#nightphotographytips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#photoeditingtips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#photographyhacks",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#videotips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#vlogtips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#lavaliermic",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#photographyforbeginners",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#photographychallenge",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#weddingphotographer",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#blackfridayphotography",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "E-commerce",
+    "niche": "E-commerce",
     "hashtags": [
-      "#e-commerce",
-      "#e-commercetips",
-      "#e-commercehacks",
-      "#e-commerceviral",
-      "#virale-commerce",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#e-commerce0",
-      "#e-commerce1",
-      "#e-commerce2",
-      "#e-commerce3",
-      "#e-commerce4",
-      "#e-commerce5",
-      "#e-commerce6",
-      "#e-commerce7",
-      "#e-commerce8",
-      "#e-commerce9",
-      "#e-commerce10",
-      "#e-commerce11",
-      "#e-commerce12",
-      "#e-commerce13",
-      "#e-commerce14",
-      "#e-commerce15",
-      "#e-commerce16",
-      "#e-commerce17",
-      "#e-commerce18",
-      "#e-commerce19",
-      "#e-commerce20",
-      "#e-commerce21",
-      "#e-commerce22",
-      "#e-commerce23",
-      "#e-commerce24",
-      "#e-commerce25",
-      "#e-commerce26",
-      "#e-commerce27",
-      "#e-commerce28",
-      "#e-commerce29",
-      "#e-commerce30",
-      "#e-commerce31",
-      "#e-commerce32",
-      "#e-commerce33",
-      "#e-commerce34",
-      "#e-commerce35",
-      "#e-commerce36",
-      "#e-commerce37",
-      "#e-commerce38",
-      "#e-commerce39",
-      "#e-commerce40",
-      "#e-commerce41",
-      "#e-commerce42",
-      "#e-commerce43",
-      "#e-commerce44",
-      "#e-commerce45",
-      "#e-commerce46",
-      "#e-commerce47",
-      "#e-commerce48",
-      "#e-commerce49",
-      "#e-commerce50",
-      "#e-commerce51",
-      "#e-commerce52",
-      "#e-commerce53",
-      "#e-commerce54",
-      "#e-commerce55",
-      "#e-commerce56",
-      "#e-commerce57",
-      "#e-commerce58",
-      "#e-commerce59",
-      "#e-commerce60",
-      "#e-commerce61",
-      "#e-commerce62",
-      "#e-commerce63",
-      "#e-commerce64",
-      "#e-commerce65",
-      "#e-commerce66",
-      "#e-commerce67",
-      "#e-commerce68",
-      "#e-commerce69",
-      "#e-commerce70",
-      "#e-commerce71",
-      "#e-commerce72",
-      "#e-commerce73",
-      "#e-commerce74",
-      "#e-commerce75",
-      "#e-commerce76",
-      "#e-commerce77",
-      "#e-commerce78",
-      "#e-commerce79",
-      "#e-commerce80",
-      "#e-commerce81",
-      "#e-commerce82",
-      "#e-commerce83",
-      "#e-commerce84",
-      "#e-commerce85",
-      "#e-commerce86",
-      "#e-commerce87",
-      "#e-commerce88",
-      "#e-commerce89",
-      "#e-commerce90",
-      "#e-commerce91",
-      "#e-commerce92",
-      "#e-commerce93",
-      "#e-commerce94",
-      "#e-commerce95",
-      "#e-commerce96",
-      "#e-commerce97",
-      "#e-commerce98",
-      "#e-commerce99"
+      {
+        "hashtag": "#ecommerce",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#dropshipping",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#shopify",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#smallbusiness",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#amazonfba",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#etsy",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#etsyseller",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#printondemand",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#shopifystore",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#ecommercetips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#onlinebusiness",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#productsourcing",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#ecommercebusiness",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#shopifyseller",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#sellonamazon",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#aliexpress",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#packingorders",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#shopifydropshipping",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#printondemandtips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#etsyshop",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#amazonseller",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#ecommercemarketing",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#productresearch",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#shopifytips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#winningproducts",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#packandship",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#smallbatchseller",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#storeowner",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#ecomtips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#sellerlife",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Mental Health",
+    "niche": "Mental Health",
     "hashtags": [
-      "#mental health",
-      "#mental healthtips",
-      "#mental healthhacks",
-      "#mental healthviral",
-      "#viralmental health",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#mental health0",
-      "#mental health1",
-      "#mental health2",
-      "#mental health3",
-      "#mental health4",
-      "#mental health5",
-      "#mental health6",
-      "#mental health7",
-      "#mental health8",
-      "#mental health9",
-      "#mental health10",
-      "#mental health11",
-      "#mental health12",
-      "#mental health13",
-      "#mental health14",
-      "#mental health15",
-      "#mental health16",
-      "#mental health17",
-      "#mental health18",
-      "#mental health19",
-      "#mental health20",
-      "#mental health21",
-      "#mental health22",
-      "#mental health23",
-      "#mental health24",
-      "#mental health25",
-      "#mental health26",
-      "#mental health27",
-      "#mental health28",
-      "#mental health29",
-      "#mental health30",
-      "#mental health31",
-      "#mental health32",
-      "#mental health33",
-      "#mental health34",
-      "#mental health35",
-      "#mental health36",
-      "#mental health37",
-      "#mental health38",
-      "#mental health39",
-      "#mental health40",
-      "#mental health41",
-      "#mental health42",
-      "#mental health43",
-      "#mental health44",
-      "#mental health45",
-      "#mental health46",
-      "#mental health47",
-      "#mental health48",
-      "#mental health49",
-      "#mental health50",
-      "#mental health51",
-      "#mental health52",
-      "#mental health53",
-      "#mental health54",
-      "#mental health55",
-      "#mental health56",
-      "#mental health57",
-      "#mental health58",
-      "#mental health59",
-      "#mental health60",
-      "#mental health61",
-      "#mental health62",
-      "#mental health63",
-      "#mental health64",
-      "#mental health65",
-      "#mental health66",
-      "#mental health67",
-      "#mental health68",
-      "#mental health69",
-      "#mental health70",
-      "#mental health71",
-      "#mental health72",
-      "#mental health73",
-      "#mental health74",
-      "#mental health75",
-      "#mental health76",
-      "#mental health77",
-      "#mental health78",
-      "#mental health79",
-      "#mental health80",
-      "#mental health81",
-      "#mental health82",
-      "#mental health83",
-      "#mental health84",
-      "#mental health85",
-      "#mental health86",
-      "#mental health87",
-      "#mental health88",
-      "#mental health89",
-      "#mental health90",
-      "#mental health91",
-      "#mental health92",
-      "#mental health93",
-      "#mental health94",
-      "#mental health95",
-      "#mental health96",
-      "#mental health97",
-      "#mental health98",
-      "#mental health99"
+      {
+        "hashtag": "#mentalhealth",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#anxiety",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#mindfulness",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#therapy",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#selfcare",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#stress",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#overthinking",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#morningroutine",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#burnout",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#journaling",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#sleephygiene",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#mentalhealthawareness",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#stressrelief",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#wellbeing",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#sleeptips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#bulletjournal",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#mentalhealthtips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#selfcaretips",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#breathwork",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#dailyjournal",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#copingskills",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#anxietyrelief",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#burnoutrecovery",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#journalingtips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#nervoussystem",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#groundingtechniques",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#copingmechanisms",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#emotionalwellbeing",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#anxietytips",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#mentalhealthjourney",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Sports",
+    "niche": "Sports",
     "hashtags": [
-      "#sports",
-      "#sportstips",
-      "#sportshacks",
-      "#sportsviral",
-      "#viralsports",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#sports0",
-      "#sports1",
-      "#sports2",
-      "#sports3",
-      "#sports4",
-      "#sports5",
-      "#sports6",
-      "#sports7",
-      "#sports8",
-      "#sports9",
-      "#sports10",
-      "#sports11",
-      "#sports12",
-      "#sports13",
-      "#sports14",
-      "#sports15",
-      "#sports16",
-      "#sports17",
-      "#sports18",
-      "#sports19",
-      "#sports20",
-      "#sports21",
-      "#sports22",
-      "#sports23",
-      "#sports24",
-      "#sports25",
-      "#sports26",
-      "#sports27",
-      "#sports28",
-      "#sports29",
-      "#sports30",
-      "#sports31",
-      "#sports32",
-      "#sports33",
-      "#sports34",
-      "#sports35",
-      "#sports36",
-      "#sports37",
-      "#sports38",
-      "#sports39",
-      "#sports40",
-      "#sports41",
-      "#sports42",
-      "#sports43",
-      "#sports44",
-      "#sports45",
-      "#sports46",
-      "#sports47",
-      "#sports48",
-      "#sports49",
-      "#sports50",
-      "#sports51",
-      "#sports52",
-      "#sports53",
-      "#sports54",
-      "#sports55",
-      "#sports56",
-      "#sports57",
-      "#sports58",
-      "#sports59",
-      "#sports60",
-      "#sports61",
-      "#sports62",
-      "#sports63",
-      "#sports64",
-      "#sports65",
-      "#sports66",
-      "#sports67",
-      "#sports68",
-      "#sports69",
-      "#sports70",
-      "#sports71",
-      "#sports72",
-      "#sports73",
-      "#sports74",
-      "#sports75",
-      "#sports76",
-      "#sports77",
-      "#sports78",
-      "#sports79",
-      "#sports80",
-      "#sports81",
-      "#sports82",
-      "#sports83",
-      "#sports84",
-      "#sports85",
-      "#sports86",
-      "#sports87",
-      "#sports88",
-      "#sports89",
-      "#sports90",
-      "#sports91",
-      "#sports92",
-      "#sports93",
-      "#sports94",
-      "#sports95",
-      "#sports96",
-      "#sports97",
-      "#sports98",
-      "#sports99"
+      {
+        "hashtag": "#soccer",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#football",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#basketball",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#sports",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#soccertiktok",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#basketballtiktok",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#soccertraining",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#basketballtraining",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#soccerdrills",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#basketballdrills",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#footballtraining",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#amateursoccer",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#soccerskills",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#basketballskills",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#shootingdrills",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#dribblingdrills",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#basketballhighlights",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#footballhighlights",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#recsoccer",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#pickupbasketball",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#sundayleague",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#futsal",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#fantasyfootball",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#soccertactics",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#basketballgameplan",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#footballfans",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#matchdayvibes",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#soccerfootwork",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#futsaltraining",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#hoopsdrills",
+        "competition": "low"
+      }
     ]
   },
   {
-    "category": "Crypto",
+    "niche": "Crypto",
     "hashtags": [
-      "#crypto",
-      "#cryptotips",
-      "#cryptohacks",
-      "#cryptoviral",
-      "#viralcrypto",
-      "#contentcreator",
-      "#growthhacks",
-      "#socialmediamarketing",
-      "#crypto0",
-      "#crypto1",
-      "#crypto2",
-      "#crypto3",
-      "#crypto4",
-      "#crypto5",
-      "#crypto6",
-      "#crypto7",
-      "#crypto8",
-      "#crypto9",
-      "#crypto10",
-      "#crypto11",
-      "#crypto12",
-      "#crypto13",
-      "#crypto14",
-      "#crypto15",
-      "#crypto16",
-      "#crypto17",
-      "#crypto18",
-      "#crypto19",
-      "#crypto20",
-      "#crypto21",
-      "#crypto22",
-      "#crypto23",
-      "#crypto24",
-      "#crypto25",
-      "#crypto26",
-      "#crypto27",
-      "#crypto28",
-      "#crypto29",
-      "#crypto30",
-      "#crypto31",
-      "#crypto32",
-      "#crypto33",
-      "#crypto34",
-      "#crypto35",
-      "#crypto36",
-      "#crypto37",
-      "#crypto38",
-      "#crypto39",
-      "#crypto40",
-      "#crypto41",
-      "#crypto42",
-      "#crypto43",
-      "#crypto44",
-      "#crypto45",
-      "#crypto46",
-      "#crypto47",
-      "#crypto48",
-      "#crypto49",
-      "#crypto50",
-      "#crypto51",
-      "#crypto52",
-      "#crypto53",
-      "#crypto54",
-      "#crypto55",
-      "#crypto56",
-      "#crypto57",
-      "#crypto58",
-      "#crypto59",
-      "#crypto60",
-      "#crypto61",
-      "#crypto62",
-      "#crypto63",
-      "#crypto64",
-      "#crypto65",
-      "#crypto66",
-      "#crypto67",
-      "#crypto68",
-      "#crypto69",
-      "#crypto70",
-      "#crypto71",
-      "#crypto72",
-      "#crypto73",
-      "#crypto74",
-      "#crypto75",
-      "#crypto76",
-      "#crypto77",
-      "#crypto78",
-      "#crypto79",
-      "#crypto80",
-      "#crypto81",
-      "#crypto82",
-      "#crypto83",
-      "#crypto84",
-      "#crypto85",
-      "#crypto86",
-      "#crypto87",
-      "#crypto88",
-      "#crypto89",
-      "#crypto90",
-      "#crypto91",
-      "#crypto92",
-      "#crypto93",
-      "#crypto94",
-      "#crypto95",
-      "#crypto96",
-      "#crypto97",
-      "#crypto98",
-      "#crypto99"
+      {
+        "hashtag": "#crypto",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#bitcoin",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#cryptocurrency",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#btc",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#blockchain",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#ethereum",
+        "competition": "high"
+      },
+      {
+        "hashtag": "#defi",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#cryptotok",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#cryptoeducation",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#altcoins",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#nft",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#cryptowallet",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#web3",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#stablecoins",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#cryptocommunity",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#cryptonews",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#cryptomarket",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#memecoin",
+        "competition": "medium"
+      },
+      {
+        "hashtag": "#cryptoscam",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#cryptosecurity",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#seedphrase",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#hardwarewallet",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#coldwallet",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#cryptotax",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#bitcoinhalving",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#cryptoedu",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#cryptobasics",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#rugpull",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#cryptoscams",
+        "competition": "low"
+      },
+      {
+        "hashtag": "#walletsecurity",
+        "competition": "low"
+      }
     ]
   }
 ]

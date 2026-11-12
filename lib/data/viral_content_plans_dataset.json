@@ -1,1562 +1,1782 @@
 [
   {
     "niche": "Tech",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Tech",
-      "Video 2 about Tech",
-      "Video 3 about Tech",
-      "Video 4 about Tech",
-      "Video 5 about Tech",
-      "Video 6 about Tech",
-      "Video 7 about Tech"
-    ]
-  },
-  {
-    "niche": "Tech",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Tech",
-      "Video 2 about Tech",
-      "Video 3 about Tech",
-      "Video 4 about Tech",
-      "Video 5 about Tech",
-      "Video 6 about Tech",
-      "Video 7 about Tech"
-    ]
-  },
-  {
-    "niche": "Tech",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Tech",
-      "Video 2 about Tech",
-      "Video 3 about Tech",
-      "Video 4 about Tech",
-      "Video 5 about Tech",
-      "Video 6 about Tech",
-      "Video 7 about Tech"
-    ]
-  },
-  {
-    "niche": "Tech",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Tech",
-      "Video 2 about Tech",
-      "Video 3 about Tech",
-      "Video 4 about Tech",
-      "Video 5 about Tech",
-      "Video 6 about Tech",
-      "Video 7 about Tech"
-    ]
-  },
-  {
-    "niche": "Tech",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Tech",
-      "Video 2 about Tech",
-      "Video 3 about Tech",
-      "Video 4 about Tech",
-      "Video 5 about Tech",
-      "Video 6 about Tech",
-      "Video 7 about Tech"
-    ]
-  },
-  {
-    "niche": "Tech",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Tech",
-      "Video 2 about Tech",
-      "Video 3 about Tech",
-      "Video 4 about Tech",
-      "Video 5 about Tech",
-      "Video 6 about Tech",
-      "Video 7 about Tech"
-    ]
-  },
-  {
-    "niche": "Finance",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Finance",
-      "Video 2 about Finance",
-      "Video 3 about Finance",
-      "Video 4 about Finance",
-      "Video 5 about Finance",
-      "Video 6 about Finance",
-      "Video 7 about Finance"
-    ]
-  },
-  {
-    "niche": "Finance",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Finance",
-      "Video 2 about Finance",
-      "Video 3 about Finance",
-      "Video 4 about Finance",
-      "Video 5 about Finance",
-      "Video 6 about Finance",
-      "Video 7 about Finance"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "I'm a backend developer and I'm going to post one tech take every day for two weeks.",
+        "idea": "Introduce who I am, the gear I use, and the one tech myth I will debunk on day 14. End by asking viewers which myth they want tested first."
+      },
+      {
+        "day": 2,
+        "format": "Tutorial",
+        "hook": "Here's the exact VS Code setup I use for Python, in four minutes.",
+        "idea": "Screen tour of the editor extensions and settings, including the one formatter setting that stops auto-format fights between files."
+      },
+      {
+        "day": 3,
+        "format": "Myth-busting",
+        "hook": "You don't need a $2,000 laptop to learn to code, and I can prove it.",
+        "idea": "Run a React project on an 8 GB budget laptop and show build times next to the creator's main machine. Let the numbers do the talking."
+      },
+      {
+        "day": 4,
+        "format": "Listicle",
+        "hook": "Three free tools every beginner dev should install before their first job.",
+        "idea": "Three numbered tools, a terminal, a version control client, and a database viewer, each with a ten-second demo of the one feature that matters."
+      },
+      {
+        "day": 5,
+        "format": "Storytime",
+        "hook": "The bug that cost me a weekend and taught me to read the logs first.",
+        "idea": "Narrate the weekend of failed fixes over screenshots of the error log. Reveal the three-line fix and the habit it changed."
+      },
+      {
+        "day": 6,
+        "format": "Challenge",
+        "hook": "Day six challenge: I'll build a currency converter before my coffee gets cold.",
+        "idea": "Timed build in a single take with a visible timer. Show the mistake that cost two minutes midway and the working app at the end."
+      },
+      {
+        "day": 7,
+        "format": "Before/After",
+        "hook": "Week one of my code, versus week four, and the difference is embarrassing.",
+        "idea": "Side-by-side of the same function written in week one and week four, with line count and readability notes. Ends with the refactor that caused the change."
+      },
+      {
+        "day": 8,
+        "format": "Interview",
+        "hook": "I asked three senior engineers the one question juniors always get wrong.",
+        "idea": "Short clips of three engineers answering the same question, cut between them. Close with the creator's summary of the shared answer."
+      },
+      {
+        "day": 9,
+        "format": "Reaction",
+        "hook": "Reacting to a viewer's portfolio, and the first project is the one to fix.",
+        "idea": "Duet-style reaction to a viewer's portfolio site. The creator opens dev tools, points at the problems, and sketches a fix in under a minute."
+      },
+      {
+        "day": 10,
+        "format": "Duet/Stitch response",
+        "hook": "Stitching the viral claim that you need to learn Rust first, and it's wrong.",
+        "idea": "Stitch the original clip, pause on the claim, then show a beginner roadmap starting with Python and JavaScript. Ends with a question about the next step."
+      },
+      {
+        "day": 11,
+        "format": "Day in the life",
+        "hook": "A day in the life of a junior developer with a full-time job and a side project.",
+        "idea": "Morning commute, two hours of focused coding before work, a standup recap, and an evening ship session. Shows the trade-offs honestly."
+      },
+      {
+        "day": 12,
+        "format": "Talking head",
+        "hook": "Most people quit their side project at week three, here's how I didn't.",
+        "idea": "Explain the weekly milestone system and show the tracker spreadsheet on screen. Promise to share the template in the next video."
+      },
+      {
+        "day": 13,
+        "format": "Screen recording",
+        "hook": "Launching my first paid tool today, and this is the revenue dashboard after 48 hours.",
+        "idea": "Capture the dashboard at hour zero and hour 48, with signups and payments visible. Closes on the notification from the first paying customer."
+      },
+      {
+        "day": 14,
+        "format": "Listicle",
+        "hook": "Two weeks of tech videos taught me these five lessons about building an audience.",
+        "idea": "Five numbered lessons from the two-week series, each with a clip from one video. Ends with a prompt for the next series the audience voted on."
+      }
     ]
   },
   {
     "niche": "Finance",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Finance",
-      "Video 2 about Finance",
-      "Video 3 about Finance",
-      "Video 4 about Finance",
-      "Video 5 about Finance",
-      "Video 6 about Finance",
-      "Video 7 about Finance"
-    ]
-  },
-  {
-    "niche": "Finance",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Finance",
-      "Video 2 about Finance",
-      "Video 3 about Finance",
-      "Video 4 about Finance",
-      "Video 5 about Finance",
-      "Video 6 about Finance",
-      "Video 7 about Finance"
-    ]
-  },
-  {
-    "niche": "Finance",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Finance",
-      "Video 2 about Finance",
-      "Video 3 about Finance",
-      "Video 4 about Finance",
-      "Video 5 about Finance",
-      "Video 6 about Finance",
-      "Video 7 about Finance"
-    ]
-  },
-  {
-    "niche": "Finance",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Finance",
-      "Video 2 about Finance",
-      "Video 3 about Finance",
-      "Video 4 about Finance",
-      "Video 5 about Finance",
-      "Video 6 about Finance",
-      "Video 7 about Finance"
-    ]
-  },
-  {
-    "niche": "Fitness",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Fitness",
-      "Video 2 about Fitness",
-      "Video 3 about Fitness",
-      "Video 4 about Fitness",
-      "Video 5 about Fitness",
-      "Video 6 about Fitness",
-      "Video 7 about Fitness"
-    ]
-  },
-  {
-    "niche": "Fitness",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Fitness",
-      "Video 2 about Fitness",
-      "Video 3 about Fitness",
-      "Video 4 about Fitness",
-      "Video 5 about Fitness",
-      "Video 6 about Fitness",
-      "Video 7 about Fitness"
-    ]
-  },
-  {
-    "niche": "Fitness",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Fitness",
-      "Video 2 about Fitness",
-      "Video 3 about Fitness",
-      "Video 4 about Fitness",
-      "Video 5 about Fitness",
-      "Video 6 about Fitness",
-      "Video 7 about Fitness"
-    ]
-  },
-  {
-    "niche": "Fitness",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Fitness",
-      "Video 2 about Fitness",
-      "Video 3 about Fitness",
-      "Video 4 about Fitness",
-      "Video 5 about Fitness",
-      "Video 6 about Fitness",
-      "Video 7 about Fitness"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Day 1 of my money reset: I owe 9,400 dollars and I am sharing every number.",
+        "idea": "Face to camera stating total debt, monthly take-home pay, and the one bill I am scared to open, promising daily updates."
+      },
+      {
+        "day": 2,
+        "format": "Screen recording",
+        "hook": "Pulling every transaction from the last 30 days and sorting them into three piles.",
+        "idea": "Screen record exporting the bank CSV and color-coding each line as needs, wants, or debt payments, ending on the pile that surprised me."
+      },
+      {
+        "day": 3,
+        "format": "Tutorial",
+        "hook": "Build your first budget in 20 minutes using only last month's bank statement.",
+        "idea": "Step-by-step on a whiteboard: income first, fixed bills second, and whatever is left goes into a named buffer category."
+      },
+      {
+        "day": 4,
+        "format": "Myth-busting",
+        "hook": "Myth: cutting lattes is how you get rich, so I checked the actual math.",
+        "idea": "Shows the latte line item, then the debt payoff math showing where the extra 200 dollars a month actually goes."
+      },
+      {
+        "day": 5,
+        "format": "Challenge",
+        "hook": "Five days, zero takeout, and I will show you how much it really cost to skip.",
+        "idea": "Daily 30-second check-ins of the cash saved so far, ending with a grocery run that proves the savings are real."
+      },
+      {
+        "day": 6,
+        "format": "Listicle",
+        "hook": "Four subscriptions I cancelled this week and the one I kept on purpose.",
+        "idea": "Four quick cuts with the monthly cost on screen, then the single streaming service I justify with real usage numbers."
+      },
+      {
+        "day": 7,
+        "format": "Storytime",
+        "hook": "Halfway through the challenge I almost blew 400 dollars on a used car.",
+        "idea": "Storytime recounting the near-miss purchase, showing the seven-day rule I wrote down, and what I did with the money instead."
+      },
+      {
+        "day": 8,
+        "format": "Interview",
+        "hook": "A planner told me the first 500 dollars should go somewhere boring.",
+        "idea": "Sit-down with a fee-only planner who explains the order of priorities: emergency buffer, employer match, then high-interest debt."
+      },
+      {
+        "day": 9,
+        "format": "Before/After",
+        "hook": "Before this week my credit card balance grew every month, and now it shrinks.",
+        "idea": "Split-screen of the balance chart from the start of the plan versus today, with the two payment changes that flipped the slope."
+      },
+      {
+        "day": 10,
+        "format": "Tutorial",
+        "hook": "Set up one automatic transfer today and your savings stop depending on willpower.",
+        "idea": "Walkthrough of the bank app steps for a recurring payday transfer, then the account that now grows on autopilot."
+      },
+      {
+        "day": 11,
+        "format": "Duet/Stitch response",
+        "hook": "Stitching the viral post that says you should never pay off debt early.",
+        "idea": "Stitch the clip, then calculate on screen the interest saved by putting an extra 150 dollars a month toward a 19 percent card."
+      },
+      {
+        "day": 12,
+        "format": "Voiceover B-roll",
+        "hook": "While my coffee brews, here is how I plan next month's grocery list.",
+        "idea": "Overhead shots of the kitchen and a notebook with a meal plan, voiceover explaining the 80 dollar weekly target."
+      },
+      {
+        "day": 13,
+        "format": "Day in the life",
+        "hook": "A payday Friday in my life, from the 9 a.m. transfer to the envelope count.",
+        "idea": "Hour-by-hour vlog covering the automatic transfer, the envelope fill, and the one unplanned expense that tests the plan."
+      },
+      {
+        "day": 14,
+        "format": "Talking head",
+        "hook": "Two weeks in, here is the one number that moved and the one that did not.",
+        "idea": "Reveal the debt balance and savings total, admit what failed, and set the next two-week goal to keep followers engaged."
+      }
     ]
   },
   {
     "niche": "Fitness",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Fitness",
-      "Video 2 about Fitness",
-      "Video 3 about Fitness",
-      "Video 4 about Fitness",
-      "Video 5 about Fitness",
-      "Video 6 about Fitness",
-      "Video 7 about Fitness"
-    ]
-  },
-  {
-    "niche": "Fitness",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Fitness",
-      "Video 2 about Fitness",
-      "Video 3 about Fitness",
-      "Video 4 about Fitness",
-      "Video 5 about Fitness",
-      "Video 6 about Fitness",
-      "Video 7 about Fitness"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Day one of my 14 day plan starts with a rule you will hate.",
+        "idea": "Talking head explaining the plan: three full body sessions, a walk every day, and a logged bedtime, then a whiteboard with the planned week written out."
+      },
+      {
+        "day": 2,
+        "format": "Screen recording",
+        "hook": "Logging every meal on my phone for three days showed me where 400 calories go.",
+        "idea": "Screen recording of a food log app, scrolling through lunch and snack entries, pausing on the cooking oil line, then revealing the one swap that fixed it."
+      },
+      {
+        "day": 3,
+        "format": "Tutorial",
+        "hook": "Learn how to film your own squat form in thirty seconds with nothing but your phone.",
+        "idea": "Phone propped at hip height on a chair, angle set, three test reps, then playback with a line drawn on screen to check knee and hip position."
+      },
+      {
+        "day": 4,
+        "format": "Before/After",
+        "hook": "The bench press I could not finish in March, versus the set I did this morning.",
+        "idea": "Split screen: the March clip with a struggling final rep on the left, today's set on the right with the same plates, and the dates shown in the caption."
+      },
+      {
+        "day": 5,
+        "format": "Myth-busting",
+        "hook": "Fasted cardio does not burn more fat overall, and the reason is boring.",
+        "idea": "Talking head with a whiteboard of calories in and calories out, then a 20 minute fasted walk compared to a fed one, showing the simple real difference."
+      },
+      {
+        "day": 6,
+        "format": "Challenge",
+        "hook": "Week two challenge: thirty minutes of walking after dinner, every night, no exceptions.",
+        "idea": "Daily tally on the fridge door, each walk logged with a time stamp, and one clip per week showing the route and what changed in energy."
+      },
+      {
+        "day": 7,
+        "format": "Storytime",
+        "hook": "Halfway through the plan, my roommate asked why I was doing lunges between the fridge and the stove.",
+        "idea": "Handheld walk-through of the kitchen loop with the roommate reacting off camera, then the creator explains the post-dinner routine and why it works."
+      },
+      {
+        "day": 8,
+        "format": "Reaction",
+        "hook": "Rating my ugliest meal prep from week one, which somehow still hit my protein goal.",
+        "idea": "Close up of the containers opened one by one, each scored out of ten, with the protein total for the week shown at the end."
+      },
+      {
+        "day": 9,
+        "format": "Duet",
+        "hook": "Duetting a beginner who swears treadmill incline is useless, so I brought the data.",
+        "idea": "Duet split screen with the beginner's clip, then a graph of heart rate and calorie estimates at 0 and 8 percent incline across three sessions."
+      },
+      {
+        "day": 10,
+        "format": "Interview",
+        "hook": "Asking a certified coach what she tells beginners in their first month, and her answer surprised me.",
+        "idea": "Talking head interview with the coach, cut to B-roll of her demonstrating the simplest first month routine with three rules on screen."
+      },
+      {
+        "day": 11,
+        "format": "Listicle",
+        "hook": "Four things to stop buying in January if you want to actually train consistently.",
+        "idea": "Numbered overlays over shopping bags and gear piles, each item crossed out with a quick reason, ending with the one item worth keeping."
+      },
+      {
+        "day": 12,
+        "format": "Voiceover B-roll",
+        "hook": "Thirty days of showing up sounds easy until week three hits and your bed looks like a magnet.",
+        "idea": "Slow motion B-roll of alarms, a rolled up mat, and a packed gym bag, with narration about the rough mornings and the one thing that got the creator out the door."
+      },
+      {
+        "day": 13,
+        "format": "Challenge",
+        "hook": "Final push: I will test my bench, squat, and 5K run, and post all three numbers.",
+        "idea": "Set up a timed test at home, filming the bench set, squat set, and 5K run in sequence, with the day one baseline numbers flashed next to the new results."
+      },
+      {
+        "day": 14,
+        "format": "Talking head",
+        "hook": "Fourteen days ago I could not finish the first workout, and today I am sharing the exact results.",
+        "idea": "Results montage with before and after numbers on screen, a closing talking head on what to keep doing, and a New Year challenge viewers can follow along."
+      }
     ]
   },
   {
     "niche": "Business",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Business",
-      "Video 2 about Business",
-      "Video 3 about Business",
-      "Video 4 about Business",
-      "Video 5 about Business",
-      "Video 6 about Business",
-      "Video 7 about Business"
-    ]
-  },
-  {
-    "niche": "Business",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Business",
-      "Video 2 about Business",
-      "Video 3 about Business",
-      "Video 4 about Business",
-      "Video 5 about Business",
-      "Video 6 about Business",
-      "Video 7 about Business"
-    ]
-  },
-  {
-    "niche": "Business",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Business",
-      "Video 2 about Business",
-      "Video 3 about Business",
-      "Video 4 about Business",
-      "Video 5 about Business",
-      "Video 6 about Business",
-      "Video 7 about Business"
-    ]
-  },
-  {
-    "niche": "Business",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Business",
-      "Video 2 about Business",
-      "Video 3 about Business",
-      "Video 4 about Business",
-      "Video 5 about Business",
-      "Video 6 about Business",
-      "Video 7 about Business"
-    ]
-  },
-  {
-    "niche": "Business",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Business",
-      "Video 2 about Business",
-      "Video 3 about Business",
-      "Video 4 about Business",
-      "Video 5 about Business",
-      "Video 6 about Business",
-      "Video 7 about Business"
-    ]
-  },
-  {
-    "niche": "Business",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Business",
-      "Video 2 about Business",
-      "Video 3 about Business",
-      "Video 4 about Business",
-      "Video 5 about Business",
-      "Video 6 about Business",
-      "Video 7 about Business"
-    ]
-  },
-  {
-    "niche": "Marketing",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Marketing",
-      "Video 2 about Marketing",
-      "Video 3 about Marketing",
-      "Video 4 about Marketing",
-      "Video 5 about Marketing",
-      "Video 6 about Marketing",
-      "Video 7 about Marketing"
-    ]
-  },
-  {
-    "niche": "Marketing",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Marketing",
-      "Video 2 about Marketing",
-      "Video 3 about Marketing",
-      "Video 4 about Marketing",
-      "Video 5 about Marketing",
-      "Video 6 about Marketing",
-      "Video 7 about Marketing"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Day one of documenting my first 30 days selling a service, starting with my actual bank balance.",
+        "idea": "Creator shows the bank app, states the starting number and the one goal for day 30, and sets expectations for daily updates."
+      },
+      {
+        "day": 2,
+        "format": "Screen recording",
+        "hook": "Here is the simple spreadsheet I use to see every dollar my business makes this week.",
+        "idea": "Walks through three tabs for income, expenses and a weekly total using realistic numbers, then asks viewers to copy the layout."
+      },
+      {
+        "day": 3,
+        "format": "Tutorial",
+        "hook": "How I priced my first service in 10 minutes using only my costs and an hourly target.",
+        "idea": "Step-by-step on screen: materials, hours times target rate, a 20 percent buffer, final price, ending with the quote sent to a lead."
+      },
+      {
+        "day": 4,
+        "format": "Storytime",
+        "hook": "The first client who paid me did it in the worst possible way, and it taught me one rule.",
+        "idea": "Tells the story of a late, messy payment, shows the rule created (deposit first), and reveals the invoice template used now."
+      },
+      {
+        "day": 5,
+        "format": "Listicle",
+        "hook": "Four free outreach templates I still use when I need a client during a slow month.",
+        "idea": "Four cards on screen, each with the one line that earns replies, ending with a challenge to send one template this week."
+      },
+      {
+        "day": 6,
+        "format": "Reaction",
+        "hook": "Reacting to a cold email a stranger sent me, and it is honestly a good one.",
+        "idea": "Creator reads the email aloud, rates each line, and points out the subject line that earned the open."
+      },
+      {
+        "day": 7,
+        "format": "Challenge",
+        "hook": "Week one challenge: send 20 cold messages before Friday and report the replies on Sunday.",
+        "idea": "Creator logs the 20 messages on a whiteboard with a running reply count and invites viewers to take the same challenge."
+      },
+      {
+        "day": 8,
+        "format": "Before/After",
+        "hook": "Before and after my cold message: same offer, fewer words, and twice the replies.",
+        "idea": "Two text blocks side by side, the long version crossed out, and the short version with the single question that started conversations."
+      },
+      {
+        "day": 9,
+        "format": "Day in the life",
+        "hook": "Day in the life of a service business owner doing sales calls between two jobs.",
+        "idea": "Morning job site, lunch-break calls, evening follow-ups, ending with a booked consultation shown on the calendar."
+      },
+      {
+        "day": 10,
+        "format": "Myth-busting",
+        "hook": "Myth: you need a website before you can take your first paying customer.",
+        "idea": "Creator shows a shared order form and a payment link sent by text, then the first real order coming in."
+      },
+      {
+        "day": 11,
+        "format": "Interview",
+        "hook": "I asked three local shop owners what they wish they knew before their first holiday season.",
+        "idea": "Quick-cut interviews with each owner, one lesson per person, ending with a one-line takeaway card on screen."
+      },
+      {
+        "day": 12,
+        "format": "Voiceover B-roll",
+        "hook": "Here is what a holiday rush looks like for a candle shop that packs every order by hand.",
+        "idea": "B-roll of pouring, labeling and boxing with voiceover on order volume and the shipping cutoff time."
+      },
+      {
+        "day": 13,
+        "format": "Talking head",
+        "hook": "Looking back at my whole year, one money habit made more difference than any new client.",
+        "idea": "Creator shares the habit, a weekly payment review, and shows the one-page tracker they have used for months."
+      },
+      {
+        "day": 14,
+        "format": "POV",
+        "hook": "POV: it is New Year's Eve and you finally know exactly what your business made.",
+        "idea": "Creator at the kitchen table reads the year totals, sets three goals for next year, and invites viewers to share theirs."
+      }
     ]
   },
   {
     "niche": "Marketing",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Marketing",
-      "Video 2 about Marketing",
-      "Video 3 about Marketing",
-      "Video 4 about Marketing",
-      "Video 5 about Marketing",
-      "Video 6 about Marketing",
-      "Video 7 about Marketing"
-    ]
-  },
-  {
-    "niche": "Marketing",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Marketing",
-      "Video 2 about Marketing",
-      "Video 3 about Marketing",
-      "Video 4 about Marketing",
-      "Video 5 about Marketing",
-      "Video 6 about Marketing",
-      "Video 7 about Marketing"
-    ]
-  },
-  {
-    "niche": "Marketing",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Marketing",
-      "Video 2 about Marketing",
-      "Video 3 about Marketing",
-      "Video 4 about Marketing",
-      "Video 5 about Marketing",
-      "Video 6 about Marketing",
-      "Video 7 about Marketing"
-    ]
-  },
-  {
-    "niche": "Marketing",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Marketing",
-      "Video 2 about Marketing",
-      "Video 3 about Marketing",
-      "Video 4 about Marketing",
-      "Video 5 about Marketing",
-      "Video 6 about Marketing",
-      "Video 7 about Marketing"
-    ]
-  },
-  {
-    "niche": "Productivity",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Productivity",
-      "Video 2 about Productivity",
-      "Video 3 about Productivity",
-      "Video 4 about Productivity",
-      "Video 5 about Productivity",
-      "Video 6 about Productivity",
-      "Video 7 about Productivity"
-    ]
-  },
-  {
-    "niche": "Productivity",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Productivity",
-      "Video 2 about Productivity",
-      "Video 3 about Productivity",
-      "Video 4 about Productivity",
-      "Video 5 about Productivity",
-      "Video 6 about Productivity",
-      "Video 7 about Productivity"
-    ]
-  },
-  {
-    "niche": "Productivity",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Productivity",
-      "Video 2 about Productivity",
-      "Video 3 about Productivity",
-      "Video 4 about Productivity",
-      "Video 5 about Productivity",
-      "Video 6 about Productivity",
-      "Video 7 about Productivity"
-    ]
-  },
-  {
-    "niche": "Productivity",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Productivity",
-      "Video 2 about Productivity",
-      "Video 3 about Productivity",
-      "Video 4 about Productivity",
-      "Video 5 about Productivity",
-      "Video 6 about Productivity",
-      "Video 7 about Productivity"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Day one of posting for a new niche, and I'm showing you my messy first draft.",
+        "idea": "Introduce the niche on camera as small-business marketing for local trades, state the 14-day goal of 500 followers, then show the messy first draft and the analytics baseline."
+      },
+      {
+        "day": 2,
+        "format": "Listicle",
+        "hook": "Five content pillars I'd use for any service business, starting with the boring one.",
+        "idea": "List the five pillars: education, proof, behind the scenes, offers, and personal. Explain the boring one, which is process breakdowns, and assign this week's posting rotation."
+      },
+      {
+        "day": 3,
+        "format": "Tutorial",
+        "hook": "Create a free Canva brand kit with three colors and two fonts in ten minutes.",
+        "idea": "Screen recording from a blank canvas to a saved kit, picking colors by hex code, adding two fonts, and showing the kit applied to a post template."
+      },
+      {
+        "day": 4,
+        "format": "Comment reply",
+        "hook": "Answering the top comment from yesterday, because you asked how I price my first client.",
+        "idea": "Talking head reads a viewer comment on screen, then shows a simple rate sheet with hourly and package options and explains the math behind the packages."
+      },
+      {
+        "day": 5,
+        "format": "Before/After",
+        "hook": "Same product photo, two captions, and the one with the question got triple the saves.",
+        "idea": "Split screen of two captions on one photo, one statement and one question, with the save counts appearing under each, closing with the rule for writing questions that people answer."
+      },
+      {
+        "day": 6,
+        "format": "Challenge",
+        "hook": "Day six of my challenge: I'm writing one headline a day and rating it honestly.",
+        "idea": "Montage of handwritten headlines on index cards, the creator rates each on a 1-to-10 scale, reveals the worst one, and shows the revised version that scored higher."
+      },
+      {
+        "day": 7,
+        "format": "Storytime",
+        "hook": "The client who fired me in week two taught me the one question I ask now.",
+        "idea": "Talking head tells the short story of the cancelled contract, then shows the single intake question the creator now asks every lead and how it saves hours of wasted calls."
+      },
+      {
+        "day": 8,
+        "format": "Myth-busting",
+        "hook": "Myth: you need a ring light and a 2,000 dollar camera to film an ad that converts.",
+        "idea": "Creator films the same ad twice, once on a phone by a window and once with the expensive kit, then asks viewers to guess which version performed better in the test."
+      },
+      {
+        "day": 9,
+        "format": "Screen recording",
+        "hook": "Here is the exact audience setup I'd use for a local dentist running a Meta campaign.",
+        "idea": "Screen recording walks through the audience builder, a fifteen-mile radius, the exclusion list, and the budget split, with voiceover explaining one reason for each choice."
+      },
+      {
+        "day": 10,
+        "format": "Reaction",
+        "hook": "Watching my own first Reel from six months ago, and yes, the lighting was rough.",
+        "idea": "Creator plays the old Reel full-screen, pauses on the worst frames, then cuts to a current version with the same script to show the difference in pacing and lighting."
+      },
+      {
+        "day": 11,
+        "format": "Day in the life",
+        "hook": "Day in the life of a marketer who sends zero cold emails and still books four calls a week.",
+        "idea": "Vlog from a coffee shop laptop showing inbound comment replies, a referral thread, and a call booked from a Reel DM, ending on the calendar screenshot."
+      },
+      {
+        "day": 12,
+        "format": "Interview",
+        "hook": "Bringing a freelance copywriter on camera to review my worst caption from last year.",
+        "idea": "Split-screen session where the copywriter rewrites the caption line by line, the creator reacts, and the final version is posted as the caption of the next Reel."
+      },
+      {
+        "day": 13,
+        "format": "Talking head",
+        "hook": "Next week I'm opening a free audit slot for ten local businesses, comment audit to claim one.",
+        "idea": "Talking head explains what the free audit covers, shows a sample scorecard, sets a clear rule for claiming a slot, and teases the 2027 planning playbook that ships after the audits."
+      },
+      {
+        "day": 14,
+        "format": "Talking head",
+        "hook": "Two weeks ago I had 212 followers, here is what moved the number and what didn't.",
+        "idea": "Recap with a line graph of follower count across the fourteen days, marking the three spikes, naming the post behind each one, and calling out which posts made no difference."
+      }
     ]
   },
   {
     "niche": "Productivity",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Productivity",
-      "Video 2 about Productivity",
-      "Video 3 about Productivity",
-      "Video 4 about Productivity",
-      "Video 5 about Productivity",
-      "Video 6 about Productivity",
-      "Video 7 about Productivity"
-    ]
-  },
-  {
-    "niche": "Productivity",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Productivity",
-      "Video 2 about Productivity",
-      "Video 3 about Productivity",
-      "Video 4 about Productivity",
-      "Video 5 about Productivity",
-      "Video 6 about Productivity",
-      "Video 7 about Productivity"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "I'm rebuilding my productivity system from zero, starting with a two-minute change.",
+        "idea": "Introduce the 14-day plan on camera and name the starting habit: writing tomorrow's top three tasks before bed."
+      },
+      {
+        "day": 2,
+        "format": "Screen recording",
+        "hook": "Here is my entire to-do system on one screen, and yes, the mess is on purpose.",
+        "idea": "Show a task app with forty-one open items, then sort them into three buckets live, ending with the single first step for the day."
+      },
+      {
+        "day": 3,
+        "format": "Tutorial",
+        "hook": "Six steps to time blocking in Google Calendar, and I'll keep the colors simple.",
+        "idea": "Walk through a Focus calendar with two colors for deep work and admin, plus a recurring Monday planning block that takes ten minutes."
+      },
+      {
+        "day": 4,
+        "format": "Myth-busting",
+        "hook": "Free notebook versus a forty-dollar planner, and I'm tracking which one I actually finish.",
+        "idea": "Show both after one week, the pages filled in each, and reveal which one stayed open on the desk every day."
+      },
+      {
+        "day": 5,
+        "format": "Challenge",
+        "hook": "Day five of no phone before 9 a.m., and the first morning was rougher than I expected.",
+        "idea": "Film the first hour without the phone, the urge to grab it, and the moment the morning pages got written anyway."
+      },
+      {
+        "day": 6,
+        "format": "Storytime",
+        "hook": "The reason my study sessions kept falling apart was a playlist, not willpower.",
+        "idea": "Tell how a shuffled playlist of skips and new songs kept derailing sessions, then show the switch to one instrumental album."
+      },
+      {
+        "day": 7,
+        "format": "Day in the life",
+        "hook": "Week one is done, and the time audit showed three hours I never noticed wasting.",
+        "idea": "Show a full workday with every app switch logged, then reveal the three hours lost to chat checks and reopened tabs."
+      },
+      {
+        "day": 8,
+        "format": "Listicle",
+        "hook": "Stop writing long to-do lists, because mine got shorter and I finished more.",
+        "idea": "Five rules for a short list: three tasks maximum, one per energy level, and nothing that cannot be finished in one sitting."
+      },
+      {
+        "day": 9,
+        "format": "Duet/Stitch response",
+        "hook": "Stitching the viral claim that real students never use a planner, and I disagree.",
+        "idea": "Stitch a clip claiming planners are a waste of time, then show the exam week when the planner kept the whole schedule on track."
+      },
+      {
+        "day": 10,
+        "format": "Talking head",
+        "hook": "Nobody warns you that a habit streak can make you hate the habit it's counting.",
+        "idea": "Admit the streak pressure made them dread the habit, then show how switching to a weekly target felt lighter and stuck."
+      },
+      {
+        "day": 11,
+        "format": "Interview",
+        "hook": "Ask me anything about my note-taking setup, and I'll answer on camera.",
+        "idea": "Answer the three most-asked questions about the notes app setup, with the actual folder structure shown on screen."
+      },
+      {
+        "day": 12,
+        "format": "Before/After",
+        "hook": "Before and after my Sunday reset, filmed in one take with no editing.",
+        "idea": "Show a messy inbox and loose notes at 7 p.m. on Sunday, then the same space after a 20-minute reset with a clean list for Monday."
+      },
+      {
+        "day": 13,
+        "format": "Voiceover B-roll",
+        "hook": "Holiday schedules wreck routines, so here's my travel-proof plan for the next two weeks.",
+        "idea": "B-roll of packed bags and a planner with a shortened routine card, with voiceover explaining the three habits that survive busy weeks."
+      },
+      {
+        "day": 14,
+        "format": "Talking head",
+        "hook": "Two weeks in, here is what I'd keep, what I'd drop, and what I'd start next.",
+        "idea": "Recap the 14 days as three verdicts, keep, drop and start, then invite viewers to vote on which habit to test next month."
+      }
     ]
   },
   {
     "niche": "Beauty",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Beauty",
-      "Video 2 about Beauty",
-      "Video 3 about Beauty",
-      "Video 4 about Beauty",
-      "Video 5 about Beauty",
-      "Video 6 about Beauty",
-      "Video 7 about Beauty"
-    ]
-  },
-  {
-    "niche": "Beauty",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Beauty",
-      "Video 2 about Beauty",
-      "Video 3 about Beauty",
-      "Video 4 about Beauty",
-      "Video 5 about Beauty",
-      "Video 6 about Beauty",
-      "Video 7 about Beauty"
-    ]
-  },
-  {
-    "niche": "Beauty",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Beauty",
-      "Video 2 about Beauty",
-      "Video 3 about Beauty",
-      "Video 4 about Beauty",
-      "Video 5 about Beauty",
-      "Video 6 about Beauty",
-      "Video 7 about Beauty"
-    ]
-  },
-  {
-    "niche": "Beauty",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Beauty",
-      "Video 2 about Beauty",
-      "Video 3 about Beauty",
-      "Video 4 about Beauty",
-      "Video 5 about Beauty",
-      "Video 6 about Beauty",
-      "Video 7 about Beauty"
-    ]
-  },
-  {
-    "niche": "Beauty",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Beauty",
-      "Video 2 about Beauty",
-      "Video 3 about Beauty",
-      "Video 4 about Beauty",
-      "Video 5 about Beauty",
-      "Video 6 about Beauty",
-      "Video 7 about Beauty"
-    ]
-  },
-  {
-    "niche": "Beauty",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Beauty",
-      "Video 2 about Beauty",
-      "Video 3 about Beauty",
-      "Video 4 about Beauty",
-      "Video 5 about Beauty",
-      "Video 6 about Beauty",
-      "Video 7 about Beauty"
-    ]
-  },
-  {
-    "niche": "Travel",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Travel",
-      "Video 2 about Travel",
-      "Video 3 about Travel",
-      "Video 4 about Travel",
-      "Video 5 about Travel",
-      "Video 6 about Travel",
-      "Video 7 about Travel"
-    ]
-  },
-  {
-    "niche": "Travel",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Travel",
-      "Video 2 about Travel",
-      "Video 3 about Travel",
-      "Video 4 about Travel",
-      "Video 5 about Travel",
-      "Video 6 about Travel",
-      "Video 7 about Travel"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Day one of my fourteen-day skin reset, and I'm starting with the product I hate most.",
+        "idea": "Introduce the series, show my bathroom shelf, and pick up the foaming cleanser I have overused. Promise a result on day fourteen and link the full routine card in the caption."
+      },
+      {
+        "day": 2,
+        "format": "Tutorial",
+        "hook": "Morning routine in under two minutes, and the sunscreen step is not optional.",
+        "idea": "Walk through cleanse, vitamin C, moisturizer, and sunscreen with a timer on screen. Show the two-finger sunscreen amount on camera and end on a reapply reminder."
+      },
+      {
+        "day": 3,
+        "format": "Myth-busting",
+        "hook": "Oily skin does not need to be stripped, and the foaming cleanser I hate is making it worse.",
+        "idea": "Compare the tight, squeaky feeling after the foam cleanser with a gentle gel. Show the redness on my cheeks at noon as the payoff, then switch to the gel for the rest of the series."
+      },
+      {
+        "day": 4,
+        "format": "Screen recording",
+        "hook": "I searched every ingredient in my moisturizer and found three I did not recognize.",
+        "idea": "Screen capture of an ingredient database search, with each term typed slowly. I explain what each one does, then set aside the product I would not repurchase."
+      },
+      {
+        "day": 5,
+        "format": "Before/After",
+        "hook": "Day five of the reset, and the texture under my eyes is already softer than before.",
+        "idea": "Side-by-side macro of the under-eye area from day zero and day five, same light, no filter. The single change is a basic peptide cream applied after moisturizer."
+      },
+      {
+        "day": 6,
+        "format": "Storytime",
+        "hook": "Last winter I broke out along my jawline every single week, and I finally found the cause.",
+        "idea": "Sit-down story with the phone on a tripod. I walk through the pillowcase, the phone screen, and a hair product that runs down my face, then reveal the one habit that cleared the jawline."
+      },
+      {
+        "day": 7,
+        "format": "Challenge",
+        "hook": "One week with no new products, only the bottles already on my shelf, and I'm logging every reaction.",
+        "idea": "Day-by-day log with a whiteboard-style tally on screen. Each clip shows one product in use and a one-line note on how the skin felt, ending with a calm, redness-free face on day seven."
+      },
+      {
+        "day": 8,
+        "format": "Comparison",
+        "hook": "Drugstore moisturizer versus a sixty dollar cream, and the results on day eight surprised me.",
+        "idea": "Split-face comparison on the jaw with one side per moisturizer, same amount, same time of day. A light pinch test shows the hydration difference, and the cost of each appears on screen at the end."
+      },
+      {
+        "day": 9,
+        "format": "Interview",
+        "hook": "Asking my dermatologist contact which ingredient I should stop buying, and the answer shocked me.",
+        "idea": "Guest dermatologist (with permission) on a stool in front of a plain wall. We go through my shelf one bottle at a time, and she names the one ingredient I overuse, shown on a lower-third card."
+      },
+      {
+        "day": 10,
+        "format": "Duet/Stitch response",
+        "hook": "Stitching the viral claim that retinol works in four days, because that is not what I saw.",
+        "idea": "Stitch the original clip, then cut to my own retinol week-one photos with the purging and dryness shown honestly. Close with a tip to start every other night and buffer with moisturizer."
+      },
+      {
+        "day": 11,
+        "format": "Tutorial",
+        "hook": "Layering retinol and vitamin C in the same routine can irritate you, so here is the schedule I use.",
+        "idea": "A calendar graphic on screen shows vitamin C on mornings and retinol on alternating nights. I demonstrate applying each with a timer, then show the weekly check-in photo at the end."
+      },
+      {
+        "day": 12,
+        "format": "Listicle",
+        "hook": "Five cheap skincare swaps that quietly upgrade the routine you already have.",
+        "idea": "Five numbered cards, each swap shown with its price and a 10-second before-and-after of the texture. The sunscreen I have kept since day two closes the list."
+      },
+      {
+        "day": 13,
+        "format": "Talking head",
+        "hook": "The three skincare products I would repurchase tomorrow, and the two I'd never buy again.",
+        "idea": "Direct to camera in the same chair as day one. I hold up each product, grade it, then drop the two losers into a bag to show the money they wasted."
+      },
+      {
+        "day": 14,
+        "format": "Before/After",
+        "hook": "Day fourteen results, same window light, and the one thing I'd tell my day one self.",
+        "idea": "Final before-and-after from the same spot in the same window light, then a recap of the routine in order with the product list on screen. I close with a text question asking viewers which routine they want next."
+      }
     ]
   },
   {
     "niche": "Travel",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Travel",
-      "Video 2 about Travel",
-      "Video 3 about Travel",
-      "Video 4 about Travel",
-      "Video 5 about Travel",
-      "Video 6 about Travel",
-      "Video 7 about Travel"
-    ]
-  },
-  {
-    "niche": "Travel",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Travel",
-      "Video 2 about Travel",
-      "Video 3 about Travel",
-      "Video 4 about Travel",
-      "Video 5 about Travel",
-      "Video 6 about Travel",
-      "Video 7 about Travel"
-    ]
-  },
-  {
-    "niche": "Travel",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Travel",
-      "Video 2 about Travel",
-      "Video 3 about Travel",
-      "Video 4 about Travel",
-      "Video 5 about Travel",
-      "Video 6 about Travel",
-      "Video 7 about Travel"
-    ]
-  },
-  {
-    "niche": "Travel",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Travel",
-      "Video 2 about Travel",
-      "Video 3 about Travel",
-      "Video 4 about Travel",
-      "Video 5 about Travel",
-      "Video 6 about Travel",
-      "Video 7 about Travel"
-    ]
-  },
-  {
-    "niche": "Gaming",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Gaming",
-      "Video 2 about Gaming",
-      "Video 3 about Gaming",
-      "Video 4 about Gaming",
-      "Video 5 about Gaming",
-      "Video 6 about Gaming",
-      "Video 7 about Gaming"
-    ]
-  },
-  {
-    "niche": "Gaming",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Gaming",
-      "Video 2 about Gaming",
-      "Video 3 about Gaming",
-      "Video 4 about Gaming",
-      "Video 5 about Gaming",
-      "Video 6 about Gaming",
-      "Video 7 about Gaming"
-    ]
-  },
-  {
-    "niche": "Gaming",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Gaming",
-      "Video 2 about Gaming",
-      "Video 3 about Gaming",
-      "Video 4 about Gaming",
-      "Video 5 about Gaming",
-      "Video 6 about Gaming",
-      "Video 7 about Gaming"
-    ]
-  },
-  {
-    "niche": "Gaming",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Gaming",
-      "Video 2 about Gaming",
-      "Video 3 about Gaming",
-      "Video 4 about Gaming",
-      "Video 5 about Gaming",
-      "Video 6 about Gaming",
-      "Video 7 about Gaming"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "I have 500 dollars and 14 days to plan the cheapest trip I can, and you get every step.",
+        "idea": "Talking head with the 500-dollar budget written on a sticky note stuck to the laptop. Preview the four hacks coming this week and tease tomorrow's flight search."
+      },
+      {
+        "day": 2,
+        "format": "Screen recording",
+        "hook": "Day two: the flight search trick that showed me a 38 percent cheaper fare in ten minutes.",
+        "idea": "Screen recording of the Google Flights date grid with flexible dates set to three days either side. Highlight the cheaper option and end on the fare difference in a text overlay."
+      },
+      {
+        "day": 3,
+        "format": "Tutorial",
+        "hook": "Day three, I booked a hotel for 61 dollars a night in a city where the listings all say 140.",
+        "idea": "Walk through sorting by price and switching to the map view to find places 15 minutes outside the center. Show the final confirmation with the total price before taxes circled."
+      },
+      {
+        "day": 4,
+        "format": "Listicle",
+        "hook": "Day four: three hotel fees that hide in the total price, and how to avoid all three.",
+        "idea": "Three numbered text cards for resort fees, cleaning fees, and card currency markup, each followed by one line on how to dodge it. Close by asking viewers which fee hit them hardest."
+      },
+      {
+        "day": 5,
+        "format": "Challenge",
+        "hook": "Day five, I am trying to fly to a new country for under 80 dollars, and it might not work.",
+        "idea": "Live fare tracker on screen while the creator searches nearby airports for the cheapest one-way fare. End with a poll asking viewers to pick the destination for the next attempt."
+      },
+      {
+        "day": 6,
+        "format": "Myth-busting",
+        "hook": "Day six, the myth that booking on a Tuesday is always cheapest, which I tested for a month.",
+        "idea": "Talking head with a simple chart of the fares logged over four weeks, showing no clear weekday pattern. Close with the one timing rule the data did support."
+      },
+      {
+        "day": 7,
+        "format": "Storytime",
+        "hook": "Day seven is the time I lost my wallet on a night bus, and it cost me a week of budget.",
+        "idea": "Storytime over night bus footage, starting at the moment the wallet goes missing and moving to the three steps that recovered the cards. End with the zip pouch the creator now wears under a shirt."
+      },
+      {
+        "day": 8,
+        "format": "Before/After",
+        "hook": "Day eight, same backpack, same trip, and a packing change that cut my bag from 14 kilos to 7.",
+        "idea": "Split-screen with the overstuffed bag on a scale reading 14 kilos on one side and 7 kilos on the other. End by listing the three items that got cut and why."
+      },
+      {
+        "day": 9,
+        "format": "POV",
+        "hook": "POV: it is Black Friday and the flight you wanted just dropped by 90 dollars.",
+        "idea": "Handheld POV checking the app at 7 a.m. on Black Friday with the fare alert notification on screen. The creator books it before the price can move and shows the confirmation."
+      },
+      {
+        "day": 10,
+        "format": "Comparison",
+        "hook": "Day ten: budget airline versus full-service on a Lisbon to Paris route, the real total side by side.",
+        "idea": "Side-by-side booking screens with bag fees, seat fees, and transfer time added to each total live on screen. End on the route where the cheaper ticket ends up costing more."
+      },
+      {
+        "day": 11,
+        "format": "Interview",
+        "hook": "Day eleven, I interviewed a hostel manager who told me which guests always end up overpaying.",
+        "idea": "Interview at the hostel bar counter with subtitles listing the three guest mistakes the manager describes. Ask viewers to share their own hostel fails in the comments."
+      },
+      {
+        "day": 12,
+        "format": "Talking head",
+        "hook": "Day twelve: flying home for the holidays on a budget, and the one date I would never pick.",
+        "idea": "Talking head with a printed calendar on the table, marking the cheapest and priciest days around the holiday week. End with a question asking viewers which day they are flying out."
+      },
+      {
+        "day": 13,
+        "format": "Screen recording",
+        "hook": "Day thirteen: my year-end travel review, with every trip I took and every dollar I spent.",
+        "idea": "Screen recap of a shared spreadsheet with each trip as a row and its total cost, then the creator circles the one trip worth repeating. Mention the free template in the bio."
+      },
+      {
+        "day": 14,
+        "format": "Challenge",
+        "hook": "Day fourteen, I am booking the whole trip I planned over two weeks, and the total is 487 dollars.",
+        "idea": "Checkout page screen recording followed by the full itinerary on screen, with a line-by-line breakdown that adds up to 487 dollars. Close with a New Year prompt asking viewers to book their own first trip."
+      }
     ]
   },
   {
     "niche": "Gaming",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Gaming",
-      "Video 2 about Gaming",
-      "Video 3 about Gaming",
-      "Video 4 about Gaming",
-      "Video 5 about Gaming",
-      "Video 6 about Gaming",
-      "Video 7 about Gaming"
-    ]
-  },
-  {
-    "niche": "Gaming",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Gaming",
-      "Video 2 about Gaming",
-      "Video 3 about Gaming",
-      "Video 4 about Gaming",
-      "Video 5 about Gaming",
-      "Video 6 about Gaming",
-      "Video 7 about Gaming"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Day one of posting about gaming, and I'm going to tell you the thing nobody says.",
+        "idea": "Introduce the channel, name the three things I'll post every week (tips, clips and setups), and promise a weekly speedrun attempt on camera."
+      },
+      {
+        "day": 2,
+        "format": "Tutorial",
+        "hook": "The one controller setting that makes every shooter feel smoother, and it's buried in menus.",
+        "idea": "Screen recording walking through the exact menu path, with a before and after of aim movement, and a closing line asking viewers which game they want fixed next."
+      },
+      {
+        "day": 3,
+        "format": "Listicle",
+        "hook": "Five free mobile games with no ads, no timers and no loot box traps.",
+        "idea": "Quick-cut clips of each game's first minute with a text card showing the one thing that made it stick, ending on my pick for a commute."
+      },
+      {
+        "day": 4,
+        "format": "Reaction",
+        "hook": "Breaking down my worst ranked loss from last week frame by frame, chat included.",
+        "idea": "Recording of the match with a pause at each misstep, a text card labeling the mistake, and a closing shot of the fix in the next game."
+      },
+      {
+        "day": 5,
+        "format": "Before/After",
+        "hook": "I'm turning a bedroom corner into a gaming nook for under two hundred dollars, and it starts today.",
+        "idea": "Time-lapse of the corner from empty to finished, with a running price tally overlay, ending on the lighting shot at night."
+      },
+      {
+        "day": 6,
+        "format": "Storytime",
+        "hook": "Last summer my gaming PC died two days before a tournament I'd already paid for.",
+        "idea": "Narrated story over clips of the broken machine and a borrowed laptop, ending with the one-week-later final run that changed how I back up my save files."
+      },
+      {
+        "day": 7,
+        "format": "Challenge",
+        "hook": "Seven days of only playing games under two gigabytes, and the results are not what I expected.",
+        "idea": "Daily clip with a storage counter in the corner showing each small download, ending with a ranked list of the three surprises."
+      },
+      {
+        "day": 8,
+        "format": "Interview",
+        "hook": "Sitting down with a longtime speedrunner to ask what her first record taught her.",
+        "idea": "Two-shot interview at a desk with lower-third captions, cutting to her speedrun clip whenever she describes a specific moment."
+      },
+      {
+        "day": 9,
+        "format": "Screen recording",
+        "hook": "Laggy games with decent specs usually come from background apps, and it takes two minutes to check.",
+        "idea": "Screen capture of the task manager sorted by memory usage with the top offender highlighted, then the frame counter before and after closing it."
+      },
+      {
+        "day": 10,
+        "format": "Talking head",
+        "hook": "Next Saturday I'm doing a ten-hour marathon stream, and you're all invited to pick the game.",
+        "idea": "Talking head teaser with the poll results on screen, a countdown in the corner, and a quick clip of last month's marathon highlights."
+      },
+      {
+        "day": 11,
+        "format": "Tutorial",
+        "hook": "Here's the mouse sensitivity math I use to switch between two games without retraining my hand.",
+        "idea": "Screen recording with the formula typed out, then a demo of the same flick in both games with the values shown on screen."
+      },
+      {
+        "day": 12,
+        "format": "Comparison",
+        "hook": "Free-to-play versus premium on mobile, and I tracked which one actually kept me playing.",
+        "idea": "Split screen of two phone sessions with a daily-minutes counter, and a final card naming the one I'd recommend to a friend."
+      },
+      {
+        "day": 13,
+        "format": "Myth-busting",
+        "hook": "Chasing a higher frame rate won't save you if your lowest frames are the real problem.",
+        "idea": "Overlay showing one-percent lows next to average FPS, with a spike highlighted during a fight and the fix shown after."
+      },
+      {
+        "day": 14,
+        "format": "Talking head",
+        "hook": "Fourteen days in, here's what I'd do differently if I started over tomorrow.",
+        "idea": "Recap talking head with a quick montage of the best clips from the two weeks, ending with a question asking which game to try next."
+      }
     ]
   },
   {
     "niche": "Food",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Food",
-      "Video 2 about Food",
-      "Video 3 about Food",
-      "Video 4 about Food",
-      "Video 5 about Food",
-      "Video 6 about Food",
-      "Video 7 about Food"
-    ]
-  },
-  {
-    "niche": "Food",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Food",
-      "Video 2 about Food",
-      "Video 3 about Food",
-      "Video 4 about Food",
-      "Video 5 about Food",
-      "Video 6 about Food",
-      "Video 7 about Food"
-    ]
-  },
-  {
-    "niche": "Food",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Food",
-      "Video 2 about Food",
-      "Video 3 about Food",
-      "Video 4 about Food",
-      "Video 5 about Food",
-      "Video 6 about Food",
-      "Video 7 about Food"
-    ]
-  },
-  {
-    "niche": "Food",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Food",
-      "Video 2 about Food",
-      "Video 3 about Food",
-      "Video 4 about Food",
-      "Video 5 about Food",
-      "Video 6 about Food",
-      "Video 7 about Food"
-    ]
-  },
-  {
-    "niche": "Food",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Food",
-      "Video 2 about Food",
-      "Video 3 about Food",
-      "Video 4 about Food",
-      "Video 5 about Food",
-      "Video 6 about Food",
-      "Video 7 about Food"
-    ]
-  },
-  {
-    "niche": "Food",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Food",
-      "Video 2 about Food",
-      "Video 3 about Food",
-      "Video 4 about Food",
-      "Video 5 about Food",
-      "Video 6 about Food",
-      "Video 7 about Food"
-    ]
-  },
-  {
-    "niche": "Real Estate",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Real Estate",
-      "Video 2 about Real Estate",
-      "Video 3 about Real Estate",
-      "Video 4 about Real Estate",
-      "Video 5 about Real Estate",
-      "Video 6 about Real Estate",
-      "Video 7 about Real Estate"
-    ]
-  },
-  {
-    "niche": "Real Estate",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Real Estate",
-      "Video 2 about Real Estate",
-      "Video 3 about Real Estate",
-      "Video 4 about Real Estate",
-      "Video 5 about Real Estate",
-      "Video 6 about Real Estate",
-      "Video 7 about Real Estate"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Day one of cooking every dinner at home for two weeks, and I am already tired.",
+        "idea": "Introduce the challenge with a fridge and pantry tour, then state the rules: no delivery, no takeout, and a 60 dollar budget. Payoff: a clear promise that viewers will follow the series."
+      },
+      {
+        "day": 2,
+        "format": "Tutorial",
+        "hook": "My first homemade dinner for this challenge is a three-ingredient pasta that takes ten minutes.",
+        "idea": "Show the full cook from boiling water to plate, timed on screen, with the cost of each ingredient overlaid. Payoff: the total cost of the dish under two dollars."
+      },
+      {
+        "day": 3,
+        "format": "Before/After",
+        "hook": "This fridge looked hopeless on Monday, and by Wednesday I had four meals planned.",
+        "idea": "Time-lapse of cleaning out the fridge and building a labeled meal grid on a whiteboard. Payoff: the finished grid with four dinners and a shopping list that fits the budget."
+      },
+      {
+        "day": 4,
+        "format": "Myth-busting",
+        "hook": "Stop buying expensive olive oil for frying, because the cheap bottle works just as well.",
+        "idea": "Blind taste test of two oils on fried eggs, with the reveal at the end and a short note on smoke point. Payoff: the cheaper bottle wins or ties, and the creator shows which oil to save for dressings."
+      },
+      {
+        "day": 5,
+        "format": "Storytime",
+        "hook": "The sauce broke in the pan, and I almost quit the challenge on day five.",
+        "idea": "Walk through the failed emulsion, show the rescue with a spoonful of cold water and whisking, and end with the lesson learned. Payoff: a rescued sauce and a commitment to keep going."
+      },
+      {
+        "day": 6,
+        "format": "Challenge",
+        "hook": "Every dinner tonight has to use ingredients I already own, no exceptions.",
+        "idea": "Open the cupboard, pick three random items, cook on camera, and rate the result out of ten. Payoff: a finished dish scored on screen and a viewer vote on the next pick."
+      },
+      {
+        "day": 7,
+        "format": "Listicle",
+        "hook": "Four cheap proteins that cost less per serving than a cup of coffee.",
+        "idea": "Four quick cards covering eggs, lentils, canned tuna, and chicken thighs, each with the price per serving on screen. Payoff: a saved list of proteins for the rest of the challenge."
+      },
+      {
+        "day": 8,
+        "format": "Duet/Stitch response",
+        "hook": "Someone said meal prep is a waste of money, so I priced it out against takeout.",
+        "idea": "Stitch the original claim, then show a spreadsheet comparing one week of prepped lunches with delivery orders. Payoff: the prepped week costs about a third of the delivery week."
+      },
+      {
+        "day": 9,
+        "format": "Reaction",
+        "hook": "Watching my viewers' pantry photos and building dinners from what they sent.",
+        "idea": "Reaction to three submitted pantry photos, then a fast cook of the best one with the viewer credited on screen. Payoff: a finished dinner built from a stranger's shelf."
+      },
+      {
+        "day": 10,
+        "format": "Day in the life",
+        "hook": "A Thursday in my kitchen when three recipes have to finish before pickup at six.",
+        "idea": "Timeline with clock overlays: prep at 4, oven at 4:40, dinner on the table at 5:55. Payoff: the table set with everything done and the kitchen still clean."
+      },
+      {
+        "day": 11,
+        "format": "Interview",
+        "hook": "I asked my neighbor who runs a food truck how she plans a whole week of meals.",
+        "idea": "Sit-down chat over a cutting board, then a quick demo of her Sunday prep shortcut. Payoff: a weekly planning method viewers can copy in an hour."
+      },
+      {
+        "day": 12,
+        "format": "Voiceover B-roll",
+        "hook": "This week's grocery haul, bag by bag, with the exact price on every item.",
+        "idea": "Overhead shots of the haul with voiceover itemizing costs, ending on the total against the 60 dollar budget. Payoff: the budget met with money left over for one treat."
+      },
+      {
+        "day": 13,
+        "format": "POV",
+        "hook": "POV: you finish the challenge with two weeks of dinners and a grocery total under budget.",
+        "idea": "First-person camera walks through the stocked pantry, then the final receipt is revealed on screen. Payoff: the total under budget and a question asking viewers what to cook next."
+      },
+      {
+        "day": 14,
+        "format": "Talking head",
+        "hook": "Two weeks in, here is the one habit that saved me the most money.",
+        "idea": "Recap the top habit, show the before-and-after receipts, and invite viewers to follow for part two. Payoff: a clear next step that turns the series into a follow-up."
+      }
     ]
   },
   {
     "niche": "Real Estate",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Real Estate",
-      "Video 2 about Real Estate",
-      "Video 3 about Real Estate",
-      "Video 4 about Real Estate",
-      "Video 5 about Real Estate",
-      "Video 6 about Real Estate",
-      "Video 7 about Real Estate"
-    ]
-  },
-  {
-    "niche": "Real Estate",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Real Estate",
-      "Video 2 about Real Estate",
-      "Video 3 about Real Estate",
-      "Video 4 about Real Estate",
-      "Video 5 about Real Estate",
-      "Video 6 about Real Estate",
-      "Video 7 about Real Estate"
-    ]
-  },
-  {
-    "niche": "Real Estate",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Real Estate",
-      "Video 2 about Real Estate",
-      "Video 3 about Real Estate",
-      "Video 4 about Real Estate",
-      "Video 5 about Real Estate",
-      "Video 6 about Real Estate",
-      "Video 7 about Real Estate"
-    ]
-  },
-  {
-    "niche": "Real Estate",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Real Estate",
-      "Video 2 about Real Estate",
-      "Video 3 about Real Estate",
-      "Video 4 about Real Estate",
-      "Video 5 about Real Estate",
-      "Video 6 about Real Estate",
-      "Video 7 about Real Estate"
-    ]
-  },
-  {
-    "niche": "Parenting",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Parenting",
-      "Video 2 about Parenting",
-      "Video 3 about Parenting",
-      "Video 4 about Parenting",
-      "Video 5 about Parenting",
-      "Video 6 about Parenting",
-      "Video 7 about Parenting"
-    ]
-  },
-  {
-    "niche": "Parenting",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Parenting",
-      "Video 2 about Parenting",
-      "Video 3 about Parenting",
-      "Video 4 about Parenting",
-      "Video 5 about Parenting",
-      "Video 6 about Parenting",
-      "Video 7 about Parenting"
-    ]
-  },
-  {
-    "niche": "Parenting",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Parenting",
-      "Video 2 about Parenting",
-      "Video 3 about Parenting",
-      "Video 4 about Parenting",
-      "Video 5 about Parenting",
-      "Video 6 about Parenting",
-      "Video 7 about Parenting"
-    ]
-  },
-  {
-    "niche": "Parenting",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Parenting",
-      "Video 2 about Parenting",
-      "Video 3 about Parenting",
-      "Video 4 about Parenting",
-      "Video 5 about Parenting",
-      "Video 6 about Parenting",
-      "Video 7 about Parenting"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "I have helped 40 families buy homes, and most of them made the same first mistake.",
+        "idea": "Creator introduces themselves at a kitchen table with a folder of closing documents, names the mistake (house hunting before getting pre-approved) and promises one real deal breakdown a day for the next two weeks."
+      },
+      {
+        "day": 2,
+        "format": "Tutorial",
+        "hook": "Here is the budget check that tells you what you can afford before any agent calls you.",
+        "idea": "Screen recording of a simple budget sheet with monthly take-home pay, existing debts, the 28 percent housing rule as a starting point and a rough property tax line; the caption links a free copy of the template."
+      },
+      {
+        "day": 3,
+        "format": "Myth-busting",
+        "hook": "Myth: you have to wait for a price drop before making an offer in a slow market.",
+        "idea": "Creator holds up two printed listings, explains how days on market and seller motivation signals change the offer, and shows a fair offer with a clean inspection contingency, ending with the question to ask the listing agent."
+      },
+      {
+        "day": 4,
+        "format": "Home tour",
+        "hook": "Touring a 1960s split-level with its original kitchen and telling you what I would fix first.",
+        "idea": "Handheld walkthrough that points out the original tile, an old wiring panel and a cracked window sill, then puts rough costs on two repairs and ranks which ones can wait until after move-in."
+      },
+      {
+        "day": 5,
+        "format": "Storytime",
+        "hook": "The offer I almost sent that would have cost us the house, and the one text that saved it.",
+        "idea": "Creator narrates a near miss in a bidding war: an offer with a short inspection window, then a revised offer with a full contingency after a call with the lender, with the text message shown on screen."
+      },
+      {
+        "day": 6,
+        "format": "Day in the life",
+        "hook": "A Tuesday as a rental manager with 38 units and one phone that never stops ringing.",
+        "idea": "Vlog covering a tenant maintenance call, a lease renewal draft, a late rent text and a unit walkthrough; the day ends with a 12-minute routine that clears the backlog and sets up tomorrow."
+      },
+      {
+        "day": 7,
+        "format": "Listicle",
+        "hook": "Five things a landlord will ask you in the first 60 seconds of a rental showing.",
+        "idea": "Numbered on-screen cards covering income multiple, pets, length of stay, references and move-in date, each with a quick answer tip; the final card offers a printable one-page checklist."
+      },
+      {
+        "day": 8,
+        "format": "Before/After",
+        "hook": "Before and after a $1,200 kitchen refresh on a rental that never got a second look.",
+        "idea": "Split screen of an old rental kitchen with peeling cabinet paint, new hardware, a painted backsplash and under-cabinet LEDs, then the new listing photos and the number of showings booked the following week."
+      },
+      {
+        "day": 9,
+        "format": "Challenge",
+        "hook": "Can I save 20 percent down in 12 months on a 70,000 dollar salary? Day one numbers.",
+        "idea": "Creator opens a savings tracker with a monthly target, shows the first deposit and the cuts they made to get there, and sets up a public update schedule for the rest of the year."
+      },
+      {
+        "day": 10,
+        "format": "Interview",
+        "hook": "I asked a title company closer what has gone wrong at the closing table this year.",
+        "idea": "Sit-down with a closer and quick caption cuts; she names three common surprises (wire fraud warnings, last-minute payoff letters, missing HOA documents) and the creator shows how to prevent each one."
+      },
+      {
+        "day": 11,
+        "format": "Duet/Stitch response",
+        "hook": "Stitching this because the claim that renting is throwing money away ignores one number.",
+        "idea": "Creator stitches a clip calling renting wasted money, then builds a five-year comparison on screen covering rent, buying costs and the return on the down payment, and asks viewers which assumption they would change."
+      },
+      {
+        "day": 12,
+        "format": "Voiceover B-roll",
+        "hook": "Thanksgiving weekend open houses are emptier, and that is exactly why serious buyers should go.",
+        "idea": "Silent B-roll of a holiday weekend open house with hot cider on the counter, a neighbor walking a dog and a quiet hallway; the voiceover explains why fewer crowds mean better conversations with the seller's agent."
+      },
+      {
+        "day": 13,
+        "format": "Reaction",
+        "hook": "Reacting to a Black Friday lender ad that promises free closing costs, with the fine print on screen.",
+        "idea": "Creator plays the ad, pauses on the fine print that ties the lender credit to a higher rate, then rebuilds the comparison with a real loan estimate so viewers can see the true total cost."
+      },
+      {
+        "day": 14,
+        "format": "Talking head",
+        "hook": "Here is my year-end review of every rental expense, and the one line that surprised me most.",
+        "idea": "Creator opens a spreadsheet with year totals for repairs, insurance, property tax and vacancy, highlights the surprise line, and previews the New Year plan with a follow for part two."
+      }
     ]
   },
   {
     "niche": "Parenting",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Parenting",
-      "Video 2 about Parenting",
-      "Video 3 about Parenting",
-      "Video 4 about Parenting",
-      "Video 5 about Parenting",
-      "Video 6 about Parenting",
-      "Video 7 about Parenting"
-    ]
-  },
-  {
-    "niche": "Parenting",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Parenting",
-      "Video 2 about Parenting",
-      "Video 3 about Parenting",
-      "Video 4 about Parenting",
-      "Video 5 about Parenting",
-      "Video 6 about Parenting",
-      "Video 7 about Parenting"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Day one of my new rule: no phones at the dinner table, and I go first.",
+        "idea": "Introduce the rule and why I am starting with myself. Show the phone going in a drawer and ask viewers to try it for one week."
+      },
+      {
+        "day": 2,
+        "format": "Tutorial",
+        "hook": "Tutorial: a bedtime script I use so my five year old stops asking for water.",
+        "idea": "Phone screen recording of the script in a notes app, read aloud as my kid tests every excuse. Ends with her asleep at 8:05 p.m."
+      },
+      {
+        "day": 3,
+        "format": "Reaction",
+        "hook": "Reaction: the advice my pediatrician gave me felt too strict at first.",
+        "idea": "Replay the moment the pediatrician said it, then show the sleep log from the first two weeks of trying it. Ends with the log that proved it worked."
+      },
+      {
+        "day": 4,
+        "format": "Myth-busting",
+        "hook": "Myth-busting: nursery themes do nothing for baby sleep, and I have proof.",
+        "idea": "Side-by-side shots of a themed nursery and a plain one, with a sleep log for each. Ends with both logs showing nearly identical nap lengths."
+      },
+      {
+        "day": 5,
+        "format": "POV",
+        "hook": "POV: your partner says they will handle bedtime, and it is 9:40 p.m. already.",
+        "idea": "Handheld shot of the clock and a partner on the couch, then cut to the kid in the hallway asking for a drink. Ends with the two of you tag-teaming the next night."
+      },
+      {
+        "day": 6,
+        "format": "Challenge",
+        "hook": "Challenge: no sugar cereal in our house for two weeks, and the kids are judging me.",
+        "idea": "Pantry walkthrough with the cereal box gone, the kids' reactions on camera, and the breakfast swap we tested. Ends with the youngest asking for oatmeal with cinnamon."
+      },
+      {
+        "day": 7,
+        "format": "Day in the life",
+        "hook": "Dad of two shifts: a day with a newborn and a preschooler, zero breaks.",
+        "idea": "Quick cuts from 6 a.m. to 8 p.m. showing bottle prep, a sandwich eaten standing up, and a five-minute nap in the car. Ends with the one moment of quiet on the porch."
+      },
+      {
+        "day": 8,
+        "format": "Interview",
+        "hook": "Interview with my seven year old about the one chore she secretly likes.",
+        "idea": "Two-shot at the kitchen table with her answering questions while I keep a straight face. Ends with her picking the chore for the family chart."
+      },
+      {
+        "day": 9,
+        "format": "Before/After",
+        "hook": "Morning routine math: forty-five minutes of yelling dropped to twelve once we added a timer.",
+        "idea": "Split screen: a clock at 8:40 with a crying kid on the left, the same clock with the timer on the table and kids at the door on the right. Ends with the front door closing at 8:12."
+      },
+      {
+        "day": 10,
+        "format": "Voiceover B-roll",
+        "hook": "Voiceover B-roll: my kid's first two weeks of soccer, from the car ride to the cone drills.",
+        "idea": "Clips of the car ride, the warmups, and the wobbly first goal, narrated like a sports recap. Ends with the kid asking to do it again next Saturday."
+      },
+      {
+        "day": 11,
+        "format": "Duet/Stitch response",
+        "hook": "Duet with a mom who says her toddler never throws food, and I have a video.",
+        "idea": "Split screen: her clip on top, my feeding tray footage below with a running count of thrown pieces. Ends with my final number and an invite for viewers to post theirs."
+      },
+      {
+        "day": 12,
+        "format": "Screen recording",
+        "hook": "Screen recording of the shared family calendar my partner and I use, color-coded by kid.",
+        "idea": "Scroll through the calendar with each kid's color: swim pickup, dentist, and the reminder that saved our Tuesday. Ends with a link to the template in my bio."
+      },
+      {
+        "day": 13,
+        "format": "Listicle",
+        "hook": "Listicle: five low-prep snacks that my picky eater has actually finished.",
+        "idea": "Each snack on a plate with a tally of bites from my picky eater. Ends with the one that got a clean plate and a reaction shot from the kid."
+      },
+      {
+        "day": 14,
+        "format": "Talking head",
+        "hook": "Two weeks in: here is what I would tell anyone starting this with a toddler.",
+        "idea": "Recap of the 14 days with the three habits that stuck, then a question asking viewers which habit they want covered next. Ends with a preview of the next series."
+      }
     ]
   },
   {
     "niche": "Education",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Education",
-      "Video 2 about Education",
-      "Video 3 about Education",
-      "Video 4 about Education",
-      "Video 5 about Education",
-      "Video 6 about Education",
-      "Video 7 about Education"
-    ]
-  },
-  {
-    "niche": "Education",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Education",
-      "Video 2 about Education",
-      "Video 3 about Education",
-      "Video 4 about Education",
-      "Video 5 about Education",
-      "Video 6 about Education",
-      "Video 7 about Education"
-    ]
-  },
-  {
-    "niche": "Education",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Education",
-      "Video 2 about Education",
-      "Video 3 about Education",
-      "Video 4 about Education",
-      "Video 5 about Education",
-      "Video 6 about Education",
-      "Video 7 about Education"
-    ]
-  },
-  {
-    "niche": "Education",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Education",
-      "Video 2 about Education",
-      "Video 3 about Education",
-      "Video 4 about Education",
-      "Video 5 about Education",
-      "Video 6 about Education",
-      "Video 7 about Education"
-    ]
-  },
-  {
-    "niche": "Education",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Education",
-      "Video 2 about Education",
-      "Video 3 about Education",
-      "Video 4 about Education",
-      "Video 5 about Education",
-      "Video 6 about Education",
-      "Video 7 about Education"
-    ]
-  },
-  {
-    "niche": "Education",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Education",
-      "Video 2 about Education",
-      "Video 3 about Education",
-      "Video 4 about Education",
-      "Video 5 about Education",
-      "Video 6 about Education",
-      "Video 7 about Education"
-    ]
-  },
-  {
-    "niche": "DIY",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about DIY",
-      "Video 2 about DIY",
-      "Video 3 about DIY",
-      "Video 4 about DIY",
-      "Video 5 about DIY",
-      "Video 6 about DIY",
-      "Video 7 about DIY"
-    ]
-  },
-  {
-    "niche": "DIY",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about DIY",
-      "Video 2 about DIY",
-      "Video 3 about DIY",
-      "Video 4 about DIY",
-      "Video 5 about DIY",
-      "Video 6 about DIY",
-      "Video 7 about DIY"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Starting today I'm running a 14-day study reset, and day one is the hardest.",
+        "idea": "Creator sits at a cleared desk, explains the reset rules, and sets a 25-minute timer. Ends with the blank timer and a photo of the messy desk they just cleared."
+      },
+      {
+        "day": 2,
+        "format": "Screen recording",
+        "hook": "Show my cluttered notes folder, then sort it by subject in under ten minutes.",
+        "idea": "Screen recording of a notes folder with 300 untitled files, sorted into subject folders with a naming rule. Payoff: a single folder per course, with the search bar used to find a lecture in seconds."
+      },
+      {
+        "day": 3,
+        "format": "Tutorial",
+        "hook": "Build a one-page cheat sheet with three columns, and never reread the textbook again.",
+        "idea": "Creator builds a one-page cheat sheet from a single chapter, with questions in the left column and answers in the right. Ends with the creator covering the answers and quizzing themselves."
+      },
+      {
+        "day": 4,
+        "format": "Myth-busting",
+        "hook": "Myth: a 20-minute nap between study sessions makes you lazy, right? Wrong.",
+        "idea": "Creator tests a nap between two study sessions against no nap, with quiz scores recorded for each. Payoff: the nap group's score shown on screen with a short explanation of why."
+      },
+      {
+        "day": 5,
+        "format": "Challenge",
+        "hook": "I'm doing one practice question per hour for the whole day, and I'll show every wrong answer.",
+        "idea": "Creator logs each hourly practice question on a whiteboard, with wrong answers circled in red. Ends with a count of wrong answers and the topic they cluster around."
+      },
+      {
+        "day": 6,
+        "format": "Talking head",
+        "hook": "The fastest way to fix a bad grade is to find the one topic costing you the most.",
+        "idea": "Creator pulls up a graded test, sorts every missed question by topic, and circles the one topic with the most points lost. Ends with a plan to spend the next three days on that topic only."
+      },
+      {
+        "day": 7,
+        "format": "Before/After",
+        "hook": "Before forty flashcards I never looked at. After twelve cards I review every morning.",
+        "idea": "Creator shows the old 40-card deck, then cuts it to the 12 cards they actually miss, reviewed on a phone at breakfast. Payoff: a streak counter on screen after one week."
+      },
+      {
+        "day": 8,
+        "format": "Interview",
+        "hook": "My study group confessed what they wish they had known in first year.",
+        "idea": "Creator films the study group around a table, asking each member for one thing they wish they had known. Cuts between answers and ends with a shared list of three tips."
+      },
+      {
+        "day": 9,
+        "format": "Voiceover B-roll",
+        "hook": "Walking through the campus at 7 a.m., this is what a real study routine looks like.",
+        "idea": "Morning B-roll of the walk to the library, coffee, and the first hour of reading, with the voiceover naming each step of the routine. Ends with the creator closing the laptop at the end of the hour."
+      },
+      {
+        "day": 10,
+        "format": "Reaction",
+        "hook": "Opening my graded essay on camera, and the red ink is worse than I expected.",
+        "idea": "Creator opens the graded essay on camera, reads the professor's comments aloud, and sorts them into structure and content fixes. Ends with the first paragraph rewritten on screen."
+      },
+      {
+        "day": 11,
+        "format": "Duet/Stitch response",
+        "hook": "Stitching the study advice that says cramming works, with my own grade data.",
+        "idea": "Stitches a viral claim that cramming beats spacing, then shows grades from a crammed exam beside a spaced-review exam. Payoff: the creator asks viewers to share their own scores in the comments."
+      },
+      {
+        "day": 12,
+        "format": "Storytime",
+        "hook": "Week two, I finally told my roommate I need silence from 8 to 10 every night.",
+        "idea": "Creator tells the story of the awkward conversation with a roommate, then shows the posted quiet-hours schedule on the door. Ends with the first quiet night recorded on a timer."
+      },
+      {
+        "day": 13,
+        "format": "Day in the life",
+        "hook": "Final week, a full day of exams, library shifts, and a 9 p.m. review group.",
+        "idea": "Timelapse of a full finals-week day: exam in the morning, library shift at noon, review group at night, and a checklist crossed off throughout. Ends with the creator going to bed before midnight."
+      },
+      {
+        "day": 14,
+        "format": "Listicle",
+        "hook": "Five things I'll keep doing after finals, and one habit I'm dropping for good.",
+        "idea": "Creator counts down five study habits to keep for next semester, each with a 10-second clip of the habit in action. Ends with the one habit dropped and the reason on screen."
+      }
     ]
   },
   {
     "niche": "DIY",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about DIY",
-      "Video 2 about DIY",
-      "Video 3 about DIY",
-      "Video 4 about DIY",
-      "Video 5 about DIY",
-      "Video 6 about DIY",
-      "Video 7 about DIY"
-    ]
-  },
-  {
-    "niche": "DIY",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about DIY",
-      "Video 2 about DIY",
-      "Video 3 about DIY",
-      "Video 4 about DIY",
-      "Video 5 about DIY",
-      "Video 6 about DIY",
-      "Video 7 about DIY"
-    ]
-  },
-  {
-    "niche": "DIY",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about DIY",
-      "Video 2 about DIY",
-      "Video 3 about DIY",
-      "Video 4 about DIY",
-      "Video 5 about DIY",
-      "Video 6 about DIY",
-      "Video 7 about DIY"
-    ]
-  },
-  {
-    "niche": "DIY",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about DIY",
-      "Video 2 about DIY",
-      "Video 3 about DIY",
-      "Video 4 about DIY",
-      "Video 5 about DIY",
-      "Video 6 about DIY",
-      "Video 7 about DIY"
-    ]
-  },
-  {
-    "niche": "Career",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Career",
-      "Video 2 about Career",
-      "Video 3 about Career",
-      "Video 4 about Career",
-      "Video 5 about Career",
-      "Video 6 about Career",
-      "Video 7 about Career"
-    ]
-  },
-  {
-    "niche": "Career",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Career",
-      "Video 2 about Career",
-      "Video 3 about Career",
-      "Video 4 about Career",
-      "Video 5 about Career",
-      "Video 6 about Career",
-      "Video 7 about Career"
-    ]
-  },
-  {
-    "niche": "Career",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Career",
-      "Video 2 about Career",
-      "Video 3 about Career",
-      "Video 4 about Career",
-      "Video 5 about Career",
-      "Video 6 about Career",
-      "Video 7 about Career"
-    ]
-  },
-  {
-    "niche": "Career",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Career",
-      "Video 2 about Career",
-      "Video 3 about Career",
-      "Video 4 about Career",
-      "Video 5 about Career",
-      "Video 6 about Career",
-      "Video 7 about Career"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Starting a two week DIY series, and day one is the easiest fix I could find in my house.",
+        "idea": "Creator at the front door explains the plan, then tightens a loose door handle with one screwdriver in under two minutes. Payoff: the door stops rattling, and the creator shows viewers how to check their own."
+      },
+      {
+        "day": 2,
+        "format": "Tutorial",
+        "hook": "Replace a cracked outlet cover in five minutes, and turn off the breaker before you touch anything.",
+        "idea": "Overhead shot of the labeled breaker panel, a voltage tester confirming the outlet is dead, then the cover swapped. Payoff: the new cover sits flush against the wall with no gap."
+      },
+      {
+        "day": 3,
+        "format": "Before/After",
+        "hook": "Day three of the series: a scratched coffee table that I'll fix with a crayon and a hair dryer.",
+        "idea": "Close-up of the white scratch, then a matching wax crayon rubbed into the groove and buffed with a hair dryer for heat. Payoff: the scratch vanishes under the lamp light."
+      },
+      {
+        "day": 4,
+        "format": "Myth-busting",
+        "hook": "People swear wood glue beats screws, but only if you clamp it for an hour.",
+        "idea": "Two shelf brackets, one glued only and one screwed, then sandbags stacked on each to test the hold. Payoff: the glue-only bracket cracks first while the screwed one holds."
+      },
+      {
+        "day": 5,
+        "format": "Challenge",
+        "hook": "Six kitchen cabinet doors, one afternoon, and zero chemical stripper, so let's see how far I get.",
+        "idea": "Timelapse of the doors on sawhorses, each panel scraped and heat-gunned with a running count on screen. Payoff: five doors are done by sunset and the sixth one shows the real finish under the light."
+      },
+      {
+        "day": 6,
+        "format": "Storytime",
+        "hook": "The bathroom fan made a noise for two years until I found this one thing in the housing.",
+        "idea": "Story narrated over a close-up of the dusty fan grille, then the creator pulls the cover and finds a bent blade with lint jammed in the housing. Payoff: the fan runs silent after a vacuum and a drop of oil."
+      },
+      {
+        "day": 7,
+        "format": "Listicle",
+        "hook": "Four drywall repairs you can finish before your coffee gets cold, ranked from easiest to hardest.",
+        "idea": "Each repair shown with a number overlay, from a nail pop to a dime-sized hole to a palm-sized patch. Payoff: the ranked list ends with the palm-sized patch finished in under twenty minutes."
+      },
+      {
+        "day": 8,
+        "format": "Tutorial",
+        "hook": "Making a simple pine shelf with three cuts, two screws, and zero fancy joinery.",
+        "idea": "Top-down shots of the speed square marking, the cuts, then screws going into pre-drilled holes before the shelf sits on its brackets. Payoff: the shelf is level and holds a stack of books by the end."
+      },
+      {
+        "day": 9,
+        "format": "POV",
+        "hook": "POV: the used circular saw you bought has a guard stuck halfway open.",
+        "idea": "Handheld camera on the workbench with the saw unplugged while the guard is pried loose, cleaned, and oiled. Payoff: the guard snaps closed clean on the test."
+      },
+      {
+        "day": 10,
+        "format": "Duet/Stitch response",
+        "hook": "Responding to the comment that says a light fixture swap needs an electrician every time.",
+        "idea": "Clip of the comment on screen, then the creator kills the breaker, confirms the wires are dead with a non-contact tester, and swaps the fixture. Payoff: the new light turns on, and the creator explains when a licensed pro is worth the cost."
+      },
+      {
+        "day": 11,
+        "format": "Reaction",
+        "hook": "Watching a viral floor rebuild where the guy skipped one check, and you can see why it sags.",
+        "idea": "Reaction frame of the bouncing floor clip, then the creator measures the joist spacing and shows the missing blocking. Payoff: the creator adds the blocking and the floor stops bouncing when they jump on it."
+      },
+      {
+        "day": 12,
+        "format": "Before/After",
+        "hook": "Kitchen backsplash for under one hundred dollars, and I'm using peel-and-stick tile on purpose.",
+        "idea": "Wide shot of the bare wall, then tiles going up against a level line with a utility knife cut around the outlet. Payoff: the reveal under the under-cabinet light with the receipt total on screen."
+      },
+      {
+        "day": 13,
+        "format": "Tutorial",
+        "hook": "Holiday gift idea: a wall-mounted key hook made from one barn board and two brass hooks.",
+        "idea": "Hands cutting the board to length, the edges sanded smooth, then the brass hooks screwed in at even spacing. Payoff: the finished hook gets wrapped in kraft paper with the materials cost on screen, under twelve dollars."
+      },
+      {
+        "day": 14,
+        "format": "Talking head",
+        "hook": "Year-end recap: every project I finished this year, and the one I'm starting on January first.",
+        "idea": "Talking head at the workbench with a stack of finished project photos behind, then a sticky note with the January project written on it. Payoff: the creator reveals the next build and asks viewers to vote on the next step."
+      }
     ]
   },
   {
     "niche": "Career",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Career",
-      "Video 2 about Career",
-      "Video 3 about Career",
-      "Video 4 about Career",
-      "Video 5 about Career",
-      "Video 6 about Career",
-      "Video 7 about Career"
-    ]
-  },
-  {
-    "niche": "Career",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Career",
-      "Video 2 about Career",
-      "Video 3 about Career",
-      "Video 4 about Career",
-      "Video 5 about Career",
-      "Video 6 about Career",
-      "Video 7 about Career"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Day one of forty days of job searching, and my resume is already a mess.",
+        "idea": "Set the baseline: show the current resume on screen, the spreadsheet with zero applications, and the three goals for the next two weeks. Ends with a promise to post the tracker every Sunday."
+      },
+      {
+        "day": 2,
+        "format": "Screen recording",
+        "hook": "Tearing apart a stranger's resume while my coffee gets cold.",
+        "idea": "Viewers send resumes in the comments and I pick one, marking weak verbs in red and adding numbers in green on screen. Payoff: the before and after of the same resume, with the top third rewritten."
+      },
+      {
+        "day": 3,
+        "format": "Tutorial",
+        "hook": "Here is the exact keyword method I use to pass resume filters in ten minutes.",
+        "idea": "Step by step on screen: copy the job post, paste it into a doc, mark the five repeated nouns, and place each one in the summary and the first bullet. Ends with the final version and a reminder to never fake a skill."
+      },
+      {
+        "day": 4,
+        "format": "Challenge",
+        "hook": "Sending one cold message to a hiring manager every morning this week.",
+        "idea": "Show the template, the send button, and the daily reply tally. Day seven ends with the count of replies and the one that asked for a call."
+      },
+      {
+        "day": 5,
+        "format": "Storytime",
+        "hook": "Last spring a recruiter ghosted me after three rounds, and it taught me this.",
+        "idea": "Storytime with the timeline on screen: application, phone screen, two interviews, then silence. The payoff is the follow up message I now send on day seven and why it works."
+      },
+      {
+        "day": 6,
+        "format": "Interview",
+        "hook": "Mock interview day: I answer the question everyone fumbles, Tell me about yourself.",
+        "idea": "Filmed with a friend as the interviewer. Two takes: the messy first answer with filler words captioned, then the 60 second version built on past, present, and future. Ends with the second take in full."
+      },
+      {
+        "day": 7,
+        "format": "Myth-busting",
+        "hook": "Myth: you should always apply within 24 hours of a job posting going live.",
+        "idea": "Show the posting timestamp and the apply button, then the reply I got from a role I applied to on day nine. Closes with three signs that a posting is still active."
+      },
+      {
+        "day": 8,
+        "format": "Split screen",
+        "hook": "Two cover letters, one job post, and only one of them made the shortlist.",
+        "idea": "Split screen of a generic draft and a version with the company name and one specific project line. Scroll both in real time and tap the version the recruiter would pick."
+      },
+      {
+        "day": 9,
+        "format": "Reaction",
+        "hook": "Reading the strangest recruiter messages I received this week, one line at a time.",
+        "idea": "Phone screen recording with the message on top and my notes on the bottom. Keep the funniest one, then show the reply that got a real call the next morning."
+      },
+      {
+        "day": 10,
+        "format": "Q&A",
+        "hook": "Q and A time: you asked how to explain a six year gap, so here is my answer.",
+        "idea": "Read the viewer question on screen, then answer in 45 seconds: the gap as one sentence, the skill I kept sharp, and the bridge into the role. Ends by pinning the best comment with a follow up question."
+      },
+      {
+        "day": 11,
+        "format": "Day in the life",
+        "hook": "A day in the life of a laid off designer who applies to ten jobs before lunch.",
+        "idea": "Vlog from 9 AM to 6 PM: coffee, tailoring two applications, an afternoon networking coffee chat, and dinner with a notebook of contacts. Payoff: three new names and one warm intro."
+      },
+      {
+        "day": 12,
+        "format": "Screen recording",
+        "hook": "My counter offer was 15 percent higher, and here is the email that got a yes.",
+        "idea": "Read the email on screen line by line: the thank you, the number, the reason based on the market range I found, and the question about the start date. Ends with the reply I got and three mistakes to avoid."
+      },
+      {
+        "day": 13,
+        "format": "Talking head",
+        "hook": "Two weeks ago I said I would post every step, so here is what changed.",
+        "idea": "Direct to camera with the tracker on screen: the number of applications, the replies, and the two interviews. Tells viewers which lesson changed the plan and what I will test next week."
+      },
+      {
+        "day": 14,
+        "format": "Q&A",
+        "hook": "Final day of the challenge, and I am answering the career questions you sent me.",
+        "idea": "Read the five top questions from the comments, answer each in under 30 seconds, and close by asking what they want to change next. Pin the thread so the next challenge starts with their input."
+      }
     ]
   },
   {
     "niche": "Photography",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Photography",
-      "Video 2 about Photography",
-      "Video 3 about Photography",
-      "Video 4 about Photography",
-      "Video 5 about Photography",
-      "Video 6 about Photography",
-      "Video 7 about Photography"
-    ]
-  },
-  {
-    "niche": "Photography",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Photography",
-      "Video 2 about Photography",
-      "Video 3 about Photography",
-      "Video 4 about Photography",
-      "Video 5 about Photography",
-      "Video 6 about Photography",
-      "Video 7 about Photography"
-    ]
-  },
-  {
-    "niche": "Photography",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Photography",
-      "Video 2 about Photography",
-      "Video 3 about Photography",
-      "Video 4 about Photography",
-      "Video 5 about Photography",
-      "Video 6 about Photography",
-      "Video 7 about Photography"
-    ]
-  },
-  {
-    "niche": "Photography",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Photography",
-      "Video 2 about Photography",
-      "Video 3 about Photography",
-      "Video 4 about Photography",
-      "Video 5 about Photography",
-      "Video 6 about Photography",
-      "Video 7 about Photography"
-    ]
-  },
-  {
-    "niche": "Photography",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Photography",
-      "Video 2 about Photography",
-      "Video 3 about Photography",
-      "Video 4 about Photography",
-      "Video 5 about Photography",
-      "Video 6 about Photography",
-      "Video 7 about Photography"
-    ]
-  },
-  {
-    "niche": "Photography",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Photography",
-      "Video 2 about Photography",
-      "Video 3 about Photography",
-      "Video 4 about Photography",
-      "Video 5 about Photography",
-      "Video 6 about Photography",
-      "Video 7 about Photography"
-    ]
-  },
-  {
-    "niche": "E-commerce",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about E-commerce",
-      "Video 2 about E-commerce",
-      "Video 3 about E-commerce",
-      "Video 4 about E-commerce",
-      "Video 5 about E-commerce",
-      "Video 6 about E-commerce",
-      "Video 7 about E-commerce"
-    ]
-  },
-  {
-    "niche": "E-commerce",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about E-commerce",
-      "Video 2 about E-commerce",
-      "Video 3 about E-commerce",
-      "Video 4 about E-commerce",
-      "Video 5 about E-commerce",
-      "Video 6 about E-commerce",
-      "Video 7 about E-commerce"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "I shot 200 phone photos this month and only 6 were worth posting.",
+        "idea": "Introduce myself in the kitchen with the phone on a stack of books, show the 200-photo contact sheet, and promise a two-week series on what made the six keepers work."
+      },
+      {
+        "day": 2,
+        "format": "Tutorial",
+        "hook": "Tuck your elbows in and your handheld shots lose that soft, drunk blur.",
+        "idea": "Screen-recorded demo of a shaky street walk versus the same walk with elbows tucked and breath held, with the 1/125 shutter setting shown on screen."
+      },
+      {
+        "day": 3,
+        "format": "Myth-busting",
+        "hook": "Digital zoom is not zoom, and it's ruining every concert photo you take.",
+        "idea": "Two crops of the same stage shot, one with digital zoom at 3x and one taken by walking closer, with a text card explaining why the second is sharper."
+      },
+      {
+        "day": 4,
+        "format": "Listicle",
+        "hook": "Three apps I open before any paid editing tool, and two of them are free.",
+        "idea": "Screen recording opens each app, runs one edit, and closes it, ending with a tally of what each one fixed on the same test photo."
+      },
+      {
+        "day": 5,
+        "format": "Before/After",
+        "hook": "This dark restaurant photo went from unusable to posted in under two minutes.",
+        "idea": "Before and after with the editing timer visible, covering exposure lift, shadow recovery and the crop, then the posted version on the feed."
+      },
+      {
+        "day": 6,
+        "format": "Challenge",
+        "hook": "Day six of shooting only with my phone's 1x lens, no zoom, no excuses.",
+        "idea": "Quick montage of the day's three shots taken on the main lens, each one shown with its framing decision and the walk-closer approach explained."
+      },
+      {
+        "day": 7,
+        "format": "Storytime",
+        "hook": "The photo that got me my first paid job was blurry, and the client loved it anyway.",
+        "idea": "Storytime with the blurry frame on screen, covering the motion, the client's call and the lesson about keeping imperfect shots for mood."
+      },
+      {
+        "day": 8,
+        "format": "Interview",
+        "hook": "I asked a local wedding shooter what she checks before every single ceremony.",
+        "idea": "Walk-and-talk interview at a venue where she points out spare batteries, the light check and the backup plan she never skips, with clips of each."
+      },
+      {
+        "day": 9,
+        "format": "Tutorial",
+        "hook": "Stand three steps back and use the 2x lens for portraits that look less like a mugshot.",
+        "idea": "Same person shot at 1x up close and at 2x from three steps back, with on-screen arrows marking the distortion on the nose and ears."
+      },
+      {
+        "day": 10,
+        "format": "Day in the life",
+        "hook": "A Saturday shooting a birthday party with only my phone and one battery pack.",
+        "idea": "Fast-cut day following the party timeline, through the moment the candles are blown out, ending on the final shot taken at 12 percent battery."
+      },
+      {
+        "day": 11,
+        "format": "Reaction",
+        "hook": "Reacting to the first reel I ever posted, and I'm still embarrassed by the lighting.",
+        "idea": "Reaction to the old reel, pausing on the harsh overhead light and explaining what the audience taught her about the next version."
+      },
+      {
+        "day": 12,
+        "format": "Voiceover B-roll",
+        "hook": "Editing is where the photo gets its feeling, and most of us just overdo the saturation.",
+        "idea": "Voiceover over slow B-roll of the same sunset edited three ways, from heavy saturation to a restrained version, ending on the one the creator keeps."
+      },
+      {
+        "day": 13,
+        "format": "Duet/Stitch response",
+        "hook": "Stitching the viral claim that you need a gimbal for every single video.",
+        "idea": "Stitch the original clip, then show a handheld walk-through with a simple stabilization trick and a 20 dollar phone grip, closing on when a gimbal is actually worth it."
+      },
+      {
+        "day": 14,
+        "format": "Talking head",
+        "hook": "Two weeks, one lesson: the best phone photos come from moving your feet, not the camera.",
+        "idea": "Recap talking head with the contact sheet of the fourteen best shots, naming the top three lessons and inviting viewers to post their own versions."
+      }
     ]
   },
   {
     "niche": "E-commerce",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about E-commerce",
-      "Video 2 about E-commerce",
-      "Video 3 about E-commerce",
-      "Video 4 about E-commerce",
-      "Video 5 about E-commerce",
-      "Video 6 about E-commerce",
-      "Video 7 about E-commerce"
-    ]
-  },
-  {
-    "niche": "E-commerce",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about E-commerce",
-      "Video 2 about E-commerce",
-      "Video 3 about E-commerce",
-      "Video 4 about E-commerce",
-      "Video 5 about E-commerce",
-      "Video 6 about E-commerce",
-      "Video 7 about E-commerce"
-    ]
-  },
-  {
-    "niche": "E-commerce",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about E-commerce",
-      "Video 2 about E-commerce",
-      "Video 3 about E-commerce",
-      "Video 4 about E-commerce",
-      "Video 5 about E-commerce",
-      "Video 6 about E-commerce",
-      "Video 7 about E-commerce"
-    ]
-  },
-  {
-    "niche": "E-commerce",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about E-commerce",
-      "Video 2 about E-commerce",
-      "Video 3 about E-commerce",
-      "Video 4 about E-commerce",
-      "Video 5 about E-commerce",
-      "Video 6 about E-commerce",
-      "Video 7 about E-commerce"
-    ]
-  },
-  {
-    "niche": "Mental Health",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Mental Health",
-      "Video 2 about Mental Health",
-      "Video 3 about Mental Health",
-      "Video 4 about Mental Health",
-      "Video 5 about Mental Health",
-      "Video 6 about Mental Health",
-      "Video 7 about Mental Health"
-    ]
-  },
-  {
-    "niche": "Mental Health",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Mental Health",
-      "Video 2 about Mental Health",
-      "Video 3 about Mental Health",
-      "Video 4 about Mental Health",
-      "Video 5 about Mental Health",
-      "Video 6 about Mental Health",
-      "Video 7 about Mental Health"
-    ]
-  },
-  {
-    "niche": "Mental Health",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Mental Health",
-      "Video 2 about Mental Health",
-      "Video 3 about Mental Health",
-      "Video 4 about Mental Health",
-      "Video 5 about Mental Health",
-      "Video 6 about Mental Health",
-      "Video 7 about Mental Health"
-    ]
-  },
-  {
-    "niche": "Mental Health",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Mental Health",
-      "Video 2 about Mental Health",
-      "Video 3 about Mental Health",
-      "Video 4 about Mental Health",
-      "Video 5 about Mental Health",
-      "Video 6 about Mental Health",
-      "Video 7 about Mental Health"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Day one of building my store from scratch, and I am starting with the boring part.",
+        "idea": "Introduce the store, the 500-dollar starting budget and the one niche chosen; promise a daily update through day 14."
+      },
+      {
+        "day": 2,
+        "format": "Screen recording",
+        "hook": "Product research tool I use before I touch a single supplier message.",
+        "idea": "Screen recording of a trend tool filtering products by search volume and competition, then the three candidates that made the shortlist."
+      },
+      {
+        "day": 3,
+        "format": "Listicle",
+        "hook": "Mistakes in my first Etsy listing that buried it in search.",
+        "idea": "Walk through four listing errors (generic title, missing tags, dark photo, no materials list), each with the fix shown on screen."
+      },
+      {
+        "day": 4,
+        "format": "Before/After",
+        "hook": "Before and after my product photos, and the difference was a sheet of white foam board.",
+        "idea": "Two side-by-side photos of the same mug, one shot on the kitchen counter and one on foam board by a window; viewers vote in the caption."
+      },
+      {
+        "day": 5,
+        "format": "Myth-busting",
+        "hook": "Myth: you need a big ad budget to test a product. You need about fifty dollars.",
+        "idea": "Creator spends fifty dollars on a test campaign, shows the ad manager spend, and reads the three numbers that decide keep or kill."
+      },
+      {
+        "day": 6,
+        "format": "Storytime",
+        "hook": "The first return that cost me more than the whole product was an order I shipped in April.",
+        "idea": "Tell the story of a refund that included return shipping and a replacement; show the cost spreadsheet and the policy change that followed."
+      },
+      {
+        "day": 7,
+        "format": "Talking head",
+        "hook": "Day seven and the store has one sale, so I am changing the entire product line.",
+        "idea": "Honest update on camera: the single sale, the numbers, and the decision to drop two items and double down on the best seller."
+      },
+      {
+        "day": 8,
+        "format": "Tutorial",
+        "hook": "How to answer a sizing question in under a minute with a template.",
+        "idea": "Screen recording of a saved reply template with a sizing chart link, filled in for a sample product and sent from the inbox in 40 seconds."
+      },
+      {
+        "day": 9,
+        "format": "Day in the life",
+        "hook": "Thursday in my store: three supplier emails, one ad review, and an order that went wrong.",
+        "idea": "Time-stamped vlog from the inbox to the packing table; ends with the wrong order fixed before the carrier pickup."
+      },
+      {
+        "day": 10,
+        "format": "Interview",
+        "hook": "A Shopify developer told me which app to delete first, and the answer surprised me.",
+        "idea": "Side-by-side conversation with a developer guest, app list on screen, and the one app that was slowing the cart page removed live."
+      },
+      {
+        "day": 11,
+        "format": "Reaction",
+        "hook": "Watching a seller claim Amazon FBA is dead, and I pulled my own numbers.",
+        "idea": "Reaction clip with the viral video paused, then a screen capture of the creator's own fee breakdown and sales, comparing claims to numbers."
+      },
+      {
+        "day": 12,
+        "format": "Duet/Stitch response",
+        "hook": "Responding to a course ad that promises six figures in thirty days, with the math.",
+        "idea": "Stitch the ad clip, pause on the income claim, then do the math on screen: ad spend, margin per unit and units needed to hit the promised figure."
+      },
+      {
+        "day": 13,
+        "format": "Listicle",
+        "hook": "Ten things I wish I packed differently on my first hundred orders.",
+        "idea": "Ten quick cuts, one per item: tape, void fill, label placement, a size chart insert, each with a photo of the box that failed."
+      },
+      {
+        "day": 14,
+        "format": "Talking head",
+        "hook": "Two weeks in, here is the honest scorecard for the store I started from zero.",
+        "idea": "Final talking head: total sales, ad spend, refunds and net profit on a whiteboard, then the one change planned for next month."
+      }
     ]
   },
   {
     "niche": "Mental Health",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Mental Health",
-      "Video 2 about Mental Health",
-      "Video 3 about Mental Health",
-      "Video 4 about Mental Health",
-      "Video 5 about Mental Health",
-      "Video 6 about Mental Health",
-      "Video 7 about Mental Health"
-    ]
-  },
-  {
-    "niche": "Mental Health",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Mental Health",
-      "Video 2 about Mental Health",
-      "Video 3 about Mental Health",
-      "Video 4 about Mental Health",
-      "Video 5 about Mental Health",
-      "Video 6 about Mental Health",
-      "Video 7 about Mental Health"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Welcome to my two-week mental health reset, where I'm trying one small habit each day and documenting the results.",
+        "idea": "Talking head at a desk with a notebook and the daily tracker taped to the wall, explaining the 14 small habits and day one's habit: a five-minute walk before opening messages. Closes with a request for viewers to share their own starting habit."
+      },
+      {
+        "day": 2,
+        "format": "Screen recording",
+        "hook": "Day two: I turned off every notification except calls, and my shoulders dropped by lunch.",
+        "idea": "Screen recording of the notification settings with each toggle switched off, then a clip of the creator checking her phone less during a work block. Ends with the count of pings she got that afternoon, down from forty."
+      },
+      {
+        "day": 3,
+        "format": "Tutorial",
+        "hook": "Day three is a two-minute tutorial for a grounding exercise you can do in a grocery line.",
+        "idea": "Creator demonstrates the 5-4-3-2-1 sensory check, naming what she sees and hears in a grocery aisle, with captions for each step. The payoff is a short reset viewers can repeat anywhere, with a reminder that it is a tool, not a fix."
+      },
+      {
+        "day": 4,
+        "format": "Myth-busting",
+        "hook": "Day four myth: you need a perfect routine to start, and my messy version worked better.",
+        "idea": "Creator shows a crumpled checklist next to a color-coded planner, then reads the three items she actually finished that day. She explains that imperfect habits are the ones that stay."
+      },
+      {
+        "day": 5,
+        "format": "Challenge",
+        "hook": "Day five challenge: send one honest text to a friend that starts with the words I have been struggling lately.",
+        "idea": "Creator films herself drafting the text on her phone, then shows the reply she got from a friend the next morning. She explains that one honest message did more for her than another week of venting alone."
+      },
+      {
+        "day": 6,
+        "format": "Storytime",
+        "hook": "Day six, the time I almost quit this challenge because one bad night undid my whole week.",
+        "idea": "Creator tells the story over a dim bedroom shot, describing the night she wanted to give up and the note she left herself the next morning. She ends with the rule she made: a missed day is data, not failure."
+      },
+      {
+        "day": 7,
+        "format": "Talking head",
+        "hook": "Halfway through: here is what the first seven days taught me about my energy and my moods.",
+        "idea": "Talking head with a notebook open to a week of mood ratings, pointing out that her lowest energy landed on Tuesdays and Sundays. She plans one lighter task on those days from now on."
+      },
+      {
+        "day": 8,
+        "format": "Day in the life",
+        "hook": "Day eight in my life: a workday with two calls, one walk, and a deliberate break before I answer email.",
+        "idea": "Vlog-style clips of two calls, a lunchtime walk outside, and a timed break before opening the inbox, with timestamps on screen. She notes that the break cut her inbox checks in half, by her own tally."
+      },
+      {
+        "day": 9,
+        "format": "Reaction",
+        "hook": "Day nine reaction: I watched a viral morning routine that starts at 4 a.m. and laughed.",
+        "idea": "Creator plays a clip of a 4 a.m. routine, then pauses to show her own 7 a.m. start with slower coffee and a short stretch. Her point is that the best routine is the one that fits the sleep you actually get."
+      },
+      {
+        "day": 10,
+        "format": "Before/After",
+        "hook": "Day ten, before and after the evening wind-down: lights low, phone charging across the room, and a warm drink.",
+        "idea": "Split screen shows a cluttered bedtime setup next to a calm one, with the creator narrating each change and the time she got into bed. She reports falling asleep more easily on most nights, backed by her own sleep log."
+      },
+      {
+        "day": 11,
+        "format": "POV",
+        "hook": "POV: day eleven, and you finally admit the to-do list is the thing making you anxious.",
+        "idea": "Creator performs a split scene, one side frantically writing tasks and the other sorting them into three buckets with a pen. The list shrinks from thirty-two items to six she can actually finish this week."
+      },
+      {
+        "day": 12,
+        "format": "Interview",
+        "hook": "Day twelve guest: a counselor shares the one journaling prompt she gives every new client.",
+        "idea": "Creator interviews a licensed counselor in a quiet room, with on-screen text for the prompt and a note that this is general advice, not treatment. Viewers get one prompt to try tonight, plus guidance on when to reach out to a professional."
+      },
+      {
+        "day": 13,
+        "format": "Duet/Stitch response",
+        "hook": "Day thirteen: stitching a viewer who said nothing helps, so here is what helped me most.",
+        "idea": "Creator stitches a comment saying nothing helps, then walks through the one habit that did: a Sunday planning slot she protects like a meeting. She asks viewers which habit they want to test next week."
+      },
+      {
+        "day": 14,
+        "format": "Listicle",
+        "hook": "Day fourteen recap: the five habits I'm keeping, the two I'm dropping, and one I'm still testing.",
+        "idea": "Numbered list over the creator's notebook, with a quick clip for each habit she is keeping and a visible strikethrough on the ones she dropped. She closes by asking viewers to pick one habit, start it tomorrow, and come back to share how it went."
+      }
     ]
   },
   {
     "niche": "Sports",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Sports",
-      "Video 2 about Sports",
-      "Video 3 about Sports",
-      "Video 4 about Sports",
-      "Video 5 about Sports",
-      "Video 6 about Sports",
-      "Video 7 about Sports"
-    ]
-  },
-  {
-    "niche": "Sports",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Sports",
-      "Video 2 about Sports",
-      "Video 3 about Sports",
-      "Video 4 about Sports",
-      "Video 5 about Sports",
-      "Video 6 about Sports",
-      "Video 7 about Sports"
-    ]
-  },
-  {
-    "niche": "Sports",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Sports",
-      "Video 2 about Sports",
-      "Video 3 about Sports",
-      "Video 4 about Sports",
-      "Video 5 about Sports",
-      "Video 6 about Sports",
-      "Video 7 about Sports"
-    ]
-  },
-  {
-    "niche": "Sports",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Sports",
-      "Video 2 about Sports",
-      "Video 3 about Sports",
-      "Video 4 about Sports",
-      "Video 5 about Sports",
-      "Video 6 about Sports",
-      "Video 7 about Sports"
-    ]
-  },
-  {
-    "niche": "Sports",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Sports",
-      "Video 2 about Sports",
-      "Video 3 about Sports",
-      "Video 4 about Sports",
-      "Video 5 about Sports",
-      "Video 6 about Sports",
-      "Video 7 about Sports"
-    ]
-  },
-  {
-    "niche": "Sports",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Sports",
-      "Video 2 about Sports",
-      "Video 3 about Sports",
-      "Video 4 about Sports",
-      "Video 5 about Sports",
-      "Video 6 about Sports",
-      "Video 7 about Sports"
-    ]
-  },
-  {
-    "niche": "Crypto",
-    "name": "Content Plan 1",
-    "items": [
-      "Video 1 about Crypto",
-      "Video 2 about Crypto",
-      "Video 3 about Crypto",
-      "Video 4 about Crypto",
-      "Video 5 about Crypto",
-      "Video 6 about Crypto",
-      "Video 7 about Crypto"
-    ]
-  },
-  {
-    "niche": "Crypto",
-    "name": "Content Plan 2",
-    "items": [
-      "Video 1 about Crypto",
-      "Video 2 about Crypto",
-      "Video 3 about Crypto",
-      "Video 4 about Crypto",
-      "Video 5 about Crypto",
-      "Video 6 about Crypto",
-      "Video 7 about Crypto"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "I'm starting a 14-day challenge to fix my first touch, and you'll see every failed attempt.",
+        "idea": "Introduce yourself in 20 seconds, show the baseline first touch on a wall drill, and promise a daily post."
+      },
+      {
+        "day": 2,
+        "format": "Tutorial",
+        "hook": "Day two: the wall pass drill that took my first touch from sloppy to controlled in one week.",
+        "idea": "Filmed from a low angle showing the drill setup, three slow reps, and the cue to use the inside of the foot."
+      },
+      {
+        "day": 3,
+        "format": "Myth-busting",
+        "hook": "Day three: you don't need a partner to practice receiving, and here's the proof.",
+        "idea": "Solo receiving drill against a garage wall, explaining the ball speed rule and tallying clean receives."
+      },
+      {
+        "day": 4,
+        "format": "Reaction",
+        "hook": "Day four: I'm reacting to my own first attempt at this, and it's rough.",
+        "idea": "Watches the day one clip with commentary, then shows day four side by side, pointing out the one habit that changed."
+      },
+      {
+        "day": 5,
+        "format": "Challenge",
+        "hook": "Day five: can I keep 50 clean touches in a row without the ball leaving my zone?",
+        "idea": "Timed attempt in a marked square with a counter on screen, ending on a failed rep and a retry clip."
+      },
+      {
+        "day": 6,
+        "format": "Storytime",
+        "hook": "Day six: my dad watched me fail that challenge and said the one thing I needed.",
+        "idea": "Talking head telling the short story of the advice and the drill it led to, then demonstrating the fix on camera."
+      },
+      {
+        "day": 7,
+        "format": "Day in the life",
+        "hook": "Day seven: my whole training day fits into a 20-minute session, squeezed in before my shift.",
+        "idea": "Vlog from a local pitch at 6 a.m. through warm-up, the drill, and a cold shower, with a quick cut to the shift."
+      },
+      {
+        "day": 8,
+        "format": "Interview",
+        "hook": "Day eight: I asked a former college striker how he kept his touch sharp during injury.",
+        "idea": "Two-shot interview at a park bench asking one question, then a demo of the striker's one-touch wall routine."
+      },
+      {
+        "day": 9,
+        "format": "Before/After",
+        "hook": "Day nine: the first touch before and after two weeks of this, side by side with no edits.",
+        "idea": "Two clips in one frame, same ball and same spot, with a slow-motion replay of the controlled receive."
+      },
+      {
+        "day": 10,
+        "format": "Listicle",
+        "hook": "Day ten: five mistakes I kept making with my first touch, and number three is the worst.",
+        "idea": "Numbered on-screen list with a close-up clip for each mistake, ending on number three and the fix that solved it."
+      },
+      {
+        "day": 11,
+        "format": "Duet",
+        "hook": "Day eleven: duetting a viewer who says first touch doesn't matter in pickup games.",
+        "idea": "Split screen with the viewer's clip on top, then the creator's answer below showing a pickup game where a clean touch created a goal."
+      },
+      {
+        "day": 12,
+        "format": "Challenge",
+        "hook": "Day twelve: I'm bringing the drill to a real pickup game, and I'll tell you what happened.",
+        "idea": "Filmed on a local court or pitch, first two possessions with the drill, then a candid moment where it failed."
+      },
+      {
+        "day": 13,
+        "format": "Talking head",
+        "hook": "Day thirteen: my biggest lesson from two weeks of touch work, and what I'm doing next year.",
+        "idea": "Recap of the fourteen-day journey with a montage, then a New Year resolution: keep the drill daily through January."
+      },
+      {
+        "day": 14,
+        "format": "Tutorial",
+        "hook": "Day fourteen: the full routine you can copy tomorrow, plus a challenge for you to film yours.",
+        "idea": "Complete routine on screen with a timer overlay, a call to post your own day one clip and tag the account, ending with a follow reminder."
+      }
     ]
   },
   {
     "niche": "Crypto",
-    "name": "Content Plan 3",
-    "items": [
-      "Video 1 about Crypto",
-      "Video 2 about Crypto",
-      "Video 3 about Crypto",
-      "Video 4 about Crypto",
-      "Video 5 about Crypto",
-      "Video 6 about Crypto",
-      "Video 7 about Crypto"
-    ]
-  },
-  {
-    "niche": "Crypto",
-    "name": "Content Plan 4",
-    "items": [
-      "Video 1 about Crypto",
-      "Video 2 about Crypto",
-      "Video 3 about Crypto",
-      "Video 4 about Crypto",
-      "Video 5 about Crypto",
-      "Video 6 about Crypto",
-      "Video 7 about Crypto"
-    ]
-  },
-  {
-    "niche": "Crypto",
-    "name": "Content Plan 5",
-    "items": [
-      "Video 1 about Crypto",
-      "Video 2 about Crypto",
-      "Video 3 about Crypto",
-      "Video 4 about Crypto",
-      "Video 5 about Crypto",
-      "Video 6 about Crypto",
-      "Video 7 about Crypto"
-    ]
-  },
-  {
-    "niche": "Crypto",
-    "name": "Content Plan 6",
-    "items": [
-      "Video 1 about Crypto",
-      "Video 2 about Crypto",
-      "Video 3 about Crypto",
-      "Video 4 about Crypto",
-      "Video 5 about Crypto",
-      "Video 6 about Crypto",
-      "Video 7 about Crypto"
+    "days": [
+      {
+        "day": 1,
+        "format": "Talking head",
+        "hook": "Crypto in 60 seconds: what a blockchain actually is, and what it is not.",
+        "idea": "Introduce yourself as a crypto educator who skips price talk, then define a blockchain as a shared record of transactions and name one thing it does not guarantee, like that a project is legit."
+      },
+      {
+        "day": 2,
+        "format": "Screen recording",
+        "hook": "The fake giveaway scam is the one I see most, so here is how it works.",
+        "idea": "Screen recording of a fake giveaway page with a countdown timer and a 'send to receive double' button, pausing on each red flag. Ends with the rule that no real giveaway asks you to send first."
+      },
+      {
+        "day": 3,
+        "format": "Tutorial",
+        "hook": "A 10-minute wallet check cuts my risk of a costly mistake more than any app.",
+        "idea": "Walk through sending a small test amount, checking the network name, and confirming the address character by character. Ends with why a test transfer costs little and can save a lot."
+      },
+      {
+        "day": 4,
+        "format": "Listicle",
+        "hook": "Four things a wallet app should never ask you for, and the reasons.",
+        "idea": "Numbered text list with each item shown as a fake pop-up: seed phrase, password, remote access, and a 'verify' fee. Payoff: the one question to ask whenever a pop-up feels urgent."
+      },
+      {
+        "day": 5,
+        "format": "Myth-busting",
+        "hook": "Myth: you need to hold a whole Bitcoin to start learning how it works.",
+        "idea": "Explain that the size of your holdings does not matter for learning, and show a block explorer tracing a tiny transfer step by step. Payoff: learning costs time, not a whole coin."
+      },
+      {
+        "day": 6,
+        "format": "Storytime",
+        "hook": "Two years ago I lost access to a wallet because I changed my phone without a plan.",
+        "idea": "Sitting on the couch with the old phone in hand, explain how the recovery phrase brought the wallet back, but only because it was stored offline. Payoff: the setup checklist viewers should finish this weekend."
+      },
+      {
+        "day": 7,
+        "format": "Challenge",
+        "hook": "Can you spot the fake site in three seconds? Tap through my five test links.",
+        "idea": "Full-screen challenge with five side-by-side browser tabs, one a lookalike domain, and a timer overlay. Reveal by zooming the URL bar to show the subtle character swap."
+      },
+      {
+        "day": 8,
+        "format": "Interview",
+        "hook": "A former security researcher told me the mistake she sees every single week.",
+        "idea": "Two-person sit-down with a security researcher on how people reuse passwords across exchange accounts and email. Payoff: the password manager and two-factor setup she recommends, done in under ten minutes."
+      },
+      {
+        "day": 9,
+        "format": "Reaction",
+        "hook": "Pausing a viral 'guaranteed returns' video, line by line, to show my notes.",
+        "idea": "Reaction with the original clip on a split screen, pausing on each promise and writing a question beside it. Ends with the three questions every investment pitch should answer."
+      },
+      {
+        "day": 10,
+        "format": "Explainer",
+        "hook": "Every crypto boom I have lived through ended with the same forgotten lesson.",
+        "idea": "Whiteboard-style explainer drawing a boom and bust cycle, labeling where hype peaks and where the lesson gets forgotten. Payoff: why cycles are a reason to learn slowly, not a timing plan."
+      },
+      {
+        "day": 11,
+        "format": "Before/After",
+        "hook": "Last month I finally wrote down every wallet I had ever opened, and it was messy.",
+        "idea": "Side-by-side of a messy notes app list and a clean table with wallet name, purpose, and where the recovery phrase is stored. Payoff: a simple inventory template viewers can copy in ten minutes."
+      },
+      {
+        "day": 12,
+        "format": "Duet/Stitch response",
+        "hook": "Stitching a video that says hardware wallets are a waste of money, and I disagree.",
+        "idea": "Stitch the claim, then explain the threat model: a hardware wallet protects keys from a compromised computer, not from every risk. Ends with the honest tradeoff of cost, convenience, and backup."
+      },
+      {
+        "day": 13,
+        "format": "Voiceover B-roll",
+        "hook": "DeFi lending sounds like a savings account until the collateral drops in value.",
+        "idea": "Voiceover over a simple animation of a lender, a borrower, and collateral locked in a smart contract, then a price drop that triggers automatic liquidation. Payoff: the one question to ask before using any DeFi app, which is what happens if the collateral falls."
+      },
+      {
+        "day": 14,
+        "format": "Talking head",
+        "hook": "Two weeks of crypto basics, and the one habit that protects you more than any tool.",
+        "idea": "Recap talking head summarizing the series, ending with a challenge: check one wallet approval and write down where your recovery phrase is stored this week."
+      }
     ]
   }
 ]
