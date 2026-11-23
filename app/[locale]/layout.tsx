@@ -9,11 +9,10 @@ import SessionProvider from '@/components/SessionProvider'
 import SurveyModal from '@/components/SurveyModal'
 import ThemeProvider from '@/components/ThemeProvider'
 import { ReviewWidget } from '@/components/ReviewWidget'
-// import { Toaster } from 'react-hot-toast'
+import { CookieBanner } from '@/components/cookie-banner'
+import { ClientAnalytics } from '@/components/client-analytics'
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — @vercel/analytics v2 types not resolved via subpath exports
-import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 import { Toaster } from 'sonner'
 import '../globals.css'
@@ -85,8 +84,8 @@ export default async function LocaleLayout(props: { children: React.ReactNode; p
                         </NextIntlClientProvider>
                     </SessionProvider>
                 </ThemeProvider>
-                <Analytics />
-                <SpeedInsights />
+                <CookieBanner />
+                <ClientAnalytics />
                 <Script async src="https://js.stripe.com/v3/" strategy="afterInteractive" />
                 <Script
                     async

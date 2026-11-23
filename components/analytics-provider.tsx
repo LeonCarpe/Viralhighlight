@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Script from 'next/script'
+import { getConsent, onConsentChange } from '@/lib/consent/consent-store'
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
@@ -22,17 +23,24 @@ export function trackEvent(
 }
 
 export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
+    const [canTrack, setCanTrack] = useState(false)
+
     useEffect(() => {
-        if (typeof window === 'undefined' || !window.gtag) return
-        const consent = localStorage.getItem('cookie-consent')
-        window.gtag('consent', 'update', {
-            analytics_storage: consent === 'accepted' ? 'granted' : 'denied',
+        const consent = getConsent()
+        setCanTrack(consent === 'accepted')
+        
+        const unsubscribe = onConsentChange((state) => {
+            setCanTrack(state === 'accepted')
+            if (state === 'accepted' && window.gtag) {
+                window.gtag('consent', 'update', { analytics_storage: 'granted' })
+            }
         })
+        return unsubscribe
     }, [])
 
     return (
         <>
-            {GA_ID && (
+            {GA_ID && canTrack && (
                 <>
                     <Script
                         src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
@@ -43,7 +51,7 @@ export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
                             window.dataLayer = window.dataLayer || [];
                             function gtag(){dataLayer.push(arguments);}
                             gtag('js', new Date());
-                            gtag('consent', 'default', { 'analytics_storage': 'granted' });
+                            gtag('consent', 'default', { 'analytics_storage': 'denied' });
                             gtag('config', '${GA_ID}', { page_path: window.location.pathname });
                         `}
                     </Script>
