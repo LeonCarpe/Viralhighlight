@@ -27,11 +27,11 @@ export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         const consent = getConsent()
-        setCanTrack(consent === 'accepted')
-        
-        const unsubscribe = onConsentChange((state) => {
-            setCanTrack(state === 'accepted')
-            if (state === 'accepted' && window.gtag) {
+        setCanTrack(consent.analytics)
+
+        const unsubscribe = onConsentChange((prefs) => {
+            setCanTrack(prefs.analytics)
+            if (prefs.analytics && window.gtag) {
                 window.gtag('consent', 'update', { analytics_storage: 'granted' })
             }
         })

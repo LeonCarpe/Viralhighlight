@@ -10,10 +10,10 @@ export function ClientAnalytics() {
 
   useEffect(() => {
     const consent = getConsent()
-    setCanTrack(consent === 'accepted')
-    
-    const unsubscribe = onConsentChange((state) => {
-      setCanTrack(state === 'accepted')
+    setCanTrack(consent.analytics)
+
+    const unsubscribe = onConsentChange((prefs) => {
+      setCanTrack(prefs.analytics)
     })
     return unsubscribe
   }, [])
