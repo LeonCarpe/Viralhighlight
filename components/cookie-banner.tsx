@@ -20,8 +20,7 @@ export function CookieBanner() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex-1">
             <p className="text-sm md:text-base">
-              Usamos cookies y tecnologías similares para analytics, publicidad dirigida y mejorar tu experiencia. 
-              Algunos servicios usan cookies de terceros.
+              We use cookies and similar technologies for analytics, targeted advertising, and to improve your experience. Some services use third-party cookies.
             </p>
           </div>
           <div className="flex gap-2 flex-shrink-0">
@@ -32,7 +31,7 @@ export function CookieBanner() {
               }}
               className="px-4 py-2 rounded border border-zinc-700 hover:bg-zinc-800 text-sm font-medium transition-colors"
             >
-              Rechazar
+              Reject
             </button>
             <button
               onClick={() => {
@@ -41,7 +40,7 @@ export function CookieBanner() {
               }}
               className="px-4 py-2 rounded bg-zinc-100 text-zinc-900 hover:bg-white text-sm font-medium transition-colors"
             >
-              Aceptar
+              Accept
             </button>
           </div>
         </div>
@@ -51,7 +50,7 @@ export function CookieBanner() {
             setShow(false)
           }}
           className="absolute top-4 right-4 p-1 hover:bg-zinc-800 rounded transition-colors"
-          aria-label="Cerrar"
+          aria-label="Close"
         >
           <X size={20} />
         </button>

@@ -2485,6 +2485,7 @@
       "automating_requests_to_the_service_in": "Automating requests to the Service in a manner that exceeds credit limits or overloads the infrastructure.",
       "creating_multiple_free_accounts_to_circumvent": "Creating multiple free accounts to circumvent the free plan limits.",
       "using_the_service_for_illegal_activities": "Using the Service for illegal activities or activities that may cause harm to third parties.",
+      "scraping_third_party_platforms": "Scraping, automated access to, or circumventing the terms of service of third-party social media platforms (Instagram, TikTok, YouTube, Twitter) to extract data or bypass rate limits. ViralHighlight's analytics features that access public platform data do so only through authorized APIs and comply with each platform's terms. Users are responsible for complying with platform terms when using ViralHighlight.",
       "violation_of_this_policy_may_result": "Violation of this policy may result in the immediate suspension or termination of your account without refund.",
       "n9_third_party_services": "9. Third-Party Services",
       "the_service_integrates_the_following_third": "The Service integrates the following third-party providers, whose terms and privacy policies apply independently from these:",
@@ -2573,6 +2574,7 @@
       "hosting_cdn_and_cookie_free_analytics": "hosting, CDN, and cookie-free analytics. Analytics are privacy-first, without personal fingerprinting, using aggregated data.",
       "error_monitoring_receives_stack_traces_and": "error monitoring. Receives stack traces and technical data (without deliberately including sensitive personal data).",
       "serverless_postgresql_database_where_all_user": "serverless PostgreSQL database where all user data is stored.",
+      "resend_email_service": "Resend (email service). Receives your email address to send transactional emails (password resets, notifications).",
       "we_may_also_disclose_data_if": "We may also disclose data if required by law, court order, or competent regulatory authority.",
       "n6_data_retention": "6. Data Retention",
       "for_the_duration_of_the_account": "for the duration of the account + 90 days after deletion.",
@@ -2610,6 +2612,8 @@
       "right_to_request_deletion_of_your": "Right to request deletion of your personal data.",
       "right_to_non_discrimination_for_exercising": "Right to non-discrimination for exercising your CCPA rights.",
       "viralhighlight_does_not_sell_personal_data": "ViralHighlight does not sell personal data; therefore, the right to opt-out of sale does not apply. To exercise your rights, contact: ",
+      "n8b_do_not_sell_my_personal_information": "8b. Do Not Sell or Share My Personal Information (California)",
+      "ccpa_do_not_sell_link": "If you are a California resident, you can exercise your right to opt-out of the sale or sharing of your personal information by visiting: Do Not Sell or Share My Personal Information.",
       "n9_cookies_and_tracking_technologies": "9. Cookies and Tracking Technologies",
       "essential_cookies_session": "Essential cookies (session):",
       "we_use_an_httponly_cookie_to": "We use an httpOnly cookie to manage the user session (NextAuth.js JWT). This cookie is strictly necessary for login functionality and does not require consent.",
@@ -2627,7 +2631,7 @@
       "periodic_security_reviews_and_dependency_updates": "Periodic security reviews and dependency updates",
       "no_system_is_100_secure_in": "No system is 100% secure. In the event of a security breach affecting your data, we will notify you in accordance with the timeframes established by the GDPR (maximum 72 hours to the competent authority, without undue delay to those affected).",
       "n11_international_data_transfers": "11. International Data Transfers",
-      "some_of_our_providers_stripe_google": "Some of our providers (Stripe, Google, OpenAI, Groq, Vercel, Sentry) process data on servers located in the United States or other jurisdictions outside the European Economic Area. These transfers are covered by:",
+      "some_of_our_providers_stripe_google": "Some of our providers (Stripe, Google, OpenAI, Groq, Vercel, Sentry, Resend) process data on servers located in the United States or other jurisdictions outside the European Economic Area. These transfers are covered by:",
       "standard_contractual_clauses_sccs_approved_by": "Standard Contractual Clauses (SCCs) approved by the European Commission (for EU→US transfers)",
       "the_eu_u_s_data_privacy": "The EU-U.S. Data Privacy Framework, where the provider is certified",
       "n12_children_s_privacy": "12. Children's Privacy",
@@ -2638,6 +2642,12 @@
       "for_any_questions_about_this_privacy": "For any questions about this Privacy Policy, to exercise your rights, or to report a privacy incident, contact us:",
       "data_controller": "Data Controller",
       "we_commit_to_responding_to_all": "We commit to responding to all inquiries and rights requests within a maximum of 30 calendar days."
+    },
+    "cookie_banner": {
+      "message": "We use cookies and similar technologies for analytics, targeted advertising, and to improve your experience. Some services use third-party cookies.",
+      "accept": "Accept",
+      "reject": "Reject",
+      "close": "Close"
     }
   },
   "saved_inspiration": {
