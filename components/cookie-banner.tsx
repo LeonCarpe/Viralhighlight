@@ -27,27 +27,25 @@ export function CookieBanner() {
     return (
         <>
             <div className="fixed bottom-0 left-0 right-0 z-50 bg-zinc-900 text-white p-4 md:p-6 border-t border-zinc-800">
-                <div className="max-w-6xl mx-auto">
+                <div className="relative max-w-6xl mx-auto">
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                        <div className="flex-1">
-                            <p className="text-sm md:text-base">{t('banner_description')}</p>
-                        </div>
-                        <div className="flex gap-2 flex-shrink-0">
+                        <p className="flex-1 text-sm md:text-base pr-8 md:pr-0">{t('banner_description')}</p>
+                        <div className="grid grid-cols-3 md:flex gap-2 flex-shrink-0">
                             <button
                                 onClick={() => rejectAll()}
-                                className="px-4 py-2 rounded border border-zinc-700 hover:bg-zinc-800 text-sm font-medium transition-colors"
+                                className="px-3 md:px-4 py-2 rounded border border-zinc-700 hover:bg-zinc-800 text-sm font-medium whitespace-nowrap transition-colors"
                             >
                                 {t('reject')}
                             </button>
                             <button
                                 onClick={() => setShowCustomize(true)}
-                                className="px-4 py-2 rounded border border-zinc-700 hover:bg-zinc-800 text-sm font-medium transition-colors"
+                                className="px-3 md:px-4 py-2 rounded border border-zinc-700 hover:bg-zinc-800 text-sm font-medium whitespace-nowrap transition-colors"
                             >
                                 {t('customize')}
                             </button>
                             <button
                                 onClick={() => acceptAll()}
-                                className="px-4 py-2 rounded bg-zinc-100 text-zinc-900 hover:bg-white text-sm font-medium transition-colors"
+                                className="px-3 md:px-4 py-2 rounded bg-zinc-100 text-zinc-900 hover:bg-white text-sm font-medium whitespace-nowrap transition-colors"
                             >
                                 {t('accept_all')}
                             </button>
@@ -55,7 +53,7 @@ export function CookieBanner() {
                     </div>
                     <button
                         onClick={() => rejectAll()}
-                        className="absolute top-4 right-4 p-1 hover:bg-zinc-800 rounded transition-colors"
+                        className="absolute -top-2 -right-2 md:-top-1 md:-right-1 p-1 hover:bg-zinc-800 rounded transition-colors"
                         aria-label={t('close')}
                     >
                         <X size={20} />

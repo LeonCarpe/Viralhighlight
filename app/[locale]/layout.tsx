@@ -11,6 +11,7 @@ import ThemeProvider from '@/components/ThemeProvider'
 import { ReviewWidget } from '@/components/ReviewWidget'
 import { CookieBanner } from '@/components/cookie-banner'
 import { ClientAnalytics } from '@/components/client-analytics'
+import { ClientAdsense } from '@/components/client-adsense'
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — @vercel/analytics v2 types not resolved via subpath exports
 import Script from 'next/script'
@@ -86,13 +87,8 @@ export default async function LocaleLayout(props: { children: React.ReactNode; p
                     </SessionProvider>
                 </ThemeProvider>
                 <ClientAnalytics />
+                <ClientAdsense />
                 <Script async src="https://js.stripe.com/v3/" strategy="afterInteractive" />
-                <Script
-                    async
-                    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3265650064843635"
-                    crossOrigin="anonymous"
-                    strategy="lazyOnload"
-                />
             </body>
         </html>
     )
