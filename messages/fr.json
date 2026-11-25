@@ -4253,5 +4253,21 @@
     "error_title": "Une erreur s'est produite",
     "error_description": "Une erreur inattendue s'est produite. Notre équipe a été prévenue.",
     "try_again": "Réessayer"
+  },
+  "cookie": {
+    "banner_description": "Nous utilisons des cookies et technologies similaires pour l'analyse, la publicité ciblée et améliorer votre expérience. Certains services utilisent des cookies tiers.",
+    "reject": "Refuser",
+    "customize": "Personnaliser",
+    "accept_all": "Tout accepter",
+    "close": "Fermer",
+    "preferences_title": "Préférences de cookies",
+    "essential": "Essentiels",
+    "essential_desc": "Nécessaires au fonctionnement",
+    "analytics": "Analyse",
+    "analytics_desc": "Aidez-nous à nous améliorer grâce aux données d'utilisation",
+    "marketing": "Marketing",
+    "marketing_desc": "Contenu personnalisé",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
   }
 }

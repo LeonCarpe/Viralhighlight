@@ -81,10 +81,10 @@ export default async function LocaleLayout(props: { children: React.ReactNode; p
                                 <ReviewWidget />
                                 <Toaster position="top-right" richColors />
                             </AnalyticsProvider>
+                            <CookieBanner />
                         </NextIntlClientProvider>
                     </SessionProvider>
                 </ThemeProvider>
-                <CookieBanner />
                 <ClientAnalytics />
                 <Script async src="https://js.stripe.com/v3/" strategy="afterInteractive" />
                 <Script

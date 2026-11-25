@@ -4253,5 +4253,21 @@
       "name": "Domande per l'engagement su TikTok",
       "description": "Domande gratuite online per l'engagement su TikTok per creator sui social media. Genera idee pronte all'uso in pochi secondi."
     }
+  },
+  "cookie": {
+    "banner_description": "Utilizziamo cookie e tecnologie simili per analisi, pubblicità mirata e per migliorare la tua esperienza. Alcuni servizi usano cookie di terze parti.",
+    "reject": "Rifiuta",
+    "customize": "Personalizza",
+    "accept_all": "Accetta tutto",
+    "close": "Chiudi",
+    "preferences_title": "Preferenze cookie",
+    "essential": "Essenziali",
+    "essential_desc": "Necessari al funzionamento",
+    "analytics": "Analisi",
+    "analytics_desc": "Aiutaci a migliorare con i dati di utilizzo",
+    "marketing": "Marketing",
+    "marketing_desc": "Contenuti personalizzati",
+    "cancel": "Annulla",
+    "save": "Salva"
   }
 }

@@ -4253,5 +4253,21 @@
     "tiktok_pov_ideas_desc": "为社交媒体创作者提供的免费在线TikTok POV创意。几秒钟即可生成可直接使用的创意。",
     "tiktok_questions_for_engagement_name": "TikTok互动提问",
     "tiktok_questions_for_engagement_desc": "为社交媒体创作者提供的免费在线TikTok互动提问。几秒钟即可生成可直接使用的创意。"
+  },
+  "cookie": {
+    "banner_description": "我们使用 Cookie 及类似技术进行分析、定向广告并改善您的体验。部分服务会使用第三方 Cookie。",
+    "reject": "拒绝",
+    "customize": "自定义",
+    "accept_all": "全部接受",
+    "close": "关闭",
+    "preferences_title": "Cookie 偏好设置",
+    "essential": "必要",
+    "essential_desc": "功能运行所必需",
+    "analytics": "分析",
+    "analytics_desc": "通过使用数据帮助我们改进",
+    "marketing": "营销",
+    "marketing_desc": "个性化内容",
+    "cancel": "取消",
+    "save": "保存"
   }
 }

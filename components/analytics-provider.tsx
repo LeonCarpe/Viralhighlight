@@ -13,10 +13,7 @@ declare global {
     }
 }
 
-export function trackEvent(
-    eventName: string,
-    params?: Record<string, string | number | boolean>
-) {
+export function trackEvent(eventName: string, params?: Record<string, string | number | boolean>) {
     if (typeof window !== 'undefined' && window.gtag) {
         window.gtag('event', eventName, params)
     }
@@ -29,7 +26,7 @@ export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
         const consent = getConsent()
         setCanTrack(consent.analytics)
 
-        const unsubscribe = onConsentChange((prefs) => {
+        const unsubscribe = onConsentChange(prefs => {
             setCanTrack(prefs.analytics)
             if (prefs.analytics && window.gtag) {
                 window.gtag('consent', 'update', { analytics_storage: 'granted' })
@@ -42,10 +39,7 @@ export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
         <>
             {GA_ID && canTrack && (
                 <>
-                    <Script
-                        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-                        strategy="lazyOnload"
-                    />
+                    <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
                     <Script id="google-analytics" strategy="lazyOnload">
                         {`
                             window.dataLayer = window.dataLayer || [];

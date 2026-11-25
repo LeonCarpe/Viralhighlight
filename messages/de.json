@@ -4253,5 +4253,21 @@
     "error_title": "Etwas ist schiefgelaufen",
     "error_description": "Ein unerwarteter Fehler ist aufgetreten. Unser Team wurde benachrichtigt.",
     "try_again": "Erneut versuchen"
+  },
+  "cookie": {
+    "banner_description": "Wir verwenden Cookies und ähnliche Technologien für Analysen, gezielte Werbung und um dein Erlebnis zu verbessern. Einige Dienste verwenden Cookies von Drittanbietern.",
+    "reject": "Ablehnen",
+    "customize": "Anpassen",
+    "accept_all": "Alle akzeptieren",
+    "close": "Schließen",
+    "preferences_title": "Cookie-Einstellungen",
+    "essential": "Notwendig",
+    "essential_desc": "Für die Funktion erforderlich",
+    "analytics": "Analyse",
+    "analytics_desc": "Hilf uns, mit Nutzungsdaten besser zu werden",
+    "marketing": "Marketing",
+    "marketing_desc": "Personalisierte Inhalte",
+    "cancel": "Abbrechen",
+    "save": "Speichern"
   }
 }

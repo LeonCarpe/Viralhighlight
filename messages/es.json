@@ -4253,5 +4253,21 @@
     "error_title": "Algo salió mal",
     "error_description": "Ocurrió un error inesperado. Nuestro equipo ha sido notificado.",
     "try_again": "Intentar de nuevo"
+  },
+  "cookie": {
+    "banner_description": "Usamos cookies y tecnologías similares para análisis, publicidad dirigida y mejorar tu experiencia. Algunos servicios usan cookies de terceros.",
+    "reject": "Rechazar",
+    "customize": "Personalizar",
+    "accept_all": "Aceptar todo",
+    "close": "Cerrar",
+    "preferences_title": "Preferencias de cookies",
+    "essential": "Esenciales",
+    "essential_desc": "Necesarias para el funcionamiento",
+    "analytics": "Análisis",
+    "analytics_desc": "Ayúdanos a mejorar con datos de uso",
+    "marketing": "Marketing",
+    "marketing_desc": "Contenido personalizado",
+    "cancel": "Cancelar",
+    "save": "Guardar"
   }
 }

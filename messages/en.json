@@ -4263,5 +4263,21 @@
     "error_title": "Something went wrong",
     "error_description": "An unexpected error occurred. Our team has been notified.",
     "try_again": "Try again"
+  },
+  "cookie": {
+    "banner_description": "We use cookies and similar technologies for analytics, targeted advertising, and to improve your experience. Some services use third-party cookies.",
+    "reject": "Reject",
+    "customize": "Customize",
+    "accept_all": "Accept All",
+    "close": "Close",
+    "preferences_title": "Cookie Preferences",
+    "essential": "Essential",
+    "essential_desc": "Required for functionality",
+    "analytics": "Analytics",
+    "analytics_desc": "Help us improve with usage data",
+    "marketing": "Marketing",
+    "marketing_desc": "Personalized content",
+    "cancel": "Cancel",
+    "save": "Save"
   }
 }

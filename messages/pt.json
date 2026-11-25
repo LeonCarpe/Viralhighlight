@@ -4253,5 +4253,21 @@
       "name": "Perguntas do TikTok para Engajamento",
       "description": "Perguntas gratuitas online do TikTok para engajamento para criadores de mídia social. Gere ideias prontas em segundos."
     }
+  },
+  "cookie": {
+    "banner_description": "Usamos cookies e tecnologias semelhantes para análises, publicidade direcionada e para melhorar sua experiência. Alguns serviços usam cookies de terceiros.",
+    "reject": "Rejeitar",
+    "customize": "Personalizar",
+    "accept_all": "Aceitar tudo",
+    "close": "Fechar",
+    "preferences_title": "Preferências de cookies",
+    "essential": "Essenciais",
+    "essential_desc": "Necessários para o funcionamento",
+    "analytics": "Análise",
+    "analytics_desc": "Ajude-nos a melhorar com dados de uso",
+    "marketing": "Marketing",
+    "marketing_desc": "Conteúdo personalizado",
+    "cancel": "Cancelar",
+    "save": "Salvar"
   }
 }
